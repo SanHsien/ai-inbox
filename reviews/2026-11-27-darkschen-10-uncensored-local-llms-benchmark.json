@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-27-darkschen-10-uncensored-local-llms-benchmark",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222e6-bceb-71e0-9218-1b2d680a6ef1",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "baf8749d022846bfe47b2a925187c9a46e50150b19ff7b9abe6bc8f6fa27a701",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-27-darkschen-10-uncensored-local-llms-benchmark/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
