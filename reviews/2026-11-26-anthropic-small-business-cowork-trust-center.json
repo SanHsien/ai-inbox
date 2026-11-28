@@ -15,6 +15,22 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-anthropic-small-business-cowork-trust-center/2026-11-29-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22332-2455-7fe3-a4ce-dd2ffb652285",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "dda39b678f4241aee9b4bf5420d61232ec188fb6a97493cee1468bbbdfec5cd5",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-26-anthropic-small-business-cowork-trust-center/2026-11-29-02-review-codex.md"
   }
  ]
 }
