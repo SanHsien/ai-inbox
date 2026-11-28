@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-26-un-system-data-commons-google-mcp/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2233f-1adc-7ec2-8d15-b584810fc3b0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b9ac582035cd33c8669af96dea9d32e92869a38a99811ce0efeeab4b48ba2967",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-un-system-data-commons-google-mcp/2026-11-29-02-review-codex.md"
   }
  ]
 }
