@@ -1,0 +1,20 @@
+{
+ "note": "2026-11-26-anthropic-small-business-cowork-trust-center",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222f5-05fa-7d10-929f-4505d5a5e441",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "dda39b678f4241aee9b4bf5420d61232ec188fb6a97493cee1468bbbdfec5cd5",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-anthropic-small-business-cowork-trust-center/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
