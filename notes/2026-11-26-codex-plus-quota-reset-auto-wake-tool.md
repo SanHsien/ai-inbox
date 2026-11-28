@@ -6,7 +6,8 @@ source_platform: "使用者直接提供全文（社群開發者自述，無原�
 author: "未具名（使用者提供）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: unavailable
 source_images: 0
 source_replies: 0
@@ -45,8 +46,10 @@ tags:
 
 ## 1. 評估結論與不另開工單理由
 
-1. **需求真實，但既有原生與 `agent-relay` 方案已更安全覆蓋**：
-   - 本機環境已具備 Codex 原生無頭／非同步訊息投遞指令 `codex queue -C <repo> --thread <ID> --message "..."`，搭配本庫既有 `codex-reset-checker --json`、`agent-relay` 與 [`docs/agent-autoloop-event-sourcing-and-ttl-spec.md`](../docs/agent-autoloop-event-sourcing-and-ttl-spec.md) 的 Windows 工作排程器／TTL 熔斷規格，即可精準投遞至指定執行緒，**無須依賴模擬鍵盤滑鼠的 GUI 自動化（避免視窗焦點漂移誤送訊息）**。
-2. **無人值守夜間喚醒的安全邊界**：
-   - 任何夜間自動喚醒續跑工具皆須具備「**遇到再次限流（429）即停、TTL／最大重試次數上限**」防線，否則易在睡眠期間反覆撞牆燒毀剛恢復的額度。
-3. **不另開工單理由**：原文未附原始碼或可檢驗規格，且本庫已有比「可攜式 GUI 排程送訊」更穩健的 `codex queue`＋`agent-autoloop` 架構規格，故採 `archived` 歸檔知悉。
+1. **需求真實，本機可評估以原生 CLI 與排程規格組裝替代方案（尚未整合部署驗證）**：
+   - **區分「排入訊息」與「恢復執行」（2026-11-29 依審查更正）**：本機 `codex queue -C <repo> --thread <ID> --message "..."` 預設僅將訊息排入佇列，需加上 `--resume` 才會嘗試喚醒並恢復執行緒，且即使恢復失敗，排入動作本身仍可能回傳成功——因此若組裝自動續跑方案，驗收時必須另行檢查執行緒實際推進證據，不能只看指令結束碼。
+   - **候選整合元件（尚未串聯部署）**：本機另有 `codex-reset-checker --json`、`agent-relay` 以及 [`docs/agent-autoloop-event-sourcing-and-ttl-spec.md`](../docs/agent-autoloop-event-sourcing-and-ttl-spec.md)（該規格目前定義離線快照檢查與事件跳數 `TTL`，本身不負責執行派工或 Windows 排程）；日後若需落地夜間自動喚醒，可評估將上述元件與 Windows 工作排程器整合，在未完成部署與續跑實測前不宣稱已覆蓋該需求。
+   - **原工具機制未查證**：原文未提供原始碼或執行檔，無法確認其定時送訊機制與安全性；僅做條件式提醒——**若**該類可攜工具採用模擬鍵盤滑鼠之 GUI 自動化，可能存在視窗焦點漂移誤送訊息的風險。
+2. **無人值守夜間喚醒的設計防線建議**：
+   - 設計夜間自動續跑時，應分別設定**事件跳數上限（TTL）、排程有效時間窗與遇到再次限流（429）即停的最大重試次數上限**，避免無界限重試迴圈（至於反覆撞上 429 本身是否實際扣減配額，未經實測不作斷言）。
+3. **不另開工單理由**：原文未附原始碼或可檢驗規格，目前亦無立即部署夜間無人自動喚醒之排程需求，故保留上述整合邊界與 `codex queue --resume` 驗收注意事項，採 `archived` 歸檔知悉。

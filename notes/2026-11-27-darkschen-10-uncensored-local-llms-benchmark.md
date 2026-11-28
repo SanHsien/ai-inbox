@@ -6,7 +6,8 @@ source_platform: "Facebook (Generative AI 技術交流中心)"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 1
 source_replies: 40
@@ -35,24 +36,24 @@ tags:
 
 ## 核心結論
 
-作者以兩台 128GB 測試機（NVIDIA GB10 與 MacBook M5 Max）搭配長上下文 AI Agent 負載（單次幾萬至十幾萬字上下文），實測 10 組跨 `24GB` 至 `128GB` 級距的無審查（abliterated / uncensored）地端模型。綜合性價比與速度首選為 **MoE 架構的 `Qwen3.8 Flash Next 125B`**（每次僅啟用約 6B 參數，Mac 4bit MLX 達 106–132 t/s，或透過 `Strata` 引擎在 `12GB 顯卡 + 64GB RAM` 上運行）。核心價值不在成人內容，而在**「拿掉政治與安全過度拒答，並讓雲端模型擔任指揮官、地端無審查模型負責執行雲端拒答任務」**。屬硬體選型與模型清單參考，歸檔備查，不另開實作任務。
+作者自述以兩台 128GB 測試機（NVIDIA GB10 與 MacBook M5 Max）搭配長上下文 AI Agent 負載（單次幾萬至十幾萬字上下文），測試 10 組跨 `24GB` 至 `128GB` 級距的無審查（abliterated / uncensored）地端模型（均屬**社群二手實測數字**）。**貼文作者個人推薦**將 **MoE 架構的 `Qwen3.8 Flash Next 125B`** 列為首選（自述每次僅啟用約 6B 參數，Mac 4bit MLX 達 106–132 t/s，或透過 `Strata` 引擎在 `12GB 顯卡 + 64GB RAM` 上運行；惟貼文未提供成本核算或標準化跨模型品質評測證據，性價比與品質優劣屬作者主觀判斷）。作者主張其價值不在成人內容，而在**「拿掉政治與安全過度拒答，並讓雲端模型擔任指揮官、地端無審查模型負責執行雲端拒答任務」**。屬硬體選型與模型清單參考，歸檔備查，不另開實作任務。
 
 ---
 
-## 一、10 款實測模型基準對照（取自貼文與終端機實測圖）
+## 一、10 款模型社群二手測速與作者評語（取自貼文與終端機截圖；備註欄之首選與品質排序屬原作者主觀意見，未附標準化品質比較證據）
 
-| 模型 | 量化 / 量級 | 約佔記憶體 | 生成速度 (t/s) | 讀入速度 (t/s) | 適用情境 / 備註 |
+| 模型 | 量化 / 量級 | 約佔記憶體 | 生成速度 (t/s) | 讀入速度 (t/s) | 原貼文作者評語 / 備註（主觀意見） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Inkling 2 Mini 26B` | SQ-20（SQ-10 約 10.5GB） | 約 22GB | 17–35 | 770–1,300 | 美國開源，小顯存最通用首選 |
-| `Qwen3.8 27B Heretic` | NVFP4 | 約 21GB | 25–43 | 約 2,000 | Dense 模型，適合 4090/5090 等高頻寬顯卡寫程式 |
-| `Occamy 1.0 35B` | Q6_K（Qwen3.6 35B 改） | 約 29GB | 55–64 | 約 1,650 | MoE 每次僅用 ~3B，長上下文穩定主力 |
-| `Nemotron 3.5 Bolt 74B` | 24GB 版 | 約 29GB | 57–75 | 600–1,000 | NVIDIA 出品，支援看圖與看影片（22 題過 16 題） |
-| `★ Qwen3.8 Flash Next 125B` | Q3 (Swift 1.5 IQ3_S) | 約 58GB | 48–55 | 約 2,000 | GB10 主力（MoE 每次僅用 ~6B） |
-| `★ Qwen3.8 Flash Next 125B` | 4bit MLX（Mac 專用） | 約 72GB | 106–132 | 1,700–2,100 | Mac 128GB 高速主力 |
-| `★ Qwen3.8 Flash Next 125B` | Q4 (UD-IQ4_XS) | 約 78GB | 43–50 | 約 2,200 | 更接近原版品質 |
-| `★ Qwen3.8 Flash Next 125B` | Q5 MLX (oQ5e，Mac 專用) | 94–110GB | 52–78 | 約 1,660 | 128GB Mac 最高品質（開了佔滿資源） |
-| `Hy4-Flash 220B` | SQ-64 | 約 59GB | 35–74 | 750–830 | 騰訊新模型，官方宣稱 64GB RAM + 8GB GPU 可跑 |
-| `Hy4-Flash 220B` | SQ-96 / SQ-128 | 100–112GB | 28–41 | 約 890 | SQ-128 四道程式題全過；須自接拒答修正檔 |
+| `Inkling 2 Mini 26B` | SQ-20（SQ-10 約 10.5GB） | 約 22GB | 17–35 | 770–1,300 | 美國開源，作者列為小顯存通用推薦 |
+| `Qwen3.8 27B Heretic` | NVFP4 | 約 21GB | 25–43 | 約 2,000 | Dense 模型，作者建議 4090/5090 等高頻寬顯卡寫程式 |
+| `Occamy 1.0 35B` | Q6_K（Qwen3.6 35B 改） | 約 29GB | 55–64 | 約 1,650 | MoE 每次僅用 ~3B，作者列為長上下文主力 |
+| `Nemotron 3.5 Bolt 74B` | 24GB 版 | 約 29GB | 57–75 | 600–1,000 | NVIDIA 出品，支援看圖與看影片（作者稱自測 22 題過 16 題） |
+| `★ Qwen3.8 Flash Next 125B` | Q3 (Swift 1.5 IQ3_S) | 約 58GB | 48–55 | 約 2,000 | 作者列為 GB10 主力（MoE 每次僅用 ~6B） |
+| `★ Qwen3.8 Flash Next 125B` | 4bit MLX（Mac 專用） | 約 72GB | 106–132 | 1,700–2,100 | 作者列為 Mac 128GB 高速主力 |
+| `★ Qwen3.8 Flash Next 125B` | Q4 (UD-IQ4_XS) | 約 78GB | 43–50 | 約 2,200 | 作者主觀評為更接近原版品質（未附量化評分） |
+| `★ Qwen3.8 Flash Next 125B` | Q5 MLX (oQ5e，Mac 專用) | 94–110GB | 52–78 | 約 1,660 | 作者主觀評為 128GB Mac 最高品質（開了佔滿資源） |
+| `Hy4-Flash 220B` | SQ-64 | 約 59GB | 35–74 | 750–830 | 騰訊新模型，轉述官方稱 64GB RAM + 8GB GPU 可跑 |
+| `Hy4-Flash 220B` | SQ-96 / SQ-128 | 100–112GB | 28–41 | 約 890 | 作者稱 SQ-128 四道程式題全過；須自接拒答修正檔 |
 
 ---
 
@@ -85,4 +86,4 @@ tags:
   1. `SC117/Inkling-2-Mini-abliterated-Strata`（`SQ-10` 10.47 GB、`SQ-20` 19.35 GB、`Vision` 0.64 GB 及 tokenizer/configs，合計 `30.49 GB`）
   2. `SC117/occamy-1.0-abliterated-FIT-GGUF`（`FIT-BALANCED-14G-IQ3_S.gguf` 14.82 GB + `mmproj` 0.90 GB，合計 `15.72 GB`）
   3. `jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF`（`IQ3_S-mtp.gguf` 12.12 GB + `mmproj` 0.93 GB 等，合計 `13.05 GB`，作為通用 GGUF 替代原 DGX-Spark NVFP4 版）
-- **已依本機上限略過**：`Nemotron-3.5-Bolt-74B`（實佔 ~29 GB）、`Qwen3.8-Flash-Next`（66 GB+）、`Hy4-Flash`（62 GB+）及 Mac MLX 版。詳見 `C:\AgentData\uncensored-open-models\MANIFEST.md`。就本機硬體條件而言，本篇可運行模型收集已結案完成。
+- **已依本機體積門檻略過**：`Nemotron-3.5-Bolt-74B`（實佔 ~29 GB）、`Qwen3.8-Flash-Next`（66 GB+）、`Hy4-Flash`（62 GB+）及 Mac MLX 版。詳見 `C:\AgentData\uncensored-open-models\MANIFEST.md`。符合 `<= 22 GB` 篩選條件之候選權重**下載與 SHA-256 檔案完整性校驗已完成**；**本機推論引擎相容性、實際載入記憶體用量與生成輸出尚未執行驗證**。

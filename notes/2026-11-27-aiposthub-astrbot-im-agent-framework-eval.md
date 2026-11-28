@@ -7,7 +7,8 @@ author: "AI郵報 (@aiposthub) / Philo / AstrBotDevs"
 github_repo: "https://github.com/AstrBotDevs/AstrBot"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 1
 source_replies: 236
@@ -36,7 +37,7 @@ tags:
 
 ## 核心結論
 
-`AstrBot` 是目前活躍度極高的 **Python 3.12+ 多平台 IM AI Agent 框架**（實機核實 `47.6k` Stars、`3.7k` Forks、最新 `v4.30.0-beta.2` 於 `2026-11-26` 發布），透過「IM 適配層 → LLM/Agent 核心（MCP + Skills + FAISS RAG + 沙盒）→ 1,000+ 插件市集」的解耦架構，讓個人或小團隊用 `uv` 或 Docker 就能把 AI 接進 LINE、Telegram、Discord、Slack 等通訊軟體。惟實務落地須注意三個關鍵邊界：**LINE 官方帳號有推播訊息量上限**（高頻對話不如 Telegram 划算）、**不原生調用本機 Codex / Claude Code CLI**（需走 LLM API Key 或 Ollama/LM Studio）、以及 **`AGPL-3.0` 授權對外 SaaS 化有開源義務**。目前專案已有獨立的本地 Coding Agent 協作通道，尚無架設公用 LINE Bot 需求，歸檔備查。
+`AstrBot` 是目前活躍度極高的 **Python 3.12+ 多平台 IM AI Agent 框架**（實機核實 `47.6k` Stars、`3.7k` Forks、最新 `v4.30.0-beta.2` 於 `2026-11-26` 發布），透過「IM 適配層 → LLM/Agent 核心（MCP + Skills + FAISS RAG + 沙盒）→ 1,000+ 插件市集」的解耦架構，讓個人或小團隊用 `uv` 或 Docker 就能把 AI 接進 LINE、Telegram、Discord、Slack 等通訊軟體。惟實務落地須注意三個關鍵邊界：**LINE 官方帳號有推播訊息量上限**（高頻對話不如 Telegram 划算）、**公開 README 僅列出 LLM API 與 Ollama/LM Studio 等服務端點（本次未逐一查核固定 commit 全部適配器與第三方插件是否支援直接呼叫本機 Codex / Claude Code CLI）**、以及 **`AGPL-3.0` 授權對外 SaaS 化有開源義務**。目前專案已有獨立的本地 Coding Agent 協作通道，尚無架設公用 LINE Bot 需求，歸檔備查。
 
 ---
 
@@ -58,12 +59,12 @@ tags:
 ## 二、Threads 留言區與原文實務盲點
 
 1. **LINE vs Telegram 現實成本（`@goodbruce1`）**：Threads 貼文主打「LINE 變成私人 AI 助理」，但留言區直接點破 LINE Messaging API 免費方案有推播訊息上限，重度 Agent 互動須升級官方付費方案；多數開發者實務上仍優先選無對話量限制的 Telegram。
-2. **模型接取方式澄清（回應 `@yi_wei_willy` 提問）**：留言詢問「是否可用本機的 Codex / Claude Code 軟體做事」。經核對 GitHub README，AstrBot 預設對接的是 **LLM API Token 或本地模型服務（Ollama/LM Studio）**，並未內建調用本機 Codex / Claude Code CLI 的適配器（若要串接須自行包成 MCP Server 或自訂插件）。
+2. **模型接取方式查核邊界（回應 `@yi_wei_willy` 提問）**：留言詢問「是否可用本機的 Codex / Claude Code 軟體做事」。本次檢閱之 GitHub README 列出的預設模型接取方式為 **LLM API Token 或本地模型服務（Ollama/LM Studio）**，未見直接調用本機 Codex / Claude Code CLI 的說明（惟本次未針對固定 commit 掃描全庫 provider 原始碼與 1,000+ 市集插件，無法排除已有內建或插件適配器，列為資訊不足待查）。
 3. **安全提醒（原文補充）**：文章範例的 `docker run` 指令省略 `-p` 映射，並特別提醒部署於公網 VPS 時務必修改預設管理密碼並設定防火牆白名單，避免未受保護的 WebUI 暴露於公網。
 
 ---
 
 ## 三、評估與歸檔結論
 
-- **適用情境**：未來若有「透過 Telegram／LINE 作為遠端對話入口、串接私有知識庫與 MCP 工具」的自架需求，`AstrBot`（具備 `uv` 安裝、繁中文件與 Windows AppContainer 沙盒）是成熟度最高的首選開源框架。
+- **適用情境**：未來若有「透過 Telegram／LINE 作為遠端對話入口、串接私有知識庫與 MCP 工具」的自架需求，`AstrBot`（具備 `uv` 安裝、繁中文件與 Windows AppContainer 沙盒）可列為本筆記建議優先評估的候選開源框架（未與其他同類 IM 框架做系統化橫向實測排名）。
 - **任務評估**：目前無自架 IM Bot 需求，不另開實作任務，狀態設為 `archived`。

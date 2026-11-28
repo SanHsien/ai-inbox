@@ -6,7 +6,8 @@ source_platform: "Threads (@aiposthub)"
 author: "aiposthub (@aiposthub)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 2
@@ -36,11 +37,19 @@ short_title: "Claude四框架動畫對比"
 
 ## 0. 原始資料盤點
 
-- **主貼文與示範影片**：貼文轉述「有網友用同一個場景（綠丘、小徑、風車、藍天雲朵與飛行的方塊／紙飛機），展示了 4 種動畫製作方案」，但未標註原作者出處亦未附 GitHub 倉庫。
-  1. **`Python`**：手繪筆觸與紙質貼圖風格（作者歸類為手繪藝術、數學動畫與資料視覺化）。
-  2. **`Motion Canvas`**：銳利 2D 向量動態設計，畫面呈現 `easeOutElastic` 緩動曲線圖、`WHOOSH!`／`ZOOM!` 漫畫擬聲字與虛線軌跡（適合知識型影片與產品展示）。
-  3. **`Three.js`**：WebGL 3D 場景，加入強日光暈（bloom/flare）與發光粒子軌跡（適合互動網頁）；留言區 `@doingimc` 實看指出「Three.js 看起來有點散光了」（過度光暈）。
-  4. **`Blender`**：3D 體積雲感雲層、白色螺旋氣流軌跡、3D 樹木與立體光影渲染（適合電影感動畫）。
+- **主貼文示範影片觀感與一手官方框架對照（2026-11-29 補齊官方架構與未查證邊界）**：貼文轉述「有網友用同一個場景（綠丘、小徑、風車、藍天雲朵與飛行的方塊／紙飛機），展示了 4 種動畫製作方案」，但未標註原作者出處亦未附程式碼倉庫：
+  1. **`Python`（貼文未標明具體動畫套件，列為【未查證】）**：
+     - *影片示範觀感與貼文作者歸類*：畫面呈手繪筆觸與紙質貼圖風格；貼文作者歸類為適合數學動畫與資料視覺化。
+     - *官方技術背景補充*：Python 本身為通用語言（[`python.org`](https://www.python.org/)），常見程式化繪圖／數學動畫套件包括 [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim)（`pip install manim`）或 `matplotlib`／`pycairo`／`Pillow`，但單憑本貼文畫面無法確認第一欄實際使用的套件或後製方式。
+  2. **`Motion Canvas`（[`motioncanvas.io`](https://motioncanvas.io/) ／ [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas)）**：
+     - *官方架構與安裝*：基於 TypeScript 與 Generator 協程（`function*` / `yield*`）的 2D 程式化向量動畫框架，內建時間軸預覽編輯器與緩動函式系統；以 `npm init @motion-canvas@latest` 初始化專案。
+     - *影片示範觀感*：畫面呈現銳利 2D 向量物件、`easeOutElastic` 緩動曲線圖、`WHOOSH!`／`ZOOM!` 字樣與虛線軌跡（貼文作者歸類為適合知識型影片與產品展示）。
+  3. **`Three.js`（[`threejs.org`](https://threejs.org/) ／ [`mrdoob/three.js`](https://github.com/mrdoob/three.js)）**：
+     - *官方架構與安裝*：瀏覽器端 JavaScript WebGL／WebGPU 3D 場景圖與著色器渲染函式庫（支援 PBR 材質、粒子與 `EffectComposer` 後期處理如 UnrealBloomPass）；以 `npm install three` 或 ES Module CDN 引入。
+     - *影片示範觀感與網友意見*：畫面呈現 3D 地形、強日光暈與發光粒子軌跡；留言區網友 `@doingimc` 主觀評價該範例「看起來有點散光了」（後期光暈偏強）。
+  4. **`Blender`（[`blender.org`](https://www.blender.org/) ／ [`Blender Python API (bpy)`](https://docs.blender.org/api/current/)）**：
+     - *官方架構與安裝*：開源跨平台 3D 建模、材質、模擬與離線渲染套件（內建 EEVEE 即時渲染與 Cycles 光線追蹤引擎，可由 `bpy` Python API 腳本化驅動場景與攝影機）；由官網或 `winget install BlenderFoundation.Blender` 安裝。
+     - *影片示範觀感*：畫面呈現體積感雲層、白色螺旋氣流軌跡、3D 樹木與立體光影渲染。
 - **作者釘選導流回覆（`DgRSiMKAebS`）**：
   - 貼出 `https://academy.aiposthub.com/p/flash-lesson-09-claude-opus-animation`（AIPost Academy《Flash Lesson：Claude Opus 5.5 動畫設計實戰》），預覽圖主打免 AE、單一 HTML 檔與 SVG `<animate>` 動畫（Logo 進場、Loading、動態長條圖、手寫字等）。
 - **網友留言重點（可見 8 則）**：

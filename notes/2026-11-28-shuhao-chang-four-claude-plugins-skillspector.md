@@ -6,7 +6,8 @@ source_platform: "Threads (@eric_chang_tinyamzseller)"
 author: "SHUHAO CHANG (@eric_chang_tinyamzseller)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 0
@@ -46,7 +47,7 @@ short_title: "Claude四外掛與Skill安檢"
 | 4. `SkillSpector` | [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector) | `Apache-2.0` / `27,972` stars | NVIDIA 技能安全掃描器（Python 3.12+）；README 數據指 31,132 份研究樣本中 **26.1% 含弱點、5.2% 具潛在惡意意圖**。 | **已納入全域規範與 `SanHsien/agent-safety-checks` 前置流程** |
 
 - **留言區重點（`@alert.human` 與作者往返）**：
-  - `@alert.human` 詢問 `SkillSpector`（71 種弱點模式）實際掃描誤報率；作者回應「把它當機場安檢門，嗶一聲不代表你是壞人，有標記仍會點進去看那幾行」，並坦承自己樣本尚少未敢排名常見弱點。此觀點與本庫既有的 [`2026-11-15-cloudflare-security-audit-skill`](./2026-11-15-cloudflare-security-audit-skill.md)（資安教材型 Skill 曾被誤報為 CRITICAL）實測一致。
+  - `@alert.human` 詢問 `SkillSpector`（71 種弱點模式）實際掃描誤報率；作者回應「把它當機場安檢門，嗶一聲不代表你是壞人，有標記仍會點進去看那幾行」，並坦承自己樣本尚少未敢排名常見弱點。另先前 [`2026-11-15-cloudflare-security-audit-skill`](./2026-11-15-cloudflare-security-audit-skill.md) 曾記錄上游 issue #144 有第三方回報者認為資安教材型 Skill 被判 CRITICAL 屬誤報（本庫當時未執行 `SkillSpector` 重現，不據此推定實際誤報率）。
   - `@scottvision6` 提問 `Lemo Opuscar` 做影片的 token 消耗量（尚無作者回覆）。
 
 ---

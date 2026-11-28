@@ -6,7 +6,8 @@ source_platform: "X (@OpenAIDevs) / OpenAI Developers Blog"
 author: "OpenAI Developers (@OpenAIDevs) / Eric Provencher"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 1
@@ -58,7 +59,7 @@ short_title: "GPT-6 Astra規則優化指南"
 - **Why**：為早期模型（如 Sol、Luna）設計的冗長觸發詞、無條件必讀文件清單、僵化步驟表與嚴格「先問再做」邊界，在載入給 GPT-6 Astra 時會造成 context 膨脹、過早停下反問，或在多餘測試上空轉。
 - **How（四大調優原則）**：
   1. **Better skills（精準觸發與漸進揭露）**：
-     - `description` 盡量簡短且只寫「何時使用」（當載入多個 Skills 時 Codex 會截斷過長描述；過寬或互撞的觸發詞會拉進無關指示）。文中舉例 Postgres migration skill 應寫成：`"Use when adding or changing a migration, or reviewing its rollout."`。
+     - `description` 盡量簡短地交代技能用途與明確觸發條件（當載入多個 Skills 時 Codex 會截斷過長描述；過寬或互撞的觸發詞會拉進無關指示）。文中舉例 Postgres migration skill 應寫成：`"Use when adding or changing a migration, or reviewing its rollout."`。
      - 採 **漸進揭露（Progressive Disclosure）**：多工作流 Skill 的根目錄文件只當極簡路由器，指向輔助文件與腳本，避免一開始就把全部內容塞進 context。
      - 減少不必要的死板「行程表／食譜（itineraries or recipes）」，但需留意團隊其他成員是否仍在使用 Sol 或 Luna。
   2. **Up-to-date `AGENTS.md`（情境式文件與預授權安全測試）**：
@@ -84,8 +85,8 @@ short_title: "GPT-6 Astra規則優化指南"
 - **落差與採納判斷**：
   - **高度契合的部分**：
     - 「情境式引用文件」「Skill 根文件做極簡路由＋漸進揭露」「明確預授權無生產副作用的本地測試重跑」「在提示詞開頭寫明完成標準（含執行與修錯）」，皆可直接強化本庫現有 Skill 與提示詞規格。
-  - **跨模型混用的限制（不可照單全收）**：
-    - 如同原貼文留言 `@EatMyTarts17` 指出與文章本身也提醒的：**若同一份 `AGENTS.md` / `SKILL.md` 同時服務 Sol、Luna、Flash 與 Astra**，為了迎合 Astra 而拿掉步驟定錨或安全確認，反而會讓較輕量模型跳步或越界。因此策略應是「**情境式載入＋明確完成定義（DoD）＋預授權安全本地閉環**」，同時**保留關鍵不可逆操作的硬閘門**。
+  - **跨模型混用的風險評估與本庫政策（不可照單全收，尚待跨模型對照實測）**：
+    - 官方原文提醒團隊須留意協作者實際使用的模型（例如為 Sol 或 Luna 調整的指引可能過度限制 Astra，反之不同模型對指引詳略的需求不同）。**本庫延伸風險評估（尚未實測）**：在本庫同時混用 Sol、Luna、Flash 與 Astra 等多模型的環境中，若單為迎合 Astra 而刪除步驟定錨或安全確認，推測可能增加其他較輕量模型跳步或越界的風險；同時**保留關鍵不可逆操作的硬閘門**屬本庫既定安全政策，因此採納方向應限於「**情境式載入＋明確完成定義（DoD）＋預授權安全本地閉環**」。
 
 ---
 

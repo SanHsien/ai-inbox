@@ -6,7 +6,8 @@ source_platform: "Threads (@ai_chill_ltd)"
 author: "愛集所｜用 AI 讓世界看見你 (@ai_chill_ltd)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 3
@@ -69,7 +70,7 @@ short_title: "Anthropic五大開源倉庫"
 - **對應現有系統 / 專案**：
   - 本庫已有 [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md) 與 [`docs/claude-code-domain-skill-packs-and-mcp-audit.md`](../docs/claude-code-domain-skill-packs-and-mcp-audit.md)，並有獨立安全檢查 repo `SanHsien/agent-safety-checks`（`verify_agent_skill_pack_safety.py`）。
 - **落差與採納判斷**：
-  - **必須降噪的貼文濾鏡**：貼文把 `claude-code-playground` 與 `launch-your-agent` 簡化為「拿來即用的官方調好武器」，但兩者 README 皆明確聲明**不是最佳實踐標準、不保證長期可用、且 `launch-your-agent` 教學模式更耗 Token**；此外作者建議「直接叫 Claude Code 看到能裝的就裝」違反本庫外部 Skill／Hook 零信任原則。
+  - **必須降噪的貼文濾鏡（區分各倉庫官方聲明與本庫評估）**：貼文把五個倉庫統稱為「拿來即用的官方調好武器」，但依各自 README 明文聲明：[`claude-code-playground`](https://github.com/anthropics/claude-code-playground/blob/main/README.md) 標示**並非官方產品、非最佳實踐標準（Nothing here is best-practice canon），且無技術支援或持續可用保證**；[`launch-your-agent`](https://github.com/anthropics/launch-your-agent/blob/main/README.md) 則標示為**教學型參考實作、不維護、不接受外部貢獻，且因逐步解說而比專用 Agent 更耗 Token**。**分析者評估**：兩者皆只適合唯讀借鏡設計思路，而貼文作者在留言建議「直接叫 Claude Code 看到能裝的就裝」亦違反本庫外部 Skill／Hook 零信任原則。
   - **值得深挖的項目**：
     1. `anthropics/claude-code-playground` 內 DevRel 團隊實際使用的 `CLAUDE.md`、hooks 與 `settings.json`（搭配留言區 `@kyh_0604` 的 `ask-first` 權限收斂原則做對照）。
     2. `anthropics/launch-your-agent` 中「訪談 → 切分 v0／v1／v2 → 依自訂 DoD 評分迭代 → 排程」的 Skill 狀態機寫法（可與本庫 `writing-plans`／`quality-loop` 對照）。
