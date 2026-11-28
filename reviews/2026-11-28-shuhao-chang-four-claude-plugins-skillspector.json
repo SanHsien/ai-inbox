@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-28-shuhao-chang-four-claude-plugins-skillspector",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222e0-8128-7993-9d28-8ea7819bf9a2",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b6e92b8290cef9a6a85ae5929b5067c0891d2bac0a65f8bdab47d879b3153715",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-28-shuhao-chang-four-claude-plugins-skillspector/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
