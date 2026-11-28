@@ -388,3 +388,19 @@
   - **Gemini Notebook 學術指南**（6 處）：單源上限改為 `500,000 words`；Samaan (2026) 標示預印本且 `165.1` 人時為基準推估；資料保障補入合資格 Google Cloud 方案；單本篇數標為作者經驗建議；無文字層掃描 PDF 標為作者回報待驗證；`13%` 幻覺率補齊 2025 年新聞語料 `2/15` 回答分母與實驗條件。
   - **Jev 六天開源生態**（5 處＋`task_impact` 2 處）：遊戲展示逐案區分模擬器 RAM、`jev-drone` 深度分割與 `OneVOneJev` 伺服器 JSON；`jev-trader` 區分 `chainId 143`、`dryRun` 模擬與實盤條件；`prism-liquidity-agent` 區分訊號層與 `paper`/`live` 執行層；`fast-jev-compaction` 改稱不改寫文字之選擇性剪枝（工具結果 300 字元截斷／整對刪除仍有流失風險）；`jev-curate` 補註 `23.9 rows/sec` 本機單節點模擬條件。同步修正 [`docs/system-one-decision-model-landscape.md`](docs/system-one-decision-model-landscape.md) 第 34、60、82 行之延遲與 `jev-voice-browser` 單次請求耗時表述。
 - **已歸檔（`archived`）之 14 篇筆記**：逐篇依 Codex 審查報告完成證據分級、二手來源歸屬、實驗條件與範圍限縮（含 `darkschen` Google Drive 750GB 合併上傳／複製條款與本機模型僅完成完整性校驗尚未跑推論、`brayden-chen`、`cultiwise` 個人版 MCP 讀取能力與企業版音訊 API 區分、`lingdu`、`aiarttw` Suno 文字引導與 MIDI Create 方案條件、`charliermarsh` Pro 100 訂閱與 Claude Ultra 多元資格、`comfyui-seedance` 五時間點取樣範圍、`guijilab` 影片轉述費率與條件式試算、`lingtalkai`、`nicekate` 兩篇、`threads-animated-website` 移除不存在之 `inspect.mjs`、`vvsvs-cinematique` 歷史觀察標記、`ai-practitioners` 二手案例歸屬）。
+
+## 22. 十篇筆記 fix 道修正（2026-11-29，Codex 道審查）
+
+- **修復版本**：`178351e`（2026-11-29）。既有審查報告與紀錄未修改，本節只記修正結果，不代替獨立放行；全數 10 篇已排回獨立再審。
+- **含待辦任務之 4 篇筆記**：
+  - **GPT-6 Astra 規則調優**（2 處）：description 改為簡短交代技能用途與明確觸發條件；跨模型（含 Flash）跳步／越界風險改標為本庫風險評估（待實測），保留硬安全閘門列為本庫政策。
+  - **四個 Claude 外掛與 SkillSpector**（1 處）：Cloudflare security-audit-skill #144 改標為第三方回報者認為可能誤報、本庫未執行 SkillSpector 重現。
+  - **Anthropic 五大官方倉庫**（1 處）：分開列出 claude-code-playground（非最佳實踐標準、無支援保證）與 launch-your-agent（參考實作、不維護、教學模式較耗 Token）各自的 README 聲明，跨倉採納判斷另標分析者評估。
+  - **Claude＋Blender＋Edimakor MV**（2 處）：區分歌曲 MV 與 Blender 兩條路徑，完整端到端耗時標為未量測；灰盒影片＋角色資料卡移植改標為待驗證方向（限支援影片與圖片共同參考之模型）。
+- **已歸檔（rchived）之 6 篇筆記**：
+  - **Codex Plus 額度自動喚醒**（3 處）：區分 codex queue 排入與 --resume 續跑語義；既有元件標為候選整合方案（尚未串聯部署）；原工具送訊機制標為未查證。
+  - **AstrBot 多平台 IM 框架**（2 處）：CLI 適配器支援度限縮為公開 README 未列、未掃全庫固定 commit 原始碼與市集插件；首選框架改標為作者建議候選。
+  - **10 款無審查地端模型**（2 處）：測速標為社群二手實測、首選與品質排序標為貼文作者主觀意見；第 4 節結案限縮為權重下載與 SHA-256 校驗完成，本機引擎載入與推論尚未驗證。
+  - **現代主義雜誌拼貼提示詞**（3 處）：穩定可複現性標為尚未受控驗證、油膩畫風標為個別網友主觀回饋、濁色成因標為分析者假說（原留言待 Chrome 道補讀）。
+  - **Claude 四動畫框架對比**（1 處）：補齊 Motion Canvas、Three.js、Blender 官方來源、架構特點與安裝指引，第一欄 Python 具體套件標為未查證。
+  - **AI 自動賺錢實況討論**（3 處）：限縮為可見 25/101 則樣本之分析者歸納；各案例改列網友自述／展示（實際獲利未查證）；社群海巡服務改為附官方條款之條件式風險評估。
