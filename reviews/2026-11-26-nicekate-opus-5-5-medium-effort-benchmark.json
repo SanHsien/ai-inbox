@@ -16,6 +16,22 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-26-nicekate-opus-5-5-medium-effort-benchmark/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2234a-2bea-7621-a981-06f8899f339e",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b141f0edbca75db3e99f65b13316d2a50d225cf425643eb4d690de419e2503db",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-nicekate-opus-5-5-medium-effort-benchmark/2026-11-29-02-review-codex.md"
   }
  ]
 }
