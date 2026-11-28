@@ -15,6 +15,22 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-27-openai-chatgpt-pets-mini-mode-eval/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222f9-a50d-7fd2-811f-cf08da23081f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "f581d079dd71277987f26730c56c2ac5277783f260005fb1f9f777ba5095209f",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-27-openai-chatgpt-pets-mini-mode-eval/2026-11-29-02-review-codex.md"
   }
  ]
 }
