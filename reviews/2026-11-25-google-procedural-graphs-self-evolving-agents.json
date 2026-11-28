@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 5,
    "report": "reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2233c-c2a9-7101-bc2f-f6a03ab81786",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "26708f6b943204debde09a28c77dcd70d6cbc431f5e5fad7e2eabe80e7822f3e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-11-29-02-review-codex.md"
   }
  ]
 }
