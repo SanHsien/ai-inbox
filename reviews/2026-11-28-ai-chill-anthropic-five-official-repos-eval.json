@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-28-ai-chill-anthropic-five-official-repos-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-28",
+   "reviewer": "codex/gpt-6.1-sol@01a222dc-4b66-78c0-805a-446ff2e73a13",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a889429efdf0c32914dec53c1e1bf82fd35861e3726be5c927430fcea510b91d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-28-ai-chill-anthropic-five-official-repos-eval/2026-11-28-01-review-codex.md"
+  }
+ ]
+}
