@@ -370,3 +370,21 @@
 - **修復版本**：`e69b9fc`（2026-11-26）。兩篇各自排入獨立再審。
 - **Craft Anything**（[來源審查](reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-11-26-01-review-claude.md)，4 處）：移除 Meta AI 回覆所衍生的實測及官方政策聲稱，補上漏記的提問及兩則引用。貼文計數 7，登入後可見的 6 則串內回覆均由審查者讀完，引用另計。
 - **Polycam／Home Assistant**（[來源再審](reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-11-26-02-review-claude.md)，1 處）：補記 Polycam 官方引用，註明該引用未提供技術驗證。登入後可見內容依各篇 Chrome 審查報告。
+
+## 21. 二十六篇筆記 fix 道修正（2026-11-28～29，Codex 道審查）
+
+- **修復版本**：`914ab4c`（2026-11-28～29）。既有審查報告與紀錄未修改，本節只記修正結果，不代替獨立放行；全數 26 篇內容雜湊更新後已排回獨立再審（`review_pipeline.py queue --lane fix` 清零）。
+- **含待辦任務之 12 篇筆記（並同步修正關聯產出檔）**：
+  - **UN System Data Commons**（1 處）：區分 `datacommons-mcp` 預設查詢 `datacommons.org`（須 `DC_API_KEY`）與自訂 UN 實例額外環境變數設定，標明 UN 端點尚未完成接入驗證。
+  - **Papercuts 踩坑日誌**（1 處）：標題與正文移除「零常駐 Token」，改寫為日誌按需載入、常駐保留 2 行短指令（仍占上下文且屬提示約定），並提醒勿用 `@` 匯入以免隨規則展開載入。
+  - **Google AQuA**（1 處）：明寫首輪與修正後之 32 次會話皆為四組腳本化旅客旅程的受控重放（1,583 個 spans），非真實線上生產流量採樣。
+  - **CubeLV 交件卡**（1 處）：將 `欄位 + 比法 + 值` 零推論延遲改標為自建系統在固定已驗證 schema 下的設計建議；CubeLV 底層執行路徑、延遲與成本列為未查證。
+  - **PR 意圖漂移提示詞**（2 處）：白話時序敘事標為設計推論／尚未實測（須核對程式碼與測試）；行內粗體改為方便定位已辨識偏離（不保證零漏報）。
+  - **Claude Install as app**（2 處）：補列官方排除不可安裝類型（Docs／Slides／Sheets 等範本產物、舊版與 Cowork live artifacts）；補上外站動態載入程式碼變更不觸發重授權之例外。
+  - **Claude Marketplace**（2 處）：補明 `Buy with your commit` 現為有限預覽且限合資格組織與產品；`verify_agent_skill_pack_safety.py` 改指 `SanHsien/agent-safety-checks`。
+  - **Google Procedural Graphs**（5 處）：更正三個文字屬性配置於邊、配對失敗回退全圖、拆開最終測試集 85% 存活率與第 2 輪驗證集（80% 存活）月均全部工具呼叫 `17.23 → 3.08`、限縮與 `Harness²` 負向經驗比較、官方倉庫狀態改列截至查核日未見連結。
+  - **李廠長 4 個 AI 員工**（3 處）：區分唯讀取信／對話擬稿與寫入草稿箱（`gmail.compose` 同時含寄信權限）；補 Meta Muse 官方免費日常額度更正；跨模型分歧改標為作者經驗建議（一致不作放行證據）。
+  - **Polycam／Home Assistant**（3 處）：`wesbos/3d-model-anything` 改註程式碼與技能採 MIT、展示素材依 `ASSETS-LICENSE.md`；`Raycaster` 改列可能實作方案（未查證）；一頁規格書內容標為未公開／本筆記建議。
+  - **Gemini Notebook 學術指南**（6 處）：單源上限改為 `500,000 words`；Samaan (2026) 標示預印本且 `165.1` 人時為基準推估；資料保障補入合資格 Google Cloud 方案；單本篇數標為作者經驗建議；無文字層掃描 PDF 標為作者回報待驗證；`13%` 幻覺率補齊 2025 年新聞語料 `2/15` 回答分母與實驗條件。
+  - **Jev 六天開源生態**（5 處＋`task_impact` 2 處）：遊戲展示逐案區分模擬器 RAM、`jev-drone` 深度分割與 `OneVOneJev` 伺服器 JSON；`jev-trader` 區分 `chainId 143`、`dryRun` 模擬與實盤條件；`prism-liquidity-agent` 區分訊號層與 `paper`/`live` 執行層；`fast-jev-compaction` 改稱不改寫文字之選擇性剪枝（工具結果 300 字元截斷／整對刪除仍有流失風險）；`jev-curate` 補註 `23.9 rows/sec` 本機單節點模擬條件。同步修正 [`docs/system-one-decision-model-landscape.md`](docs/system-one-decision-model-landscape.md) 第 34、60、82 行之延遲與 `jev-voice-browser` 單次請求耗時表述。
+- **已歸檔（`archived`）之 14 篇筆記**：逐篇依 Codex 審查報告完成證據分級、二手來源歸屬、實驗條件與範圍限縮（含 `darkschen` Google Drive 750GB 合併上傳／複製條款與本機模型僅完成完整性校驗尚未跑推論、`brayden-chen`、`cultiwise` 個人版 MCP 讀取能力與企業版音訊 API 區分、`lingdu`、`aiarttw` Suno 文字引導與 MIDI Create 方案條件、`charliermarsh` Pro 100 訂閱與 Claude Ultra 多元資格、`comfyui-seedance` 五時間點取樣範圍、`guijilab` 影片轉述費率與條件式試算、`lingtalkai`、`nicekate` 兩篇、`threads-animated-website` 移除不存在之 `inspect.mjs`、`vvsvs-cinematique` 歷史觀察標記、`ai-practitioners` 二手案例歸屬）。
