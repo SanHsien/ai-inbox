@@ -561,6 +561,7 @@
 | 2026-11-28 | 🔴 | ⏳ 待獨立審查｜[Threads「四個 Claude Code 外掛與 SkillSpector 裝前安檢」查證與技術評估](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | `claude-code`, `skillspector`, `ponytail` | 0 / 2 |
 | 2026-11-28 | ⚪ | ⏳ 待獨立審查｜[Threads「現代主義雜誌編輯風拼貼」ChatGPT 提示詞拆解與實測回饋](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md) | `prompt-engineering`, `chatgpt-image`, `editorial-collage` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
+| 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT＋FlexClip 簡報轉 AI 虛擬主播解說影片」工作流評估](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md) | `ai-video`, `flexclip`, `chatgpt` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -651,6 +652,7 @@
 - Blender灰盒控片：[Claude+Blender控片教學](./notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)
 - 四框架動畫對比：[Claude四框架動畫對比](./notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)
 - 雜誌拼貼提示詞：[現代主義雜誌拼貼提示詞](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md)
+- 簡報轉 AI 影片工作流：[ChatGPT+FlexClip 簡報轉片](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
