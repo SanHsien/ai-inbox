@@ -1,12 +1,13 @@
 ---
 id: "2026-11-26-charliermarsh-openai-codex-for-oss-round2"
-title: "OpenAI 第二輪 Codex for OSS 開源資助評析：10,000 名額、半年每月 \$100 Pro 與免硬性星數門檻"
+title: "OpenAI 第二輪 Codex for OSS 開源資助評析：10,000 名額、半年 ChatGPT Pro 100 訂閱與免硬性星數門檻"
 source_url: "https://x.com/charliermarsh/status/2099965140233847246"
 source_platform: "X (@charliermarsh) / OpenAI"
 author: "Charlie Marsh (@charliermarsh)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 1
 source_replies: 3
@@ -24,7 +25,7 @@ tags:
   - chatgpt-pro
 ---
 
-# OpenAI 第二輪 Codex for OSS 開源資助評析：10,000 名額、半年每月 \$100 Pro 與免硬性星數門檻
+# OpenAI 第二輪 Codex for OSS 開源資助評析：10,000 名額、半年 ChatGPT Pro 100 訂閱與免硬性星數門檻
 
 - **來源貼文**：[X `@charliermarsh`](https://x.com/charliermarsh/status/2099965140233847246)（Charlie Marsh，Astral `uv`/`ruff` 創辦人、現任職 `@OpenAI`，發布於 `2026-09-16`，`93.2 萬`次瀏覽、`2,574` 讚、`296` 轉貼、`200` 則回覆；內嵌 `openai.com` 連結卡片 `https://t.co/PiUy7vNFZo`）
 - **分析日期**：`2026-11-26`
@@ -36,19 +37,19 @@ tags:
 
 - **第二輪資助方案內容**：
   - 名額由第一輪的 `5,000` 個翻倍至 **`10,000` 個**。
-  - 提供 **6 個月、每月 \$100 美元額度的 ChatGPT Pro 方案**（含 Codex；依 OpenAI 官方計畫說明亦視專案含 Codex Open Source Fund API 點數與 Codex Security 試用）。
+  - 提供 **6 個月的 ChatGPT Pro 100 訂閱方案**（月費價值 \$100 之訂閱層級，含 Codex，非每月發放 \$100 可自由支用點數；見 [ChatGPT Pro 方案說明](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)）；**Codex Open Source Fund API credits** 與 Codex Security 試用則屬依專案另外評估核發的獨立福利（見 [官方申請頁](https://openai.com/form/codex-for-oss/)）。
   - **曾獲第一輪資助者明確鼓勵重新申請**。
 - **過去半年開源投入回顧（作者續寫串文 `2099965141563437334`）**：
   - 第一輪 `5,000` 份 Codex-for-OSS 資助；
   - 透過 GitHub Sponsors 直接贊助 `\$160,000` 美元；
   - 以白金贊助商身分贊助 Rust Foundation `\$600,000` 美元。
-- **申請門檻差異（`search_web` 補充）**：
-  - 相較競品（如 Anthropic 針對開源維護者的 Claude Max 計畫設 5,000+ GitHub Stars 或 100 萬+/月 npm 下載量等硬性門檻），OpenAI 的 Codex for Open Source **不設單一硬性星數下限**，而是依專案在生態系中的重要性與活躍維護狀態評估，讓中小型或單人維護專案也有機會申請。
+- **申請門檻比較（2026-11-28 依官方現行條款更正）**：
+  - OpenAI 的 Codex for Open Source 不設單一硬性星數下限，依專案在生態系中的重要性與活躍維護狀態評估。對照 Anthropic 的 [`Claude for Open Source`](https://claude.com/contact-sales/claude-for-oss)（[官方條款](https://www.anthropic.com/claude-for-oss-terms)，現行方案提供 **Claude Ultra**），其現行資格除 `5,000+` GitHub Stars 或每月 `100 萬+` npm／套件下載量外，**亦已並列生態影響力例外與其他貢獻途徑**，並非單一死板硬門檻。
 - **可見回覆**：`@uwukko` 詢問上週剛重申請者是否須再次重填；未登入下其餘回覆摺疊。
 
 ---
 
 ## 1. 評估結論與不另開工單理由
 
-- **參考價值**：確認 OpenAI 將「免費提供高階 Coding Agent 算力給開源維護者」常態化（每半年續約並擴大至萬人規模），若維護者名下有持續活躍的原創開源工具專案，可直接評估透過 `openai.com` Codex for Open Source 官方表單申請，作為額外的 Codex 配額來源。
+- **參考價值**：OpenAI 本次推出第二輪延續計畫並將名額擴大至萬人規模（惟 [官方條款](https://learn.chatgpt.com/docs/codex-for-oss-terms) 並未承諾未來固定每半年續辦或自動續約）；若維護者名下有持續活躍的原創開源工具專案，可評估透過 `openai.com` Codex for Open Source 官方表單申請，作為額外的 Codex 訂閱來源。
 - **不另開工單理由**：本件屬外部廠商資助公告與行政申請資訊，無涉及本庫程式碼、文件規格或工作流改造需求，故採 `archived` 歸檔知悉。

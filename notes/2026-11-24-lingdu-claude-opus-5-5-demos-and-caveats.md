@@ -6,7 +6,8 @@ source_platform: "youtube"
 author: "零度解说 (@lingdujieshuo)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 0
 source_replies: 122
@@ -57,6 +58,6 @@ tags:
 ## 1. 評估結論與不另開工單理由
 
 - **價值與邊界釐清**：
-  - 影片直觀展示了長時程自主編碼（單次運行 ~1 小時）與 3D WebGL / 程式化動畫（Code-as-Video）的產出上限，並側面印證本庫已知的 **`low` 日常執行 / `medium` 總控** effort 分流策略。
-  - 但同時凸顯三個不可忽略的誤區：**網頁版同樣受限於訂閱配額上限**、**成品質量高度依賴專業級結構化提示詞**，以及**未附可復現基準來源的 1/10 成本宣稱不可直接採信**。
+  - 影片展示了長時程自主編碼（單次運行 ~1 小時）與 3D WebGL / 程式化動畫（Code-as-Video）的個案成果；留言區另有使用者提出「`low` 日常執行／`medium` 總控」的個人使用建議（尚未在本環境實測驗證，依 [Anthropic 官方 Effort 指南](https://platform.claude.com/docs/en/build-with-claude/effort) 仍應依實際工作負載評測選擇，不將單一留言視為既有策略之驗證）。
+  - 同時需留意三點限制：**網頁版同樣受限於訂閱配額上限**、**多位觀眾認為示範案例之提示詞門檻較高（提示詞複雜度對品質之量化影響尚未對照實測）**，以及**未附可復現基準來源的 1/10 成本宣稱不可直接採信**。
 - **不另開工單理由**：Opus 5.5 的官方定價、`/claude-api prompt-audit`、effort 預設值與 Code-as-Video 實作模式已分別完整收錄於 [`2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md`](./2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md) 與 [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md)，本片無新增待辦工程項目，故採歸檔備查。

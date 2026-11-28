@@ -6,7 +6,8 @@ source_platform: "youtube"
 author: "Brayden Chen (@braydenchen)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 0
 source_replies: 381
@@ -64,8 +65,8 @@ tags:
 
 ## 1. 評估結論與不另開工單理由
 
-- **核心價值**：Meta Muse 的真正差異化不在模型智商，而在**一階生態整合（Facebook Marketplace / IG / Threads / Messenger / WhatsApp）與零 API 申請門檻的行動端 UX**；另其 `SOUL.md` 匯入模式印證了「將使用者偏好外顯為獨立 Markdown 檔案」是跨 Agent 平台最低成本的冷啟動策略。
+- **核心價值**：Meta Muse 的真正差異化不在模型智商，而在**一階生態整合（Facebook Marketplace / IG / Threads / Messenger / WhatsApp）與零 API 申請門檻的行動端 UX**；另其 `SOUL.md` 匯入模式（分析者建議）提供了一種將使用者偏好外顯為獨立 Markdown 檔案以實現跨 Agent 平台移轉的做法（未與其他冷啟動方案做成本效益測量比較）。
 - **工程與風險邊界**：
-  - 面對具備反爬蟲防護的電商（如 Amazon）即遭阻擋，需退回公開討論區（Reddit）或人工下單，無法作為通用購物代理依賴。
+  - 在影片示範的 Amazon 與部分留言回報的日本購物網站及當時測試條件下會遭反爬蟲防護阻擋（不推論所有具反爬蟲防護的網站皆不可用），實務上遇阻時建議退回公開討論區（Reddit）蒐集資訊並改由人工下單。
   - 涉及金流（Stripe Wallet）、社群帳號授權與敏感個資時風險高（對應 `2026-11-10-asha` 與 `2026-11-24-lichangzhang` 筆記之資安提醒）。
 - **不另開工單理由**：本片屬消費級生活助手功能展示與限制紀錄，本庫已有 `agent-assets` SSOT 承載跨 Agent 偏好與規則遷移，且無需導入 Meta Muse 作為開發或自動化依賴，故採純歸檔參考。

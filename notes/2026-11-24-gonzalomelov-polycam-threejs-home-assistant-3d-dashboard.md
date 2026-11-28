@@ -6,8 +6,8 @@ source_platform: "x"
 author: "Gonzalo Melo (@gonzalomelov)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-11-26"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 1
 source_replies: 2
@@ -65,18 +65,18 @@ tags:
 [輸入素材]
   ├── Polycam 3D 室內掃描（提供整體空間拓撲與比例尺）
   ├── 每房間 4 張照片（提供家具外觀、材質與燈具位置證據）
-  └── 一頁規格書（One-page spec：定義 Home Assistant Entity 對應與介面需求）
+  └── 一頁規格書（One-page spec；原文未公開內容，推測／本筆記建議用於定義 Entity 對應與介面需求）
         │
         ▼ (交由 GPT-6 Astra 生成)
 [程序化 Three.js 房間模組]
-  ├── 幾何物件分層（牆面、地板、家具與可點擊裝置 Mesh）
-  ├── 裝置狀態標籤疊加（Entity ID 綁定：溫度、功耗 W、人員追蹤、開關/色溫）
-  └── Raycasting 點擊事件 ──► 觸發 Home Assistant 原生對話框 (`more-info` / WiZ 燈控卡)
+  ├── 幾何物件分層（牆面、地板、家具與可點擊裝置物件）
+  ├── 裝置狀態標籤疊加（溫度、功耗 W、人員追蹤、開關/色溫）
+  └── 3D 物件點擊互動（底層實作未公開，Three.js 常見做法為 Raycaster）──► 觸發 Home Assistant 原生對話框 (`more-info` / WiZ 燈控卡)
 ```
 
 ### 證據分級與關鍵限制（不當作已驗證量產規格）
 
-1. **已確認（影片與貼文直接可證）**：作者成功在 Home Assistant 介面中嵌入可拖曳縮放的 Three.js 全屋 3D 場景，並實作「3D 物件點擊（Raycasting）→ 開啟 Home Assistant 原生裝置控制卡（WiZ 燈具）→ 狀態即時更新（`100% · 2700 K`）」的完整互動閉環。
+1. **已確認（影片與貼文直接可證）**：作者成功在 Home Assistant 介面中嵌入可拖曳縮放的 Three.js 全屋 3D 場景，並實作「點擊 3D 場景中的燈具 → 開啟 Home Assistant 原生裝置控制卡（WiZ 燈具）→ 狀態即時更新（`100% · 2700 K`）」的完整互動閉環（底層是否使用 `THREE.Raycaster` 因未開源而屬可能實作方案、未查證）。
 2. **未揭露／未查證（黑盒展示限制）**：
    - **無開源原始碼與 Prompt**：貼文未附 GitHub repo，亦未公開該「一頁規格書（one-page spec）」、Polycam 匯出格式（OBJ/glTF/點雲）或 Home Assistant Custom Card / Panel 實作代碼。
    - **無生成成本與修正次數數據**：雖係參加 24 小時挑戰的作品，但貼文未說明 Astra 是一次生成抑或歷經多次人工除錯與視覺校準才完成。
@@ -90,7 +90,7 @@ tags:
 | **空間採集端** | 自寫 iOS App（LiDAR + RoomPlan + `frames.json` 相機內參） | 現成商業工具 **Polycam** 掃描 + 每房 4 張照片 |
 | **生成模型與做法** | GPT-6 Astra + `scan-to-threejs` Skill（含 `cmp.sh` 同位姿比對閉環） | GPT-6 Astra 依一頁規格與照片撰寫程序化 Three.js |
 | **核心目標** | 高擬真可漫遊 3D 空間模型（Dollhouse / Walking / Overlay） | **IoT 數位孿生監控與雙向控制**（綁定感測器數值與實體開關） |
-| **開源與可重現性** | 完整 MIT 開源（含 Skill、腳本與 Viewer） | **無開源代碼**（僅 43 秒演示影片與概念驗證） |
+| **開源與可重現性** | 程式碼與技能採 MIT，展示素材另有條款（`LICENSE` 排除 `data/` 與宣傳縮圖，見 [`ASSETS-LICENSE.md`](https://raw.githubusercontent.com/wesbos/3d-model-anything/main/ASSETS-LICENSE.md)） | **無開源代碼**（僅 43 秒演示影片與概念驗證） |
 
 - **對本專案空間資產的具體補強點**：
   - 本儲存庫既有 [`docs/scan-to-threejs-spatial-agent-spec.md`](../docs/scan-to-threejs-spatial-agent-spec.md) 已涵蓋「LiDAR / RoomPlan → Three.js 坐標契約與視覺比對閉環」，但尚未定義**「3D 場景網格節點（Mesh）如何與外部感測器／智慧家電 Entity 綁定（Metadata Binding & Raycasting）」**。

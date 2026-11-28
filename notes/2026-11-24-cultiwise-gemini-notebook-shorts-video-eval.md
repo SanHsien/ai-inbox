@@ -6,7 +6,8 @@ source_platform: "youtube"
 author: "享知Cultiwise (@cultiwise)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 0
 source_replies: 4
@@ -30,7 +31,7 @@ tags:
 - **分析日期**：`2026-11-24`
 - **當前狀態**：`⚪ 歸檔參考 (Archived — 不另開工單)`
 - **相關交叉參照**：
-  - [`notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md`](./2026-11-07-gemini-notebook-official-api-mcp-preview.md)（Gemini Notebook 官方 API / MCP 預覽版評估：僅支援寫入來源，未開放音視訊摘要端點）
+  - [`notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md`](./2026-11-07-gemini-notebook-official-api-mcp-preview.md)（Gemini Notebook 個人版官方 MCP / API 預覽版評估：提供筆記本與來源管理及中繼資料讀取，未列出短影音生成工具）
   - [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md)（本庫程式化影片／動態簡報生成模式）
 
 ---
@@ -49,11 +50,11 @@ tags:
 
 ## 1. 優缺點與對現有系統的評估
 
-- **實測優勢**：
-  - 繁體中文腳本撰寫與語音辨識／旁白自然度已有可用水準，無需先產英文再人工翻譯。
+- **實測觀察（限於片尾兩支示例之主觀感受，未經獨立品質測試）**：
+  - 依作者展示的兩支咖啡知識短片來看，繁體中文腳本與旁白發音尚屬自然，無需先產英文再人工翻譯（不推廣為所有主題之一般能力）。
   - 可直接限定單本筆記本內的部分來源產出解說短片，適合無程式碼門檻的快速知識拆條。
 - **明確限制**：
   1. **低動態感**：作者實測指出「動態相對較少，比較像用 PPT 方式做直式呈現」，畫面表現力明顯弱於程式化動態圖表或專業剪輯。
-  2. **功能與 API 落差**：純 Web UI 功能（`notebook.google.com`）；對照 [`notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md`](./2026-11-07-gemini-notebook-official-api-mcp-preview.md) 已知官方 MCP / API 目前僅開放筆記本建立與來源寫入，未提供影片摘要生成端點，無法納入自動化管線。
+  2. **功能與 API 落差（2026-11-28 依官方文件區分個人版與企業版）**：短影音生成目前屬 Web UI 功能（`notebook.google.com`）；[個人版官方 MCP 文件](https://developers.google.com/notebook/docs/mcp)提供筆記本與來源管理及中繼資料讀取／列舉，但未列出影片摘要生成工具（另 [NotebookLM Enterprise](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview?hl=en) 雖已有音訊摘要 API，惟短影音自動化端點仍尚未確認），暫無法直接納入自動化管線。
   3. **穩定度差異**：作者指出英文生成穩定性仍略高於剛上線的中文版，且新功能介面尚缺獨立風格選單。
 - **不開工單理由**：屬於消費級 Web UI 功能更新展示，無新增可自動化的 API／MCP／CLI 能力，且其低動態簡報形態已有本庫 [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md) 覆蓋，故採純歸檔參考。

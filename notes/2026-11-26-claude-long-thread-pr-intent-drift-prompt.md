@@ -6,7 +6,8 @@ source_platform: "使用者直接提供全文（實戰 Prompt 片段，無原始
 author: "未具名（使用者提供）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: unavailable
 source_images: 0
 source_replies: 0
@@ -39,13 +40,13 @@ tags:
 ## 0. 原始提示詞四重機制拆解
 
 1. **`In your own words, without jargon`（禁止術語複述）**：
-   - 迫使模型用白話重述因果決策，而非照抄檔名、符號名或工程黑話來掩蓋實作盲點。
+   - 設計推論（尚未實測）：要求模型改用白話重述因果脈絡，減少單純照抄檔名、符號名或工程術語的敷衍摘要；惟模型產出的白話敘事不等於其真實內部決策證據，仍須對照實際程式碼、測試與執行紀錄核實。
 2. **`narrate each step in the order it actually happens`（依實際發生時序敘事）**：
-   - 強制按執行順序（Step 1 → Step 2 → Step 3）還原程式或代理的真實決策路徑，而不是按資料夾或模組分塊摘要，讓隱藏的繞路、假設或降級一眼現形。
+   - 設計推論（尚未實測）：要求按執行順序（Step 1 → Step 2 → Step 3）陳述流程而非按資料夾分塊摘要，有助人工審查者比對假設或降級分支，但不能保證自動揭露全部隱藏問題。
 3. **`against my most recently stated intent`（以「最新明確意圖」為準）**：
    - 長對話中需求常經多輪修正；指定對照「**最近一次陳述的意圖**」，避免 Agent 拿早期已被推翻的討論當作合規依據。
 4. **`bold inline anything in the current PR that has drifted`（行內粗體標註漂移）**：
-   - 將「審閱差異」直接嵌入敘事流中，不另起抽象免責聲明，讓審查者掃視粗體即可定位所有範圍外改動或意圖偏離。
+   - 將差異標記直接嵌入敘事流中，**方便人工定位模型已辨識出的偏離處**（呈現格式本身不保證零漏報；實務使用時應一併提供最新需求與實際 `git diff` 逐項核對，資訊不足時要求模型明示限制）。
 
 ---
 

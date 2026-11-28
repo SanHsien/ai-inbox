@@ -6,7 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 0
 source_replies: 40
@@ -46,7 +47,7 @@ tags:
   2. **魔尺工坊（Rubik's Snake）**：作者評為目前實測最強，順利完成五角星、八面體／雙球、咖啡杯、星盟球與鋼琴折疊動效，空間演算法與折疊動畫表現突出。
   3. **IKEA 沙發安裝互動指南**：優於 Fable 5.1——直接從原 PDF 擷取零件圖而非重繪易失真的 SVG，步驟、螺絲點位與儲物／睡眠動畫還原度高。
   4. **3D 建模弱項揭露（`09:31–13:26`）**：OpenSCAD 手錶與機械蝴蝶材質細膩，但錶針孔位與機芯方位有錯位；抓娃娃機與 Blender 沙發／抱枕在**參考圖輪廓與弧度還原上明顯不如 Astra**。
-  5. **純 JS 代碼動畫與趣味短片**（留言 #23/#31 確認未用 skill、留言 #9 確認配音亦為 Opus 5.5 多模態輸出）：神筆馬良、小豬妖與 Anthropic 介紹短片。
+  5. **純 JS 代碼動畫與趣味短片**：神筆馬良、小豬妖與 Anthropic 介紹短片（原片 [`youtu.be/1_empfjtb4Y`](https://youtu.be/1_empfjtb4Y) 留言區第 23／31 則稱未使用 skill；第 9 則留言者稱配音亦由 Opus 5.5 產出——此屬未附留言永久連結與生成流程之轉述，無法區分係模型直接輸出音訊或透過外部語音工具合成，列為【未查證】）。
   6. **中文第一人稱短篇寫作（500 字內三訊息交織）**：醫院報告、房東漲租 600 元、前任生日問候三線敘事節奏自然，作者評為大幅減少 AI 腔。
 - **40 則留言補充**：留言 #34 用戶實測由 Opus 5（跑 3 天未完）切至 Opus 5.5 約 3 小時完成長任務且敘述更有條理；留言 #13–18 討論 Anthropic 配額重置與從 `High` 改試 `Medium`。
 
@@ -54,5 +55,5 @@ tags:
 
 ## 1. 評估結論與不另開工單理由
 
-- **價值定位**：本片為 Opus 5.5 發布初期的橫向能力實測紀錄，具體印證了兩點工程直覺：(1) **`Medium` effort 常是性價比與穩定度的最佳甜蜜點**（盲目開 `High`/`Max` 可能反而倒掛）；(2) **PDF 原件擷取＋空間演算法**表現優異，但**Blender 參照圖 3D 建模精準度**仍具明顯短板。
+- **價值定位與證據邊界**：本片記錄了作者在固定 `Medium` 檔位下對 Opus 5.5 的六類展示案例觀察——在該組案例中，**PDF 原件擷取＋空間折疊演算法**表現突出，而**Blender 參照圖 3D 建模精準度**相對較弱；至於「`Medium` 是否在一般任務中具備最佳成本與穩定度平衡」，因全片未進行同任務跨 effort 檔位（`Low` / `Medium` / `High`）的成本與成功率重複對照，僅列為**待驗證假說**。
 - **不另開工單理由**：本庫已於 [`2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md`](./2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md) 與 [`2026-11-20-nicekate-opus-5-5-code-as-video-10-cases.md`](./2026-11-20-nicekate-opus-5-5-code-as-video-10-cases.md) 完整收錄 Opus 5.5 `medium` 預設值與 Code-as-Video 實作規範，本片無新增待辦工程項目，故採 `archived` 歸檔備查。

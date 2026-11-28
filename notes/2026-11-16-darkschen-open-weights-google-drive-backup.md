@@ -6,8 +6,8 @@ source_platform: "Facebook"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-16"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-27"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 1
 source_replies: 38
@@ -71,7 +71,7 @@ tags:
 
 - **硬體定位差異**：本機環境為 Windows 11 開發機（無 512GB 統一記憶體工作站），主要仰賴雲端多模型協作（Claude / Codex / Gemini）與輕量本地工具模型，沒有囤積數 TB 級別 753B/BF16 原版權重的實務需求。
 - **可借鏡的操作技巧**：
-  - **邊載邊傳（Streaming）＋限速貼配額**：若未來有單一中型模型或特定權重／資料集（數十至數百 GB）需要異地備份到現有 Google Drive，可由 Agent 配置串流管線並以 `8 MB/s` 左右限速避開單日 750 GB 鎖定（或改用 Colab 掛載直接雲對雲寫入，省下家用寬頻流量）。
+  - **邊載邊傳（Streaming）＋限速估算與配額邊界（2026-11-28 依審查更正）**：作者做法是以 `8 MB/s` 限速串流傳輸（理論上連續跑滿 24 小時約 `691.2 GB` 十進位流量，低於 `750 GB` 數字）；惟依 [Google Workspace 官方儲存與上傳限制說明](https://knowledge.workspace.google.com/admin/drive/storage-and-upload-limits-for-google-workspace)，每日 `750 GB` 上限**合併計算同一使用者的所有上傳與雲端複製流量**，且該官方文件適用對象為 Google Workspace（Google AI Pro 個人帳號是否適用完全相同條款尚待確認），因此單靠 `8 MB/s` 限速**不能保證必能避開配額鎖定**。若改用 Colab 掛載寫入，同樣計入該帳號當日上傳／複製總量。
   - **備份前先分清「冷備份」與「熱推論」**：如網友實務提醒，Google Drive 適合防下架冷備份；若經常需要載入本地推論，仍應以本地 NVMe/HDD 為優先。
 
 ---
@@ -79,15 +79,18 @@ tags:
 ## 3. 評估結論與待辦事項決策
 
 - **是否納入開發／工作流待辦**：**暫不建立工程任務**（維持 `status: archived`）。
-  - **理由**：本貼文屬特定大記憶體工作站（Mac Studio 512GB）的開源大模型權重冷備份經驗分享，對本機 Windows 11 日常開發工作流無直接缺口；保留「串流邊載邊傳＋8MB/s 避開 Google Drive 750GB 日限」與網友提醒的「Colab 雲對雲備援 / 寬頻限流 / ModelScope 鏡像」作為未來有需要時的操作參考即可。
+  - **理由**：本貼文屬特定大記憶體工作站（Mac Studio 512GB）的開源大模型權重冷備份經驗分享，對本機 Windows 11 日常開發工作流無直接缺口；保留「串流邊載邊傳與限速估算（須併計同帳號其他上傳／複製流量，個人 AI Pro 條款待確認）」與網友提醒的「Colab 雲對雲備援 / 寬頻限流 / ModelScope 鏡像」作為未來參考即可。
 
 ---
 
-## 4. 本機篩選與下載進度紀錄（`2026-11-27`）
+## 4. 本機篩選與下載進度紀錄（`2026-11-27` 下載、`2026-11-28` 補齊限制）
 
-- **查證與篩選範圍**：針對本篇第一顆硬碟的 5 款無審查模型家族，於 Hugging Face 實查 Windows 可運行之 `GGUF / Strata` 無審查版（排除官方原版與 Mac MLX 版），並依本機規格（Windows 11 / RTX 3060 12GB VRAM / 32GB RAM）設定單模型 `<= 22 GB` 上限。
-- **已下載並通過驗證（存放於 `D:\AgentData\uncensored-open-models\`）**：
-  - `千問 3.8 Heretic 無審查` → 改選通用 `0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF` 的 `RVN-Q4_K_M-multilingual.gguf`（`16,547,400,224` bytes / `16.55 GB`），已通過 GGUF Header（`b'GGUF'`）與 SHA-256 校驗。
-- **查證無 `<= 22 GB` 本機可運行版（已略過）**：
-  - `Orca 千問 3.8 Flash Next 無審查`（最小獨立版 `TQ1_0-noPLE` `29.69 GB`）、`DeepSeek V4.1 Flash 1017 無審查`（最小 `91.86 GB`）、`GLM-5.3 Flash 無審查`（最小 `61.40 GB`）、`MiniMax M3 無審查`（最小 `111.94 GB`；另發現 2.07 GB 異常檔標頭為 `0x00000000` 已排除）。
-- **結案狀態**：詳見 `D:\AgentData\uncensored-open-models\MANIFEST.md`。就本機硬體條件而言，可運行的無審查版篩選與下載已全數完成。
+- **查證與篩選範圍**：針對本篇第一顆硬碟的 5 款無審查模型家族，於 `2026-11-27` 透過 `huggingface_hub` 查詢代表性 Windows `GGUF / Strata` 無審查倉庫（排除官方原版與 Mac MLX 版），並依本機規格（Windows 11 / RTX 3060 12GB VRAM / 32GB RAM）設定單模型（含分片總和）`<= 22 GB` 篩選門檻。
+- **已下載並完成檔案完整性校驗（存放於 `D:\AgentData\uncensored-open-models\`）**：
+  - `千問 3.8 Heretic 無審查` → 選用 [`0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF`](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) 的 [`RVN-Q4_K_M-multilingual.gguf`](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/main/RVN-Q4_K_M-multilingual.gguf)（單檔 `16,547,400,224` bytes / `16.55 GB`，SHA-256 `9ed40ccc8b8432f38b9a85d0ca67928167f5719e8c10bd299e56d34facaf6e61` 與遠端 ETag 一致，GGUF Header `b'GGUF'`）。
+- **截至 `2026-11-27` 於所查代表性倉庫中未找到 `<= 22 GB` 獨立模型者（已略過；不推論全站絕對不存在更小版本，查詢時未釘選各倉庫 git commit SHA）**：
+  - `Orca 千問 3.8 Flash Next 無審查`：所查倉庫（含 [`SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF`](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF)、[`hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF`](https://huggingface.co/hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF)、[`orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF`](https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF)）中最小獨立量化為 `TQ1_0-noPLE`（`29,686,877,568` bytes / `29.69 GB`）與 `UD-IQ1_S`（`37.52 GB`）。
+  - `DeepSeek V4.1 Flash 1017 無審查`：所查倉庫（含 [`patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF`](https://huggingface.co/patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF)、[`huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF)）中最小獨立量化為 `REAP192-L3`（3 分片總和 `91,862,148,960` bytes / `91.86 GB`）與 `IQ1_M`（4 分片總和 `120.72 GB`）。
+  - `GLM-5.3 Flash 無審查`：所查倉庫（含 [`mradermacher/GLM-5.3-Flash-REAP50-FP8-v2-GGUF`](https://huggingface.co/mradermacher/GLM-5.3-Flash-REAP50-FP8-v2-GGUF)、[`BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF`](https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF)、[`huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF)）中最小獨立量化為 `REAP50 Q2_K`（`61,401,015,296` bytes / `61.40 GB`）與 `IQ1S`（2 分片 `76.79 GB`）。
+  - `MiniMax M3 無審查`：所查倉庫（含 [`orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF`](https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF)、[`spiritfather/MiniMax-M3-uncensored-GGUF`](https://huggingface.co/spiritfather/MiniMax-M3-uncensored-GGUF)）中最小獨立量化為 `M3.1-Flash Mix-128G`（3 分片總和 `111,935,953,728` bytes / `111.94 GB`）；另 [`LucyAI886/MiniMax-M3.1-Flash-abliterated-IQ3_S-GGUF`](https://huggingface.co/LucyAI886/MiniMax-M3.1-Flash-abliterated-IQ3_S-GGUF)（`2.07 GB`）實測檔頭為 `0x00000000` 非有效 GGUF 已排除。
+- **結案狀態**：詳見 `D:\AgentData\uncensored-open-models\MANIFEST.md`。符合 `<= 22 GB` 門檻之候選無審查權重**下載與檔頭／SHA-256 完整性檢查已完成**；**本機實際載入與推論生成尚未執行驗證**。

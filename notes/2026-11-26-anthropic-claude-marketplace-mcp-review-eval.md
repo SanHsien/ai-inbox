@@ -6,7 +6,8 @@ source_platform: "Anthropic (claude.com / X @claudeai)"
 author: "Anthropic (@claudeai)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 2
 source_replies: 2
@@ -47,7 +48,7 @@ tags:
 3. **Service Partners（`362` 家）**：分 Global Premier（`17` 家，如 Accenture、Bain、BCG、Capgemini、Cognizant、Deloitte）、Preferred（`43` 家）與 Select（`302` 家）。
 
 ### 0.2 雙軌企業採購與計費機制（`Buy with your commit` vs `Link your billing`）
-- **Buy with your commit（`33` 項支援）**：企業將已承諾的年度 Anthropic spend 直接撥用於採購合作夥伴產品（例如公告案例：CodeRabbit 用於 Vercel、Power Digital 與 ThoughtSpot 用於 Snowflake），縮短跨廠商合約與採購審批。
+- **Buy with your commit（有限預覽，`33` 項支援）**：目前處於**有限預覽（Limited preview）**階段，僅合資格組織可將部分已承諾的年度 Anthropic spend 用於採購合資格合作夥伴產品（例如公告案例：CodeRabbit 用於 Vercel、Power Digital 與 ThoughtSpot 用於 Snowflake），須透過市集頁 `Request to buy` 或聯繫帳戶團隊確認資格（見 [市集 FAQ](https://claude.com/marketplace/agents-products#frequently-asked-questions)）。
 - **Link your billing（Beta，`19` 項支援）**：Admin/Billing 透過 Claude Console OAuth App 一次授權連結合作夥伴產品並設每月上限，免分享 API Key；僅限直接由 Anthropic 計費的 Platform 組織（Pro/Max/Ultra/Team/Enterprise 訂閱或雲端代計費不適用）。
 - **關鍵合規邊界（官方明示）**：Linked Billing 的請求係在**合作夥伴的組織**內執行，因此**客戶自身的資料保留與 Zero Data Retention (ZDR) 設定不適用**；若工作負載需受 **HIPAA、FERPA 或 CMEK** 涵蓋，官方明確提醒**不可連結計費**。
 
@@ -66,7 +67,7 @@ tags:
 ## 1. 與本專案現有架構的對照與啟發
 
 1. **MCP 安全審查基準可直接落實為本庫檢核規則**：
-   - Anthropic 官方公開的 `review-criteria` 具體列出了可機械化驗證的原則：**單一工具讀寫分離**、**強制 `readOnlyHint`/`destructiveHint` 標註**、**工具描述 Prompt Injection 模式掃描**與**禁止讀取記憶／對話紀錄**——這四條與本庫 `verify_agent_skill_pack_safety.py` 及 MCP 開發規範高度契合。
+   - Anthropic 官方公開的 `review-criteria` 具體列出了可機械化驗證的原則：**單一工具讀寫分離**、**強制 `readOnlyHint`/`destructiveHint` 標註**、**工具描述 Prompt Injection 模式掃描**與**禁止讀取記憶／對話紀錄**——這四條與 [`SanHsien/agent-safety-checks`](https://github.com/SanHsien/agent-safety-checks) 的安全掃描工具 [`tools/verify_agent_skill_pack_safety.py`](https://github.com/SanHsien/agent-safety-checks/blob/main/tools/verify_agent_skill_pack_safety.py) 及 MCP 開發規範高度契合。
 2. **企業多方代理計費的 ZDR 斷點警覺**：
    - 使用 Linked Billing 等跨組織代理計費機制時，資料保留與 ZDR 邊界會切換至合作夥伴組織，受監管資料（HIPAA/CMEK）不可輕易串接。
 

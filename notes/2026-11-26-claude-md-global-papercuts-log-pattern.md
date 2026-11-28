@@ -1,12 +1,13 @@
 ---
 id: "2026-11-26-claude-md-global-papercuts-log-pattern"
-title: "CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與零常駐 Token 故障查詢觸發"
+title: "CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與按需載入的故障查詢觸發"
 source_url: "https://github.com/SanHsien/ai-inbox"
 source_platform: "使用者直接提供全文（CLAUDE.md 規則片段，無原始 URL）"
 author: "未具名（使用者提供）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: unavailable
 source_images: 0
 source_replies: 0
@@ -24,7 +25,7 @@ tags:
   - dev-experience
 ---
 
-# CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與零常駐 Token 故障查詢觸發
+# CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與按需載入的故障查詢觸發
 
 - **來源**：使用者直接提供 `CLAUDE.md` 規則原文：
   > `Maintain ~/code/papercuts.md, a global log shared by all my Claude sessions of anything that slowed down development. When you lose time to one mid-session, append date · symptom · fix · project. Check this file first when tooling fails mysteriously.`
@@ -42,8 +43,11 @@ tags:
    - 當開發者不再逐行盯著會話時，Agent 常在背景撞到相同的環境小坑（例如 Windows 編碼、PATH 漏掛、特定套件版本衝突、Shell 語法差異），當場修好後便隨會話結束而遺忘，下一輪又重踩一次。
 2. **單行結構化追加（`date · symptom · fix · project`）**：
    - 強制極簡四欄格式，避免寫成長篇檢討報告，降低讀寫阻力。
-3. **「失敗時才先讀」的延遲載入觸發（Zero Baseline Token Cost）**：
-   - 關鍵在最後一句：`Check this file first when tooling fails mysteriously.`——不把零碎環境坑塞進每次開局必載入的 `CLAUDE.md`／`AGENTS.md`，而是維持 `CLAUDE.md` 只放一條 2 行的指標，**僅在工具異常卡關時才去查這張表**，兼顧上下文預算與跨會話排錯速度。
+3. **「失敗時才先讀」的延遲載入觸發（日誌按需載入，常駐僅保留短指令）**：
+   - 關鍵在最後一句：`Check this file first when tooling fails mysteriously.`——不把零碎環境坑塞進每次開局必載入的 `CLAUDE.md`／`AGENTS.md`，而是維持 `CLAUDE.md` 只放一條 2 行的指標，**僅在工具異常卡關時才去查這張表**。
+   - **成本邊界（2026-11-28 依審查更正）**：這不是「零常駐 Token」。留在 `CLAUDE.md` 的 2 行指標仍會每輪佔用上下文，查表時也有讀檔成本；省下的只是日誌本文的常駐載入。依 [Claude Code 官方記憶文件](https://code.claude.com/docs/en/memory#write-effective-instructions)，`CLAUDE.md` 是上下文而非強制設定，所以「失敗時先查」只是提示詞約定，不保證每次都會照做。
+   - **不要用 `@` 匯入日誌**：官方說明 `@path` 匯入的檔案會隨 `CLAUDE.md` 一起展開載入（[匯入說明](https://code.claude.com/docs/en/memory#import-additional-files)），等於把日誌變回常駐內容。
+   - 「降低讀寫阻力、加快排錯」屬設計預期，本庫尚無實測數據。
 
 ---
 

@@ -6,7 +6,8 @@ source_platform: "Web App / Suno"
 author: "aiarttw (@elitebandpassfilters458 / Jonas’s)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -33,7 +34,7 @@ tags:
 
 ## 核心結論
 
-這組分享表面是免費 Web 旋律產生器，真正值得參考的技術模式是 **「前置確定性和弦／旋律草稿（Audio/MIDI）+ 結構化 Suno 智能體提示詞」**：先在瀏覽器端透過本地樂理引擎產生 8～32 小節的 WAV / MIDI 草稿，再將音檔上傳 Suno 並搭配指定 BPM、調性、人聲音域與四階段 `STYLE FLOW` 的提示詞，藉此解決純文字生成音樂常發生的旋律漂移與結構鬆散問題。因屬純參考性質的外部創作工具，歸檔備查，不另開實作任務。
+這組分享表面是免費 Web 旋律產生器，值得參考的設計概念是 **「前置確定性和弦／旋律草稿（Audio/MIDI）+ 結構化 Suno 提示詞」**：先在瀏覽器端透過本地樂理引擎產生 8～32 小節的 WAV / MIDI 草稿，再將草稿匯入 Suno 並搭配指定目標 BPM、調性、人聲音域與四階段 `STYLE FLOW` 的提示詞，**預期有助減少**純文字生成音樂常見的旋律漂移與結構鬆散（尚未經對照測試驗證改善幅度）。因屬純參考性質的外部創作工具，歸檔備查，不另開實作任務。
 
 ---
 
@@ -57,9 +58,9 @@ tags:
 - **關鍵 Style Prompt 拆解**：
   > `Afropop dark alt-pop love song, intimate smoky late-night warmth, 128 BPM, 4/4, E-flat major, muted electric guitar with long sea-like reverb, acoustic guitar, hand percussion, syncopated upright bass, warm Rhodes electric piano, bright restrained synthesizer, subtle vinyl crackle, cinematic scene progression from summer beach memory to betrayal and clarity, verses rhythmically conversational in G3–B4, pre-chorus strips to vinyl noise and breath, chorus has a distinctly wider ascending melody reaching D5 with stacked harmonies and a final lifted reprise, keep the attached lead melody recognizable while replacing the chiptune texture with organic instruments`
 - **技術重點**：
-  1. **明確約束樂理座標**：直接鎖定 `128 BPM, 4/4, E-flat major`，並為 Verse（`G3–B4`）與 Chorus（上行至 `D5` + 和聲堆疊）設定具體音域與張力差。
-  2. **動態配器減法**：明確指定 Pre-Chorus 抽離樂器至黑膠底噪與呼吸聲（`strips to vinyl noise and breath`），製造副歌爆發對比。
-  3. **音訊草稿覆蓋指令**：結尾句 `keep the attached lead melody recognizable while replacing the chiptune texture with organic instruments` 是「上傳 MIDI/合成器 WAV 草稿讓 Suno 重新編曲成真實樂器」的標準寫法。
+  1. **提示詞指定樂理與音域目標（非強制精準鎖定）**：在文字提示詞中指定 `128 BPM, 4/4, E-flat major`，並為 Verse（`G3–B4`）與 Chorus（上行至 `D5` + 和聲堆疊）寫明期望音域與張力差（依 [Suno 官方說明](https://help.suno.com/en/articles/9010177) 屬文字引導目標，官方不保證精準落實，本筆記亦未對成品音訊做 BPM／音高量測）。
+  2. **動態配器減法要求**：提示詞要求 Pre-Chorus 抽離樂器至黑膠底噪與呼吸聲（`strips to vinyl noise and breath`）以製造副歌對比（屬提示詞意圖，實際配器效果未獨立驗證）。
+  3. **音訊草稿重編曲建議措辭與上傳條件區分**：結尾句 `keep the attached lead melody recognizable while replacing the chiptune texture with organic instruments` 可作為本筆記整理的「要求保留附加主旋律並替換音色」參考措辭（單憑公開曲目頁提示詞無法確認原作者實際上傳的是 WAV 或 MIDI 草稿；另依 Suno 官方文件，[音訊上傳](https://help.suno.com/en/articles/6141569) 與 [MIDI Create](https://help.suno.com/en/articles/14594177) 入口條件不同——後者限桌面網頁版 Pro／Premier 方案且使用 Simple Mode）。
 
 ---
 

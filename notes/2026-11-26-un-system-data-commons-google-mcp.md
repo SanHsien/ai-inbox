@@ -6,7 +6,8 @@ source_platform: "Google Blog / UN System Data Commons (data.un.org)"
 author: "Prem Ramaswami (Head of Data Commons, Google) / UN Statistics Division"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 1
 source_replies: 0
@@ -53,7 +54,10 @@ tags:
 ## 1. 與本專案現有架構的對照與啟發
 
 - 本庫 [`docs/free-public-apis.md`](../docs/free-public-apis.md) 已收錄各類免費公開 API，但缺少具備**官方統計背書＋知識圖譜對齊＋原生 MCP 工具介面**的宏觀數據來源。
-- **UN System Data Commons + `datacommonsorg/agent-toolkit`** 可直接作為本機研究型 Agent 查詢全球衛生、經濟、人口、氣候與 SDG 指標的一手資料來源，避免 Agent 透過一般搜尋引擎抓到過時或二次轉述的統計數字。
+- **UN System Data Commons 與 `datacommonsorg/agent-toolkit` 是兩件事，接入條件要分開看（2026-11-28 依審查更正）**：
+  - **通用工具的預設行為**：`datacommons-mcp`（`agent-toolkit` 內的 MCP 伺服器）預設查詢的是 `datacommons.org` 基礎知識圖譜，不是 UN 平台；啟動前必須先申請 Data Commons API key（`apikeys.datacommons.org`）並設定環境變數 `DC_API_KEY`。依據：[套件 README](https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md)、[MCP 官方文件](https://docs.datacommons.org/mcp/)。
+  - **改查 UN 實例要另外設定**：查詢自訂 Data Commons 實例（UN 平台屬此類）需依 [Custom Data Commons 指南](https://docs.datacommons.org/custom_dc/mcp.html) 加設額外環境變數；UN 官方 MCP 文件頁（`projects.officialstatistics.org/undata2/undatacommons-mcp/`）在審查時回傳 403，UN 實例的端點與驗證要求本庫尚未取得。
+  - **目前定位**：可評估作為本機研究型 Agent 的官方統計資料來源（避免 Agent 經一般搜尋引擎抓到過時或二次轉述的數字），但**尚未完成 UN 實例接入驗證**，不能直接當作「裝了 `agent-toolkit` 就能查 UN 資料」。
 
 ---
 

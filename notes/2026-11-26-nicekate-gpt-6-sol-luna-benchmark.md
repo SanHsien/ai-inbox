@@ -6,7 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: partial
 source_images: 0
 source_replies: 22
@@ -54,5 +55,7 @@ tags:
 
 ## 1. 評估結論與不另開工單理由
 
-- **價值定位**：紀錄了 `GPT-6 Sol (xhigh)` 與 `Luna (Max)` 發布當日的橫向實測表現與社群早期踩坑（`AGENTS.md` 指令漏讀、字串錯寫與邏輯連貫性不足），驗證了「單純降價與拉高 effort（`xhigh`/`Max`）無法彌補基礎能力與指令遵從度落差」，在架構上應維持高風險／關鍵規劃交由主力強模型、低價模型僅作輔助或後續已進化之 `GPT-6.2` 路由（見 [`2026-11-20-gpt-6-2-astra-sol-routing-eval.md`](./2026-11-20-gpt-6-2-astra-sol-routing-eval.md)）。
+- **價值定位與證據分級**：
+  - **單一作者展示與個別網友回報**：紀錄了作者在發布當日對 `GPT-6 Sol (xhigh)` 與 `Luna (Max)` 的個案測試，以及個別留言者回報的 `AGENTS.md` 漏讀與字串錯寫現象（未做受控跨 effort 對照或系統化指令遵從度量測）。
+  - **本庫推論與路由建議**：上述早期個案構成風險提示——單靠降價與調高 effort（`xhigh`/`Max`）未必能消弭基礎能力與指令遵從落差；本庫建議維持將高風險／關鍵規劃交由主力強模型，低價模型僅作輔助或採用後續 [`2026-11-20-gpt-6-2-astra-sol-routing-eval.md`](./2026-11-20-gpt-6-2-astra-sol-routing-eval.md) 的分流設計。
 - **不另開工單理由**：本庫已於 [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md) 完成模型分流與 `GPT-6.2 Astra / Sol` 評估，本片屬歷史發布當日對照測試紀錄，無新增待辦項目，故採 `archived` 歸檔備查。

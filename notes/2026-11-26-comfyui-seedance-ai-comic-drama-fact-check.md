@@ -6,7 +6,8 @@ source_platform: "YouTube"
 author: "AI漫剧制作教程 (@Justin-w7m2f / 畫面浮水印：上语AI SHANGYU AI)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 0
 source_replies: 276
@@ -33,13 +34,13 @@ tags:
 
 ## 核心結論
 
-這是同頻道（`AI漫剧制作教程`）的課程導流教學片：標題宣稱「ComfyUI+Seedance2.5 全流程自動化」，但影片說明欄**無任何 GitHub Repo、工作流 JSON 或工具連結**，僅附一組導向微信公眾號的純文字引流碼（`mp.weixin.qq.com/s/KDqODXQMFTh7bik0oztV7w`），且畫面浮水印為培訓機構 `上语AI / SHANGYU AI`。實測取樣畫面顯示，所謂流程實為**多工具人工分段串接**（RunningHub 雲端 ComfyUI 生圖 + 資產規劃表 + 即夢 AI 封面 + 剪映手動剪輯），並非一鍵全自動管線。歸檔作為引流話術辨識與 ComfyUI 節點組合參考，不另開實作任務。
+這是同頻道（`AI漫剧制作教程`）的課程導流教學片：標題宣稱「ComfyUI+Seedance2.5 全流程自動化」，但影片說明欄**無任何 GitHub Repo、工作流 JSON 或工具連結**，僅附一組導向微信公眾號的純文字引流碼（`mp.weixin.qq.com/s/KDqODXQMFTh7bik0oztV7w`），且畫面浮水印為培訓機構 `上语AI / SHANGYU AI`。在本次檢視的五個取樣時間點中可見多工具人工操作（RunningHub 雲端 ComfyUI 生圖、資產規劃表、即夢 AI 封面、剪映手動剪輯），未見一鍵串接證據（惟未逐秒檢視全片 51 分鐘影音與全部節點，其他時段是否含局部自動化步驟列為【未查證】）。歸檔作為引流話術辨識與 ComfyUI 節點組合參考，不另開實作任務。
 
 ---
 
-## 一、畫面實測拆解：真實用到的節點與工具鏈
+## 一、取樣畫面拆解：可見節點與工具鏈
 
-影片未提供字幕與逐字稿（`captionTracks` 為空），透過取樣關鍵影格（`0:12`、`10:13`、`20:27`、`33:11`、`44:56`）還原其實際工作流如下：
+影片未提供字幕與逐字稿（`captionTracks` 為空），透過取樣五個關鍵影格（`0:12`、`10:13`、`20:27`、`33:11`、`44:56`；非全片完整盤點）觀察到以下操作片段：
 
 1. **雲端 ComfyUI 靜態資產生成（RunningHub，`10:13`）**：
    - 在 **RunningHub**（`高可用云端C...`）執行 ComfyUI，可見核心模型節點為：
@@ -61,11 +62,11 @@ tags:
 - `@color1580`：`我覺得ComfyUI最麻煩的點 就是每一次更新都有可能導致現有工作流崩壞`
 - `@twowinydmnfex2`：`現在可以免費串上Claude讓他自己去搞~`
 
-反映出實際落地時，ComfyUI 自訂節點與工作流 JSON 的**版本依賴脆性**遠高於商業 SaaS，且社群已開始轉向以 Coding Agent（如 Claude）協助排錯與維護環境。
+以上兩則均屬**個別留言者的個人使用感受與建議**（分別抱怨 ComfyUI 更新可能破壞既有工作流、以及建議讓 Claude 協助處理），無比較數據或社群抽樣支撐，不推論為整體工具脆弱度或社群趨勢定論。
 
 ---
 
 ## 三、評估與歸檔結論
 
 - **可取之處**：`Z-Image-Turbo` + `Qwen-3-4B` 的低步數（10 steps / CFG 1.0）`1080×1920` 豎屏生圖參數，以及「角色依受傷／服裝狀態拆分資產」的製片思路，可用於一般分鏡一致性的資產準備參考。
-- **不採信宣稱**：無開源工作流可驗證「Seedance 2.5 全流程自動化」，本質仍為多平台手動切換與微信私域引流課程，狀態設為 `archived`。
+- **保留態度與歸檔決定**：公開說明欄未提供可驗證「Seedance 2.5 全流程自動化」之開源工作流，且取樣片段呈現多平台手動切換與微信私域引流（全片其餘時段未逐一查核），狀態設為 `archived`。

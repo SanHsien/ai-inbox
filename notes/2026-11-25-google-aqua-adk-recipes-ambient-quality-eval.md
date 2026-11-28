@@ -6,7 +6,8 @@ source_platform: "InfoQ 中文 / GitHub (google/adk-recipes)"
 author: "Leela Kumili（InfoQ 原著）／明知山（譯）／Google ADK Team"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-28"
 source_review: full
 source_images: 2
 source_replies: 0
@@ -50,7 +51,7 @@ tags:
   2. **三種遙測來源與運行觸發**：支援 BigQuery Agent Analytics plugin（`big_query`）、Cloud Telemetry `_AllSpans`（`cloud_ops`）與 `agents-cli` 日誌匯出（`cloud_logging`）；可排程、部署後或按需（`agents-cli aqua schedule-investigation`）採樣最多 **1,000 條近期會話**。
   3. **五階段分析管線**：`採樣 → 審查（LLM 對照 goal.md + 確定性 Python 自訂指標 agents-cli aqua metrics publish）→ 聚類發現 → 候選聚類核驗（每聚類最多抽查 3 份完整會話紀錄）→ 問題追蹤（NEW / RECURRING / 14 天無復現自動 RESOLVED）`。
   4. **不可變快照根因分析與佐證溯源**：對比部署時擷取的源碼快照，根因必須引用**追蹤鏈路（Trace）**與**已部署快照中的有效檔案路徑及行號範圍**，**不會自動修改程式碼或建立 PR**。文中引述：「有效結論靠的是佐證溯源，而不是自報的置信分數。」
-  5. **文中多智慧體出行應用實測數據**：生產會話抽測 **32 條會話** → 識別 **42 條觀測** → **9 個候選聚類** → 核驗剔除 3 個無法證實的聚類，確認 **6 個問題**；修改提示詞後之**受控重放實驗**（非線上真實流量）對比：繞過座位校驗 `15 → 2`、遺漏飲食偏好 `7 → 0`、全部校驗通過 `5 → 13`。
+  5. **文中多智慧體出行應用實測數據（2026-11-28 依審查更正：首輪與修正後皆為受控腳本重放）**：依 [Google Developers Blog 原文](https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/)，首輪並非真實線上生產流量採樣，而是對四組腳本化旅客旅程執行 **32 次受控重放會話**（共產生 1,583 個 OpenTelemetry spans）→ 識別 **42 條觀測** → **9 個候選聚類** → 核驗剔除 3 個無法證實的聚類，確認 **6 個問題**；修改提示詞後在相同開發者目標下**重放同一批 32 次腳本會話**對比：繞過座位校驗 `15 → 2`、遺漏飲食偏好 `7 → 0`、全部校驗通過 `5 → 13`。
   6. **已知兩大限制**：採樣上限可能漏掉罕見故障；重放未必能完整重現外部狀態。
 - **`google/adk-recipes` 倉庫結構實查**：
   - `core/python/` 收錄 11 個官方參考配方（含 `ambient-quality-agent`、`long-horizon-harness`、`safety-plugins`、`cross-session-memory`、`oauth-user-consent-flow` 等）；另有 `contrib/`（社群／垂直領域可部署配方）與 `plugins/`（給終端使用者安裝的垂直領域技能，如 `plugins/retail/`）。

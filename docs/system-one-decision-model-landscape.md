@@ -31,7 +31,7 @@
 ```text
 [輸入：文字 / JSON / 圖片狀態 + 有界判斷題目 (單次請求可含多道題目)]
                      │
-                     ▼ (不逐字生成自由文字，僅對 Input Token 收費 / Output 免費，70~250ms)
+                     ▼ (不逐字生成自由文字，僅對 Input Token 收費 / Output 免費；延遲依平台與負載而異，見下表)
       ┌──────────────┼──────────────┬──────────────┐
       ▼              ▼              ▼              ▼
   [ Noul ]       [ Choice ]     [ Score ]       [ Box ]
@@ -57,7 +57,7 @@
 | **定位與版本演進** | 雲端專用 System One API（`2026-09-15` 發布；`2026-10-14` 新增實驗性圖片與 `Box`；`1.14` 改善多語支援） | 雲端多模態決策 API（`2026-11-11` 發布，`v1beta`，需 `google-genai` SDK $\ge$ 3.2） | 本機離線推理引擎（內建 `laya` / `gliner_decide`，提供相容 Jev 之 `POST /v1/systemone`） |
 | **輸入模態與原語** | **文字 / JSON + 實驗性圖片輸入**（[Images 文件](https://docs.typesafe.ai/images)）；原語含 `Choice`（每題上限 255）、`Noul`、`Score`、`Box` | **最高 256K 多模態**（文字、JSON、圖片、音訊、影片、PDF）；單次可混跑 1,000 題（`noul`、`choice`、`score`） | 純文字 / JSON（本機模型權重約 `0.85 GB` / `1.95 GB`，RAM 需求 `1.7–1.9 GB`） |
 | **計費模式** | **僅對 Input Token 收費、Output Token 免費**（見 [Models 文件](https://docs.typesafe.ai/models)；回應 `usage.output_tokens` 仍可能非零；Google 公布之 7 項共用基準總成本 **$0.68**，四者最低） | 付費層 **`$0.10 / 1M input tokens`**、輸出 **`$0`**（7 項共用基準總成本 **$0.88**；不支援 Context Caching / Batch） | **本機零 API 費用**（消耗本機 CPU / GPU 電力） |
-| **端到端延遲** | 官方宣稱 **70–500 ms**（各社群專案自述中位延遲約 215–580 ms） | 模型運算 50–100 ms、端到端 **150–250 ms**（官方註明於 $\le$ 16K tokens 情境量測） | 官方 CUDA 基準約 **13–57 ms/題**（本機 RTX 3060 12GB 預估可常駐，尚未實測） |
+| **端到端／請求延遲** | 官方使用案例頁概述約 **150 ms**（[Use Case Map](https://docs.typesafe.ai/concepts/use-case-map)，2026-11-24 查核，未附量測條件、非端到端操作延遲；早期轉述之 `70–500 ms` 未在官方文件查獲，列為來源未查證；各社群專案自述中位延遲約 215–580 ms） | 模型運算 50–100 ms、端到端 **150–250 ms**（官方註明於 $\le$ 16K tokens 情境量測） | 官方 CUDA 基準約 **13–57 ms/題**（本機 RTX 3060 12GB 預估可常駐，尚未實測） |
 | **置信度校準誤差（Top-1 ECE，越低越準）** | **`0.0494`**（優於 GPT-6 Luna `0.0721` 與 Flash-Lite `0.2104`）【出自 Google 部落格對照表】 | **`0.0250`**（7 項共用評測最佳）【Google 官方自述】 | 未公布標準 ECE 數據 |
 | **基準強項（Benchmark Wins）** | **`When2Call`（82.0%，勝 Decision 1）**、`Mind2Web Multimodal`（86.8%，勝 Decision 1） | **`JevBench`（92.2%）**、`Global-MMLU-Lite`（86.0%）、`PubMedQA`（79.8%）、`Amazon ESCI`（58.7%）等 9 項拿 7 項第一 | 離線零網路延遲、無外部資料傳輸、與 `COLI_PARK` 跨輪 KV 暫存協同 |
 | **多語言與實驗邊界** | 2026-09 初版曾提及中日韓精準度較低，**`1.14` 官方更新紀錄已註明改善多語支援**（現行繁中表現【待實測】）；`Jev 1.13` 直接單判釣魚信僅 62.6%（5 項訊號經 A 組訓練邏輯迴歸後於 B 組保留集達 95.0%） | `When2Call`（判斷是否呼叫工具）僅 **79.9%**（約每 5 題錯 1 題）；不支援 Context Caching，重複長前綴每次全額計費 | 僅適合輕量分類，複雜推理受限於 1B~2B 級本地小模型容量 |
@@ -79,7 +79,7 @@
 | **瀏覽器高速自動化** | [`browser-use/jev-ultrafast`](https://github.com/browser-use/jev-ultrafast) | 每步操作與點擊目標交由 Jev 決定，僅在需要打字時呼叫小模型（9/21 快照 13,061 星；11/22 查達 24,708 星） | Google 航班搜尋「蘇黎世飛倫敦」示範**耗時 7.1 秒** | 9 月上線初期係將頁面 DOM 狀態轉結構化文字交由 Jev `Choice` 選擇；數值為專案單一示範案例 |
 | **分層多類別表單歸類** | [`kyotofin/tax-doc-classifier`](https://github.com/kyotofin/tax-doc-classifier#how-it-works) | 逐頁辨識美國報稅文件屬於 261 種官方表單中的哪一種（753 頁空白官方表單測試） | 753 頁測試**零分錯**（約 5% 把握度偏低轉複核）；每頁約 **$0.001 美元** | **兩階段分層實際原因（[`#how-it-works`](https://github.com/kyotofin/tax-doc-classifier#how-it-works)）**：第一層先在同一請求區分 7 種頁面類型與 230 個表單選項加 `not_in_this_list`；僅在命中 5 組企業／外國母表（`5471`、`8865`、`8933`、`1118`、`5713`）時才觸發第二次請求細分其 35 張附表。作者說明採用分層是因為**頁面上母表名稱比附表本身更明確**（非因每道 `Choice` 題目 255 個選項上限所致） |
 | **影音字幕業配跳過** | [`valentynkit/jev-skip`](https://github.com/valentynkit/jev-skip) | 讀取 YouTube 字幕逐段判斷是否為業配並跳過（23 支影片對照 SponsorBlock 標註） | 抓出 SponsorBlock 標註秒數的 **77%**；每支約 **$0.0008 美元**；每小時誤跳約 **34 秒** | 作者註明數據係透過轉接服務測試，尚未以官方直連介面重測 |
-| **即時語音操控** | [`moritzkremb/jev-voice-browser`](https://github.com/moritzkremb/jev-voice-browser) | 邊說話邊以 Jev 判斷操作意圖與點擊目標 | 每說一個字約花 **0.3 秒（300 ms）** 完成判斷 | 專案自述反應速度展示，未附標準化準確率基準 |
+| **即時語音操控** | [`moritzkremb/jev-voice-browser`](https://github.com/moritzkremb/jev-voice-browser#readme) | 部分逐字稿更新（含 200 ms 防抖）與完整指令雙軌並行觸發 Jev 判斷操作意圖與點擊目標 | 作者自述**每次 Jev 判斷請求約 250～350 ms** | 2026-11-24 核對 README：此數值為單次 Jev 請求耗時，**並非「每說一字」的逐字耗時，亦非語音操作端到端延遲**；未附標準化準確率基準，未獨立重測 |
 
 ### 3.2 兩項評測基準專案之一手方法、樣本組成與裁判偏差校準
 
