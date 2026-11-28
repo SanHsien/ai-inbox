@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-28-mason276752-ai-automated-income-reality-check",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222e4-53b1-7862-a41d-c313c4f3e03d",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "8a8be2ac301c90b8343b43658fcd1bf748687b6f0f8c35417800a37372b486ae",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-28-mason276752-ai-automated-income-reality-check/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
