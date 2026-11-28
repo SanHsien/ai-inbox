@@ -405,3 +405,4 @@
   - **Claude 四動畫框架對比**（1 處）：補齊 Motion Canvas、Three.js、Blender 官方來源、架構特點與安裝指引，第一欄 Python 具體套件標為未查證。
   - **AI 自動賺錢實況討論**（3 處）：限縮為可見 25/101 則樣本之分析者歸納；各案例改列網友自述／展示（實際獲利未查證）；社群海巡服務改為附官方條款之條件式風險評估。
 - **Craft Anything 補充退修**（`044c8f9`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-11-29-02-review-codex.md)，1 處）：對照 docs/reverse-engineering-pipeline-spec.md 第 3.4 節，將既有 REA 實測改述為「功能重寫與比對實測（同一 Agent／對話完成，未達嚴格 Cleanroom 角色與脈絡隔離）」。
+- **PHP2Shell 與 XAMPP 加固退修**（`627268d`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-11-29-01-review-codex.md)，5 處＋	ask_impact 1 處）：更正 CVE-2026-109619 根因為跨請求殘留全域狀態生命週期（關閉上傳進度僅降單一路徑暴露）、CVE-2026-109618 取消記憶體上限仍存底層配置失敗觸及漏洞之殘餘風險、URL 三態與發行版回補之區別、C:\xampp\phpMyAdmin 預設本機限制路徑、以及 llow_url_fopen 屬遠端資源存取而非版本洩漏；同步更新 [docs/xampp-php2shell-hardening-checklist.md](docs/xampp-php2shell-hardening-checklist.md) 第 1.2、2.1、2.2 節。
