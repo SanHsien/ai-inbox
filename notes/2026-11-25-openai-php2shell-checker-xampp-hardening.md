@@ -6,7 +6,8 @@ source_platform: "GitHub (openai/php2shell-checker) / 資安公告與 XAMPP 維�
 author: "OpenAI / Wiz / Calif（PHP2Shell 揭露）"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 0
@@ -40,18 +41,18 @@ tags:
 
 ## 0. 原始資料盤點（`openai/php2shell-checker` 與 PHP2Shell CVE 脈絡）
 
-- **漏洞本質（PHP2Shell，CVSS 9.2）**：
+- **漏洞本質（PHP2Shell，CVSS v4.0 9.2）**：
   - 2026 年 10 月由 Wiz、OpenAI 與 Calif 聯合揭露的 **PHP 核心執行期記憶體安全漏洞（免驗證 RCE／記憶體洩漏）**，影響自 PHP 5.4 起的多個分支：
-    - **`CVE-2026-109618`**：請求初始化階段觸發記憶體耗盡（OOM）時，C 層 `longjmp()` 緊急跳出中斷未初始化完成的資料結構，導致後續清理流程誤讀殘留指標造成 Heap Corruption。
-    - **`CVE-2026-109619`**：與 PHP 內建 `session.upload_progress` 子系統相關的 Use-After-Free（UAF）；在任何應用層 PHP 程式碼執行之前，帶有 `PHP_SESSION_UPLOAD_PROGRESS` 的 `multipart/form-data` 請求就會提前寫入 `$_SESSION` 並觸發漏洞。
+    - **`CVE-2026-109618`（[`GHSA-w8hw-w9fx-j79w`](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w)）**：請求初始化階段觸發記憶體耗盡（OOM）時，C 層 `longjmp()` 緊急跳出中斷未初始化完成的資料結構，導致後續清理流程誤讀殘留指標造成 Heap Corruption。
+    - **`CVE-2026-109619`（[`GHSA-6wmf-4rv5-p3rp`](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp)）**：根因為**跨請求殘留的全域狀態生命週期問題（Use-After-Free / 狀態污染）**，涵蓋多種執行期全域狀態殘留路徑；內建 `session.upload_progress` 子系統（在應用層 PHP 程式碼執行前處理帶 `PHP_SESSION_UPLOAD_PROGRESS` 的 `multipart/form-data` 請求）只是其中一條可達路徑（單獨送出該表單欄位亦不必然直接觸發漏洞，仍需滿足底層狀態條件）。
   - **官方安全修補版本**（低於以下版本皆具潛在風險，5.4–8.1 已過主線支援）：
-    - PHP `8.2.35+`、`8.3.36+`、`8.4.27+`、`8.5.12+`（對應 PHP 2026-10-21 安全公告）。
+    - PHP `8.2.35+`、`8.3.36+`、`8.4.27+`、`8.5.12+`（對應 [PHP 2026-10-21 安全公告](https://www.php.net/archive/2026.php#2026-10-21-5)）。
 - **OpenAI `php2shell-checker` 機制與邊界**：
-  - 純版本比對預警工具（**不發送漏洞利用封包**），提供 `phpcheck-url`（以 `HEAD`／備援 `GET` 讀取 `X-Powered-By` 與 `Server` 標頭，不跟隨轉址）與 `phpcheck-server`（本地執行版本檢查）。
-  - 回傳三態：`OK`（exit 0）、`POTENTIALLY VULNERABLE`（exit 1）、`UNKNOWN`（exit 3，例如隱藏標頭或 Linux 發行版 backport 修補無法從標頭判斷）。
-- **使用者提及的「暫時性止血措施」技術核對**：
-  1. **`session.upload_progress.enabled = 0`**：針對 `CVE-2026-109619` 有效，但**必須寫在伺服器主 `php.ini`（或 `php_admin_flag`）**；寫在 `.user.ini` 或執行期 `ini_set()` 無效（因為解析發生在應用碼執行之前）。
-  2. **「移除 memory limit」（即 `memory_limit = -1`）**：針對 `CVE-2026-109618` 繞開 PHP 內部 OOM `longjmp()` 中斷路徑的權宜措施——**風險極高**：在對外網站關閉 `memory_limit` 會把記憶體耗盡轉嫁給作業系統導致主機 OOM / DoS，若暫時啟用必須同步調低 `post_max_size` 並在 Apache 層限制 `LimitRequestBody`，且僅能作升級前的短暫止血。
+  - 純版本比對預警工具（**不發送漏洞利用封包**），提供 `phpcheck-url`（以 `HEAD`／僅於回應 `405`/`501` 時退回 `GET` 讀取 `X-Powered-By` 與 `Server` 標頭，不跟隨轉址）與 `phpcheck-server`（本地執行版本與套件檢查）。
+  - **`phpcheck-url` 回傳三態與發行版回補邊界（2026-11-29 依原始碼更正）**：`OK`（exit 0，標頭宣告之上游版本達門檻）、`POTENTIALLY VULNERABLE`（exit 1，標頭解析出之上游版本低於門檻——**注意 URL 模式不辨識 Linux 發行版 backport 修補，只要標頭上游版本低於門檻仍回傳 `POTENTIALLY VULNERABLE`**）、`UNKNOWN`（exit 3，隱藏標頭或無法從回應解析出 PHP 版本）。若要確認發行版回補修正或實際運行的服務模組，必須改用 `phpcheck-server` 核對完整安裝套件版本與對應廠商安全公告。
+- **使用者提及的「暫時性止血措施」技術核對（均屬不完整緩解，根本修補仍須升級 PHP）**：
+  1. **`session.upload_progress.enabled = 0`（僅縮減單一路徑暴露，非完整修補 `CVE-2026-109619`）**：寫在伺服器主 `php.ini`（或 `php_admin_flag`；寫在 `.user.ini` 或執行期 `ini_set()` 因時機過晚無效）可關閉上傳進度這條觸發路徑，但**無法涵蓋 `CVE-2026-109619` 其他跨請求全域狀態變體**。
+  2. **「移除 memory limit」（即 `memory_limit = -1`；不完整緩解且具雙重殘餘風險）**：取消 PHP 軟性記憶體上限只能避開受控限額觸發的 OOM，**若底層作業系統／配置器發生實際記憶體配置失敗，執行流仍可能進入 `CVE-2026-109618` 的問題 `longjmp()` 路徑（無法完整阻止該漏洞）**，同時還會把記憶體耗盡轉嫁給作業系統造成主機 OOM / DoS；若在升級前極短暫啟用，必須同步壓低 `post_max_size` 與 Apache `LimitRequestBody`。
 
 ---
 
@@ -61,12 +62,14 @@ XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議
 
 1. **套件綑綁導致修補滯後（針對 PHP2Shell）**：
    - 舊版 XAMPP 內建舊版 PHP；若新版 XAMPP 尚未跟進 `8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+`，需從 PHP Windows 官方下載對應的 **Thread Safe (TS) Zip** 就地替換 `C:\xampp\php` 並重設 `php.ini`、重啟 Apache（同時建議在 `php.ini` 先關閉 `session.upload_progress.enabled = 0` 與 `expose_php = Off`）。
-2. **資料庫與 `phpMyAdmin` 預設門戶大開**：
-   - MariaDB 預設 `root` 無密碼、存在匿名帳號與 `test` 庫，且未限制 `bind-address = 127.0.0.1`；`C:\xampp\htdocs\phpmyadmin` 若暴露於公網極易遭暴力猜測或已知漏洞掃描。
+2. **資料庫網路／帳號檢查與 `phpMyAdmin` 存取限制（分開檢核）**：
+   - **MariaDB**：需逐機檢查 `root` 是否仍無密碼、是否存在匿名帳號與 `test` 庫（依安裝之 XAMPP 版本而異），並確認 `my.ini` 已設定 `bind-address = 127.0.0.1` 避免對外監聽。
+   - **`phpMyAdmin`**：依 [XAMPP Windows 官方 FAQ](https://www.apachefriends.org/faq_windows.html)，實際安裝目錄為 `C:\xampp\phpMyAdmin`（由 Apache `httpd-xampp.conf` 的 `Alias` 掛載，基本設定預設僅允許本機存取）；對外架站時須檢查該設定是否曾被放寬暴露於公網，不需要時應移除或維持嚴格本機／白名單 IP 限制。
 3. **Windows 權限與多餘常駐服務（LPE 放大風險）**：
    - 若 Apache 以高權限（如 `LocalSystem`）運行，且 `C:\xampp` 保留一般使用者寫入權限（ACL），一旦 PHP2Shell 或網站弱點遭突破，攻擊者可直接提權控制整台 Windows 主機；未使用的 FileZilla FTP／Mercury Mail 亦應停用。
-4. **Apache / PHP 資訊洩漏與目錄暴露**：
-   - `httpd.conf` 預設 `Options Indexes`（目錄列表）、`ServerSignature On` / `ServerTokens Full`，以及 `php.ini` 的 `display_errors = On`、`allow_url_fopen = On` 皆會洩漏版本與路徑細節。
+4. **Apache / PHP 資訊洩漏、目錄暴露與遠端檔案包裝器風險**：
+   - **資訊洩漏與目錄暴露**：檢查 `httpd.conf`／`httpd-default.conf` 是否開啟 `Options Indexes`（目錄列表）、`ServerSignature On` / `ServerTokens Full`，以及 `php.ini` 的 `expose_php = On`、`display_errors = On`（會向外部洩漏伺服器版本或本機路徑細節）。
+   - **遠端資源存取表面積（獨立評估）**：`php.ini` 的 `allow_url_fopen` 控制檔案函式能否使用 URL 包裝器存取遠端資源（見 [PHP 官方說明](https://www.php.net/manual/en/filesystem.configuration.php)，本身非版本／路徑洩漏開關）；應保持 `allow_url_include = Off`，並依應用程式是否確實需要透過檔案函式讀遠端網址來決定是否一併關閉 `allow_url_fopen`。
 5. **傳輸加密與前緣防護**：
    - 直接裸露 `:80` / `:3306` 而無 TLS（HTTPS）、無 Windows 防火牆白名單或反向代理／WAF（如 Cloudflare Tunnel / WAF、Caddy / Nginx 前置）會直接承受自動化掃描流量。
 

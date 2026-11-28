@@ -67,9 +67,9 @@
 
   | 結果 | exit code | 意義 | 行動 |
   | --- | --- | --- | --- |
-  | `OK` | 0 | 版本已達修補門檻 | 做第 4 節加固 |
-  | `POTENTIALLY VULNERABLE` | 1 | 版本低於門檻 | 立即走第 2、3 節 |
-  | `UNKNOWN` | 3 | 標頭被隱藏或無法判斷 | **不等於安全**；改用 1.1 的本機版本檢查為準 |
+  | `OK` | 0 | **僅代表 HTTP 標頭宣告之上游版本**已達修補門檻（未驗證伺服器實際載入的二進位檔與模組） | 仍須跑完 1.1 本機版本／`PHPIniDir` 核對，確認一致後再做第 4 節加固 |
+  | `POTENTIALLY VULNERABLE` | 1 | 標頭解析出的上游版本低於門檻（URL 模式不辨識發行版回補修正） | 立即走第 2、3 節（Linux 環境另以套件版本與廠商公告核對） |
+  | `UNKNOWN` | 3 | 標頭被隱藏或無法解析出 PHP 版本 | **不等於安全**；改用 1.1 的本機版本檢查為準 |
 
 ---
 
@@ -85,7 +85,9 @@
 > Copy-Item C:\xampp\mysql\bin\my.ini "C:\xampp\mysql\bin\my.ini.bak-$ts"
 > ```
 
-### 2.1 `CVE-2026-109619`（`session.upload_progress` UAF）
+### 2.1 `CVE-2026-109619`（跨請求殘留全域狀態生命週期問題／`GHSA-6wmf-4rv5-p3rp`）——部分路徑降曝
+
+> **緩解邊界**：`CVE-2026-109619` 的根因涵蓋跨請求殘留的多種全域狀態，`session.upload_progress` 只是其中一條可達路徑。下方設定**僅能降低上傳進度這條路徑的暴露，無法涵蓋此 CVE 的全部變體**；完整修補仍必須執行第 3 節升級 PHP。
 
 - [ ] 在 **Apache 實際載入的主 `php.ini`**（1.1 查到的那一份）設定：
 
@@ -94,12 +96,14 @@
   session.upload_progress.enabled = 0
   ```
 
-- [ ] **不能**寫在 `.user.ini` 或用 `ini_set()`：漏洞在應用程式碼執行前就被觸發，這兩種方式來不及生效。若用虛擬主機層級設定，只能用 `php_admin_flag session.upload_progress.enabled off`。
+- [ ] **不能**寫在 `.user.ini` 或用 `ini_set()`：上傳進度解析發生在應用程式碼執行前，這兩種方式來不及生效。若用虛擬主機層級設定，只能用 `php_admin_flag session.upload_progress.enabled off`。
 - [ ] 副作用：依賴上傳進度條（`$_SESSION` upload progress）的功能會失效。
 
-### 2.2 `CVE-2026-109618`（OOM `longjmp()` Heap Corruption）——高風險權衡
+### 2.2 `CVE-2026-109618`（OOM `longjmp()` Heap Corruption／`GHSA-w8hw-w9fx-j79w`）——不完整緩解與高風險權衡
 
-來源筆記提到的權宜做法是 `memory_limit = -1`（關掉 PHP 記憶體上限，避開內部 OOM 中斷路徑）。這會把記憶體耗盡轉嫁給作業系統，對外網站可能被打成整台主機 OOM／DoS。
+來源筆記提到的權宜做法是 `memory_limit = -1`（關掉 PHP 軟性記憶體上限）。**這項措施有雙重殘餘風險，無法完整阻止漏洞**：
+1. **殘餘漏洞風險**：取消 PHP 限額只能避開受控上限觸發的中斷；一旦底層作業系統／記憶體配置器發生實際配置失敗，執行流**仍可能進入有漏洞的 `longjmp()` 路徑**。
+2. **主機可用性（DoS）風險**：把記憶體耗盡轉嫁給作業系統，對外網站可能被打成整台主機 OOM／服務中斷。
 
 - [ ] **預設不採用**。只有在「確認無法當天升級」且「能接受 DoS 風險」時才開，並且**必須同時**做下面三件事：
 
