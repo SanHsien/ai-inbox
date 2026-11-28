@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-28-aiposthub-claude-four-animation-frameworks-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-28",
+   "reviewer": "codex/gpt-6.1-sol@01a222cf-4e56-7ae1-bc72-ffadece9ef85",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5be47269d817a4723cd49d68f9af998f3a5480b69e6cf45559cba34bb2670423",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-28-aiposthub-claude-four-animation-frameworks-eval/2026-11-28-01-review-codex.md"
+  }
+ ]
+}
