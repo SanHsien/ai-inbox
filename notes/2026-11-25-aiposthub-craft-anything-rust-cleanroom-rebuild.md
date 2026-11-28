@@ -6,8 +6,8 @@ source_platform: "Threads (@aiposthub) / GitHub (storytold/craft-anything)"
 author: "AI郵報 (@aiposthub) / storytold"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-11-26"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 1
 source_replies: 6
@@ -34,7 +34,7 @@ tags:
 - **分析日期**：`2026-11-25`
 - **當前狀態**：`🔴 待辦 (Pending)`
 - **相關交叉參照**：
-  - [`notes/2026-10-19-rea-reverse-engineer-anything-agent.md`](./2026-10-19-rea-reverse-engineer-anything-agent.md)（`REA` 逆向工程代理與 Cleanroom 重造實測）
+  - [`notes/2026-10-19-rea-reverse-engineer-anything-agent.md`](./2026-10-19-rea-reverse-engineer-anything-agent.md)（`REA` 逆向工程代理與功能重寫比對實測）
   - [`docs/reverse-engineering-pipeline-spec.md`](../docs/reverse-engineering-pipeline-spec.md)（本庫三階段逆向分析流水線規格目標文件）
 
 ---
@@ -63,7 +63,7 @@ tags:
 ## 1. 與本專案現有架構的對照與啟發
 
 1. **對比本庫既有 `REA` 流水線（`docs/reverse-engineering-pipeline-spec.md`）**：
-   - 本庫先前以 `rea-agents`（Node/JS）＋ Playwright ＋ `@electron/asar` 走通「觀測 → 逆向 → Cleanroom 重造」；`Craft Anything` 則將同一範式以**純 Rust + 320 MCP 工具**工程化，並補上兩項值得借鏡的規格：
+   - 本庫先前以 `rea-agents`（Node/JS）＋ Playwright ＋ `@electron/asar` 完成「觀測 → 逆向 → 功能重寫與比對實測」（當時分析與重寫由同一 Agent、同一對話完成，未達嚴格 Cleanroom 分析者與實作者角色／脈絡隔離，詳見 [`docs/reverse-engineering-pipeline-spec.md`](../docs/reverse-engineering-pipeline-spec.md) 第 3.4 節）；`Craft Anything` 則將逆向重建範式以**純 Rust + 320 MCP 工具**工程化，並補上兩項值得借鏡的規格：
      - **證據分頁與帳本（`evidence` + `unknowns` + `core_evidence_browse`）**：大型反編譯／網站分析結果不一次塞爆 Agent Context，強制先回摘要再分頁調閱。
      - **三視窗寬度自動比對（`checks/`）**：將前端／網站重建的驗收直接綁定三種螢幕寬度對照，並明確區分 `Clean room` 與 `Deep` 權限提示。
 2. **現階段採納節制**：專案仍標示 `early alpha`（457 open issues、需 Rust 1.97+ 且多個 ACP 代理尚未實測），且本機已有 `SanHsien/rea` 驗證環境，暫不直接編譯或導入為依賴，先以規格對照方式吸收其優良契約。
