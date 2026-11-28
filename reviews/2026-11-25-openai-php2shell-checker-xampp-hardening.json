@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-25-openai-php2shell-checker-xampp-hardening",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a222f0-9f79-7181-9c58-a8afba1431d7",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4ceda9ad070281e8abbb75e1c3370758f1b3e3d1c2330dfb07b2871a905cce5b",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 5,
+   "report": "reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
