@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-26-codex-plus-quota-reset-auto-wake-tool",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-28",
+   "reviewer": "codex/gpt-6.1-sol@01a222d3-34e7-7ef1-83a6-723159fe2b34",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "73b87b392b1662838a5cdf86416da5d4972dcc1f3eefb897340439fca36502aa",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-26-codex-plus-quota-reset-auto-wake-tool/2026-11-28-01-review-codex.md"
+  }
+ ]
+}
