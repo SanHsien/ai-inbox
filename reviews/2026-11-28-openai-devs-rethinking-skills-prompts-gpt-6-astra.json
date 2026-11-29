@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22522-ef5f-7a12-865a-f1fe6a036364",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "07a7109ad606b3a3430e892d0a81b9663dc8f891b1906fdb91cd2f95f2cef8fd",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-11-29-02-review-codex.md"
   }
  ]
 }
