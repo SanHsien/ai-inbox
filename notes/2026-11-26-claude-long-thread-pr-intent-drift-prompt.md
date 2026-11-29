@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-26"
 source_review_note: "使用者於對話直接提供實戰提示詞原文與使用情境（無原始來源 URL）。"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "PR意圖漂移稽核"
 short_title: "長對話PR意圖漂移稽核"
@@ -60,6 +60,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261126-04`**｜**[優先級：低]** 將「無術語時序敘事＋行內粗體標註偏離最新意圖」PR 稽核提示詞補入 `docs/agent-memory-and-prompting-best-practices.md`
+  - **狀態**：⚪ 不做（已併入 T-20261128-04 統一批次增補 docs/agent-memory-and-prompting-best-practices.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1）
   - **執行步驟**：
     1. 在 `docs/agent-memory-and-prompting-best-practices.md` 新增「長對話收斂與 PR 意圖漂移稽核（Post-Session Intent-Drift Audit）」小節，收錄原文句式與四項設計原理（去術語、時序敘事、對齊最新意圖、行內粗體標註漂移）。

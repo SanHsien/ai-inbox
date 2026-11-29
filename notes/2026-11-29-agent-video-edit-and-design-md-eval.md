@@ -73,11 +73,11 @@ short_title: "video-use與DESIGN.md"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261129-03`**｜**[優先級：中]** 唯讀檢閱 `browser-use/video-use`（MIT）與 `VoltAgent/awesome-design-md`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md` 範本並產出 `docs/video-use-and-design-md-eval.md`
+- [ ] **`T-20261129-03`**｜**[優先級：中]** 唯讀檢閱 `browser-use/video-use`（MIT）、`VoltAgent/awesome-design-md`（MIT）與 `alchaincyf/huashu-design`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md`／品牌資產協議範本並產出 `docs/video-use-and-design-md-eval.md`（已併入 `T-20261129-06`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\video-use-and-design-md-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `browser-use/video-use` 的核心剪輯工具鏈（ffmpeg / 字幕 / 去冗詞架構）與 Windows 11 相容性，評估可借鏡至 `SanHsien/code-as-video-studio` 的模組。
-    2. 唯讀抽查 `VoltAgent/awesome-design-md` 的 `DESIGN.md` 結構，整理出一份適用於本機深色／現代風格前端專案的精簡 `DESIGN.md` 範本草案。
-  - **驗收標準（DoD）**：產出 `docs/video-use-and-design-md-eval.md`，包含 `video-use` 架構拆解、Windows 11 可行性評估與 `DESIGN.md` 範本結構，且 `python tools/verify_inbox.py` 通過。
+    2. 唯讀抽查 `VoltAgent/awesome-design-md` 的 `DESIGN.md` 結構，並併入原 `T-20261129-06` 唯讀檢閱 `alchaincyf/huashu-design`（MIT，31.2k stars）之 `SKILL.md`、Brand Asset Protocol 與 92 風格樣張架構（不執行安裝腳本），整理適用於本機前端／簡報專案的精簡 `DESIGN.md` 範本草案。
+  - **驗收標準（DoD）**：產出 `docs/video-use-and-design-md-eval.md`，包含 `video-use` 架構拆解、Windows 11 可行性評估、`huashu-design` 安全掃描與風格架構評析及 `DESIGN.md` 範本結構，且 `python tools/verify_inbox.py` 通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：

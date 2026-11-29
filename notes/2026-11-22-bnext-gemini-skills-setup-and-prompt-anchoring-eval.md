@@ -12,7 +12,7 @@ source_review: full
 source_images: 7
 source_replies: 0
 source_reviewed_at: "2026-11-25"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "Gemini技能規格"
 short_title: "Gemini技能教學評估"
@@ -77,6 +77,7 @@ tags:
 ## 3. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261122-01`**｜**[優先級：低]** 評估 `SKILL.md` 跨平台（Gemini / Claude / Antigravity）相容性檢查清單，並將「首句技能名稱定錨」與「前置步驟防跳步防呆語法」納入 `docs/cross-platform-skill-spec.md`
+  - **狀態**：⚪ 不做（已併入 T-20261128-01 統一增補 docs/cross-platform-skill-spec.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\cross-platform-skill-spec.md`（收錄於集群 3）
   - **執行步驟**：
     1. 整理 Gemini Skills 上傳 `SKILL.md` 與附隨檔案的限制（可收／不收的檔案類型、合計 100 MB、腳本不能連網），以及何時要填 `compatibility` 欄位。

@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-26"
 source_review_note: "使用者於對話直接提供 CLAUDE.md「小問題（papercuts.md）」規則片段原文（無原始來源 URL）。"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "跨會話小問題日誌"
 short_title: "Papercuts跨會話踩坑日誌"
@@ -61,6 +61,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261126-05`**｜**[優先級：低]** 將「跨會話小問題日誌（`papercuts.md`：`date · symptom · fix · project`＋失敗時優先按需讀取）」模式補入 `docs/agent-memory-and-prompting-best-practices.md`，並評估於 `agent-assets` 建立對應知識檔
+  - **狀態**：⚪ 不做（已併入 T-20261128-04 統一批次增補 docs/agent-memory-and-prompting-best-practices.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1；可選延伸至 `C:\GitHub\agent-assets\knowledge\`）
   - **執行步驟**：
     1. 在 `docs/agent-memory-and-prompting-best-practices.md` 新增「按需載入之跨會話故障快查日誌（Papercuts Log）」小節，記錄四欄格式與雙觸發點（卡關耗時即追加、工具莫名失敗優先讀取）。

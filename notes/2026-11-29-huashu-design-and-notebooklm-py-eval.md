@@ -18,7 +18,7 @@ tags:
   - generative-ui
   - slides
   - agent-skill
-status: pending
+status: archived
 cluster: 2
 cluster_role: "設計Skill與API"
 short_title: "Huashu與notebooklm"
@@ -29,7 +29,7 @@ short_title: "Huashu與notebooklm"
 - **來源連結**：[`alchaincyf/huashu-design`](https://github.com/alchaincyf/huashu-design) ｜ [電腦王阿達：Huashu Design 介紹](https://www.kocpc.com.tw/archives/639936) ｜ [`teng-lin/notebooklm-py`](https://github.com/teng-lin/notebooklm-py) ｜ [pcrookie：`notebooklm-py` 指南](https://pcrookie.com/notebooklm-py-ai-agent-guide/)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（整理 `2026-06-06` 兩則條目）
 - **分析日期**：`2026-11-29`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`
 
 ---
 
@@ -66,6 +66,7 @@ short_title: "Huashu與notebooklm"
 ## 3. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261129-06`**｜**[優先級：中]** 唯讀檢閱 `alchaincyf/huashu-design`（MIT，31.2k stars）之 `SKILL.md`、Brand Asset Protocol 與風格樣張架構，產出 `docs/huashu-design-eval.md`
+  - **狀態**：⚪ 不做（已併入 T-20261129-03 統一唯讀檢閱並產出 docs/video-use-and-design-md-eval.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\huashu-design-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `alchaincyf/huashu-design` 的核心 `SKILL.md`、Brand Asset Protocol 規格與可編輯 PPTX／動畫輸出管線（必要時以 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <暫存只讀目錄>` 掃描，不執行安裝腳本）。

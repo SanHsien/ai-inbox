@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 83
 source_reviewed_at: "2026-11-24"
 source_review_note: "已完整解析影片資訊欄（含 4 組指令詞與 7 段章節）、全片 15:29 音訊 Whisper 逐字稿（607 段）及全部 83 則 YouTube 留言；未擷取影片畫面截圖。"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "單代理四角色工作流"
 short_title: "李廠長4個AI員工工作流評析"
@@ -98,6 +98,7 @@ tags:
 ## 3. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261124-03`**｜**[優先級：低]** 補充單代理五要素結構、開工前追問閘門與「幫我找 vs 幫我讀（禁摘要 5 欄表）」提示詞模式至 `docs/agent-memory-and-prompting-best-practices.md`
+  - **狀態**：⚪ 不做（已併入 T-20261128-04 統一批次增補 docs/agent-memory-and-prompting-best-practices.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1）
   - **執行步驟**：
     1. 將「五要素指令結構（任務／工具／分類／輸出／邊界）與漸進授權階梯」整理為簡潔的提示詞設計檢核段。

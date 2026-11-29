@@ -6,8 +6,8 @@ source_platform: "使用者直接提供全文（疑似 Threads / Facebook 原創
 author: "楊三賢 (SanHsien)"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
-written_by: "antigravity/claude-opus-4.6@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini@88a0bc60-2711-4499-b5fd-829fab9292d8; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/claude-opus-4.6@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini@88a0bc60-2711-4499-b5fd-829fab9292d8; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: unavailable
 source_reviewed_at: "2026-11-22"
 source_review_note: "使用者於對話直接提供完整正文與留言區專案分類清單全文（無原始貼文 URL，無法於網頁重開原貼文核對圖片與留言計數）"
@@ -192,4 +192,5 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
     6. （2026-11-25/28 增補更正）收錄 `tamaratran/fast-jev-compaction`（`8,023` stars）之不改寫文字選擇性 `noul` 剪枝架構（`keepCall` / `keepResult` 雙門檻＋`preserveRecentMessages` 錨定，註明工具結果 300 字元截斷與整對刪除之潛在流失風險，不稱整體無損）與 Marcel Pociot X 資訊流過濾（自述平均 380 ms/則）案例。
     7. （2026-11-26 自 `@3three_AI` 增補）補齊 `thruwire/foreman`、`devagrawal09/jev-review`、`blakestone-x/jev-mcp`（「須明文要求委派給 Jev，否則主模型易忽略」之 MCP 整合原則）與 Dan Willoughby「Sniff Test」AI 味 10 題檢查參考。
     8. （2026-11-26 續補）納入 `qkal/Canny`（「確定性 Hook 裁決、Jev 僅作顧問建議」防假完工）、`GhalebDweikat/winnow`（事前入口過濾 vs `fast-jev-compaction` 事後剪枝）、`itsmostafa/typesafe-mcp`、`jkudish/jev-mcp`、`sharziki/semdecide`、`ellipsis-dev/blink` 與 `jexp/neo4jev` 圖譜導航模式。
+    9. （2026-11-29 併入原 `T-20261124-02`）萃取 CubeLV「交件卡三級漸進放手（交給我核准／看條件／直接做）」與存量追認模式，整理為多 Agent 人機協作審批閘門設計參考一併補入。
   - **驗收標準（DoD）**：產出 `docs/system-one-decision-model-landscape.md`，含 Jev（區分 9 月快照與 10 月圖片/`Box` 更新、僅對輸入收費／輸出免費且區分 `usage.output_tokens` 非零欄位）/ Decision 1 / Colibri 三方對照表、各專案 `owner/repo` 出處與實驗限制（釣魚信 5 訊號經 A 組訓練邏輯迴歸於保留集達 95.0% 與正則 91.8% 對照、指令審核修正後 156 筆 9.8×/4.2×、`Tripwire` 為 `PreToolUse` 風險閘、`jev-belay` 100 筆自測 AUROC 0.976、搜尋排序模型標註偏差、路由舊政策模擬聲明），既有第 2 節與第 3.1 節亦須按上述延遲單位與證據分級修正、附來源與核對日期，且 `python tools/verify_inbox.py` 驗證通過。

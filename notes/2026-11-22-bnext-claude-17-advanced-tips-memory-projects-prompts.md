@@ -12,7 +12,7 @@ source_review: full
 source_images: 1
 source_replies: 0
 source_reviewed_at: "2026-11-23"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "Claude記憶與提示"
 short_title: "Claude17招進階技巧"
@@ -77,6 +77,7 @@ tags:
 ## 3. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261122-02`**｜**[優先級：低]** 將 Anthropic Agent Memory「記憶存策略、不存易過時狀態」的案例觀察（寶可夢紀錄）與「反覆走偏時編輯原提問」可選策略納入 `docs/agent-memory-and-prompting-best-practices.md`
+  - **狀態**：⚪ 不做（已併入 T-20261128-04 統一批次增補 docs/agent-memory-and-prompting-best-practices.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1）
   - **執行步驟**：
     1. 整合 Anthropic〈The components of agent memory〉數據：Opus 5.5 CL-Bench +28%（限 Managed Agents 評測）；寶可夢紀錄分開寫 Sonnet 3.7（413 檔、1 枚徽章）、Fable 5（約 10 檔、4 枚徽章）、Opus 5.5（精簡筆記、通關、無檔案數），並註明 Sonnet 3.7 與 Fable 5 各取一次（約一萬步）紀錄、Opus 5.5 為另述案例（實驗次數未公布），均屬案例觀察，不是檔案數的因果證明。

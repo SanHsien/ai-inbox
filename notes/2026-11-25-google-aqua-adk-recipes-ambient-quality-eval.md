@@ -6,8 +6,8 @@ source_platform: "InfoQ 中文 / GitHub (google/adk-recipes)"
 author: "Leela Kumili（InfoQ 原著）／明知山（譯）／Google ADK Team"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 2
 source_replies: 0
@@ -77,9 +77,11 @@ tags:
   - **執行步驟**：
     1. 整理 AQuA 的邊車邊界（`not in the request path, never writes back`）、五階段流水線（採樣 → `goal.md`＋確定性指標審查 → 聚類 → 最多 3 份全紀錄核驗 → 問題追蹤狀態機）與不可變部署源碼快照溯源契約。
     2. 對照本庫 `review_pipeline.py` 與 `docs/external-judge-audit.md`，界定哪些機制適用於本機多 Agent 日誌事後診斷（如候選發現後二次全文核驗、禁止自報置信分數）。
+    3. （2026-11-29 併入原 `T-20261125-02`）透過 `gh api` 唯讀檢閱 `google/adk-recipes` 的 `.agents/skills/`（`github-pr-review`、`generate-python-runnability-test`、`repo-oracle`）與 `core/python/long-horizon-harness`、`safety-plugins`，將可採納與不採納項目一併收錄為附錄（嚴禁未經安全檢驗直接安裝）。
   - **驗收標準（DoD）**：產出 `docs/ambient-quality-agent-sidecar-spec.md`，明確標註重放實驗與採樣限制，且 `python tools/verify_inbox.py` 驗證通過。
 
 - [ ] **`T-20261125-02`**｜**[優先級：低]** 唯讀檢閱 `google/adk-recipes` 的 `.agents/skills/`（`github-pr-review`、`generate-python-runnability-test`、`repo-oracle`）與 `core/python/long-horizon-harness`、`safety-plugins`，評估可復用設計模式
+  - **狀態**：⚪ 不做（已併入 T-20261125-01 統一收錄於 docs/ambient-quality-agent-sidecar-spec.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\`（可併入 `docs/ambient-quality-agent-sidecar-spec.md` 附錄或獨立唯讀評析報告，收錄於集群 3；嚴禁未經安全檢驗直接安裝第三方 skill）
   - **執行步驟**：
     1. 透過 `gh api` 唯讀讀取 `.agents/skills/github-pr-review/scripts/check_house_rules.py`、`verify_findings.py`、`generate-python-runnability-test` 與 `core/python/long-horizon-harness/README.md`。

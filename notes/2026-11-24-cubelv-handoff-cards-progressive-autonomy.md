@@ -12,7 +12,7 @@ source_review: full
 source_images: 6
 source_replies: 0
 source_reviewed_at: "2026-11-24"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "交件卡漸進放手"
 short_title: "CubeLV交件卡漸進放手"
@@ -92,6 +92,7 @@ tags:
 ## 3. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261124-02`**｜**[優先級：低]** 萃取 CubeLV「交件卡三級漸進放手（交給我核准／看條件／直接做）」與存量追認模式，整理為多 Agent 人機協作審批閘門設計參考並補入 `docs/system-one-decision-model-landscape.md`
+  - **狀態**：⚪ 不做（已併入 T-20261122-05 統一增補 docs/system-one-decision-model-landscape.md）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md`（收錄於集群 3，新增人機協作漸進放手設計模式節）
   - **執行步驟**：
     1. 在 `docs/system-one-decision-model-landscape.md` 補充 CubeLV 的「部門 × 卡種」批閱收件匣、三段式授權切換器（全人工／確定性欄位條件／自動直通）以及「附指示」放行原語。
