@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2264f-2ddc-7bb0-880f-738f293a31e9",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3178a36b3ca84e869b637b9095984213502599428bc94cb965758c9f177201fc",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
