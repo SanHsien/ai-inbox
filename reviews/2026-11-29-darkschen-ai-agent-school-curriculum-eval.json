@@ -34,6 +34,23 @@
    "author_claim": "partial",
    "corrections": 1,
    "report": "reviews/reports/2026-11-29-darkschen-ai-agent-school-curriculum-eval/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-30",
+   "reviewer": "codex/gpt-6.1-sol@01a229a2-d029-7930-b0aa-009e16fe3971",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "37ab8c563a3bc9c3a23d0adce8a0ca31954f14532bd9cf01ff3095f25b1964fb",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-29-darkschen-ai-agent-school-curriculum-eval/2026-11-30-03-review-codex.md"
   }
  ]
 }
