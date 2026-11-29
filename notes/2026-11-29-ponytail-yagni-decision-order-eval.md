@@ -7,6 +7,7 @@ author: "社群分享（介紹 DietrichGebert/ponytail）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -38,7 +39,7 @@ short_title: "Ponytail六步決策序"
 - **轉貼正文**：完整引用 `2026-09-16` 時間點數據（`139,442` Stars、`MIT`、`v4.10.0`），拆解 Ponytail 六步決策序、日期選擇器案例（`404` 行 → `23` 行）、Haiku 4.5 基準結果與 GPT-5.5 反向成本警訊（+39%）。
 - **官方 Repo 唯讀核對（`2026-11-29`）**：
   - **版本與熱度更新**：`DietrichGebert/ponytail` 實際已推進至 **`v5.3.3`**（`2026-10-29` 發布），Stars 達 **`200,900`**（`MIT` 授權，支援 20 種 Agent、含 npm `@dietrichgebert/ponytail`、`skills/ponytail/SKILL.md` 與 `AGENTS.md`）。
-  - **Ponytail 5 最新基準（Opus 5.5，39 個任務含真實 FastAPI + React 專案，各跑 5 次，`benchmarks/results/2026-10-07-agentic.md`）**：`-53%` 程式碼、`-41%` 時間、`-26%` 成本、`-45%` tokens；高風險邏輯附測試比例由 `68%` 升至 `98%`，Agent 自寫測試攔截注入 Bug 率由 `46%` 升至 `66%`，6 項安全任務全數通過 `30` 次測試（SQL injection、path traversal、forged tokens、rate limiting、malformed CSV rows、caching）。
+  - **Ponytail 5 最新基準（Opus 5.5，39 個任務含真實 FastAPI + React 專案，各跑 5 次，`benchmarks/results/2026-10-07-agentic.md`）**：`-53%` 程式碼、`-41%` 時間、`-26%` 成本、`-45%` **輸出 tokens**（Output tokens，不推論輸入、推理或總 tokens 變化）；需要測試的邏輯附測試比例由 `68%` 升至 `98%`（指是否附測試，非測試覆蓋率），Agent 自寫測試攔截注入 Bug 率由 `46%` 升至 `66%`，並另含 6 項安全任務（SQL injection、path traversal 等；其中隱私任務各組皆僅 2/5 通過，且其餘 21 個僅測程式碼體積的任務在報告中明確排除於品質結果之外）。
 - **對分析的影響**：確認轉貼文中的 `v4.10.0`／Haiku 4.5 數據屬實但為 `2026-09` 舊版快照；`v5` 已重寫並補齊「高風險邏輯附測試（98%）＋注入 Bug 攔截（66%）」證據，且本 repo 已於前一日由 [`2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md`](2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) 建立唯讀檢閱任務 **`T-20261128-04`**，本篇不重複開立任務。
 
 ---
@@ -63,13 +64,13 @@ short_title: "Ponytail六步決策序"
 - **When & Where（適用場景）**：易過度設計的前端／UI 元件與整合任務；對原本就很精簡的後端端點差異接近零，且跨模型表現不一致。
 - **Key Metrics / Numbers**：
   - `v4.10.0`（Haiku 4.5，12 任務 × 4 次）：`-54%` 程式碼、`-20%` 成本、`-27%` 耗時；日期選擇器 `404 → 23` 行；GPT-5.5 反而貴約 `39%`。
-  - `v5.3.3`（Opus 5.5，39 任務 × 5 次）：`-53%` 程式碼、`-41%` 耗時、`-26%` 成本、`-45%` tokens；高風險邏輯附測試 `98% vs 68%`。
+  - `v5.3.3`（Opus 5.5，39 任務 × 5 次）：`-53%` 程式碼、`-41%` 耗時、`-26%` 成本、`-45%` 輸出 tokens（Output tokens）；需要測試的邏輯附測試比例 `98% vs 68%`。
 
 ---
 
 ## 2. CQR 深入論證檢驗
 
-- **Claim（核心主張）**：以「六步減法決策序」約束 Coding Agent，可在不犧牲安全性與測試覆蓋的前提下大幅減少程式碼體積、成本與耗時。
+- **Claim（核心主張）**：以「六步減法決策序」約束 Coding Agent，於官方自報基準中，受測有限品質項目的結果相近，需要測試的邏輯更常附有測試（`98% vs 68%`），並顯著減少程式碼體積、成本、耗時與輸出 tokens（惟尚不能推廣為普遍安全或測試覆蓋率保證）。
 - **Evidence（實驗數據）**：
   - `v4`（Haiku 4.5 / FastAPI + React）與 `v5`（Opus 5.5 / 39 任務 × 5 次）的對照實測，加上 6 項安全任務 30 次運行與注入 Bug 測試（66% vs 46%）。
 - **Reasoning（推論邏輯與局限）**：
