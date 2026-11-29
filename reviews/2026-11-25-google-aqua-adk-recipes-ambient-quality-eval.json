@@ -63,6 +63,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-25-google-aqua-adk-recipes-ambient-quality-eval/2026-11-29-04-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22793-2e02-7440-9b8e-cd52f96b2a50",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fb3350b722a40fa3a320d07c16326450c514cd4b07c392dc32d56d742b8f2ef0",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-25-google-aqua-adk-recipes-ambient-quality-eval/2026-11-29-05-review-codex.md"
   }
  ]
 }
