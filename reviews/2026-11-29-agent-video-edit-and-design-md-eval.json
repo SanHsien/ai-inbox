@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-agent-video-edit-and-design-md-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2266e-dceb-77a1-b024-4c07d56915b6",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "73bd5f820f00f5e58a2f8e5767977cc1d3d10c0b02519bd14e925e82fc275c2a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-29-agent-video-edit-and-design-md-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
