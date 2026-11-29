@@ -6,7 +6,7 @@ source_platform: "Threads (@stockvistaai)"
 author: "公園紙箱首席分析師 (@stockvistaai) / 原創提示詞署名 @p2nda"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
 revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-28"
@@ -55,7 +55,7 @@ short_title: "現代主義雜誌拼貼提示詞"
 1. **對話記憶轉視覺隱喻（Conversation-to-Symbol Prompting）**：
    - 不要求使用者手填視覺標籤，而是讓 LLM 先消化過去與使用者的整段對話（價值觀、工作態度、經歷與期許），再映射到四個具象槽位：`[人物]`、`[動物]`、`[風景]`、`[服裝]`，最後才進圖像生成。
 2. **平面圖形優先於 3D 寫實的約束寫法**：
-   - 明確用對比句排除模型預設的立體寫實傾向（「相較於立體感，請優先考量圖形設計的視覺美感」「避免出現寫實的空間縱深感」「主體佔構圖 1/3 略偏離中心」「 element 之間留出明顯負空間」），再輔以媒介質感詞（暖奶油色紙張、乾墨質感、印刷粒徑、剪裁邊緣）與人體結構負面約束（禁止頸部與軀幹不自然扭轉）。
+   - 明確用對比句指定平面拼貼風格並限制寫實縱深（「相較於立體感，請優先考量圖形設計的視覺美感」「避免出現寫實的空間縱深感」「主體佔構圖 1/3 略偏離中心」「 element 之間留出明顯負空間」），再輔以媒介質感詞（暖奶油色紙張、乾墨質感、印刷粒徑、剪裁邊緣）與人體結構負面約束（禁止頸部與軀幹不自然扭轉）。
 
 ---
 

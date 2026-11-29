@@ -1,12 +1,12 @@
 ---
 id: "2026-11-27-darkschen-10-uncensored-local-llms-benchmark"
-title: "Facebook 社團實測：10 款無審查地端模型（24GB–128GB）Token 速度基準、Strata 避坑與雲地協作架構"
+title: "Facebook 社團實測：6 種無審查地端模型、10 組量化配置（24GB–128GB）Token 速度基準、Strata 避坑與雲地協作架構"
 source_url: "https://www.facebook.com/groups/gaitech/posts/1852706389246901/"
 source_platform: "Facebook (Generative AI 技術交流中心)"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
 revised_at: "2026-11-29"
 source_review: partial
 source_images: 1
@@ -27,7 +27,7 @@ tags:
   - facebook
 ---
 
-# Facebook 社團實測：10 款無審查地端模型（24GB–128GB）Token 速度基準、Strata 避坑與雲地協作架構
+# Facebook 社團實測：6 種無審查地端模型、10 組量化配置（24GB–128GB）Token 速度基準、Strata 避坑與雲地協作架構
 
 - **來源貼文**：[陳盟升（`Generative AI 技術交流中心`）Facebook 貼文](https://www.facebook.com/groups/gaitech/posts/1852706389246901/)（原分享連結 `https://www.facebook.com/share/p/1Gm1YuxoQz/`，`2026-11-26` 發布，275 讚、40 則留言、76 次分享）
 - **相關筆記**：[Strata 架構解構：12GB 消費級顯卡流暢運行 125B MoE 大模型](2026-10-21-strata-consumer-gpu-large-llm-inference.md)
@@ -40,7 +40,7 @@ tags:
 
 ---
 
-## 一、10 款模型社群二手測速與作者評語（取自貼文與終端機截圖；備註欄之首選與品質排序屬原作者主觀意見，未附標準化品質比較證據）
+## 一、6 種模型、10 組量化配置社群二手測速與作者評語（取自貼文與終端機截圖；備註欄之首選與品質排序屬原作者主觀意見，未附標準化品質比較證據）
 
 | 模型 | 量化 / 量級 | 約佔記憶體 | 生成速度 (t/s) | 讀入速度 (t/s) | 原貼文作者評語 / 備註（主觀意見） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -73,7 +73,7 @@ tags:
 
 ## 三、留言區關鍵避坑與工作流模式
 
-1. **Strata 官方內建模型「都有審查」**：作者與留言 `Chen Nick` 明確提醒不要直接從 Strata 內建清單下載（浪費頻寬），應手動下載 `SC117` 等去審查模型後，在 Strata 指定本地路徑。
+1. **Strata 內建清單建議（作者與留言者說法，尚未查證全清單）**：作者與留言 `Chen Nick` 提醒不要直接從 Strata 內建清單下載（浪費頻寬），建議手動下載 `SC117` 等去審查模型後，在 Strata 指定本地路徑（內建清單是否全部皆有審查尚未逐項查證）。
 2. **多模態引擎差異**：`Garfield Huang` 實測 LM Studio（雖底層也是 `llama.cpp`）會回覆無法看影片；作者明確表示已不再手動折騰 LM Studio，而是**直接交給 `Claude Code` 幫忙裝引擎、改拒答修正檔（如 Hy4-Flash）與測速**。
 3. **雲地協作定位**：保留訂閱制雲端模型（如 Claude）做高階規劃與指揮，把會觸發思想或內容審查的子任務派給地端無審查模型處理。
 

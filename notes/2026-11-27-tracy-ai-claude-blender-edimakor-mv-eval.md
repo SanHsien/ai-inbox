@@ -6,7 +6,7 @@ source_platform: "YouTube (@Tracy_AI-Channel)"
 author: "Tracy AI小妹"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
 revised_at: "2026-11-29"
 source_review: full
 source_reviewed_at: "2026-11-27"
@@ -73,7 +73,7 @@ short_title: "Claude+Blender控片教學"
 - **When & Where**：適合零 3D 基礎、想快速驗證「動態運鏡草圖 → AI 風格化重繪」或低門檻試作短影音／MV 雛形的個人創作者。
 - **Key Metrics / Numbers**：
   - 影片生成長度：片中示範 `Wan 3.0` 最長可生成 30 秒單段影片；`Edimakor.ai` AI 音樂影片支援 `10–180 秒` 含人聲音訊、最多 7 張參考圖、最高 `1080p`，單次產生等待約 `3–5 分鐘`。
-  - 授權與點數：桌面終身版 `NT$2,180`（1 台電腦、含 10,000 永久 AI 點數），換算表列「AI 文字/圖片轉影片約 63 次、AI 影片生成器約 667 次」。
+  - 授權與點數：桌面終身版 `NT$2,180`（1 台電腦、含 10,000 永久 AI 點數），官方方案表估計上限為「AI 文字/圖片轉影片約 63 次、Auto-Pick 自動配素材約 667 次」（兩者為不同功能之方案估計上限，實際扣點依功能與設定而異）。
 
 ---
 
@@ -86,7 +86,7 @@ short_title: "Claude+Blender控片教學"
   - 模型效果僅以單一提示詞展示片段成片，無多組對照實驗或失敗率統計。
 - **Reasoning（推論局限與商業偏誤）**：
   - 標題後半段寫「輸入歌曲和人物圖片，3 分鐘打造專屬音樂 MV」（對應片中第二條獨立的 `Edimakor.ai` 網頁版歌曲 MV 路徑，該路徑本身不需經過前半段的 Blender 建模）；即便僅看該網頁版 MV 步驟，作者口白亦說明按下產生後約需等待 `3–5 分鐘`（尚未計入前置準備音樂、歌詞與角色圖時間，完整端到端製作耗時片中未實際計時）。
-  - 片中將 `MiniMax H3`、`Wan 3.0`、`Kling 3.0 Motion Control`、`GPT Image` 包裝在 HitPaw Edimakor 單一訂閱／買斷殼下推廣；對已具備獨立模型／API 或本機工具鏈的開發者而言，商業整合軟體並非必要依賴，且「終身 10,000 點」受限於高消耗模型（例如轉影片僅約 63 次）仍屬消耗型點數。
+  - 片中將 `MiniMax H3`、`Wan 3.0`、`Kling 3.0 Motion Control`、`GPT Image` 包裝在 HitPaw Edimakor 桌面授權／桌面 AI 點數與 `Edimakor Online`（官方購買頁另列試用及月費續訂條款；桌面買斷與線上方案之費用或點數是否互通尚未確認）下推廣；對已具備獨立模型／API 或本機工具鏈的開發者而言，商業整合軟體並非必要依賴，且「終身 10,000 點」受限於高消耗模型（例如轉影片估計約 63 次）仍屬消耗型點數。
 
 ---
 
