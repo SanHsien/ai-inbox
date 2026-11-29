@@ -17,6 +17,22 @@
    "author_claim": "full",
    "corrections": 3,
    "report": "reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2253f-2901-7ff1-8470-ec246259857d",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "20b3d3f7d03df50081797ffb4a0ac1628a57302b8b03b415ca8184be54ebfd1c",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-11-29-02-review-codex.md"
   }
  ]
 }
