@@ -6,10 +6,10 @@ source_platform: "infoq.cn"
 author: "Tina"
 analyzed_at: "2026-11-21"
 analyzed_by: "antigravity"
-written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-23"
+written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
-source_images: 5
+source_images: 6
 source_replies: 0
 source_reviewed_at: "2026-11-23"
 status: archived
@@ -67,7 +67,7 @@ tags:
 
 - **知識工作與視覺推理進步**：
   - **GDP.pdf**：Neon high 33.4%（Carbon high 28.4%，高出 5 個百分點，與該評測最高成績相當；原文另列 Neon xhigh 為 28.0%）。
-  - **AA-Briefcase**：Neon xhigh 1700 Elo（Carbon 1611），仍低於 Claude Fable 5.2 (1785) 和 Sonnet 5.5 (1815)；演示文稿分項升至 1771（新紀錄，超越 Sonnet 5.5 的 1726）。
+  - **AA-Briefcase**：Neon xhigh 1700 Elo（已於 AA 原文確認；以下對照分數為 InfoQ 轉述、尚未以相應歷史一手資料獨立核實：Carbon 1611、Claude Fable 5.2 為 1785、Sonnet 5.5 為 1815）；**呈現品質（Presentation Quality）分項**升至 1771 Elo（涵蓋試算表、簡報、備忘錄等跨交付成果呈現品質，非單指簡報能力；InfoQ 另轉述高於 Sonnet 5.5 的 1726，未獨立核實）。
   - **MKA（多模態知識 Agent）**：Neon Climb WSR 56%（Carbon 54%，落後 Fable 5.2 的 57% 僅 1 個百分點）。
 
 - **Antigravity 一週年與額度重置**（InfoQ 轉述，未取得一手來源，待查證）：
@@ -76,7 +76,8 @@ tags:
   - 文章補充 Antigravity 歷史背景：Mohan 與 Douglas Chen 共同創辦 Windsurf → 2025.07 被 Google 招入 DeepMind 並取得非獨家授權 → 四個月後推出 Antigravity。
 
 - **圖片與評論區**：
-  - 正文共 **5 張圖片**（2026-11-23 重審確認；GDP.pdf、AA-Briefcase 與速度數字在原文中僅為文字，無對應圖表）：
+  - 全篇共 **6 張圖片**（封面 1 張＋正文 5 張，2026-11-29 依審查補齊；GDP.pdf、AA-Briefcase 與速度數字在原文中僅為文字，無對應圖表）：
+    0. 正文前封面：三人面向含文件、齒輪與程式符號的發光球體，屬示意圖，沒有評測數據
     1. Artificial Analysis Intelligence Index 長條圖（Neon 標示 61）
     2. Intelligence Index vs. Cost per Task 成本散佈圖
     3. 四款 Gemini 4 模型定價表（Hydrogen、Carbon 嚐鮮價／標準價、Argon、Neon）

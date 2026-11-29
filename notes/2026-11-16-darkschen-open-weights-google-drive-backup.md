@@ -6,8 +6,8 @@ source_platform: "Facebook"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-16"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 1
 source_replies: 38
@@ -45,7 +45,7 @@ tags:
 - **作者留言補充**：作者在回覆裡說明動機是「輝達近期異動＋社群擔心開源與審查管制收緊」，並為待到貨的 Mac Studio 512GB 先囤權重；被問到取回成本時回應手邊沒有多餘 HDD、也不急著取回；另說只靠 Agent 處理基本傳輸，沒有導入企業儲存工具。
 - **網友留言重點**（15 串共 38 則，含作者回覆）：
   - 反駁：`林恆宇`指出雲端冷備份日後抓回本地很耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代的大流量限流門檻。
-  - 替代方案：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（仍受單日 750GB 上傳配額與 Colab 執行時長限制）；`KT Thomas Wong`提到用 `HammerSpace` 處理大型資料備份。
+  - 替代方案：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（仍受帳號上傳配額〔作者採每日 750GB 假設，個人 AI Pro 條款待確認〕與 Colab 執行時長限制）；`KT Thomas Wong`提到用 `HammerSpace` 處理大型資料備份。
   - 補充：有網友提到模型網站已陸續下架部分版權 LoRA／Embedding，並補了中國鏡像來源 ModelScope。
 - **對分析的影響**：只看主貼文會以為是一般開源小模型備份；看了截圖與留言才確定目標權重是 194GB～854GB、專為 Mac Studio 512GB 統一記憶體準備的冷備份，也看出「家用寬頻限流」與「雲端取回耗時」兩項實際限制。結論維持封存、不開任務。
 
@@ -53,7 +53,7 @@ tags:
 
 ## 1. 原始資料盤點（主文、作者截圖與 38 則留言）
 
-- **主貼文核心**：作者準備兩顆透過 Google AI Pro 取得的 5TB Google Drive，讓 Agent 設定「邊下載邊上傳」（避免迷你電腦本機空間不足），並以 **8 MB/s** 限速掛機全天傳輸，藉此貼近而不觸發 Google Drive 單日 **750 GB** 上傳配額上限。
+- **主貼文核心**：作者準備兩顆透過 Google AI Pro 取得的 5TB Google Drive，讓 Agent 設定「邊下載邊上傳」（避免迷你電腦本機空間不足），並以作者採用的 **8 MB/s** 限速掛機全天傳輸，藉此試圖貼近而不觸發其假設的 Google Drive 單日 **750 GB** 上傳配額上限（個人 AI Pro 帳號實際適用條款待確認，且限速不能保證避開配額鎖定）。
 - **作者上傳截圖（1 張，兩顆 5TB 備份清單與進度表）**：
   - **第一顆（無審查版清單）**：包含 `Orca 千問 3.8 Flash Next 無審查 BF16`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 無審查 MLX`（423GB，已完成）、`GLM-5.3 Flash 無審查 MLX 8bit`（346GB，傳輸中 226GB）、`MiniMax M3 無審查 Q5`（317GB，排隊中）、`千問 3.8 Heretic 無審查 Q8`（194GB，排隊中）。
   - **第二顆（官方原版清單）**：包含 `千問 3.8 Flash Next 官方`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 官方`（510GB，已完成）、`GLM-5.3 Flash 官方`（328GB，傳輸中 129GB）、`GLM-5.3 官方 (753B)`（756GB）、`MiniMax M3 官方`（854GB）、`Kimi K2.6 官方`（595GB）、`Kimi K2.6 MLX 3.6bit`（459GB）。
@@ -61,7 +61,7 @@ tags:
   1. **動機補充（陳重光／劉宇城／Yen Yun-Chen／簡楷易／So Nadameru Agaru）**：作者於回覆中補充動機為「輝達近期異動＋社群擔心開源與審查管制收緊」，並為**待到貨的 Mac Studio 512GB** 提前囤積權重；網友另補充模型網站已陸續下架部分版權 LoRA/Embedding，以及中國鏡像來源 ModelScope（`https://www.modelscope.cn/models`）。
   2. **技術路徑反駁與替代方案（林恆宇／Guo Ting／山下 くるな／KT Thomas Wong）**：
      - **取回成本與家用頻寬瓶頸**：`林恆宇`指出雲端冷備份日後抓回本地極耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代大流量限流門檻；作者回應目前手邊無多餘 HDD 且不急著取回。
-     - **Colab 中繼提速**：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（比家用寬頻快；惟實務上仍受 Google Drive 單日 750GB 上傳配額與 Colab runtime 時長限制，並非完全無上限）。
+     - **Colab 中繼提速**：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（比家用寬頻快；惟實務上仍受帳號上傳配額〔作者以 750GB 規劃，個人帳號條款待確認〕與 Colab runtime 時長限制，並非完全無上限）。
      - **AI 儲存架構補充**：`KT Thomas Wong` 提及使用 `HammerSpace` 處理大型資料與向量資料庫（Vector DB）備份，作者表示僅靠 Agent 幫處理基本傳輸，未導入企業儲存工具。
 - **原始資料如何改變分析結論**：若只看主貼文會以為作者只是「一般開源小模型備份」；但核對截圖與留言後，才明確看見其目標權重高達 **194GB～854GB（含 753B 與 MLX 格式）**，是專為 **Mac Studio 512GB 統一記憶體** 預備的冷備份，同時暴露出「家用寬頻限流」與「雲端取回耗時」兩項實際限制。
 

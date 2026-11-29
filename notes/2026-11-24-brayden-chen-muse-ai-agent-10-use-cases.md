@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "Brayden Chen (@braydenchen)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 381
@@ -51,7 +51,7 @@ tags:
   9. **購物研究（遭 Amazon 封鎖）**：實測查詢 MagSafe 腳架時，**Amazon 自動阻擋 AI Agent 請求**；作者改從 Reddit 與 Shopify 商店找推薦，再自行回購物平台下單。
   10. **YouTube 同主題封面研究**：蒐集同主題高表現影片之縮圖設計供參考。
 - **`SOUL.md` 遷移與連接器生態（`07:57–09:06`）**：
-  - **跨代理「換靈魂」**：可請既有的 Claude / ChatGPT 將個人偏好與寫作風格整理為一份 `SOUL.md`，直接匯入 Muse 的 Soul 設定快速完成冷啟動。
+  - **影片演示之跨代理匯入概念**：作者於該段示範請既有的 Claude / ChatGPT 將個人偏好與寫作風格整理為 `SOUL.md` 內容並填入 Muse 的 Soul 設定以加速冷啟動（屬影片示範，是否支援直接上傳檔案或等效跨平台匯入尚未經本庫實測）。
   - **設定頁可見整合**：Apple Calendar、Apple Reminders、Google Calendar、Google Docs、Instagram Messages、OpenTable、**Printify**（作者未實測商品上架）、**Wallet + Stripe**（經使用者確認後可代為下單付款）。
 - **用量與開放地區（`09:06–10:15`）**：
   - 作者實測玩半天消耗約 30% 週額度（每週重置一次）；錄影當日（`2026-09-23`）僅限美國開放，邀請碼雙方各得 10 億 Token。
@@ -65,7 +65,7 @@ tags:
 
 ## 1. 評估結論與不另開工單理由
 
-- **核心價值**：Meta Muse 的真正差異化不在模型智商，而在**一階生態整合（Facebook Marketplace / IG / Threads / Messenger / WhatsApp）與零 API 申請門檻的行動端 UX**；另其 `SOUL.md` 匯入模式（分析者建議）提供了一種將使用者偏好外顯為獨立 Markdown 檔案以實現跨 Agent 平台移轉的做法（未與其他冷啟動方案做成本效益測量比較）。
+- **核心價值**：Meta Muse 的真正差異化不在模型智商，而在**一階生態整合（Facebook Marketplace / IG / Threads / Messenger / WhatsApp）與零 API 申請門檻的行動端 UX**；另分析者建議可參考其 Soul 概念（影片 `07:57–09:06` 示範由 Claude/ChatGPT 整理 `SOUL.md` 內容填入 Muse），將使用者偏好外顯為獨立 Markdown 檔案以供跨 Agent 平台手動遷移（實際是否可直接匯入未經實測，亦未與其他冷啟動方案做成本效益比較）。
 - **工程與風險邊界**：
   - 在影片示範的 Amazon 與部分留言回報的日本購物網站及當時測試條件下會遭反爬蟲防護阻擋（不推論所有具反爬蟲防護的網站皆不可用），實務上遇阻時建議退回公開討論區（Reddit）蒐集資訊並改由人工下單。
   - 涉及金流（Stripe Wallet）、社群帳號授權與敏感個資時風險高（對應 `2026-11-10-asha` 與 `2026-11-24-lichangzhang` 筆記之資安提醒）。

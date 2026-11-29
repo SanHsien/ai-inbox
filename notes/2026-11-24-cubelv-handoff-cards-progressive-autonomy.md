@@ -6,8 +6,8 @@ source_platform: "email (CubeLV 官方使用教學 PDF)"
 author: "邱冠倫 (CubeLV 創辦人)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 6
 source_replies: 0
@@ -71,7 +71,7 @@ tags:
 ```
 
 1. **解決「全人工太累 vs. 全自動太危險」的冷啟動困境**：
-   傳統 Agent 工具常迫使使用者在「每次都要按確認」與「開啟全自動（YOLO/Turbo）盲跑」之間二選一。CubeLV 將授權顆粒度切分到**「單一業務卡種（Card Type）」**，讓維護者可以先把無風險或高重複度的節點（如海巡提案）切為「直接做」，高客訴風險的節點（三星以下負評）留在待批閱，實現可逆的**漸進式放手（Progressive Autonomy）**。
+   傳統 Agent 工具常迫使使用者在「每次都要按確認」與「開啟全自動（YOLO/Turbo）盲跑」之間二選一。CubeLV 將授權顆粒度切分到**「單一業務卡種（Card Type）」**，讓維護者可以在完成風險評估、權限限制與失敗處理驗證後，將適合自動放行的卡種（如海巡提案）切為「直接做」，高客訴風險的節點（三星以下負評）留在待批閱（此為設計建議，非無風險保證），實現可逆的**漸進式放手（Progressive Autonomy）**。
 2. **「確定性欄位條件」結合「CEO 自然語言補欄位」**：
    介面呈現為結構化條件（`欄位 + 比法 + 值`），唯有當卡片還缺少所需欄位時，才由使用者按「請 CEO 加條件」用自然語言描述分流標準（如「金額超過一萬元的交給我，其他直接做」），由高層編排器為該卡種補上結構化欄位。**設計推論與未查證邊界（2026-11-28 依審查更正）**：CubeLV 未公開底層執行路徑、延遲或成本數據，不能僅憑介面推斷其執行期必為零推論延遲；但在自建系統參考此介面時，若欄位已由結構化 schema 固定並驗證，該層比對**可設計為不新增模型推論的規則判斷**。
 3. **跨部門共用卡種設定與「存量追認（`現在核准`）」**：

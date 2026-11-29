@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "享知Cultiwise (@cultiwise)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 4
@@ -57,4 +57,4 @@ tags:
   1. **低動態感**：作者實測指出「動態相對較少，比較像用 PPT 方式做直式呈現」，畫面表現力明顯弱於程式化動態圖表或專業剪輯。
   2. **功能與 API 落差（2026-11-28 依官方文件區分個人版與企業版）**：短影音生成目前屬 Web UI 功能（`notebook.google.com`）；[個人版官方 MCP 文件](https://developers.google.com/notebook/docs/mcp)提供筆記本與來源管理及中繼資料讀取／列舉，但未列出影片摘要生成工具（另 [NotebookLM Enterprise](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview?hl=en) 雖已有音訊摘要 API，惟短影音自動化端點仍尚未確認），暫無法直接納入自動化管線。
   3. **穩定度差異**：作者指出英文生成穩定性仍略高於剛上線的中文版，且新功能介面尚缺獨立風格選單。
-- **不開工單理由**：屬於消費級 Web UI 功能更新展示，無新增可自動化的 API／MCP／CLI 能力，且其低動態簡報形態已有本庫 [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md) 覆蓋，故採純歸檔參考。
+- **不開工單理由**：屬於消費級 Web UI 功能更新展示，本文所列文件（`2026-11-28` 查證）尚未確認可用的短影音生成端點，因此暫不規劃自動化（待官方來源補查後再更新），且其低動態簡報形態已有本庫 [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md) 覆蓋，故採純歸檔參考。
