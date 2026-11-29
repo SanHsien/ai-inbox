@@ -561,6 +561,7 @@
 | 2026-11-28 | 🔴 | ⏳ 待獨立審查｜[Threads「四個 Claude Code 外掛與 SkillSpector 裝前安檢」查證與技術評估](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | `claude-code`, `skillspector`, `ponytail` | 0 / 2 |
 | 2026-11-28 | ⚪ | ⏳ 待獨立審查｜[Threads「現代主義雜誌編輯風拼貼」ChatGPT 提示詞拆解與實測回饋](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md) | `prompt-engineering`, `chatgpt-image`, `editorial-collage` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
+| 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Facebook「只照 Claude 建議接案 7 天實測：Claude + Higgsfield 商業冷開發覆盤」評估](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | `claude`, `higgsfield`, `ai-video` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT Image 2.5 解析度實測、模板問答與局部改圖限制」評估](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md) | `gpt-image-2-5`, `image-editing`, `resolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md) | `ponytail`, `yagni`, `coding-agent` | 0 / 0 |
@@ -660,6 +661,7 @@
 - 四框架動畫對比：[Claude四框架動畫對比](./notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)
 - 雜誌拼貼提示詞：[現代主義雜誌拼貼提示詞](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md)
 - 圖像五玩法：[Images2.5 五玩法實測](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md)
+- AI 接案商業實測：[Claude+Higgsfield接案實測](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md)
 - 生圖實測與限制：[AJ實測Images2.5限制](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md)
 - 簡報轉 AI 影片工作流：[ChatGPT+FlexClip 簡報轉片](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md)
 - 日常實測案例：[GPT-6+Images2.5 實測](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md)
