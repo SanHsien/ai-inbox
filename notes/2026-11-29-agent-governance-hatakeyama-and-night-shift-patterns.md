@@ -6,7 +6,7 @@ source_platform: "LINE 歷史筆記 / Blog"
 author: "社群分享（畠山謙人 / Judy AI Lab / Google / 社群架構師）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
 revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
@@ -40,7 +40,7 @@ short_title: "權責紅線與夜班治理"
   1. **日本稅務師 畠山謙人 `CLAUDE.md` 四區塊結構（`2026-03-24`，LINE 社群轉述、未提供直接來源）**：轉述稱其零程式背景管理 60 家客戶、0 員工、17:00 下班的實戰手冊（人物數據與實作細節均尚未獨立查證）。
   2. **Multi-Agent 扁平化架構反思（`2026-04-19 01:27`，LINE 社群經驗轉述）**：社群轉述「單一 CEO Agent 轉述」可能造成資訊層層衰減（`A → A' → B`，未附實驗紀錄，非實證），改採「對外統一路由入口（只判別派給誰、不轉述細節）＋對內 C-level 平行分工＋Day-1 Trace Log」。
   3. **Judy AI Lab 夜班制度（`2026-04-19 02:20–02:28`，作者公開文章描述）**：每小時分輪、做一步存一步（沒 commit 算沒做）、異步共享 Markdown 討論區、群組外洩事故後限制回報路徑、大改動一律走「晨報提案制」（註：該文同時使用 `--dangerously-skip-permissions` 跳過工具權限確認，屬作者操作規則與經驗，非工具層強制安全保證）。
-  4. **Agent Skills 深度指南與數位時代整理（`2026-04-19 02:37`、`05-01 19:12`）**：三層 Progressive Disclosure（封面 ~100 tokens → 指令 `<500` 行 → 附加腳本／參考按需讀）、社群轉述建議採用雙語觸發詞（原轉述稱模糊寫法僅 55% 觸發率，因未交代測試來源、模型、樣本與判準，列為未查證）與用「解釋為什麼」取代全大寫 `MUST/NEVER`（屬作者／社群建議，數位時代連結不等同 Google 或 Anthropic 官方一手文件）。
+  4. **Agent Skills 深度指南與數位時代整理（`2026-04-19 02:37`、`05-01 19:12`，社群轉述建議）**：社群轉述建議採用三層 Progressive Disclosure（轉述建議值為封面約 ~100 tokens → 指令 `<500` 行 → 附加腳本／參考按需讀；尚未核對對應官方一手文件出處，屬社群轉述之建議值而非已確認平台規格或硬性限制）、雙語觸發詞（原轉述稱模糊寫法僅 55% 觸發率，因未交代測試來源、模型、樣本與判準，列為未查證）與用「解釋為什麼」取代全大寫 `MUST/NEVER`（屬作者／社群建議，數位時代連結不等同 Google 或 Anthropic 官方一手文件）。
 - **其餘同期條目處置**：`OpenClaw vs Hermes`（Gateway-first vs Loop-first、Atropos RL 模型層沉澱）與「AI 管理者三層視角（自動化層／焦點層／審核層）」、「模型 × 框架矩陣」一併併入本篇架構原則歸檔；純 OpenClaw 專屬套件（`clawpilot`、`clawra`、`qmd` bash 腳本、`ClawLibrary` 等）已依維護者指示濾除不建檔。
 
 ---

@@ -6,7 +6,8 @@ source_platform: "LINE 歷史筆記 / GitHub / IT之家"
 author: "社群分享（Microsoft Research / OpenAI / NousResearch）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -38,28 +39,28 @@ short_title: "Webwright與AgentsSDK"
 - **官方倉庫與來源核對（`2026-11-29`）**：
   | 專案 | 倉庫 / 來源 | 授權 / 星數 | 核心定位 |
   | :--- | :--- | :--- | :--- |
-  | `OpenAI Agents SDK` | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | `MIT` / `30,925` stars | 輕量 Python 多代理框架，內建標準化交接、歷史管理與 `SandboxAgent`（支援隔離容器檔案與指令操作） |
-  | `Hermes Self-Evolution` | [`NousResearch/hermes-agent-self-evolution`](https://github.com/NousResearch/hermes-agent-self-evolution) | 無明確授權 / `5,797` stars | 以 `DSPy + GEPA` 演化式自動優化 Hermes Agent 的 Skills、Prompts 與程式碼 |
-  | `Webwright` | [IT之家 #955251](https://www.ithome.com/0/955/251.htm) | 微軟研究院開源框架 | 約 1,000 行程式碼的 Code-first 網頁代理：直接寫 Playwright 腳本＋跑 bash＋查 log 自修，在 Online-Mind2Web 讓 GPT-5.4 跑分大幅躍升 |
+  | `OpenAI Agents SDK` | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | `MIT` / `30,925` stars | 輕量 Python 多代理框架，內建交接、歷史管理與 `SandboxAgent`（隔離能力取決於所選後端：官方文件於 Windows 提供 Docker 或 hosted sandbox 選項，可信 macOS/Linux 另有 Unix-local） |
+  | `Hermes Self-Evolution` | [`NousResearch/hermes-agent-self-evolution`](https://github.com/NousResearch/hermes-agent-self-evolution) | `MIT`（README 聲明；外部規劃引擎 `Darwinian Evolver` 另為 `AGPL v3`） | 官方狀態表目前**僅實作 Skill 檔案優化**（`DSPy + GEPA`）；工具描述、系統提示詞、程式碼演化（規劃使用 `Darwinian Evolver`）與持續改進迴圈均仍屬**規劃中（Planned）** |
+  | `Webwright`（現已改名 `CUAWright`） | [`microsoft/Webwright`](https://github.com/microsoft/Webwright) ／ [IT之家 #955251](https://www.ithome.com/0/955/251.htm) | 微軟研究院開源框架 | 官方 README 記載 `2026-05-04` 初版約 `1.5k` 行、`2026-09-01` 更新基準、`2026-10-03` 改名為 **CUAWright**；原 `2026-06` IT之家二手報導稱約 1,000 行且讓 GPT-5.4 在 Online-Mind2Web 跑分躍升（屬舊版二手轉述） |
 
 ---
 
 ## 1. 核心內容摘要（5W1H 初篩）
 
-- **1. 微軟研究院 `Webwright`（約 1,000 行 Code-first 網頁代理）**：
-  - 跳脫傳統「截圖／DOM → 預測單步點擊」模式，改讓模型在終端機直接撰寫 Playwright 腳本、執行、讀報錯與迭代修正（Runner ~150 行、模型介面 ~550 行、環境 ~300 行，無複雜多代理編排）。
-  - 兩項核心機制：**自檢門控步驟（在全新環境重跑最終腳本確認成功，防 AI 過早宣告完成）**，以及**每 20 步自動壓縮歷史軌跡防上下文爆掉**。
+- **1. 微軟研究院 `Webwright`／`CUAWright`（Code-first 網頁代理，區分官方版本紀錄與二手報導）**：
+  - **版本演進（官方 README）**：`2026-05-04` 初版約 `1.5k` 行、`2026-09-01` 更新基準、`2026-10-03` 正式改名為 **`CUAWright`**。
+  - **二手報導轉述機制（待對照固定 commit 原始碼核實）**：`2026-06` IT之家與 LINE 筆記轉述稱其讓模型在終端機直接撰寫 Playwright 腳本、執行並讀報錯修正，並提及模組行數拆分（Runner ~150 行、模型介面 ~550 行、環境 ~300 行）、**在全新環境重跑最終腳本之自檢門控**，以及**每 20 步壓縮歷史軌跡**——這三項精確數字與機制未見於本次核對的官方 README 節錄，在未補齊對應 commit 原始碼前標為**二手轉述／未查證**。
 - **2. `openai/openai-agents-python`（回應筆記原提問「能否用上、有無安裝價值」）**：
-  - **評估結論：無須於本機全域安裝**。`openai-agents` 是給**開發者寫自建 Python 應用程式**呼叫的 SDK 函式庫（`uv add openai-agents`），不是給 Antigravity / Claude Code / Codex 本身掛載的插件；且其 `SandboxAgent` 涉及真實檔案與指令執行，官方與資安實務皆建議放進 Docker 隔離環境。未來僅在要開發獨立 Python 多代理後端服務時，於該專案虛擬環境按需引入即可。
+  - **作者評估結論：無須於本機全域安裝，按專案需求引入即可**。`openai-agents` 是給**開發者寫自建 Python 應用程式**呼叫的 SDK 函式庫（`uv add openai-agents`），不是給 Antigravity / Claude Code / Codex 本身掛載的插件；其 `SandboxAgent` 本身名稱不保證隔離強度，實際隔離取決於所選後端——依 [官方 Sandbox 文件](https://openai.github.io/openai-agents-python/sandbox/clients/)，Windows 環境可選 **Docker 或 hosted sandbox**（可信任的 macOS／Linux 本機開發另有 Unix-local）。未來僅在開發獨立 Python 多代理服務時，於專案虛擬環境按需設定對應後端即可。
 - **3. `NousResearch/hermes-agent-self-evolution`**：
-  - 透過 `DSPy + GEPA` 自動演化優化 Skills 與 Prompts；因倉庫未標示明確開源授權且會自動反覆呼叫模型跑演化評測（消耗大量額度），暫不建議在本機直接啟用。
+  - **官方現況與授權更正**：官方 README 明列專案本身採 **MIT** 授權（規劃用於程式碼演化的外部 `Darwinian Evolver` 另為 `AGPL v3`），且功能狀態表顯示**目前僅「Skill 檔案優化（`DSPy + GEPA`）」已實作**，其餘工具描述、系統提示詞、程式碼演化與持續自改進流程皆仍屬**規劃階段**。考量目前多數模組尚未實作，且演化評測需反覆呼叫模型（上游 README 列有費用估計，本機額度消耗未實測），作者評估暫不在本機啟用。
 
 ---
 
 ## 2. 啟發與適用性評估
 
-- **值得吸收的設計原則**：
-  - `Webwright` 的「**全新環境重跑自檢門控**」與「**每 20 步壓縮長軌跡**」與本機 `verify_inbox.py` / `DIRECTOR-WORK` Git objects 乾淨重跑測試思路完全一致。
+- **設計理念類比（作者觀點）**：
+  - 二手報導所描述的 `Webwright`「執行驗證門控」與「軌跡壓縮」在**高階設計理念**上，與本機強調外部驗證器把關（如 `verify_inbox.py`）的方向相近；惟兩者技術實作不同（`verify_inbox.py` 為靜態契約檢查，並非在全新環境重播最終瀏覽器腳本），不等同於相同驗證機制。
 - **不需安裝／不建任務**：三者皆無須於本機全域安裝，歸檔至集群 1 備查。
 
 ---

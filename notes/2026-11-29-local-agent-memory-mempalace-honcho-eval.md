@@ -6,7 +6,7 @@ source_platform: "LINE 歷史筆記 / GitHub"
 author: "社群分享（MemPalace / Plastic Labs / notoriouslab / Judy AI Lab）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
 revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
@@ -39,7 +39,7 @@ short_title: "MemPalace與瀏覽MCP"
 - **官方倉庫即時核對（`2026-11-29`）**：
   | 專案 | 倉庫 | 授權 / 星數 | 核心定位與實查備註 |
   | :--- | :--- | :--- | :--- |
-  | `MemPalace` | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `MIT` / `60,753` stars | 已由個人帳號移轉至 `MemPalace` 組織；現行官方 README 說明原文儲存、語意檢索與可替換後端（預設 ChromaDB）及 LongMemEval 原始檢索 `96.6% R@5`（至於 wing/hall/room、AAAK 30× 壓縮屬社群轉述／歷史版本說法，適用版本與實作待查證） |
+  | `MemPalace` | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `MIT` / `60,753` stars | 已由個人帳號移轉至 `MemPalace` 組織；現行官方 README 明載原文儲存、`wings/rooms/drawers` 結構化語意檢索與可替換後端（預設 ChromaDB）及 LongMemEval 原始檢索 `96.6% R@5`（至於 AAAK 30× 壓縮與 ~120 tokens 載入則另屬社群轉述／歷史版本說法，適用版本與實作待查證） |
   | `Honcho` | [`plastic-labs/honcho`](https://github.com/plastic-labs/honcho) | `AGPL-3.0` / `8,326` stars | 自架本機記憶伺服器（官方文件支持背景推理、摘要、向量化儲存、自架與多 Agent 整合；特定配置未於節錄確認） |
   | `browser-mcp-lite` | [`notoriouslab/browser-mcp-lite`](https://github.com/notoriouslab/browser-mcp-lite) | `MIT` / `42` stars | 約 500 行 Chrome Extension MV3 + Token auth + accessibility tree；README 宣稱不要求 `cookies` 權限，但支援讀取登入後頁面與執行腳本（Cookie 實際可讀範圍與執行期隔離尚未驗證） |
   | `memory-lancedb-pro` | [`CortexReach/memory-lancedb-pro`](https://github.com/CortexReach/memory-lancedb-pro) | 無明確授權 / `4,448` stars | 實查描述為 OpenClaw 專用插件（`Enhanced LanceDB memory plugin for OpenClaw`），因已停用 OpenClaw 僅留存對照不採納 |
@@ -52,14 +52,14 @@ short_title: "MemPalace與瀏覽MCP"
 - **What（兩條路線：本機記憶架構 vs. 最小權限瀏覽器 MCP）**：
   1. **本機記憶三流派比較**：
      - **純檔案三層架構（Judy AI Lab）**：`Auto Memory`（被動累積）＋ `CLAUDE.md`（行為硬閘門）＋ `Memory Files`（主題式索引），無需常駐資料庫。
-     - **結構化檢索與壓縮（MemPalace）**：現行官方 README 說明為原文儲存、語意檢索與可替換後端（預設 ChromaDB），並載明 LongMemEval 原始檢索 `96.6% R@5`；至於社群轉述的「無雲端單一依賴、翼／廳／房間結構、AAAK 壓縮至 ~120 tokens 載入、LongMemEval `100%`（500/500）、ConvoMem `92.9%`、LoCoMo `100%`」未附可核對版本、測試配置與指標定義（檢索召回率不等於回答正確率或載入量），暫列為社群轉述，不作現行能力結論。
+     - **結構化檢索與壓縮（MemPalace）**：現行官方 README 確認採用原文儲存、`wings/rooms/drawers` 空間分層結構化語意檢索與可替換後端（預設 ChromaDB），並載明 LongMemEval 原始檢索 `96.6% R@5`；至於社群轉述的「無雲端單一依賴、AAAK 壓縮至 ~120 tokens 載入、LongMemEval `100%`（500/500）、ConvoMem `92.9%`、LoCoMo `100%`」未附可核對版本、測試配置與指標定義（檢索召回率不等於回答正確率或載入量），另列為歷史版本／社群轉述待查，不作現行能力結論。
      - **背景提煉伺服器（Honcho）**：官方文件支持背景推理、摘要、向量化儲存、自架與多 Agent 整合；原 LINE 筆記轉述的「自動寫會議紀要」與特定 `ollama` 中文 embedding 配置於官方節錄中未獲確認，且維運成本比較屬評估推測、尚未實測。
   2. **最小權限真實瀏覽器 MCP（`browser-mcp-lite`）**：`browser-mcp-lite` 專案作者在其 README 中將自家 ~500 行 Chrome MV3 + Accessibility Tree 方案，與部分其他瀏覽器 MCP（其作者指稱要求 `debugger`/`history`/`<all_urls>` 且混淆程式碼、headless 看不到登入分頁或送第三方雲端解析）作對比——此比較來自該專案作者說法、限縮於其指涉對象，未逐一核對市面專案；另該工具雖宣稱不要求 `cookies` 權限，但仍具備登入頁面讀取與腳本執行能力，敏感頁面與執行期隔離風險尚未驗證。
 - **How（架構對比）**：
   ```text
   純檔案 SSOT：CLAUDE.md + 主題 Markdown（零維運、git 可版控）
-  MemPalace  ：本機空間樹 + AAAK 壓縮（高基準宣稱，但須驗證是否過度包裝）
-  Honcho     ：本機 API Server + Deriver LLM + 向量庫（AGPL-3.0，需常駐服務與推論成本）
+  MemPalace  ：原文儲存 + wings/rooms/drawers 結構化語意檢索（預設 ChromaDB；AAAK 壓縮另列歷史版本待查）
+  Honcho     ：本機 API Server + 背景推理/摘要 + 向量庫（AGPL-3.0，維運與推論成本待評估）
   ```
 
 ---
