@@ -31,6 +31,23 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-29-ponytail-yagni-decision-order-eval/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2278b-bdcf-78d2-a96e-c1e0d88b1372",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1a7e53ffdbe4e208db68e92f6a5f847e058f5d328255b27bfa7e2394b3386b2a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-29-ponytail-yagni-decision-order-eval/2026-11-29-03-review-codex.md"
   }
  ]
 }
