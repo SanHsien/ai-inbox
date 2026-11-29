@@ -6,8 +6,8 @@ source_platform: "x"
 author: "Gonzalo Melo (@gonzalomelov)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 1
 source_replies: 2
@@ -94,7 +94,7 @@ tags:
 
 - **對本專案空間資產的具體補強點**：
   - 本儲存庫既有 [`docs/scan-to-threejs-spatial-agent-spec.md`](../docs/scan-to-threejs-spatial-agent-spec.md) 已涵蓋「LiDAR / RoomPlan → Three.js 坐標契約與視覺比對閉環」，但尚未定義**「3D 場景網格節點（Mesh）如何與外部感測器／智慧家電 Entity 綁定（Metadata Binding & Raycasting）」**。
-  - 若未來需要將 `assets/spatial-room-viewer/index.html` 從純靜態展示延伸為即時監控／數位孿生面板，只需為可互動裝置 Mesh 加上標準化的 `userData.entityId` 綁定契約與標籤投影（CSS2DRenderer / HUD Overlay）規格即可，無需重寫底層建模規範。
+  - 若未來需要將 `assets/spatial-room-viewer/index.html` 從純靜態展示延伸為即時監控／數位孿生面板，可沿用既有建模規範，但僅靠 `userData.entityId` 欄位與標籤投影仍不足以運作，尚須新增裝置綁定、狀態訂閱、標籤更新與點擊控制回呼並另行驗證（此為本筆記的設計建議，現有檢視器僅使用固定房間資料）。
 
 ---
 

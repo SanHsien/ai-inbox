@@ -6,8 +6,8 @@ source_platform: "arXiv (Google / Georgia Tech / Peking University)"
 author: "Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 0
@@ -58,9 +58,9 @@ tags:
 
 1. **與 `Harness²` 的守門與負向經驗機制對照（2026-11-28 依審查限縮）**：
    - 本庫先前收錄的 [`Harness²` (`arXiv:2610.14224`)](./2026-11-08-google-research-harness2-recursive-agent-harnessing.md) 針對無標準答案的開放世界修改平鋪 Harness 模組：它本身已具備候選執行行為對照、較差時保留原設定與針對有害修改的反思經驗（見該論文 §2、附錄 A8），但**缺少固定保留驗證集的量化分數守門**，第三方實測（issue #201）亦曾出現「七成任務改了設定卻量不到分數提升」的現象。
-   - **Procedural Graphs** 則針對**有明確評估指標／驗證集**的場景，把守門具體化為 **Validation Gating（保留驗證集分數未提升或持平即回滾）** 與結構化的 **Rejection Memory（顯式記錄被驗證集退回的候選修訂）**，適合套用到具備可量化驗收閘門的規則／Skill 迭代流程。
-2. **局部 2-hop 注入取代全量提示詞膨脹**：
-   - 以狀態圖節點的 **2-hop 局部子圖**動態注入 `guidance / condition / pitfalls`，比把所有長篇規則一次性塞進 `system prompt` 更能控管上下文預算（對應 `audit_skills_context_budget.py` 精神）。
+   - **Procedural Graphs** 則針對**有明確評估指標／驗證集**的場景，把守門具體化為 **Validation Gating（保留驗證集分數提升或持平皆接受，僅下降時回滾）** 與結構化的 **Rejection Memory（顯式記錄被驗證集退回的候選修訂）**，適合套用到具備可量化驗收閘門的規則／Skill 迭代流程。
+2. **局部 2-hop 導引相較全圖生成式導引的 Token 權衡**：
+   - 論文 §3.2 與 §5.5 表 3 顯示，由導引模型先讀取狀態圖節點的 **2-hop 局部子圖**再產生提示給求解模型，可比「全圖生成式導引」節省 Token（但表 3 中局部生成式導引的總 Token 在三個基準仍高於全圖直接注入）；若要套用於本地規則庫替代全量 `system prompt`，實際效益仍待實測。
 
 ---
 
@@ -70,5 +70,5 @@ tags:
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1）
   - **執行步驟**：
     1. 在 `docs/harness2-recursive-agent-harnessing-spec.md` 新增「與 Procedural Graphs (`arXiv:2609.09153`) 的有驗證集對照模式」小節。
-    2. 整理三項核心機制（2-hop 局部導引降低上下文膨脹、離線 Validation Gating 防回歸、Rejection Memory 防重複失敗修訂）與單步導引額外 Token 成本權衡，並註明不採用無驗證的盲目自我改寫。
+    2. 整理三項核心機制（經導引模型將 2-hop 局部子圖轉為提示——限縮為相較全圖生成式導引之對照，本地規則庫效益待實測；離線 Validation Gating 防回歸，分數提升或持平皆接受、僅下降才回滾；Rejection Memory 防重複失敗修訂）與單步導引額外 Token 成本權衡，並註明不採用無驗證的盲目自我改寫。
   - **驗收標準（DoD）**：`docs/harness2-recursive-agent-harnessing-spec.md` 完成上述對照節補充，且 `python tools/verify_inbox.py` 驗證通過。

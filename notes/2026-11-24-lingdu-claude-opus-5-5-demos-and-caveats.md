@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "零度解说 (@lingdujieshuo)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 122
@@ -51,7 +51,7 @@ tags:
   - **高階提示詞門檻（留言 #50、#66、#73）**：觀眾指出 FPS 等示範背後的提示詞極度專業，「不是普通人寫得出來的」，高讚留言 #73 提醒勿誤以為一般訂閱用戶隨手一句話即可複現相同品質。
   - **Effort 分級實戰（留言 #80、#89）**：留言 #89 建議日常主力用 `low effort`、總領指揮才開 `medium`；留言 #80 則對比 `Opus 5.5 Medium`（70 分鐘完成修復）與 `Astra Ultra Fast`（跑 4 小時仍有遺留問題）。
   - **封號與史實／地理爭議（留言 #5、#21–23、#53、#76）**：大量留言討論中國區使用 Claude 易因網路環境／DNS 洩漏遭封號；另指出片中「改革開放小漁村」指深圳／珠海而非視頻口誤的香港／澳門。
-  - **外部連結狀況（留言 #41–42、#58、#95–96）**：資訊欄導流之 `freedidi.com` 曾因 IPv6 AAAA 記錄指向錯誤伺服器導致 `ERR_SSL_UNRECOGNIZED_NAME_ALERT`，作者後續回覆已恢復。
+  - **外部連結狀況（留言 #41–42、#58、#95–96）**：資訊欄導流之 `freedidi.com` 曾有留言回報發生 `ERR_SSL_UNRECOGNIZED_NAME_ALERT` 連線錯誤，部分留言推測可能與 IPv6 AAAA 記錄設定有關，作者後續回覆已恢復；實際故障原因尚未獨立查證。
 
 ---
 

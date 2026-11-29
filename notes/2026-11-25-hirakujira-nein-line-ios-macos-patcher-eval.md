@@ -6,7 +6,8 @@ source_platform: "GitHub (Black-Magic-Lab/NEIN)"
 author: "Black-Magic-Lab (hirakujira)"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -42,12 +43,12 @@ tags:
 - **iOS 版機制（`README.md`、`tools/main.py`、`patch_profiles/`、`hooks/`）**：
   - 僅接受已核對的解密 LINE IPA（`26.14.0`、`26.15.1`、`26.17.0`），其餘版本直接拒絕處理；需自行以 AltStore / Sideloadly 重簽安裝（Bundle ID `kinta.ma.nein`），可與原版 LINE 並存。
   - 只在登入入口修改裝置判斷為 iPad（不全域偽裝），並透過 `NEINKeychainHooks.m` / `NEINAppGroups.h`（`--keychain-compat`）處理重簽後的 Keychain 與 App Group 相容問題。
-  - 選項包含 `--remove-ads`（網域封鎖見 `ad_domains.txt`）、`--collapse-friends-on-launch`、`--skin-theme`、iPhone Duo 直向版面與預設啟用貼圖／主題小舖（無法在 NEIN 內儲值）。
+  - 選項包含 `--remove-ads`（網域封鎖見 `ad_domains.txt`）、`--collapse-friends-on-launch`、`--skin-theme`、iPhone Duo 直向版面與預設啟用貼圖／主題小舖（無法在 NEIN 內儲值；若修補時跳過小舖功能，iOS 流程會以 `shops_skipped` 記錄）。
   - 明確限制：不支援推播通知、不含分享／Widget／Siri／Watch 擴充功能、不接管 LINE 連結，且官方免責聲明提示修改 IPA 可能影響帳號／資料並違反服務條款。
 - **macOS 版機制（`README-macOS.md`、`tools/mac_main.py`、`hooks/NEINMacHooks.mm`）**：
   - 針對 macOS LINE `26.5.0`（build 3975）與 `26.4.2`（build 3955），因 macOS 版採 Qt/QML 無法共用 iOS hook，改採「雙層 App（外層 `NEIN.app` 啟動器＋內層保留 `jp.naver.line.mac` Bundle ID）」且固定每版本 runtime 路徑以減少 macOS 權限重複彈窗，原 `/Applications/LINE.app` 不受改動。
   - 穩定版僅攔截已核對的 `WKWebView` 廣告 URL，刻意關閉容易造成登入視窗消失、圖片卡住、已讀異常或高 CPU 的 Qt/QML 可見性實驗 hook（`--disable-qt-ad-hiding`）。
-  - 隨包輸出 `.manifest.json`（記錄雜湊、簽名、啟用功能與 `shops_skipped`），並提供 `check_mac_ad_activity.py` 統計系統日誌次數——明定無法證明廣告已顯示時狀態標示為「未知」，不得誤判為通過實測。
+  - 隨包輸出 `.manifest.json`（記錄雜湊、簽名與啟用功能），並提供 `check_mac_ad_activity.py` 統計系統日誌次數——明定無法證明廣告已顯示時狀態標示為「未知」，不得誤判為通過實測。
 
 ---
 

@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "李厂长来了 (@lichangzhanglaile)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_images: 0
 source_replies: 83
@@ -65,9 +65,9 @@ tags:
   4. **有限寫入**：最後才授權行事曆寫入（例如本周找兩個不同天的 30 分鐘空檔排入「跑步」）。
 
 ### 1.2 助手二：AI 製作人（零散筆記 → 成品檔案）
-- **四項強制輸出規格**：`給誰看、多長（頁數/時長）、什麼格式、什麼語氣`，缺一即產出平庸內容。
+- **四項輸出規格檢核清單（影片建議，效果尚未驗證）**：`給誰看、多長（頁數/時長）、什麼格式、什麼語氣`，可作為需求釐清的檢核項目；具體品質差異仍須依個案驗證。
 - **開工前一次性追問閘門（Ask-Before-Guessing）**：
-  - 指令明確要求：「開始之前凡是筆記裡交代不清楚的地方，先一次性把問題問我，**別自己猜**」——在寫作或產檔前先收斂規格歧義，大幅降低返工。
+  - 指令明確要求：「開始之前凡是筆記裡交代不清楚的地方，先一次性把問題問我，**別自己猜**」——預期可在寫作或產檔前先收斂規格歧義、減少因歧義造成的返工（效果幅度尚未實測）。
 - **Skill 化交付**：透過 `Cowork` / `Work` 內建的 PPTX/DOCX/XLSX/PDF Skills 生成可直接編輯的實體檔案，人類退居「導演」角色做頁級微調；進階可將個人品牌範本封裝為專屬 Skill 統一版型。
 
 ### 1.3 助手三：AI 翻譯（「幫我找」vs「幫我讀」二元契約＋AI 董事會）
