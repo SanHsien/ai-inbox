@@ -32,6 +32,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-25-kocpc-claude-install-as-app-artifacts-desktop/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22550-c2e7-7632-b6bb-6aedd1603ca9",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "1d35e5afe55191bb3117e7f6acf499765f5322d6d8dd8ca83f64e0f266493c3a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-25-kocpc-claude-install-as-app-artifacts-desktop/2026-11-29-03-review-codex.md"
   }
  ]
 }
