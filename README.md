@@ -563,6 +563,7 @@
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT Image 2.5 解析度實測、模板問答與局部改圖限制」評估](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md) | `gpt-image-2-5`, `image-editing`, `resolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
+| 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md) | `multi-agent`, `harness`, `crap-score` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT＋FlexClip 簡報轉 AI 虛擬主播解說影片」工作流評估](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md) | `ai-video`, `flexclip`, `chatgpt` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT-6 Astra＋Images 2.5 繁中日常情境實測」評估](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md) | `gpt-6-astra`, `gpt-image-2-5`, `computer-use` | 0 / 0 |
 <!-- END GENERATED: index -->
@@ -617,6 +618,7 @@
 - Astra成本與授權：[GPT-6 Astra工作流拆解](./notes/2026-11-26-guijilab-gpt-6-astra-computer-use-eval.md)
 - Sol與Luna實測：[GPT-6 Sol與Luna實測](./notes/2026-11-26-nicekate-gpt-6-sol-luna-benchmark.md)
 - 官方設定與技能包：[Anthropic五大開源倉庫](./notes/2026-11-28-ai-chill-anthropic-five-official-repos-eval.md)
+- 編排反模式省思：[UncleBob單Agent對比編排](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)、[Canva 中文字型貼文評估](./notes/2026-11-07-threads-canva-chinese-fonts-share-evaluation.md)
