@@ -984,3 +984,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
    - 本倉庫嚴禁包含任何 API Key、Token、私鑰或私人敏感資料。
    - 若任務回寫涉及私有專案，僅記錄抽象驗收結論，不公開私有專案路徑或內部代碼。
 3. **版權宣告**：所有分析筆記均遵循合理引用原則，載明原作者、原貼文連結與出處。筆記架構與分析文本以 [MIT License](./LICENSE) 開源。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
