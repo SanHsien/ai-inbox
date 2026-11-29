@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-huashu-design-and-notebooklm-py-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22677-cf10-77e3-aaa2-b67afd42d801",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f19eae1b74563e0c2d639d93be3103d60056f1ac2942a1704810778ac1b7ae3a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-29-huashu-design-and-notebooklm-py-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
