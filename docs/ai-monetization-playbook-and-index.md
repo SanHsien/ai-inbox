@@ -56,32 +56,32 @@ AI 變現相關資產（ai-inbox）
 
 | 筆記 | 集群 | 狀態 | 核心內容與結論摘要 |
 | :--- | :---: | :---: | :--- |
-| [`2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md`](../notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md) | 1 | `done` | 確定性接案交付工程：已落地需求解壓縮、合約條款與 DoD 驗證器三項資產 |
-| [`2026-10-23-web-to-app-android-packaging.md`](../notes/2026-10-23-web-to-app-android-packaging.md) | 3 | `done` | WebToApp 打包實測可行，並已整理接案 SOP（註明原貼文行情數字不可直接當報價依據） |
-| [`2026-10-17-hansun-fullstack-agent-deployment-manual.md`](../notes/2026-10-17-hansun-fullstack-agent-deployment-manual.md) | 4 | `done` | Next.js + Supabase + Vercel 全端建站與上線資安稽核流程 |
-| [`2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack.md`](../notes/2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack.md) | 4 | `done` | Cloudflare Workers/KV/D1/R2 免主機上線與 Wrangler 機密稽核 |
-| [`2026-11-15-ai-native-agency-retainer-and-org-playbook.md`](../notes/2026-11-15-ai-native-agency-retainer-and-org-playbook.md) | 1 | `archived` | 建置＋月費維運（Retainer）與一人 Agency 多角色設計；目前無實際接案業務，相關任務暫置 `不做` |
-| [`2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md`](../notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | 2 | `archived` | 7 天冷開發打樣覆盤（影片作者自述 50 封信 3 家付款；含 Higgsfield 推廣連結且未計工時） |
+| `notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md` | 1 | `done` | 確定性接案交付工程：已落地需求解壓縮、合約條款與 DoD 驗證器三項資產 |
+| `notes/2026-10-23-web-to-app-android-packaging.md` | 3 | `done` | WebToApp 打包實測可行，並已整理接案 SOP（註明原貼文行情數字不可直接當報價依據） |
+| `notes/2026-10-17-hansun-fullstack-agent-deployment-manual.md` | 4 | `done` | Next.js + Supabase + Vercel 全端建站與上線資安稽核流程 |
+| `notes/2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack.md` | 4 | `done` | Cloudflare Workers/KV/D1/R2 免主機上線與 Wrangler 機密稽核 |
+| `notes/2026-11-15-ai-native-agency-retainer-and-org-playbook.md` | 1 | `archived` | 建置＋月費維運（Retainer）與一人 Agency 多角色設計；目前無實際接案業務，相關任務暫置 `不做` |
+| `notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md` | 2 | `archived` | 7 天冷開發打樣覆盤（影片作者自述 50 封信 3 家付款；含 Higgsfield 推廣連結且未計工時） |
 
 ### 3.2 一人公司變現實況、微 SaaS、分潤與生態資助
 
 | 筆記 | 集群 | 狀態 | 核心內容與結論摘要 |
 | :--- | :---: | :---: | :--- |
-| [`2026-11-28-mason276752-ai-automated-income-reality-check.md`](../notes/2026-11-28-mason276752-ai-automated-income-reality-check.md) | 4 | `archived` | Threads 百則討論串取樣：彙整微 SaaS（訂閱制）、接案（前端／SEO）、電商圖與自動化摩擦 |
-| [`2026-11-16-chia-hsun301-ai-solo-operator-roi.md`](../notes/2026-11-16-chia-hsun301-ai-solo-operator-roi.md) | 3 | `archived` | `@chia.hsun301` 一人公司營收拆解（作者自述主力為電商 AI 工具箱月費訂閱，輔以課程與社群） |
-| [`2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh.md`](../notes/2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh.md) | 4 | `done` | OpenAI Plugins / MCP 主動推薦分發檢核（已交付可行性檢核表，結論暫不開發） |
-| [`2026-11-15-amazon-associates-shopee-affiliate-fact-check.md`](../notes/2026-11-15-amazon-associates-shopee-affiliate-fact-check.md) | 4 | `archived` | Amazon 聯盟與台灣電商分潤機制查證（高瀏覽量前提、Cookie 視窗與抽成上限） |
-| [`2026-11-26-charliermarsh-openai-codex-for-oss-round2.md`](../notes/2026-11-26-charliermarsh-openai-codex-for-oss-round2.md) | 4 | `archived` | OpenAI 第二輪 Codex for OSS 資助計畫（10,000 名額、半年 ChatGPT Pro 100 訂閱） |
+| `notes/2026-11-28-mason276752-ai-automated-income-reality-check.md` | 4 | `archived` | Threads 百則討論串取樣：彙整微 SaaS（訂閱制）、接案（前端／SEO）、電商圖與自動化摩擦 |
+| `notes/2026-11-16-chia-hsun301-ai-solo-operator-roi.md` | 3 | `archived` | `@chia.hsun301` 一人公司營收拆解（作者自述主力為電商 AI 工具箱月費訂閱，輔以課程與社群） |
+| `notes/2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh.md` | 4 | `done` | OpenAI Plugins / MCP 主動推薦分發檢核（已交付可行性檢核表，結論暫不開發） |
+| `notes/2026-11-15-amazon-associates-shopee-affiliate-fact-check.md` | 4 | `archived` | Amazon 聯盟與台灣電商分潤機制查證（高瀏覽量前提、Cookie 視窗與抽成上限） |
+| `notes/2026-11-26-charliermarsh-openai-codex-for-oss-round2.md` | 4 | `archived` | OpenAI 第二輪 Codex for OSS 資助計畫（10,000 名額、半年 ChatGPT Pro 100 訂閱） |
 
 ### 3.3 變現話術查證與商業課程拆解
 
 | 筆記 | 集群 | 狀態 | 核心內容與結論摘要 |
 | :--- | :---: | :---: | :--- |
-| [`2026-11-06-threads-facebook-post-income-claim-fact-check.md`](../notes/2026-11-06-threads-facebook-post-income-claim-fact-check.md) | 4 | `archived` | 社群高收益宣稱查證與證據標準 |
-| [`2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills.md`](../notes/2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills.md) | 2 | `archived` | 「Claude 8 條提示詞 90 天 YouTube 變現」爆款文破綻拆解 |
-| [`2026-11-15-ai-comic-drama-novel-adaptation-fact-check.md`](../notes/2026-11-15-ai-comic-drama-novel-adaptation-fact-check.md) | 4 | `archived` | 「小說改編 AI 真人短劇全流程」課程導流話術查證 |
-| [`2026-11-26-comfyui-seedance-ai-comic-drama-fact-check.md`](../notes/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check.md) | 4 | `archived` | 「ComfyUI + Seedance 2.5 全流程自動化 AI 漫劇」私域引流查證 |
-| [`2026-11-29-darkschen-ai-agent-school-curriculum-eval.md`](../notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md) | 3 | `archived` | AI Agent 自學網（Pi Agent）五階段課綱與一次買斷四層定價結構拆解 |
+| `notes/2026-11-06-threads-facebook-post-income-claim-fact-check.md` | 4 | `archived` | 社群高收益宣稱查證與證據標準 |
+| `notes/2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills.md` | 2 | `archived` | 「Claude 8 條提示詞 90 天 YouTube 變現」爆款文破綻拆解 |
+| `notes/2026-11-15-ai-comic-drama-novel-adaptation-fact-check.md` | 4 | `archived` | 「小說改編 AI 真人短劇全流程」課程導流話術查證 |
+| `notes/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check.md` | 4 | `archived` | 「ComfyUI + Seedance 2.5 全流程自動化 AI 漫劇」私域引流查證 |
+| `notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md` | 3 | `archived` | AI Agent 自學網（Pi Agent）五階段課綱與一次買斷四層定價結構拆解 |
 
 ---
 
