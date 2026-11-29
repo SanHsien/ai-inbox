@@ -17,6 +17,22 @@
    "author_claim": "full",
    "corrections": 3,
    "report": "reviews/reports/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2250f-07ab-7be3-b293-1e814c30ef37",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3f2fa3e8c8476d2998a3cd8281962a3cff9773e344f2c5b62f19b2f21ce51856",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval/2026-11-29-02-review-codex.md"
   }
  ]
 }
