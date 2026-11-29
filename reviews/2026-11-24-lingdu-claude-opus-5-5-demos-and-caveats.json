@@ -17,6 +17,22 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2251f-5ddb-7c62-8b00-5034e21a9786",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3fc7cfdd5aca091dd428eea558fdee736108a2dc86979a484d7196790d80fda2",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats/2026-11-29-02-review-codex.md"
   }
  ]
 }
