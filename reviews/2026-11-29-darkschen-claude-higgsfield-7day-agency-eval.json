@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-29-darkschen-claude-higgsfield-7day-agency-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2264b-3efe-75a0-9f39-6e8cd2ed8467",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "98cb0a3b9125e653b58e6a555bf043a05979cf15d30cd3357154ecc50182f8a6",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
