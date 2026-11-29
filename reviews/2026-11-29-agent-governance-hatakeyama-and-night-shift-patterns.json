@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-agent-governance-hatakeyama-and-night-shift-patterns",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22668-03de-7b00-9abd-5d9554c0a708",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c42e10fdcf0a4408b1bcb1b50619727d43d2ea3227d0e668171f127edc928acc",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 5,
+   "report": "reviews/reports/2026-11-29-agent-governance-hatakeyama-and-night-shift-patterns/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
