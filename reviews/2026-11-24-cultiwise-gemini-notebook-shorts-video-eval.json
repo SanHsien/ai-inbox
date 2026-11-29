@@ -17,6 +17,22 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-24-cultiwise-gemini-notebook-shorts-video-eval/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2251d-542c-7b01-a41f-d6e839dd33b9",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7922aa491b467ba9b7a61b3dbd02395248fe83db6167c8099a6d702ca1b2662d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-24-cultiwise-gemini-notebook-shorts-video-eval/2026-11-29-02-review-codex.md"
   }
  ]
 }
