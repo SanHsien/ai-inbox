@@ -6,8 +6,8 @@ source_platform: "電腦王阿達 (kocpc.com.tw) / Anthropic 官方公告"
 author: "Rocky（電腦王阿達）"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 4
 source_replies: 0
@@ -46,7 +46,7 @@ tags:
 - **同步與執行依賴**：
   - 安裝後並非獨立副本，而是與原 Artifact 共用同一份內容：在 Claude 內修改 Artifact，桌面 App 會**自動同步更新**。
   - App 可繼續呼叫 Claude 並使用已連結的 Connectors，且所有請求**計入所屬方案額度**。
-  - **不可離線**：開啟與執行仍須保持網路連線並維持 Claude Desktop 帳號登入。
+  - **連線與登入要求**：開啟 App 須連網並登入 Claude Desktop；持續執行及各功能的離線能力未經驗證。
 - **三級權限設計與安全防線**：
   1. **預設**：僅限瀏覽器沙盒能力。
   2. **應用程式權限**：受控 OS 能力——視窗置頂、全域快捷鍵、系統通知、Mac 選單列／Windows 系統匣（關窗後背景常駐，須由 `Cmd+Q` / Dock 或系統匣 `Exit` 結束）。
@@ -64,7 +64,7 @@ tags:
    - 傳統單檔 HTML Artifacts 受限於瀏覽器沙盒，無法取得系統匣、全域快捷鍵或本機讀寫；但若直接開放原生權限又會引發供應鏈與隱蔽更新風險。
    - Claude Desktop 透過「**預設沙盒 → 受控 OS 原語（通知/系統匣/快捷鍵）→ 同作者/同組織限定的完整電腦存取**」三段分級，加上「**Artifact 版本更新重問（Version-Pinned Re-Consent）**」；（分析判斷）這有助降低 Artifact 本體改版後靜默擴權的風險，但**無法涵蓋外站動態載入程式碼事後變更的外部依賴風險**。
 2. **選型邊界（託管桌面 App vs 本機純靜態 HTML）**：
-   - `Install as app` 強在零打包成本、支援系統匣常駐與自動同步；代價是**強制綁定連網、Claude Desktop 登入態與訂閱額度**，且僅限於有 Claude 桌面版的環境。
+   - `Install as app` 強在零打包成本、支援系統匣常駐與自動同步；代價是**開啟時須連網、綁定 Claude Desktop 登入態與訂閱額度**（持續執行及各功能的離線能力未經驗證），且僅限於有 Claude 桌面版的環境。
    - 因此對於本庫 [`docs/visual-agent-artifacts-engineering-spec.md`](../docs/visual-agent-artifacts-engineering-spec.md) 所維護的**離線單檔 HTML 視覺化與報告工具**，兩者屬互補關係：需要離線、免帳號或長期獨立保存時仍走單檔 HTML；需要系統匣常駐／跨 Connectors 個人小工具時可採桌面化模式。
 
 ---
@@ -75,5 +75,5 @@ tags:
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\visual-agent-artifacts-engineering-spec.md`（收錄於集群 2）
   - **執行步驟**：
     1. 在 `docs/visual-agent-artifacts-engineering-spec.md` 新增「桌面化衍生部署（Host-Wrapped Artifacts）權限與選型對照」小節，整理三級權限（預設／應用程式權限／完整電腦存取）、版本綁定重授權與組織外程式碼阻斷原則。
-    2. 明確區分「純靜態離線單檔 HTML」與「須連網、綁登入態與額度的 Claude 桌面 App」之適用場景與安全邊界。
+    2. 明確區分「純靜態離線單檔 HTML」與「開啟須連網、綁登入態與額度的 Claude 桌面 App」之適用場景與安全邊界。
   - **驗收標準（DoD）**：`docs/visual-agent-artifacts-engineering-spec.md` 完成上述章節補充，且 `python tools/verify_inbox.py` 驗證通過。

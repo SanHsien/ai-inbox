@@ -6,8 +6,8 @@ source_platform: "Web App / Suno"
 author: "aiarttw (@elitebandpassfilters458 / Jonas’s)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -58,7 +58,7 @@ tags:
 - **關鍵 Style Prompt 拆解**：
   > `Afropop dark alt-pop love song, intimate smoky late-night warmth, 128 BPM, 4/4, E-flat major, muted electric guitar with long sea-like reverb, acoustic guitar, hand percussion, syncopated upright bass, warm Rhodes electric piano, bright restrained synthesizer, subtle vinyl crackle, cinematic scene progression from summer beach memory to betrayal and clarity, verses rhythmically conversational in G3–B4, pre-chorus strips to vinyl noise and breath, chorus has a distinctly wider ascending melody reaching D5 with stacked harmonies and a final lifted reprise, keep the attached lead melody recognizable while replacing the chiptune texture with organic instruments`
 - **技術重點**：
-  1. **提示詞指定樂理與音域目標（非強制精準鎖定）**：在文字提示詞中指定 `128 BPM, 4/4, E-flat major`，並為 Verse（`G3–B4`）與 Chorus（上行至 `D5` + 和聲堆疊）寫明期望音域與張力差（依 [Suno 官方說明](https://help.suno.com/en/articles/9010177) 屬文字引導目標，官方不保證精準落實，本筆記亦未對成品音訊做 BPM／音高量測）。
+  1. **提示詞指定樂理與音域目標（非強制精準鎖定）**：在文字提示詞中指定 `128 BPM, 4/4, E-flat major`，並為 Verse（`G3–B4`）與 Chorus（上行至 `D5` + 和聲堆疊）寫明期望音域與張力差（本筆記將這些參數視為文字提示目標，尚未對成品音訊做 BPM／音高量測驗證；[Suno 音樂術語表](https://help.suno.com/en/articles/9010177) 僅介紹術語與提示詞寫法，未明載精準落實保證政策）。
   2. **動態配器減法要求**：提示詞要求 Pre-Chorus 抽離樂器至黑膠底噪與呼吸聲（`strips to vinyl noise and breath`）以製造副歌對比（屬提示詞意圖，實際配器效果未獨立驗證）。
   3. **音訊草稿重編曲建議措辭與上傳條件區分**：結尾句 `keep the attached lead melody recognizable while replacing the chiptune texture with organic instruments` 可作為本筆記整理的「要求保留附加主旋律並替換音色」參考措辭（單憑公開曲目頁提示詞無法確認原作者實際上傳的是 WAV 或 MIDI 草稿；另依 Suno 官方文件，[音訊上傳](https://help.suno.com/en/articles/6141569) 與 [MIDI Create](https://help.suno.com/en/articles/14594177) 入口條件不同——後者限桌面網頁版 Pro／Premier 方案且使用 Simple Mode）。
 

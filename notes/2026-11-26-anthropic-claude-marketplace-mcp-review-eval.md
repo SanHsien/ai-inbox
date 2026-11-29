@@ -6,8 +6,8 @@ source_platform: "Anthropic (claude.com / X @claudeai)"
 author: "Anthropic (@claudeai)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 2
 source_replies: 2
@@ -60,7 +60,7 @@ tags:
    - **權限提示必填**：必須提供 `readOnlyHint`／`destructiveHint`；
    - **嚴禁 Prompt Injection 描述**：工具描述不可指示呼叫未經請求之外部工具、干擾其他工具、從外部拉取指令或夾帶隱藏／編碼指令；
    - **禁止窺探私有狀態**：不可查詢 Claude 記憶、對話紀錄或使用者檔案；
-   - **領域限制**：網域須為第一方或合法代理 API，且不接受資金／加密貨幣轉移或 AI 影音圖片生成類連接器。
+   - **領域限制（Claude connector 目錄上架政策）**：網域須為第一方或合法代理 API，不接受資金／加密貨幣轉移或一般 AI 影音圖片生成類連接器（官方另允許用於產生示意圖、圖表及 UI 模型稿的設計工具例外，見 [Unsupported use cases](https://claude.com/docs/connectors/building/review-criteria#unsupported-use-cases)）。
 
 ---
 

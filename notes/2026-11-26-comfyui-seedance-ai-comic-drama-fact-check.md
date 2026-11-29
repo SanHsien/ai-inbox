@@ -6,8 +6,8 @@ source_platform: "YouTube"
 author: "AI漫剧制作教程 (@Justin-w7m2f / 畫面浮水印：上语AI SHANGYU AI)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 0
 source_replies: 276
@@ -43,11 +43,12 @@ tags:
 影片未提供字幕與逐字稿（`captionTracks` 為空），透過取樣五個關鍵影格（`0:12`、`10:13`、`20:27`、`33:11`、`44:56`；非全片完整盤點）觀察到以下操作片段：
 
 1. **雲端 ComfyUI 靜態資產生成（RunningHub，`10:13`）**：
-   - 在 **RunningHub**（`高可用云端C...`）執行 ComfyUI，可見核心模型節點為：
+   - 在 **RunningHub**（`高可用云端C...`）執行 ComfyUI，**影片畫面觀察到**的節點與參數為：
      - UNET：`z_image_turbo_bf16.safetensors`
      - CLIP：`qwen_3_4b.safetensors`（類型 `qwen_image`）
-     - VAE：`z_image_turbo-vae.safetensors`
-     - 搭配多組 `LoRA加载器(仅模型)`、`K采样器`（10 steps、CFG 1.0、`euler`、`simple`）與 `空Latent`（`1080×1920` 豎屏）。
+     - VAE：`z_image_turbo-vae.safetensors`（註：[ComfyUI 官方 Z-Image-Turbo 教學](https://docs.comfy.org/tutorials/image/z-image/z-image-turbo) 確認相同擴散模型與 Qwen 文字編碼器搭配，官方記載之 VAE 檔名為 `ae.safetensors`，影片可能使用改名檔，不因檔名差異判錯）
+     - 搭配多組 `LoRA加载器(仅模型)`、`K采样器`（影片畫面為 10 steps、CFG 1.0、`euler`、`simple`）與 `空Latent`（`1080×1920` 豎屏）。
+   - **官方來源與重現入口**：架構與模型見 [Tongyi-MAI/Z-Image](https://github.com/Tongyi-MAI/Z-Image)；模型下載、放置路徑與工作流重現入口見 [ComfyUI 官方 Z-Image-Turbo 教學](https://docs.comfy.org/tutorials/image/z-image/z-image-turbo)。
 2. **資產分表設計（`20:27`）**：
    - 將漫劇素材拆為四大類先生成後組裝：**人物**（依狀態分檔，如 `带伤男主`、`干净男主`、`银发正装男主`、`混混配角`、`特战 NPC`）、**現代場景**（`老式出租屋`）、**古代場景**（`云雾峡谷`、`古城墙城门`、`古风集市`）、**關鍵道具**（`黄金御轿`、`古旧卷轴`）。
 3. **後製剪輯與封面分離（`33:11`、`44:56`）**：
@@ -68,5 +69,5 @@ tags:
 
 ## 三、評估與歸檔結論
 
-- **可取之處**：`Z-Image-Turbo` + `Qwen-3-4B` 的低步數（10 steps / CFG 1.0）`1080×1920` 豎屏生圖參數，以及「角色依受傷／服裝狀態拆分資產」的製片思路，可用於一般分鏡一致性的資產準備參考。
+- **可取之處**：影片畫面顯示的 `Z-Image-Turbo` + `Qwen-3-4B` 低步數（10 steps / CFG 1.0）`1080×1920` 豎屏生圖參數（模型搭配見 [Tongyi-MAI/Z-Image](https://github.com/Tongyi-MAI/Z-Image) 與 [ComfyUI 官方教學](https://docs.comfy.org/tutorials/image/z-image/z-image-turbo)），以及「角色依受傷／服裝狀態拆分資產」的製片思路，可用於一般分鏡一致性的資產準備參考。
 - **保留態度與歸檔決定**：公開說明欄未提供可驗證「Seedance 2.5 全流程自動化」之開源工作流，且取樣片段呈現多平台手動切換與微信私域引流（全片其餘時段未逐一查核），狀態設為 `archived`。

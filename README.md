@@ -541,7 +541,7 @@
 | 2026-11-25 | 🔴 | ⏳ 待獨立審查｜[PHP2Shell（CVE-2026-109618 / 109619）、OpenAI `php2shell-checker` 與 Windows XAMPP 架站安全加固評估](./notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md) | `php2shell`, `cve-2026-109618`, `cve-2026-109619` | 0 / 2 |
 | 2026-11-26 | ⚪ | ⏳ 待獨立審查｜[鳥和弦 v1 簡化版旋律生成 App 與 Suno 結構化提示詞工作流評估](./notes/2026-11-26-aiarttw-birdchord-v1-suno-workflow.md) | `suno`, `music-generation`, `chord-progression` | 0 / 0 |
 | 2026-11-26 | 🔴 | ⏳ 待獨立審查｜[Claude Marketplace 上線評析：2,000+ 生態整合、承諾額度採購、Linked Billing 合規邊界與 MCP 官方審查標準](./notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md) | `claude-marketplace`, `anthropic`, `mcp` | 0 / 1 |
-| 2026-11-26 | 🔴 | ⏳ 待獨立審查｜[Claude for Small Business（43 工作流／27 整合）與 Anthropic Trust Center 合規安全評析](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md) | `anthropic`, `claude-cowork`, `claude-for-small-business` | 0 / 1 |
+| 2026-11-26 | 🔴 | ⏳ 待獨立審查｜[Claude for Small Business（43 工作流／27 項新增整合）與 Anthropic Trust Center 合規安全評析](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md) | `anthropic`, `claude-cowork`, `claude-for-small-business` | 0 / 1 |
 | 2026-11-26 | ⚪ | ⏳ 待獨立審查｜[OpenAI 第二輪 Codex for OSS 開源資助評析：10,000 名額、半年 ChatGPT Pro 100 訂閱與免硬性星數門檻](./notes/2026-11-26-charliermarsh-openai-codex-for-oss-round2.md) | `openai`, `codex`, `open-source` | 0 / 0 |
 | 2026-11-26 | ⚪ | ⏳ 待獨立審查｜[長對話收斂與 PR 意圖漂移稽核提示詞評析：無術語時序敘事＋行內粗體標註偏離項目](./notes/2026-11-26-claude-long-thread-pr-intent-drift-prompt.md) | `prompt-engineering`, `intent-drift`, `pr-review` | 0 / 0（+1 不做） |
 | 2026-11-26 | ⚪ | ⏳ 待獨立審查｜[CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與按需載入的故障查詢觸發](./notes/2026-11-26-claude-md-global-papercuts-log-pattern.md) | `claude-md`, `context-budget`, `troubleshooting` | 0 / 0（+1 不做） |
