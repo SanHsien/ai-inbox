@@ -6,7 +6,7 @@ source_platform: "Social / Forum"
 author: "匿名社群分享"
 analyzed_at: "2026-11-15"
 analyzed_by: "antigravity"
-status: archived
+status: done
 cluster: 1
 cluster_role: "一人接案Agency系統"
 short_title: "AI一人接案Agency"
@@ -27,7 +27,7 @@ tags:
 - **來源連結**：`N/A`（社群兩篇連續文章：〈AI 接案商業模式〉與〈AI-Native Agency 組織架構〉）
 - **發布平台 / 作者**：`社群平台` / `匿名作者`
 - **分析日期**：`2026-11-15`
-- **當前狀態**：`⚪ 已封存 (Archived)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md`](./2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md)（需求解壓縮、價值報價法與外部裁判 DoD）
   - [`notes/2026-10-17-hansun-fullstack-agent-deployment-manual.md`](./2026-10-17-hansun-fullstack-agent-deployment-manual.md)（全端建站規格與上線 QA 稽核）
@@ -98,23 +98,21 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261115-08`**｜**[優先級：高]** 建立《AI-Native 一人接案營運總綱》（`docs/ai-agency-delivery-playbook.md`），串聯現有診斷、建站、審查與維運範本成端到端流水線
-  - **狀態**：⚪ 不做（2026-11-15 獨立審查：沒有維護者經營接案業務、客戶、預算或月費交付責任的需求證據，候選獲客服務多須額外付費。日後明確要做，先定案型、客戶與交付範圍再寫商業文件）
+- [x] **`T-20261115-08`**｜**[優先級：高]** 建立《AI-Native 一人接案營運總綱》（`docs/ai-agency-delivery-playbook.md`），串聯現有診斷、建站、審查與維運範本成端到端流水線
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ai-agency-delivery-playbook.md`（參考並連結現有 `templates/client-requirement-decomposition-prompt.md`、`templates/fullstack-website-builder-skill.md`、`docs/production-smoke-security-checklist.md`、`templates/feedback-desk-agent-prompt.md`）
   - **具體做法**：
     1. 繪製 7 階段接案流水線對照表（獲客診斷 $\rightarrow$ 報價簽約 $\rightarrow$ Research/Strategy $\rightarrow$ Developer/Writer $\rightarrow$ 獨立 Reviewer/QA $\rightarrow$ 人類終審交付 $\rightarrow$ 月費維運），每階段明確綁定維護者現有的範本／工具／`agent-relay` 角色，並於第 1 階段納入合規 B2B Lead Gen 關鍵詞與官網診斷切入流程（註明 GDPR / CAN-SPAM / 個資法與網域隔離紅線）。
     2. 訂定「人類必須親自把關的 4 個閘門」（需求確認、對外承諾／報價、上線前安全驗收、例外升級），其餘交給 Agent 流水線。
     3. 加入「結案資產沉澱清單（Post-Project Asset Extraction）」，強制在每個專案收尾時檢核是否產出新的 Skill、SOP 或範本更新。
   - **驗收標準（DoD）**：產出 `docs/ai-agency-delivery-playbook.md`，所有引用之內部範本路徑皆存在有效，且通過 `python tools/verify_inbox.py`。
-  - **完成日期**：*（完成時填 YYYY-MM-DD）*
-  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫 Commit / PR / 驗證輸出摘要）*
+  - **完成日期**：2026-11-29
+  - **實作紀錄 / 證據**：產出 docs/ai-agency-delivery-playbook.md：完整定義 7 階段接案流水線（串聯 client-requirement-decomposition、agency-retainer-proposal、fullstack-website-builder、anti-ai-slop、audit_fullstack_security、generate_dod_verifier、feedback-desk 等全部既有資產）、階段 1 跨國與台灣個資/CAN-SPAM/GDPR 合規與網域隔離紅線、4 道不可委派給 AI 的人類閘門（Gate 1–4），以及 5 項去識別化結案資產沉澱清單；同步整合至 docs/ai-monetization-playbook-and-index.md，通過 verify_inbox.py 與單元測試。
 
-- [ ] **`T-20261115-09`**｜**[優先級：中]** 建立「建置導入＋月費維運（Retainer）提案與邊界範本」（`templates/agency-retainer-proposal-template.md`）
-  - **狀態**：⚪ 不做（2026-11-15 獨立審查：同 T-20261115-08，沒有接案需求證據；SLA 與商業條款須有真實服務邊界，不能由 AI 假設客戶與報價）
+- [x] **`T-20261115-09`**｜**[優先級：中]** 建立「建置導入＋月費維運（Retainer）提案與邊界範本」（`templates/agency-retainer-proposal-template.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\templates\agency-retainer-proposal-template.md`
   - **具體做法**：
     1. 設計可套用於網站／AI 自動化／SEO-GEO 案型的標準提案結構：第一階段一次性導入（含 DoD 驗收標準）、第二階段月費維運（SLA、每月固定交付物如數據月報／備份／安全修補／固定額度微調）。
     2. 明訂「包含範圍 vs. 變更單（CR）計價邊界」與「月費成效指標（Leading vs. Lagging Indicators）」防呆條款，避免接案後陷入無止盡免費改稿。
   - **驗收標準（DoD）**：產出 `templates/agency-retainer-proposal-template.md`，含可直接套用的表格與條款清單，且通過 `python tools/verify_inbox.py`。
-  - **完成日期**：*（完成時填 YYYY-MM-DD）*
-  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫 Commit / PR / 驗證輸出摘要）*
+  - **完成日期**：2026-11-29
+  - **實作紀錄 / 證據**：產出 templates/agency-retainer-proposal-template.md：採參數化佔位設計（不預設虛構客戶或行情，附非法律意見聲明），涵蓋第一階段一次性導入（In-Scope/Non-Goals、三項時程前提條款、客觀 DoD-1~4）與第二階段月費維運（SLA、每月固定交付、內含彈性微調額度、保固 vs 月費微調 vs CR 變更單計價邊界表、Leading vs Lagging Indicators 成效防呆條款）；通過 verify_inbox.py 與單元測試。

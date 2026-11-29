@@ -10,14 +10,17 @@
 
 ```text
 AI 變現相關資產（ai-inbox）
-  ├── 路線 A：B2B / 專案接案交付（工程化防坑與交付鏈已落地）
+  ├── 路線 A：B2B / 專案接案交付（7 階段端到端營運與防坑交付鏈已落地）
+  │     ├── 營運總綱   ──▶ docs/ai-agency-delivery-playbook.md（7 階段流水線 + 4 道人類必審閘門）
   │     ├── 需求解壓縮 ──▶ templates/client-requirement-decomposition-prompt.md
+  │     ├── 雙階段提案 ──▶ templates/agency-retainer-proposal-template.md（一次性導入 + 月費 Retainer 邊界）
   │     ├── 合約與報價 ──▶ docs/freelance-contract-scope-and-prerequisites-spec.md
   │     ├── 建站與資安 ──▶ templates/fullstack-website-builder-skill.md + tools/audit_fullstack_security.py
   │     ├── 網站轉 App ──▶ docs/web-to-app-freelance-workflow.md
   │     └── DoD 驗收   ──▶ tools/generate_dod_verifier.py
   │
   ├── 路線 B：微 SaaS / 工具訂閱 / 生態分發 / 開源資助
+  │     ├── 48h 預售驗證畫布          ──▶ templates/solopreneur-48h-validation-canvas.md
   │     ├── 實況調查（微 SaaS / 工具箱）──▶ mason276752、chia-hsun301 筆記
   │     ├── OpenAI Plugins 分發檢核   ──▶ docs/openai-plugin-submission-feasibility.md（結論：暫不開發）
   │     ├── 電商聯盟分潤查證          ──▶ amazon-associates-shopee-affiliate-fact-check 筆記
@@ -38,6 +41,9 @@ AI 變現相關資產（ai-inbox）
 
 | 類別 | 檔案路徑 | 核心用途 | 來源任務 |
 | :--- | :--- | :--- | :--- |
+| **接案總綱** | [`docs/ai-agency-delivery-playbook.md`](./ai-agency-delivery-playbook.md) | 7 階段接案流水線對照表、B2B 獲客合規紅線、4 道人類必審閘門與結案資產沉澱清單 | `T-20261115-08` |
+| **維運提案** | [`templates/agency-retainer-proposal-template.md`](../templates/agency-retainer-proposal-template.md) | 一次性建置導入＋月費維運（Retainer）雙階段提案、CR 變更計價邊界與領先／落後指標防呆條款 | `T-20261115-09` |
+| **預售驗證** | [`templates/solopreneur-48h-validation-canvas.md`](../templates/solopreneur-48h-validation-canvas.md) | 一人公司 48 小時極速商業驗證（`Idea → Ask → Pre-sell → Build`）、Lean Canvas 與試水溫著陸頁生成規格 | `T-20261031-30` |
 | **需求拆解** | [`templates/client-requirement-decomposition-prompt.md`](../templates/client-requirement-decomposition-prompt.md) | 接案初期將客戶模糊名詞解壓縮為三層功能邊界、資料模型與異常處理 | `T-20261026-32` |
 | **合約與報價** | [`docs/freelance-contract-scope-and-prerequisites-spec.md`](./freelance-contract-scope-and-prerequisites-spec.md) | 時程前提條款、Scope 與 CR 變更單流程、Bug vs 新需求判定表、價值報價話術（非法律意見） | `T-20261026-33` |
 | **自動驗收** | [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py) | 依客觀驗收條件產生獨立 `verify_delivery.py` 驗收腳本（附單元測試） | `T-20261026-34` |
@@ -60,13 +66,14 @@ AI 變現相關資產（ai-inbox）
 | `notes/2026-10-23-web-to-app-android-packaging.md` | 3 | `done` | WebToApp 打包實測可行，並已整理接案 SOP（註明原貼文行情數字不可直接當報價依據） |
 | `notes/2026-10-17-hansun-fullstack-agent-deployment-manual.md` | 4 | `done` | Next.js + Supabase + Vercel 全端建站與上線資安稽核流程 |
 | `notes/2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack.md` | 4 | `done` | Cloudflare Workers/KV/D1/R2 免主機上線與 Wrangler 機密稽核 |
-| `notes/2026-11-15-ai-native-agency-retainer-and-org-playbook.md` | 1 | `archived` | 建置＋月費維運（Retainer）與一人 Agency 多角色設計；目前無實際接案業務，相關任務暫置 `不做` |
+| `notes/2026-11-15-ai-native-agency-retainer-and-org-playbook.md` | 1 | `done` | 建置＋月費維運（Retainer）與一人 Agency 系統：已交付營運總綱與雙階段參數化提案範本 |
 | `notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md` | 2 | `archived` | 7 天冷開發打樣覆盤（影片作者自述 50 封信 3 家付款；含 Higgsfield 推廣連結且未計工時） |
 
 ### 3.2 一人公司變現實況、微 SaaS、分潤與生態資助
 
 | 筆記 | 集群 | 狀態 | 核心內容與結論摘要 |
 | :--- | :---: | :---: | :--- |
+| `notes/2026-10-31-global-solopreneur-case-study-and-video-intelligence-pipeline.md` | 4 | `done` | 海外一人商業案例與驗證方法：已交付 48 小時極速商業驗證與試水溫著陸頁生成範本 |
 | `notes/2026-11-28-mason276752-ai-automated-income-reality-check.md` | 4 | `archived` | Threads 百則討論串取樣：彙整微 SaaS（訂閱制）、接案（前端／SEO）、電商圖與自動化摩擦 |
 | `notes/2026-11-16-chia-hsun301-ai-solo-operator-roi.md` | 3 | `archived` | `@chia.hsun301` 一人公司營收拆解（作者自述主力為電商 AI 工具箱月費訂閱，輔以課程與社群） |
 | `notes/2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh.md` | 4 | `done` | OpenAI Plugins / MCP 主動推薦分發檢核（已交付可行性檢核表，結論暫不開發） |
@@ -85,20 +92,18 @@ AI 變現相關資產（ai-inbox）
 
 ---
 
-## 4. 任務狀態總帳與暫緩項目說明
+## 4. 任務狀態總帳與不重複開發項目說明
 
-- **已完成任務（12 項）**：`T-20261017-23`、`T-20261017-24`、`T-20261023-03`、`T-20261023-04`、`T-20261024-05`、`T-20261025-03`、`T-20261026-32`、`T-20261026-33`、`T-20261026-34`、`T-20261108-05`、`T-20261115-10`、`T-20261115-11`（驗收證據見第 2 節與 `README.md` 已做總表）。
-- **已評估標為「⚪ 不做（暫緩）」的任務（2 項）**：
-  - `T-20261115-08`：建立《AI-Native 一人接案營運總綱》（`docs/ai-agency-delivery-playbook.md`）
-  - `T-20261115-09`：建立「建置導入＋月費維運（Retainer）提案與邊界範本」（`templates/agency-retainer-proposal-template.md`）
-  - **暫緩理由**：本倉庫定位為個人技術與工作流資產庫，目前沒有實際經營外部接案業務、真實客戶或月費 SLA 交付責任；在沒有真實案型與服務邊界前，不預先撰寫假設性商業提案與 SLA 文件。
-  - **重啟條件**：當維護者明確決定承接外部專案並選定具體案型（如官網／微 SaaS／自動化工作流）、目標客群與月費邊界時，可從上述兩項重啟撰寫。
+- **已完成任務（15 項）**：`T-20261017-23`、`T-20261017-24`、`T-20261023-03`、`T-20261023-04`、`T-20261024-05`、`T-20261025-03`、`T-20261026-32`、`T-20261026-33`、`T-20261026-34`、`T-20261031-30`、`T-20261108-05`、`T-20261115-08`、`T-20261115-09`、`T-20261115-10`、`T-20261115-11`（驗收證據見第 2 節與 `README.md` 已做總表）。
+- **維持「⚪ 不做」之重複／低效益項目**：
+  - `T-20261031-28`、`T-20261031-29`：影音字幕提取與經營診斷已有 `tools/video_transcript.py` 與 `business-diagnosis` Skill 覆蓋，不重複造輪子；其中最具實戰價值的 48 小時驗證畫布已由 `T-20261031-30` 獨立完成。
+  - `T-20261031-10`、`T-20261031-11`、`T-20261031-12`（Dan Koe 視角切角系列）：經先前獨立審查確認，原文核心概念（雙軌看板、5 切角）已完整保留於筆記內，無須另拆固定套句 CLI 工具。
 
 ---
 
-## 5. 維護者實戰啟用順序（若未來正式啟動接案或變現）
+## 5. 維護者實戰啟用順序（端到端最小閉環）
 
-1. **商業模式與話術避坑**：先對照 [`docs/ai-influencer-claims-check.md`](./ai-influencer-claims-check.md) 與實態調查筆記，確認授權合規與固定訂閱／算力成本，不採信「零門檻全自動躺賺」假設。
-2. **需求與邊界鎖定**：使用 [`templates/client-requirement-decomposition-prompt.md`](../templates/client-requirement-decomposition-prompt.md) 拆解客戶需求，再套用 [`docs/freelance-contract-scope-and-prerequisites-spec.md`](./freelance-contract-scope-and-prerequisites-spec.md)（或 [`docs/web-to-app-freelance-workflow.md`](./web-to-app-freelance-workflow.md)）簽署前提時程與變更流程。
-3. **開發與上線稽核**：依 [`templates/fullstack-website-builder-skill.md`](../templates/fullstack-website-builder-skill.md) 建置，並執行 `python tools/audit_fullstack_security.py` 與 [`docs/production-smoke-security-checklist.md`](./production-smoke-security-checklist.md)。
-4. **客觀驗收結案**：使用 `python tools/generate_dod_verifier.py` 產出專案專屬驗收腳本並實跑通過，再進行交付請款。
+1. **商業模式避坑與 48 小時驗證**：自研微型產品前先填 [`templates/solopreneur-48h-validation-canvas.md`](../templates/solopreneur-48h-validation-canvas.md) 取得真實預購／意向，並對照 [`docs/ai-influencer-claims-check.md`](./ai-influencer-claims-check.md) 核對商用授權與固定成本。
+2. **接案總控與雙階段簽約**：依 [`docs/ai-agency-delivery-playbook.md`](./ai-agency-delivery-playbook.md) 啟動 7 階段流程，先用 [`templates/client-requirement-decomposition-prompt.md`](../templates/client-requirement-decomposition-prompt.md) 拆解需求，再套用 [`templates/agency-retainer-proposal-template.md`](../templates/agency-retainer-proposal-template.md) 與 [`docs/freelance-contract-scope-and-prerequisites-spec.md`](./freelance-contract-scope-and-prerequisites-spec.md)（或 [`docs/web-to-app-freelance-workflow.md`](./web-to-app-freelance-workflow.md)）鎖定建置前提與月費維運邊界。
+3. **開發與上線稽核**：依 [`templates/fullstack-website-builder-skill.md`](../templates/fullstack-website-builder-skill.md) 建置，並執行 `python tools/audit_fullstack_security.py`、`python tools/verify_no_slop.py` 與 [`docs/production-smoke-security-checklist.md`](./production-smoke-security-checklist.md)。
+4. **客觀驗收與月費維運**：使用 `python tools/generate_dod_verifier.py` 產出專案驗收腳本實跑結案；進入維運期後透過 [`templates/feedback-desk-agent-prompt.md`](../templates/feedback-desk-agent-prompt.md) 分流例行微調與付費變更單（CR）。

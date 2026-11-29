@@ -6,7 +6,7 @@ source_platform: "Threads (@inxtool)"
 author: "臺大玩AI (@inxtool)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
-status: archived
+status: done
 cluster: "4"
 cluster_role: "開源教材與商業案例查核"
 short_title: "海外一手副業案例與影音萃取管線"
@@ -33,7 +33,7 @@ tags:
 - **來源連結**：[Threads 原文分享 (@inxtool)](https://www.threads.com/share/BAXj9ByWpM/) ｜ [貼文永久網址](https://www.threads.com/@inxtool/post/DfETUMDEoFO) ｜ [Starter Story 官方案例庫 (starterstory.com)](https://www.starterstory.com/) ｜ [Noah Kagan YouTube 頻道](https://www.youtube.com/@noahkagan) ｜ [Justin Welsh 個人站 (justinwelsh.me)](https://www.justinwelsh.me/)
 - **核心作者**：臺大玩AI（@inxtool，專注 AI 工具探索、數位遊牧與一人副業案例實戰）
 - **分析主題**：解構 Threads 獲得 62,000+ 瀏覽、1,100+ 轉發收藏的高價值分享——「一般人做副業，別看國內互相洗腦的付費課，直接走向全球一手案例與影音情報萃取體系」。深入剖析四大國際級一人商業（Solopreneurship）指標人物與平台（**Starter Story、Noah Kagan、Justin Welsh、Brett Malinowski**）的核心商業模型與冷啟動路徑；同時梳理基於 **沉浸式翻譯（Immersive Translate）**、**Glasp**、**Litit** 與 YouTube Transcript 轉錄技術的自動化影音情報採掘管線，將非結構化長影片轉化為可執行的 48 小時商業驗證畫布。
-- **當前狀態**：`⚪ 已封存 (Archived)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-31-dan-koe-digital-artisan-body-of-work-framework.md`](./2026-10-31-dan-koe-digital-artisan-body-of-work-framework.md)（Dan Koe 數位匠人一人公司：作品集閉環與思想博物館）
   - [`notes/2026-10-17-agent-reach-social-intelligence.md`](./2026-10-17-agent-reach-social-intelligence.md)（Agent-Reach 多平台情報採掘與跨網探針）
@@ -187,10 +187,11 @@ flowchart TD
   - **驗收標準（DoD）**：產出 `tools/extract_video_case_study.py` 與對應測試；執行 `python -m unittest tests/test_extract_video_case_study.py` 全綠通過。
   - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
-- [ ] **`T-20261031-30`**｜**[優先級：低]** 產出標準化「一人公司 48 小時極速商業驗證與 Lean Canvas 評估範本」收錄於 `templates/solopreneur-48h-validation-canvas.md`
-  - **狀態**：⚪ 不做（商業案例手冊無法機械驗證，容易流於空泛；影片字幕已有 tools/video_transcript.py，經營診斷已有 business-diagnosis skill。）
+- [x] **`T-20261031-30`**｜**[優先級：低]** 產出標準化「一人公司 48 小時極速商業驗證與 Lean Canvas 評估範本」收錄於 `templates/solopreneur-48h-validation-canvas.md`
   - **目標範圍**：`templates/solopreneur-48h-validation-canvas.md`
   - **具體做法**：
     1. 產出專為個人開發者設計的 48 小時極速驗證畫布（包含目標族群痛點、零代碼 MVP 規格、預售價格錨定、3 個種子客戶承諾記錄）。
     2. 提供結合 AI Coding Agent 的快速試水溫與產品著陸頁（Landing Page）規格說明範例。
   - **驗收標準（DoD）**：產出 `templates/solopreneur-48h-validation-canvas.md`，具備標準 YAML frontmatter 與完整商業畫布結構；以 `Test-Path templates/solopreneur-48h-validation-canvas.md` 驗證存在。
+  - **完成日期**：2026-11-29
+  - **實作紀錄 / 證據**：產出 templates/solopreneur-48h-validation-canvas.md（含標準 YAML frontmatter）：整合 9 格一人公司精實評估畫布、48 小時 Idea->Ask->Pre-sell->Build 時程與 3 位種子客戶承諾/拒絕實況紀錄表、結合 anti-ai-slop 規範之試水溫著陸頁（Smoke-Test Landing Page）AI 生成提示詞與預購退款合規聲明；Test-Path 驗證存在並通過 verify_inbox.py 與單元測試。
