@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-webwright-and-openai-agents-sandbox-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22769-6f32-7142-a1e0-0ed83b248cb6",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4e25e61054744197b1c6bebd948b8b5c807049d7fa002d7d0c14531cd2ecb79c",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 6,
+   "report": "reviews/reports/2026-11-29-webwright-and-openai-agents-sandbox-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
