@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-agent-output-compression-and-ecc-ecosystem-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2266a-fe19-7d50-8ac5-6bff17a6e029",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9d6e9fa0f05735a973579d7f08b8e63854094784bc013ff34cd59cbb5b8c318d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
