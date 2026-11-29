@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 286 項任務：🔴 未做 29／🟡 進行中 0／🟢 已做 178／⚪ 不做 79
+> 共 289 項任務：🔴 未做 32／🟡 進行中 0／🟢 已做 178／⚪ 不做 79
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -53,6 +53,7 @@
 | `T-20261125-07` | 🔴 未做 | 中 | 評估將「運行期版本與標頭暴露檢查（參考 `openai/php2shell-checker`）」納入 `docs/production-smoke-security-checklist.md` | `C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 2） | [2026-11-25-openai-php2shell-checker-xampp-hardening](./notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md) | 2026-11-25 |
 | `T-20261126-02` | 🔴 未做 | 中 | 萃取 Anthropic 官方 MCP Connectors 安全審查標準（讀寫分離、`readOnlyHint`/`destructiveHint`、Prompt Injection 禁令）與 Linked Billing 合規斷點，補入 `docs/claude-code-domain-skill-packs-and-mcp-audit.md` | `C:\GitHub\ai-inbox\docs\claude-code-domain-skill-packs-and-mcp-audit.md`（收錄於集群 2） | [2026-11-26-anthropic-claude-marketplace-mcp-review-eval](./notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md) | 2026-11-26 |
 | `T-20261129-01` | 🔴 未做 | 中 | 唯讀檢閱 `scottpuppylu/cld-DIRECTOR-WORKER` 與 `agy-DIRECTOR-WORKER` 之單行程 `PostToolUse` 分派器與安全設定，整理可採納項目至 `docs/director-work-hooks-eval.md` | `C:\GitHub\ai-inbox\docs\director-work-hooks-eval.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
+| `T-20261129-03` | 🔴 未做 | 中 | 唯讀檢閱 `browser-use/video-use`（MIT）與 `VoltAgent/awesome-design-md`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md` 範本並產出 `docs/video-use-and-design-md-eval.md` | `C:\GitHub\ai-inbox\docs\video-use-and-design-md-eval.md` | [2026-11-29-agent-video-edit-and-design-md-eval](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md) | 2026-11-29 |
 | `T-20261122-01` | 🔴 未做 | 低 | 評估 `SKILL.md` 跨平台（Gemini / Claude / Antigravity）相容性檢查清單，並將「首句技能名稱定錨」與「前置步驟防跳步防呆語法」納入 `docs/cross-platform-skill-spec.md` | `C:\GitHub\ai-inbox\docs\cross-platform-skill-spec.md`（收錄於集群 3） | [2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval](./notes/2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md) | 2026-11-22 |
 | `T-20261122-02` | 🔴 未做 | 低 | 將 Anthropic Agent Memory「記憶存策略、不存易過時狀態」的案例觀察（寶可夢紀錄）與「反覆走偏時編輯原提問」可選策略納入 `docs/agent-memory-and-prompting-best-practices.md` | `C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1） | [2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts](./notes/2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts.md) | 2026-11-22 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度（Flow 點數、Antigravity 基本配額與溢出點數開關）與 8 大工具能力邊界梳理至 `docs/google-ai-pro-ecosystem-and-credit-routing.md` | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
@@ -75,6 +76,8 @@
 | `T-20261128-04` | 🔴 未做 | 低 | 唯讀檢閱 `DietrichGebert/ponytail`（MIT），評估其省 Token／「少寫程式＋高風險附測試」提示設計並補充至 `docs/agent-memory-and-prompting-best-practices.md` | `C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1；僅透過 GitHub API 唯讀檢閱規則與實作，不執行 `npm`／安裝腳本） | [2026-11-28-shuhao-chang-four-claude-plugins-skillspector](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | 2026-11-28 |
 | `T-20261128-05` | 🔴 未做 | 低 | 唯讀檢閱 `lemomo-ai/lemo-opuscar`（先核對授權條款），萃取無影片模型之電影風格編排原則補入 `docs/code-as-video-creative-patterns.md` | `C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（收錄於集群 2；因 repo 授權為 `NOASSERTION`，若無明確開源授權則僅記錄高階風格架構概念，嚴禁搬運程式碼或直接安裝） | [2026-11-28-shuhao-chang-four-claude-plugins-skillspector](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | 2026-11-28 |
 | `T-20261129-02` | 🔴 未做 | 低 | 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill | `~/.gemini/config/skills/agent-handoff/SKILL.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
+| `T-20261129-04` | 🔴 未做 | 低 | 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md` | `C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md` | [2026-11-29-local-agent-memory-mempalace-honcho-eval](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | 2026-11-29 |
+| `T-20261129-05` | 🔴 未做 | 低 | 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）可還原工具輸出壓縮代理與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md` | `C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md` | [2026-11-29-agent-output-compression-and-ecc-ecosystem-eval](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | 2026-11-29 |
 
 ### 🟢 已做（Done）
 
@@ -562,10 +565,14 @@
 | 2026-11-28 | 🔴 | ⏳ 待獨立審查｜[OpenAI Developers《Rethinking skills and prompts for GPT-6 Astra》：Skills 觸發、AGENTS.md 與完成標準調優評估](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md) | `gpt-6-astra`, `agents-md`, `skills` | 0 / 2 |
 | 2026-11-28 | 🔴 | ⏳ 待獨立審查｜[Threads「四個 Claude Code 外掛與 SkillSpector 裝前安檢」查證與技術評估](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | `claude-code`, `skillspector`, `ponytail` | 0 / 2 |
 | 2026-11-28 | ⚪ | ⏳ 待獨立審查｜[Threads「現代主義雜誌編輯風拼貼」ChatGPT 提示詞拆解與實測回饋](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md) | `prompt-engineering`, `chatgpt-image`, `editorial-collage` | 0 / 0 |
+| 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LINE 舊筆記精選：AI 權責紅線與資料遮罩（畠山謙人）、扁平多 Agent 架構、夜班提案制與 Skill 撰寫心法](./notes/2026-11-29-agent-governance-hatakeyama-and-night-shift-patterns.md) | `claude-md`, `agent-skills`, `multi-agent` | 0 / 0 |
+| 2026-11-29 | 🔴 | ⏳ 待獨立審查｜[LINE 舊筆記精選：輸出壓縮（caveman / bu-ketao）與高星 Agent 生態系（ECC / agency-agents / AGENTS.md / KohakuTerrarium）評估](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | `token-optimization`, `caveman`, `ecc` | 0 / 1 |
+| 2026-11-29 | 🔴 | ⏳ 待獨立審查｜[LINE 舊筆記精選：Agent 剪輯（video-use）、DESIGN.md 規格庫與 VoxCPM2 開源語音評估](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md) | `video-use`, `design-md`, `voxcpm2` | 0 / 1 |
 | 2026-11-29 | 🔴 | ⏳ 待獨立審查｜[Facebook「Claude Code 實戰 5 大踩坑與純 Python Hook 工具包 DIRECTOR-WORK」評估](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | `claude-code`, `hooks`, `director-work` | 0 / 2 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[「AI Agent 自學網（陳盟升 Darks）」Pi Agent 課程架構、收費分層與設計理念評估](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md) | `pi-agent`, `codex`, `curriculum` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Facebook「只照 Claude 建議接案 7 天實測：Claude + Higgsfield 商業冷開發覆盤」評估](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | `claude`, `higgsfield`, `ai-video` | 0 / 0 |
+| 2026-11-29 | 🔴 | ⏳ 待獨立審查｜[LINE 舊筆記精選：本機記憶系統（MemPalace / Honcho / 三層記憶）與最小權限 browser-mcp-lite 評估](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | `agent-memory`, `mempalace`, `honcho` | 0 / 1 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT Image 2.5 解析度實測、模板問答與局部改圖限制」評估](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md) | `gpt-image-2-5`, `image-editing`, `resolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md) | `ponytail`, `yagni`, `coding-agent` | 0 / 0 |
@@ -624,6 +631,8 @@
 - Astra成本與授權：[GPT-6 Astra工作流拆解](./notes/2026-11-26-guijilab-gpt-6-astra-computer-use-eval.md)
 - Sol與Luna實測：[GPT-6 Sol與Luna實測](./notes/2026-11-26-nicekate-gpt-6-sol-luna-benchmark.md)
 - 官方設定與技能包：[Anthropic五大開源倉庫](./notes/2026-11-28-ai-chill-anthropic-five-official-repos-eval.md)
+- 權責邊界與夜班：[權責紅線與夜班治理](./notes/2026-11-29-agent-governance-hatakeyama-and-night-shift-patterns.md)
+- 精簡輸出與生態系：[caveman與ECC生態系](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md)
 - Hook防呆與交接：[DIRECTOR-WORK防呆](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md)
 - 少寫程式決策序：[Ponytail六步決策序](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md)
 - 編排反模式省思：[UncleBob單Agent對比編排](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md)
@@ -665,6 +674,7 @@
 - Blender灰盒控片：[Claude+Blender控片教學](./notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)
 - 四框架動畫對比：[Claude四框架動畫對比](./notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)
 - 雜誌拼貼提示詞：[現代主義雜誌拼貼提示詞](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md)
+- 影音與設計規格：[video-use與DESIGN.md](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md)
 - 圖像五玩法：[Images2.5 五玩法實測](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md)
 - AI 接案商業實測：[Claude+Higgsfield接案實測](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md)
 - 生圖實測與限制：[AJ實測Images2.5限制](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md)
@@ -719,6 +729,7 @@
 - Astra規則調優：[GPT-6 Astra規則優化指南](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md)
 - 四個外掛與安檢：[Claude四外掛與Skill安檢](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md)
 - Pi課程體系拆解：[AI Agent自學網拆解](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md)
+- 本機記憶與瀏覽MCP：[MemPalace與瀏覽MCP](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md)
 - Agent 原生文件設計：[Claude 原生文件架構思考](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**

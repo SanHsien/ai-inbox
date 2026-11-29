@@ -1,0 +1,86 @@
+---
+id: "2026-11-29-local-agent-memory-mempalace-honcho-eval"
+title: "LINE 舊筆記精選：本機記憶系統（MemPalace / Honcho / 三層記憶）與最小權限 browser-mcp-lite 評估"
+source_url: "https://github.com/MemPalace/mempalace"
+source_platform: "LINE 歷史筆記 / GitHub"
+author: "社群分享（MemPalace / Plastic Labs / notoriouslab / Judy AI Lab）"
+analyzed_at: "2026-11-29"
+analyzed_by: "antigravity"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+source_review: partial
+source_reviewed_at: "2026-11-29"
+source_images: 0
+source_replies: 0
+source_review_note: "來源為使用者 2026-04-03 與 2026-04-09 LINE 歷史筆記彙整；已透過 GitHub API 核對 MemPalace/mempalace、plastic-labs/honcho、notoriouslab/browser-mcp-lite 之即時星數、授權與說明。"
+tags:
+  - agent-memory
+  - mempalace
+  - honcho
+  - browser-mcp
+  - security
+status: pending
+cluster: 3
+cluster_role: "本機記憶與瀏覽MCP"
+short_title: "MemPalace與瀏覽MCP"
+---
+
+# LINE 舊筆記精選：本機記憶系統（MemPalace / Honcho / 三層記憶）與最小權限 browser-mcp-lite 評估
+
+- **來源連結**：[`MemPalace/mempalace`](https://github.com/MemPalace/mempalace)（原 `milla-jovovich/mempalace`）｜ [`plastic-labs/honcho`](https://github.com/plastic-labs/honcho) ｜ [`notoriouslab/browser-mcp-lite`](https://github.com/notoriouslab/browser-mcp-lite) ｜ [Judy AI Lab 三層記憶架構](https://judyailab.com/posts/ai-team-memory-system-architecture/)
+- **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（整理 `2026-04-03`、`04-09`、`04-19` 相關條目）
+- **分析日期**：`2026-11-29`
+- **當前狀態**：`🔴 未做 (Pending)`
+
+---
+
+## 0. 原始資料盤點
+
+- **官方倉庫即時核對（`2026-11-29`）**：
+  | 專案 | 倉庫 | 授權 / 星數 | 核心定位與實查備註 |
+  | :--- | :--- | :--- | :--- |
+  | `MemPalace` | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `MIT` / `60,753` stars | 已由個人帳號移轉至 `MemPalace` 組織；主打全本機記憶宮殿結構（wing/hall/room）、AAAK 30× 壓縮與矛盾偵測 |
+  | `Honcho` | [`plastic-labs/honcho`](https://github.com/plastic-labs/honcho) | `AGPL-3.0` / `8,326` stars | 自架本機記憶伺服器（API Server → Deriver AI 自動提煉重點 → 向量庫），支援跨 Agent 共享大腦 |
+  | `browser-mcp-lite` | [`notoriouslab/browser-mcp-lite`](https://github.com/notoriouslab/browser-mcp-lite) | `MIT` / `42` stars | 約 500 行可審計 Chrome Extension MV3 + Token auth + accessibility tree，保留真實瀏覽器登入態與 Cookie |
+  | `memory-lancedb-pro` | [`CortexReach/memory-lancedb-pro`](https://github.com/CortexReach/memory-lancedb-pro) | 無明確授權 / `4,448` stars | 實查描述為 OpenClaw 專用插件（`Enhanced LanceDB memory plugin for OpenClaw`），因已停用 OpenClaw 僅留存對照不採納 |
+- **對分析的影響**：同時收錄了正面吹捧（MemPalace LongMemEval 100%）與同批筆記中架構師的冷靜反面意見（認為記憶宮殿將房間／抽屜硬套在記憶結構上「有些疊床架屋、繞了遠路」），避免盲從單一宣傳文。
+
+---
+
+## 1. 核心內容摘要（5W1H 初篩）
+
+- **What（兩條路線：本機記憶架構 vs. 最小權限瀏覽器 MCP）**：
+  1. **本機記憶三流派比較**：
+     - **純檔案三層架構（Judy AI Lab）**：`Auto Memory`（被動累積）＋ `CLAUDE.md`（行為硬閘門）＋ `Memory Files`（主題式索引），無需常駐資料庫。
+     - **結構化壓縮（MemPalace）**：本機無雲端、單一依賴，以「翼／廳／房間」組織記憶並以 AAAK 壓縮至約 120 tokens 載入，宣稱 LongMemEval `100%`（500/500）、ConvoMem `92.9%`、LoCoMo `100%`。
+     - **背景提煉伺服器（Honcho）**：解決純向量庫（如 LanceDB）不會主動整理內容的痛點，透過背景 `Deriver AI` 自動寫會議紀要並寫入向量庫（如 `ollama` 中文 embedding），供多個 Agent 共享。
+  2. **最小權限真實瀏覽器 MCP（`browser-mcp-lite`）**：針對市面上瀏覽器 MCP「要求 `debugger`/`history`/`<all_urls>` 且混淆程式碼」或「headless 看不到已登入分頁」或「送第三方雲端解析」的痛點，以 ~500 行開源程式碼透過 Chrome MV3 + Accessibility Tree 提供可審計的本機存取。
+- **How（架構對比）**：
+  ```text
+  純檔案 SSOT：CLAUDE.md + 主題 Markdown（零維運、git 可版控）
+  MemPalace  ：本機空間樹 + AAAK 壓縮（高基準宣稱，但須驗證是否過度包裝）
+  Honcho     ：本機 API Server + Deriver LLM + 向量庫（AGPL-3.0，需常駐服務與推論成本）
+  ```
+
+---
+
+## 2. CQR 深入論證檢驗
+
+- **Claim**：MemPalace 在 LongMemEval / LoCoMo 達 100% 滿分且僅需 120 tokens 載入；Honcho 可作為多 Agent 共享大腦。
+- **Evidence**：社群轉述基準分數與 GitHub 星數（MemPalace 60.7k、Honcho 8.3k）。
+- **Reasoning（局限與檢核點）**：
+  - `100%` 基準分數與「30 倍無損壓縮（AAAK）」在資訊理論上需謹慎檢驗其實際演算法（是否仰賴特定關鍵字／檢索召回而非真正無損壓縮），不可未讀原始碼即採信。
+  - `Honcho` 採 `AGPL-3.0` 授權且須常駐本地伺服與額外呼叫 Deriver LLM，與目前「輕量檔案 SSOT（`agent-assets`）」相比維運成本明顯較高。
+  - `browser-mcp-lite` 雖主打最小權限，但「讓 AI 存取已登入真實 Chrome 分頁與 Cookie」直接觸碰本機隱私紅線（禁止未經授權讀取 Cookie／網銀頁面），採納前必須嚴格審計其權限範圍與隔離機制。
+
+---
+
+## 3. 拆解待辦事項（Action Items）
+
+- [ ] **`T-20261129-04`**｜**[優先級：低]** 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md`
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md`
+  - **具體做法**：
+    1. 唯讀檢視 `MemPalace/mempalace` 的 AAAK 壓縮與基準測試腳本，釐清其檢索真實機制與是否值得借鏡至 `agent-assets` / `ai-inbox` 索引層。
+    2. 唯讀檢視 `notoriouslab/browser-mcp-lite` 的 Chrome MV3 `manifest.json` 權限與 Token 驗證實作，評估其與 `agent-safety-checks` 零信任原則（不讀 Cookie）的相容邊界。
+  - **驗收標準（DoD）**：產出 `docs/mempalace-and-browser-mcp-lite-eval.md`，附上實際原始碼檢閱結論與明確「採納／不採納」建議，且 `python tools/verify_inbox.py` 通過。
+  - **完成日期**：
+  - **實作紀錄 / 證據**：
