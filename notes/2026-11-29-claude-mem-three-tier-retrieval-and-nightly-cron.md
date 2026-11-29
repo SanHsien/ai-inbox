@@ -7,6 +7,7 @@ author: "社群分享（對照 thedotmack/claude-mem）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -43,9 +44,9 @@ short_title: "三層遞進記憶檢索"
 ## 1. 核心內容摘要（5W1H 初篩）
 
 - **三項高價值設計模式（把 Context Window 當錢包，不要把整個超市搬回家）**：
-  1. **三層遞進檢索（索引層 → 摘要層 → 原文層）**：先給 ~800 tokens 的索引表（ID、時間、類型、標題、token 數），由模型自行判斷相關項目再 fetch 細節，將 35,000 tokens 壓縮至 920 tokens（~38× 壓縮比）。
-  2. **以單一夜間 Cron 取代 5 個付費 Hook**：與其掛 5 支 lifecycle hook 呼叫付費 API 壓縮每個 tool call，不如於夜間排程掃描當日 session 記錄，提煉高價值決策寫入知識庫（對齊本機 `daily-debrief` / `mission-log` 思路）。
-  3. **細粒度語義分類與 `<private>` 隱私標籤**：特別區分 **`🔴 gotcha（關鍵陷阱）`**、**`⚖️ trade-off（刻意妥協）`**、**`🟤 decision（架構決策）`** 與 **`🟡 problem-solution`**，避免最有價值的踩坑與權衡被淹沒在平鋪清單裡。
+  1. **三層遞進檢索（`search` 索引 → `timeline` 時間線脈絡 → `get_observations` 完整觀察紀錄）**：依 [官方搜尋文件](https://docs.claude-mem.ai/usage/search-tools)，官方估值為每筆索引約 `50–100 tokens`、每筆完整觀察紀錄約 `500–1,000 tokens`，先由索引篩選相關項目再取時間線與完整紀錄以節省脈絡成本（原 LINE 筆記轉述之 `800` / `35,000 → 920 tokens`（~38×）未見於官方文件節錄，屬未查證轉述；至於「摘要層 → 原文層」分層則屬本筆記的設計延伸）。
+  2. **以單一夜間 Cron 替代之構想（LINE 筆記提出之替代方案，成本與效果待驗證）**：依 [官方 README](https://github.com/thedotmack/claude-mem#how-it-works)，`claude-mem` 由 hooks 將活動交給本機 worker 再由另一個 agent 整理觀察與工作階段摘要（官方文件未支持「5 個 hook 各自呼叫付費 API」的前提）；本筆記改採於夜間排程掃描當日 session 記錄提煉高價值決策的構想（對齊本機 `daily-debrief` / `mission-log` 思路，實際效果與成本對照仍待驗證）。
+  3. **語義分類與 `<private>` 隱私標籤**：[官方搜尋文件](https://docs.claude-mem.ai/usage/search-tools) 區分「觀察類型（observation types）」與「概念標籤（concept tags）」，其中明確確認含 `decision` 等類型；至於 `gotcha（關鍵陷阱）`、`trade-off（刻意妥協）`、`problem-solution` 及對應配色圖示於提供節錄中未獲確認，本筆記列為自訂／未查證轉述之設計建議（另官方雖宣告支援 `<private>` 標籤，未查核過濾實作前不延伸為全面隱私保證）。
 
 ---
 
