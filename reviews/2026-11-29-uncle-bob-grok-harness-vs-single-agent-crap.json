@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22654-fff1-7171-bdd3-c635c32370b5",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b85787befa0852cfe8cc832d29b0f5fe54bac7c30846d57e406860938661b30f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
