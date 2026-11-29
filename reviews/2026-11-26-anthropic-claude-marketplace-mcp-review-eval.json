@@ -34,6 +34,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-26-anthropic-claude-marketplace-mcp-review-eval/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2279b-baca-7ab3-8acf-041ebb07b34a",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b7a9015e452c34a0689eacc4c8315c82b202bcc272b51175a21c12f15763c370",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-anthropic-claude-marketplace-mcp-review-eval/2026-11-29-03-review-codex.md"
   }
  ]
 }
