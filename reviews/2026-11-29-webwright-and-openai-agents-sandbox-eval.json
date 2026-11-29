@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 6,
    "report": "reviews/reports/2026-11-29-webwright-and-openai-agents-sandbox-eval/2026-11-29-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-30",
+   "reviewer": "codex/gpt-6.1-sol@01a22997-3acb-7e50-9fe3-5d592331d6ca",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "21ca1689adaf765e181e5aed17c19296d6027ead52f7325e36c3830f01a89557",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-29-webwright-and-openai-agents-sandbox-eval/2026-11-30-02-review-codex.md"
   }
  ]
 }
