@@ -6,8 +6,8 @@ source_platform: "Google Blog / UN System Data Commons (data.un.org)"
 author: "Prem Ramaswami (Head of Data Commons, Google) / UN Statistics Division"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 1
 source_replies: 0
@@ -54,9 +54,10 @@ tags:
 ## 1. 與本專案現有架構的對照與啟發
 
 - 本庫 [`docs/free-public-apis.md`](../docs/free-public-apis.md) 已收錄各類免費公開 API，但缺少具備**官方統計背書＋知識圖譜對齊＋原生 MCP 工具介面**的宏觀數據來源。
-- **UN System Data Commons 與 `datacommonsorg/agent-toolkit` 是兩件事，接入條件要分開看（2026-11-28 依審查更正）**：
-  - **通用工具的預設行為**：`datacommons-mcp`（`agent-toolkit` 內的 MCP 伺服器）預設查詢的是 `datacommons.org` 基礎知識圖譜，不是 UN 平台；啟動前必須先申請 Data Commons API key（`apikeys.datacommons.org`）並設定環境變數 `DC_API_KEY`。依據：[套件 README](https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md)、[MCP 官方文件](https://docs.datacommons.org/mcp/)。
-  - **改查 UN 實例要另外設定**：查詢自訂 Data Commons 實例（UN 平台屬此類）需依 [Custom Data Commons 指南](https://docs.datacommons.org/custom_dc/mcp.html) 加設額外環境變數；UN 官方 MCP 文件頁（`projects.officialstatistics.org/undata2/undatacommons-mcp/`）在審查時回傳 403，UN 實例的端點與驗證要求本庫尚未取得。
+- **本機通用套件、自建服務與 UN 託管服務三種情境要分開看（2026-11-29 依審查釐清）**：
+  - **本機啟動通用套件**：`datacommons-mcp`（`agent-toolkit` 內的 MCP 伺服器）預設查詢的是 `datacommons.org` 基礎知識圖譜，不是 UN 平台；啟動前須依 [套件 README](https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md) 與 [MCP 官方文件](https://docs.datacommons.org/mcp/) 申請 API key 並設定環境變數 `DC_API_KEY`。
+  - **自建 Custom Data Commons 服務**：依 [Custom Data Commons 指南](https://docs.datacommons.org/custom_dc/mcp.html)，自建服務預設啟動 MCP 且連線不需要 API key，該頁所列額外環境變數均為選用，不足以推論連接既有 UN 服務必須設定這些變數。
+  - **連接 UN 託管服務（`data.un.org`）**：UN 官方 MCP 文件頁（`projects.officialstatistics.org/undata2/undatacommons-mcp/`）在審查時回傳 403，UN 實例的端點與驗證條件本庫尚未確認。
   - **目前定位**：可評估作為本機研究型 Agent 的官方統計資料來源（避免 Agent 經一般搜尋引擎抓到過時或二次轉述的數字），但**尚未完成 UN 實例接入驗證**，不能直接當作「裝了 `agent-toolkit` 就能查 UN 資料」。
 
 ---

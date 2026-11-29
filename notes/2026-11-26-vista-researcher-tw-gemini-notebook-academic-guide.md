@@ -6,8 +6,8 @@ source_platform: "deck.researcher.tw (研究者基地)"
 author: "Vista Cheng（鄭緯筌）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 29
 source_replies: 0
@@ -55,12 +55,12 @@ tags:
   - 四大約束：① 限定範圍、② 寫死輸出欄位、③ 強制標註篇名與段落出處、④ **允許說「無法確認，不要推測」**。
   - 涵蓋：7 欄文獻矩陣＋操作型定義分組、方法論步驟分歧拆解、質性逐字稿「附原話」追問、**草稿上傳做出處體檢＋單獨開本聽批判版語音摘要**，以及口試前兩週百萬 Token 審稿人模擬。
 - **三項實證幻覺／遺漏數字（p.23、p.74–80，2026-11-28 依原始論文補齊實驗條件）**：
-  - **Tozuka et al. (`arXiv:2410.10869`)**：100 個肺癌分期案例，引用定位正確率 **95%**（意即每 20 筆有 1 筆指錯）、判斷正確率 **86%**。
+  - **Tozuka et al. (`arXiv:2410.10869`)**：100 個虛構肺癌分期案例中，**95 個案例的引用位置判定適當**（案例層級比例）；完整 TNM 分期判斷正確率為 **86%**。
   - **Hagar, Agustianto & Diakopoulos (2025, [`arXiv:2509.25498v1`](https://arxiv.org/html/2509.25498v1))**：2025 年針對 300 份新聞與公開文件語料庫之實驗，當時的 NotebookLM 在 **15 次回答中有 2 次（2/15 ≈ 13%）含幻覺**（同實驗 Gemini 2.5 Pro 與 ChatGPT 為 40%），而在該 **2 次出錯回答中平均含 3 個幻覺**，並出現「把學者觀點改寫成『研究顯示』」的詮釋越界——此數據受小回答分母（15 次）、新聞任務與 2025 年版本限制，不代表現行產品或一般學術任務的固定錯誤率。
   - **Samaan et al. (2026 預印本，[PMID: 42396330](https://pubmed.ncbi.nlm.nih.gov/42396330/))**（57 篇 / 1,710 格）：格層級正確率 **91.17%**，該流程耗時 **17.7 人時**，對比作者依既有文獻基準**推估之人工工時 165.1 人時**（非同場人工對照實測），主要錯誤型態為**遺漏（抽取不完整）**；匹茲堡大學實測 3 篇火星火山學語音摘要則全在結尾段出錯。
 - **外部串接與五大踩雷（p.81–95）**：
   - 用 **Zotero MCP** 取代 `Discover sources` 找文獻；用一次性腳本把多篇 PDF 合併為帶分隔標記的 Markdown（順便 OCR＋省來源額度），輸出矩陣轉 CSV 並與 Zotero 對帳存本地版控。
-  - 消費者版無公開 API，社群逆向工具（`roomi-fields/notebooklm-mcp`、`tmc/nlm`、`PleasePrompto` 2026/9/10 已封存）均屬未授權端點，不可放進不可出錯的交稿流程或主力帳號。
+  - 消費者版無公開 API，社群工具（`roomi-fields/notebooklm-mcp` 使用未公開內部介面與瀏覽器備援、`tmc/nlm` 使用逆向協定、`PleasePrompto` 主要驅動 Chrome 並於 2026/9/10 封存）均屬**非官方自動化工具，依賴逆向協定或瀏覽器操作，缺乏官方相容性保障**（是否違反特定條款須依適用條款另行查證），不建議放進不可出錯的交稿流程。
 
 ---
 

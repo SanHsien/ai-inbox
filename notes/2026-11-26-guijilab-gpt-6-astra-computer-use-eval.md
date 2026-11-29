@@ -6,8 +6,8 @@ source_platform: "YouTube"
 author: "硅基实验室 (@GuijiLab)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -52,7 +52,7 @@ tags:
 
 ## 二、權限與 Token 費用試算（影片轉述數字，待官方歷史存檔查證）
 
-- **授權即邊界**：在插件目錄（螢幕操作、簡報、信箱、雲盤）安裝整合時，授權勾選框決定了它「能讀哪些檔、能否新建、能否對外發送」；便利性與出事時的波及半徑完全成正比。
+- **授權即邊界**：在插件目錄（螢幕操作、簡報、信箱、雲盤）安裝整合時，授權勾選框決定了它「能讀哪些檔、能否新建、能否對外發送」；**依影片作者的風險判斷**，擴大授權可能增加事故影響範圍，實際部署仍須逐項核對整合權限。
 - **影片轉述之歷史價目表（片中畫面標示取自 `2026-09-03` `platform.openai.com/docs/pricing`，本次未取得該日官方歷史存檔，列為二手轉述待查）**：
   - 影片所列 `gpt-6-astra`：輸入 `\$10` / 輸出 `\$50` 每百萬 token（長上下文 `\$20 / \$75`、優先 `\$20 / \$100`、批量 `\$5 / \$25`、快取輸入 `\$1`）。
   - 按影片同表數字換算，其輸出單價為 `gpt-5.6-terra`（`\$12`）的 **4.2 倍**、`gpt-5.6-luna`（`\$1.2`）的 **41.7 倍**。

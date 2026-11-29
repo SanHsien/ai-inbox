@@ -6,8 +6,8 @@ source_platform: "使用者直接提供全文（Threads 貼文，無原始 URL�
 author: "未具名 Threads 創作者"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: unavailable
 source_images: 0
 source_replies: 0
@@ -57,6 +57,6 @@ tags:
   - 「**鏡頭（Camera/Scroll Choreography）與互動（Hover/Click/Scroll）獨立分層描述**」以及「**先列素材清單再動手產首頁**」，依分析者推論預期有助減少純口頭描述動畫網站時的遺漏（本篇未經對照實測），思路與本庫 [`templates/subject-inventory-argument-writing-prompt.md`](../templates/subject-inventory-argument-writing-prompt.md) 的主體盤點方向一致。
 - **明顯工程缺口（與本庫既有規範對照）**：
   1. **浮誇人設的設計風險判斷**：英文 Role 採用 `"hyper-luxurious"`、`"award-winning"` 等空泛形容詞而未附具體設計 Token 時，分析者判斷存在誘發過度發光、漸層與模糊特效的風險（未做發生頻率對照實測；實務驗收應以實際輸出是否違反 [`docs/anti-ai-slop-frontend.md`](../docs/anti-ai-slop-frontend.md) 規範為準）。
-  2. **缺少效能與無障礙退場契約**：未要求 `prefers-reduced-motion`、行動端降級或幀率預算，也沒有納入如 [`docs/zero-build-shader-hero-sections-spec.md`](../docs/zero-build-shader-hero-sections-spec.md) 第 7 節所列之 Playwright 瀏覽器動態行為測試、範本內 `verify_hero.py` 結構檢查及視覺截圖驗收閉環。
+  2. **缺少效能與無障礙退場契約**：未要求 `prefers-reduced-motion`、行動端降級或幀率預算，也沒有納入如 [`docs/zero-build-shader-hero-sections-spec.md`](../docs/zero-build-shader-hero-sections-spec.md) 第 7 節與範本 `verify_hero.py` 所定義之真實瀏覽器動態與像素驗證（含滑鼠互動、WebGL context 恢復、資源釋放與 `prefers-reduced-motion` 檢查；若需視覺截圖人工驗收則另屬分析者建議）。
   3. **無原始成品驗證**：未附貼文網址或實際產出成品連結，無法驗證 *Aventis Yacht Charters* 範例實際生成品質。
 - **不另開工單理由**：本庫既有 [`docs/anti-ai-slop-frontend.md`](../docs/anti-ai-slop-frontend.md)、[`templates/subject-inventory-argument-writing-prompt.md`](../templates/subject-inventory-argument-writing-prompt.md) 與 [`docs/zero-build-shader-hero-sections-spec.md`](../docs/zero-build-shader-hero-sections-spec.md) 已覆蓋更嚴謹的前端設計與驗證閘門，本貼文無新增工程項目，故採 `archived` 歸檔參考。
