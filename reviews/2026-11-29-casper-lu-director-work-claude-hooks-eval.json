@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-casper-lu-director-work-claude-hooks-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a2265e-da80-7551-ba71-d7dd83e2701b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "31c28ba203cef93e2f89bf7558b3e08cada08501df4d04d0afbb57c7c34a05cd",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-29-casper-lu-director-work-claude-hooks-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
