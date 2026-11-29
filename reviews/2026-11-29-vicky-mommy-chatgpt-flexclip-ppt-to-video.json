@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22656-f20a-7d03-8f08-b7b43b39d349",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9a49d9d83db84808ae7809a48ede860479719f83fde942ccae0d45dabb2f89b7",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
