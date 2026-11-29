@@ -564,6 +564,7 @@
 | 2026-11-28 | ⚪ | ⏳ 待獨立審查｜[Threads「現代主義雜誌編輯風拼貼」ChatGPT 提示詞拆解與實測回饋](./notes/2026-11-28-stockvistaai-modernist-editorial-collage-prompt.md) | `prompt-engineering`, `chatgpt-image`, `editorial-collage` | 0 / 0 |
 | 2026-11-29 | 🔴 | ⏳ 待獨立審查｜[Facebook「Claude Code 實戰 5 大踩坑與純 Python Hook 工具包 DIRECTOR-WORK」評估](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | `claude-code`, `hooks`, `director-work` | 0 / 2 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
+| 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[「AI Agent 自學網（陳盟升 Darks）」Pi Agent 課程架構、收費分層與設計理念評估](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md) | `pi-agent`, `codex`, `curriculum` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[Facebook「只照 Claude 建議接案 7 天實測：Claude + Higgsfield 商業冷開發覆盤」評估](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | `claude`, `higgsfield`, `ai-video` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT Image 2.5 解析度實測、模板問答與局部改圖限制」評估](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md) | `gpt-image-2-5`, `image-editing`, `resolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
@@ -717,6 +718,7 @@
 - 桌面懸浮列UX：[ChatGPT Pets與Mini](./notes/2026-11-27-openai-chatgpt-pets-mini-mode-eval.md)
 - Astra規則調優：[GPT-6 Astra規則優化指南](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md)
 - 四個外掛與安檢：[Claude四外掛與Skill安檢](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md)
+- Pi課程體系拆解：[AI Agent自學網拆解](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md)
 - Agent 原生文件設計：[Claude 原生文件架構思考](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
