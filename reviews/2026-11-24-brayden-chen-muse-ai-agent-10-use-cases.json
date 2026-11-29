@@ -17,6 +17,22 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-24-brayden-chen-muse-ai-agent-10-use-cases/2026-11-28-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22538-3c7e-7470-885b-8b79cede6cf1",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9e9d011191ebc32e559e8837a453d90f687d4db5aa688966658f06f80bbcf4fe",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-24-brayden-chen-muse-ai-agent-10-use-cases/2026-11-29-02-review-codex.md"
   }
  ]
 }
