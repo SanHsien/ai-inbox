@@ -7,6 +7,7 @@ author: "小步學習"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -37,9 +38,9 @@ short_title: "GPT-6+Images2.5 實測"
 - **逐字稿與說明欄**：已透過 `python -m yt_dlp` 下載完整繁體中文字幕（`GcCawfhktPc.zh-TW.vtt`，涵蓋 `00:00`–`08:54` 全片）與說明欄（附 GPT-Image 圖像案例／提示詞網站 `https://gpt-image2.canghe.ai/`）。
 - **作者圖片**：無（影片來源，已讀完整逐字稿）。
 - **作者與網友留言重點**（已讀取 `14/14` 則，含 7 則主留言與 7 則作者回覆）：
-  - `@simonliu749` 詢問是否需付費版；作者 `@inspiredcanvas_m` 回覆確認 **GPT-6 Astra 屬付費方案限定：Plus 方案可在 Work 和 Codex 使用，一般 Chat 裡的 GPT-6 則需 Pro 以上方案**。
+  - `@simonliu749` 詢問是否需付費版；影片作者 `@inspiredcanvas_m` 留言轉述當時方案差異：**GPT-6 Astra 屬付費方案限定：Plus 方案可在 Work 和 Codex 使用，一般 Chat 裡的 GPT-6 則需 Pro 以上方案**（屬二手資訊，尚未取得官方文件核實）。
   - 其餘 12 則為觀眾感謝與互動回覆，無技術勘誤。
-- **對分析的影響**：留言區補充了當時（`2026-09`）Chat / Work / Codex 的方案權限差異（Plus vs. Pro）；逐字稿第 `05:40`–`06:14` 分鐘確認高鐵訂票實測中途曾因原指定日期無法訂票而由人類介入重新調整日期後才完成，屬於「人機協作（human-in-the-loop）」完成而非全自動一次到底。
+- **對分析的影響**：留言區補充了作者對當時（`2026-09`）Chat / Work / Codex 方案權限的二手轉述（Plus vs. Pro，尚未經官方文件核實）；逐字稿第 `05:40`–`06:14` 分鐘確認高鐵訂票實測中途曾因原指定日期無法訂票而由人類介入重新調整日期後才完成，屬於「人機協作（human-in-the-loop）」完成而非全自動一次到底。
 
 ---
 
@@ -77,5 +78,5 @@ short_title: "GPT-6+Images2.5 實測"
 
 ## 3. 評估結論與待辦事項
 
-- **結論**：本片補強了 GPT-6 Astra（Work Computer Use）與 Images 2.5 在台灣繁體中文日常情境（白板整理、三輪海報微調、高鐵查票）的質性實測紀錄與 Plus/Pro 方案權限說明，與現有筆記互補，無須新增本機開發任務，歸檔至集群 2 備查。
+- **結論**：本片補強了 GPT-6 Astra（Work Computer Use）與 Images 2.5 在台灣繁體中文日常情境（白板整理、三輪海報微調、高鐵查票）的質性實測紀錄，以及影片作者對當時 Plus/Pro 方案權限的二手轉述（尚未官方核實），與現有筆記互補，無須新增本機開發任務，歸檔至集群 2 備查。
 - **待辦事項**：無。

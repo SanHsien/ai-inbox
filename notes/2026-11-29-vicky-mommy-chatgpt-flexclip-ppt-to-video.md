@@ -7,6 +7,7 @@ author: "Vicky Mommy 玲玲"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: full
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -64,10 +65,10 @@ short_title: "ChatGPT+FlexClip 簡報轉片"
 ## 2. 啟發與適用性評估
 
 - **對應現有系統 / 專案**：
-  - `SanHsien/code-as-video-studio`：現有環境已具備程式化 Code-as-Video 影片管線，字幕與音訊時間軸可精準對齊，無須導入閉源扣點式 SaaS（FlexClip）。
+  - `SanHsien/code-as-video-studio`：現有環境已具備程式化 Code-as-Video 影片管線（具可控時間軸與節拍同步機制；本次未驗證字幕與語音對齊精度），無須導入閉源扣點式 SaaS（FlexClip）。
 - **落差與採納判斷**：
-  - **值得參考的部分**：用 AI 生成簡報時，在 Prompt 明確加入視覺對比約束（「字體清楚、不要和背景顏色太相近」）可減少低對比度廢片；面對第三方簡報轉片工具時，`.pdf` 通常比 `.pptx` 具備更高的版面解析相容性。
-  - **不適用的部分**：FlexClip 採點數付費制、`.pptx` 直傳易失敗且語音字幕對齊仍有漂移，不適合納入自動化或高精度影片工作流。
+  - **值得參考的部分**：用 AI 生成簡報時，在 Prompt 明確加入視覺對比約束（「字體清楚、不要和背景顏色太相近」）可減少低對比度廢片；依筆記轉述，作者本次示範改傳 `.pdf` 後成功（至於 `.pdf` 是否普遍比 `.pptx` 具備更高相容性屬未驗證推論）。
+  - **不適用的部分（維護者需求評估）**：依作者示範個案曾發生 `.pptx` 直傳失敗且語音字幕對齊未完全準確（未測試一般失敗率或自動化介面）；考量 FlexClip 採點數付費制且本機已有可控管線，評估不納入本機工作流。
 
 ---
 

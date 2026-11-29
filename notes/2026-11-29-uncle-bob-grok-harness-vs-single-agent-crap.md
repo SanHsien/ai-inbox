@@ -7,6 +7,7 @@ author: "社群分享（轉述 Uncle Bob & Pieter Levels）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
+revised_at: "2026-11-29"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -35,31 +36,31 @@ short_title: "UncleBob單Agent對比編排"
 
 ## 0. 原始資料盤點
 
-- **轉貼正文**：完整收錄對比實驗敘述（多 Agent 嚴格編排＋CRAP ≤ 6＋Gherkin 耗時 `3–4` 小時 vs. 單一 Grok Agent 放寬 CRAP ≤ 12＋無 Gherkin 耗時 `40` 分鐘且自發壓到 CRAP < 6）與 Pieter Levels（Levelsio）對 YC 梯次充滿 harness 與硬體新創的評論（「軟體基本上已經死了，硬體才是未來」）。
+- **轉貼正文（二手轉述，未附原文連結且未獨立核實）**：收錄對比實驗轉述（宣稱多 Agent 嚴格編排＋CRAP ≤ 6＋Gherkin 耗時 `3–4` 小時 vs. 單一 Grok Agent 放寬 CRAP ≤ 12＋無 Gherkin 耗時 `40` 分鐘且自發壓到 CRAP < 6）與 Pieter Levels（Levelsio）對 YC 梯次充滿 harness 與硬體新創的評論（「軟體基本上已經死了，硬體才是未來」）。
 - **作者圖片 / 留言**：無（純文字轉貼）。
-- **背景與官方 Repo 查證**：
+- **背景與工具脈絡（公開檢索摘要，未附原實驗產物或發言永久連結，細部說法列為未查證）**：
   - **Uncle Bob（Robert C. Martin）AI 開發工具鏈**：
     - [`unclebob/swarm-forge`](https://github.com/unclebob/swarm-forge)：基於 `tmux` 與隔離 `git worktrees` 的多 Agent 編排工具（切分 Specifier、Coder、Cleaner、Architect、Hardener、QA 等角色並傳遞交接）。
     - [`unclebob/ub-mode`](https://github.com/unclebob/ub-mode)：Agent Skill（`SKILL.md`），強制執行「First Make it Work → Then Make it Right」循環，並主張以確定性工具取代易受「lost in the middle」影響的長篇 Prompt。
     - 確定性品質閘門套件：**[`unclebob/crapper`](https://github.com/unclebob/crapper)**（計算 CRAP 分數 = $CC^2 \times (1 - \text{coverage})^3 + CC$）、**[`unclebob/dryer`](https://github.com/unclebob/dryer)**（結構重複偵測）與 **[`unclebob/mutator`](https://github.com/unclebob/mutator)**（變異測試）。
-  - **Pieter Levels（Levelsio）**：`2026-09` 於 X 評論 YC 梯次大量出現 AI Agent harness 與硬體新創，提出 *"software is mostly dead and hardware it is"*，質疑客製化 harness 最終會被基礎模型廠商原生吸收；YC 自身亦曾開源多人 Agent harness **QM**。
+  - **Pieter Levels（Levelsio）背景轉述（未附發言永久連結與 YC／QM 官方來源，列為未查證）**：轉述稱其於 `2026-09` 在 X 評論 YC 梯次大量出現 AI Agent harness 與硬體新創，提出 *"software is mostly dead and hardware it is"*；至於客製化 harness 最終會被基礎模型廠商原生吸收的延伸論點，以及 YC 是否開源多人 Agent harness **QM**，均尚未補齊一手出處，亦未證實其發言與 Uncle Bob 實驗存在直接承接關係。
 
 ---
 
 ## 1. 核心內容摘要（5W1H 初篩）
 
 - **Who（核心人物）**：Clean Code 作者 **Robert C. Martin（Uncle Bob）**、獨立開發者 **Pieter Levels（Levelsio）**。
-- **What（實驗對照與巨觀推論）**：
-  - **微觀實驗**：同一個 Grok 底層模型，在複雜多 Agent 交接框架（防上下文污染、Gherkin 規格、CRAP ≤ 6）下耗時 `3–4` 小時；改用單一 Agent 搭配簡短 Prompt、放寬 CRAP ≤ 12、移除 Gherkin 後，僅花 `40` 分鐘且架構與測試品質全面勝出，並自發達到 CRAP < 6。
-  - **巨觀推論**：Levelsio 據此延伸指出 YC 近期幾乎只剩 harness 與硬體新創，認為純軟體套殼／客製編排終將被 AI 基礎模型公司原生能力打碎。
-- **Why（核心痛點）**：人類工程師過度設計的多角色交接與儀式性約束（Gherkin、死板分工）反而切碎了模型的全域推理上下文，造成協調稅（coordination tax）大於收益。
-- **How（架構分界）**：
+- **What（二手轉述之實驗對照與巨觀推論）**：
+  - **微觀實驗（二手轉述、未獨立核實）**：轉述稱同一個 Grok 底層模型（未附模型版本與實驗產物），在複雜多 Agent 交接框架（Gherkin 規格、CRAP ≤ 6）下耗時 `3–4` 小時；改用單一 Agent 搭配簡短 Prompt、放寬 CRAP ≤ 12、移除 Gherkin 後，據轉述僅花 `40` 分鐘且品質勝出、自發達到 CRAP < 6（無品質評分方法與原始實驗連結）。
+  - **巨觀推論（未查證發言轉述＋分析者延伸）**：轉述稱 Levelsio 指出 YC 近期幾乎只剩 harness 與硬體新創；「純軟體套殼／客製編排終將被基礎模型廠商原生能力吸收」屬概念性延伸推論（未附本人發言永久連結）。
+- **Why（可能解釋，對照條件未固定）**：除多角色交接可能切碎上下文（協調稅）外，該轉述案例中 Gherkin、提示詞與 CRAP 門檻亦同時改變，故不能單獨將耗時與結果差異歸因為編排框架造成的損耗，僅列為可能解釋之一。
+- **How（架構分界示意）**：
   ```text
-  重型編排（反效果）：多角色切分 + 繁瑣交接 + Gherkin 儀式 ──▶ 上下文割裂、耗時 3–4h
-  薄型閘門（較合理）：單一強模型 + 簡短目標 + 確定性測試/CRAP 檢查 ──▶ 40m 收斂、保留推理空間
+  重型編排（可能引入協調稅）：多角色切分 + 繁瑣交接 + Gherkin 儀式 ──▶ 轉述耗時 3–4h（條件未固定）
+  薄型閘門（較精簡假設）：單一強模型 + 簡短目標 + 確定性測試/CRAP 檢查 ──▶ 轉述 40m 收斂
   ```
 - **When & Where（適用場景）**：評估 AI coding harness 複雜度、多 Agent 派工與單 Agent 邊界設計。
-- **Key Metrics / Numbers**：多 Agent 框架 `3–4` 小時（CRAP ≤ 6）vs. 單一 Grok Agent `40` 分鐘（放寬門檻至 12 卻自發達成 < 6）。
+- **Key Metrics / Numbers**：二手轉述數字（未核實）：多 Agent 框架 `3–4` 小時（CRAP ≤ 6）vs. 單一 Grok Agent `40` 分鐘（放寬門檻至 12，轉述稱結果 < 6）。
 
 ---
 
@@ -68,11 +69,11 @@ short_title: "UncleBob單Agent對比編排"
 - **Claim（核心主張）**：
   1. 複雜多 Agent 編排框架限制了同一底層模型的推理能力，單一 Agent 去繁就簡反而更快更好。
   2. 所有軟體套殼／客製 harness 終將被通用 AI 進展消滅，軟體已死、硬體才是未來。
-- **Evidence（既有證據）**：
-  - Uncle Bob 單次對照實驗（3–4 小時 vs. 40 分鐘；同一 Grok 模型；CRAP 分數結果）。
-  - Levelsio 對 YC 梯次結構的觀察。
+- **Evidence（既有證據與邊界）**：
+  - 轉貼文字對 Uncle Bob 實驗的二手轉述（3–4 小時 vs. 40 分鐘、Grok 模型、CRAP 結果；缺原始連結與產物，未獨立核實）。
+  - Levelsio 對 YC 梯次結構的評論轉述（缺發言永久連結）。
 - **Reasoning（推論邏輯與潛在局限）**：
-  - **推論成立之處**：在單一、邊界清晰的中小型開發任務上，過度切分角色與交接上下文確實會引入無謂損耗，驗證了「模型變強時，冗餘鷹架（scaffolding）應減量」。
+  - **可能解釋與不確定性**：在單一任務上過度切分角色確實可能引入協調損耗，但因轉述案例中編排方式、Gherkin、提示詞與 CRAP 門檻同時改變，不能據此分離編排的單一因果影響。
   - **過度泛化之處**：
     1. **混淆「重型多角色編排」與「確定性驗證閘門」**：Uncle Bob 自身在 `ub-mode`／`crapper`／`mutator` 的核心立場是「不逐行讀碼，改靠確定性測試與複雜度閘門把關」；單 Agent 在這場實驗仍保有「CRAP ≤ 12 指標與測試」作為外部驗收邊界，並非完全零約束裸跑。
     2. **單任務不等於長週期多倉工程**：跨多 repo 平行開發、長時背景執行與權限隔離（worktree）仍需輕量協調層，不能由單次 40 分鐘實驗推導出「所有 harness 皆無價值」或「軟體已死」。
