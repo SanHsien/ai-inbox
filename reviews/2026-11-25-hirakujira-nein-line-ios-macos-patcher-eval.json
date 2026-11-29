@@ -32,6 +32,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-25-hirakujira-nein-line-ios-macos-patcher-eval/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22796-25c5-7dd1-a752-bf3f49aba85c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "433a7c659e997a1fd8b1d0fbf2d6f8d8959a0251412c39c95a50ccc9c5ba0404",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-25-hirakujira-nein-line-ios-macos-patcher-eval/2026-11-29-03-review-codex.md"
   }
  ]
 }
