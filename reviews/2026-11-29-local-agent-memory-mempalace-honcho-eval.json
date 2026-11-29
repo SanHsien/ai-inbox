@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-local-agent-memory-mempalace-honcho-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-11-29",
+   "reviewer": "codex/gpt-6.1-sol@01a22672-0221-78b0-a2d6-053e997547b6",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d96b1f73cfeb6615c3564e697af0e3f47c8272fe34d227e731ebbecb3d197f8d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 5,
+   "report": "reviews/reports/2026-11-29-local-agent-memory-mempalace-honcho-eval/2026-11-29-01-review-codex.md"
+  }
+ ]
+}
