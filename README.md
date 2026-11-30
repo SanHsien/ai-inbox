@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 291 項任務：🔴 未做 25／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 292 項任務：🔴 未做 26／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -71,6 +71,7 @@
 | `T-20261129-04` | 🔴 未做 | 低 | 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md` | `C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md` | [2026-11-29-local-agent-memory-mempalace-honcho-eval](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | 2026-11-29 |
 | `T-20261129-05` | 🔴 未做 | 低 | 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md` | `C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md` | [2026-11-29-agent-output-compression-and-ecc-ecosystem-eval](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | 2026-11-29 |
 | `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
+| `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文部落格數據並評估 `Sourcebot`（MIT）、`CocoIndex Code`（Apache-2.0）與 `Graphify`（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
 
 ### 🟢 已做（Done）
 
@@ -585,6 +586,7 @@
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md) | `webwright`, `openai-agents-sdk`, `hermes-self-evolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT-6 Astra＋Images 2.5 繁中日常情境實測」評估](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md) | `gpt-6-astra`, `gpt-image-2-5`, `computer-use` | 0 / 0 |
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
+| 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -643,6 +645,7 @@
 - 少寫程式決策序：[Ponytail六步決策序](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md)
 - 編排反模式省思：[UncleBob單Agent對比編排](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md)
 - 精簡代理框架評估：[Webwright與AgentsSDK](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md)
+- 程式代理知識庫評測：[JioHotstar知識庫評測](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)、[Canva 中文字型貼文評估](./notes/2026-11-07-threads-canva-chinese-fonts-share-evaluation.md)
