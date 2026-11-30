@@ -102,6 +102,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval/2026-11-28-06-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-30",
+   "reviewer": "claude/opus-5.5@b89109a0-80a5-4267-a16d-23ab72a8e751",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "57bcd7da74ce80d76dd9755c82f2a23ee61df39aac3ed5406be5f6aaecebe113",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 9,
+   "report": "reviews/reports/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval/2026-11-30-07-review-claude.md"
   }
  ]
 }
