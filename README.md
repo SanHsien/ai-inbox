@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 292 項任務：🔴 未做 26／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 293 項任務：🔴 未做 27／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -72,6 +72,7 @@
 | `T-20261129-05` | 🔴 未做 | 低 | 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md` | `C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md` | [2026-11-29-agent-output-compression-and-ecc-ecosystem-eval](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | 2026-11-29 |
 | `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
 | `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文部落格數據並評估 `Sourcebot`（MIT）、`CocoIndex Code`（Apache-2.0）與 `Graphify`（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
+| `T-20261130-03` | 🔴 未做 | 低 | 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md` | `C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md` | [2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | 2026-11-30 |
 
 ### 🟢 已做（Done）
 
@@ -587,6 +588,7 @@
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT-6 Astra＋Images 2.5 繁中日常情境實測」評估](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md) | `gpt-6-astra`, `gpt-image-2-5`, `computer-use` | 0 / 0 |
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
+| 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -744,6 +746,7 @@
 - Pi課程體系拆解：[AI Agent自學網拆解](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md)
 - 本機記憶與瀏覽MCP：[MemPalace與瀏覽MCP](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md)
 - Agent 原生文件設計：[Claude 原生文件架構思考](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md)
+- MCP技能與任務規範：[MCP兩週年四大升級](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
