@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 290 項任務：🔴 未做 24／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 291 項任務：🔴 未做 25／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -70,6 +70,7 @@
 | `T-20261129-02` | 🔴 未做 | 低 | 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill | `~/.gemini/config/skills/agent-handoff/SKILL.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
 | `T-20261129-04` | 🔴 未做 | 低 | 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md` | `C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md` | [2026-11-29-local-agent-memory-mempalace-honcho-eval](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | 2026-11-29 |
 | `T-20261129-05` | 🔴 未做 | 低 | 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md` | `C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md` | [2026-11-29-agent-output-compression-and-ecc-ecosystem-eval](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | 2026-11-29 |
+| `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
 
 ### 🟢 已做（Done）
 
@@ -583,6 +584,7 @@
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「ChatGPT＋FlexClip 簡報轉 AI 虛擬主播解說影片」工作流評估](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md) | `ai-video`, `flexclip`, `chatgpt` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md) | `webwright`, `openai-agents-sdk`, `hermes-self-evolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | ⏳ 待獨立審查｜[YouTube「GPT-6 Astra＋Images 2.5 繁中日常情境實測」評估](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md) | `gpt-6-astra`, `gpt-image-2-5`, `computer-use` | 0 / 0 |
+| 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -686,6 +688,7 @@
 - 生圖實測與限制：[AJ實測Images2.5限制](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits.md)
 - 簡報轉 AI 影片工作流：[ChatGPT+FlexClip 簡報轉片](./notes/2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video.md)
 - 日常實測案例：[GPT-6+Images2.5 實測](./notes/2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on.md)
+- 自動剪輯與發布：[Editkin整合發布](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
