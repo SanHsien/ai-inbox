@@ -7,7 +7,7 @@ author: "欸那個AJ"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-11-30"
 source_review: full
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -53,7 +53,7 @@ short_title: "AJ實測Images2.5限制"
   2. **互動式 Template 問答氣泡與「分享提示詞範本」**：Template 會在送出前以多題選項引導補齊需求（空間用途、保留物件、室內或厚塗水粉風格）再組裝進輸入框；另有「分享提示詞範本」可只分享 Prompt 結構而不附帶圖片。
   3. **透明背景雙路徑**：除後製「移除背景」外，實測在生成 Prompt 加入「把背景變成透明通道」有機會一次直出透明 PNG。
   4. **四點同時標註改圖**：影片示範於網站 mockup 圖同時標記 4 處註解替換人物／物件，作者示範呈現未標記區域大致維持原貌（屬影片示範／作者宣稱效果，尚未驗證前後檔案是否逐像素一致）。
-  5. **9:16 四段式長銷售頁拼接**：依序生成 Hero、服務、YouTube 內容、CTA 四張 `9:16` 圖卡並上下拼接（耗時約 `12` 分鐘，中間曾產出異常版本需捨棄重選）。
+  5. **9:16 長銷售頁生成**：作者要求生成 `9:16` 長頁，說明包含 Hero、服務、YouTube 內容、CTA 四種內容區塊，約耗時 `12` 分鐘且出現異常版本需捨棄重選（各素材實際比例與實際拼接流程待觀看影片畫面確認）。
   6. **真實街景對照與複現爭議**：影片展示依地址生成之建物與 Google Maps 街景相符，但留言區 `@DANNIXZONE` 以相同模型與提示詞實測無法複現。
 - **Why（解決痛點）**：檢驗 GPT Image 2.5 在實際設計工作（比例切換、去背、多點精修、一頁式募資圖）中的可用度與限制。
 - **How（實作流程）**：
@@ -64,7 +64,7 @@ short_title: "AJ實測Images2.5限制"
         └──▶ 分享模式：「分享提示詞範本」（僅分享 Prompt 結構）
   ```
 - **When & Where（適用場景）**：社群圖卡、募資／銷售長圖原型、需局部多點修改的視覺 mockup。
-- **Key Metrics / Numbers**：`16:9` 下載實測解析度 `1672 × 941`（`72 dpi`）；4 段式長頁實作耗時約 `12` 分鐘。
+- **Key Metrics / Numbers**：`16:9` 下載實測解析度 `1672 × 941`（`72 dpi`）；`9:16` 長頁（含四種內容區塊）實作耗時約 `12` 分鐘。
 
 ---
 
@@ -74,7 +74,7 @@ short_title: "AJ實測Images2.5限制"
   - [`2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md`](2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md)、[`2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows.md`](2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows.md) 與 [`2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md`](2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md)：共同構成 GPT Image 2.5 的完整實測圖譜。
 - **落差與採納判斷**：
   - **值得採納的實測參考**：實測下載解析度（`1672 × 941`, `72 dpi`）、Prompt 直出透明通道寫法（「把背景變成透明通道」）、以及 Template 互動問答拆解需求之 UX 設計。
-  - **不適用 / 需保留懷疑的部分**：真實街景還原具高度不確定性（網友複現失敗），且長頁多段拼接仍需人工抽卡（12 分鐘內出現異常版本）；本片無程式或工具鏈產出，無須建立本機開發任務。
+  - **不適用 / 需保留懷疑的部分**：真實街景還原具高度不確定性（網友複現失敗），且 `9:16` 長頁生成仍需人工抽卡（12 分鐘內出現異常版本）；本片無程式或工具鏈產出，無須建立本機開發任務。
 
 ---
 

@@ -7,11 +7,11 @@ author: "Tina"
 analyzed_at: "2026-11-21"
 analyzed_by: "antigravity"
 written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-11-30"
 source_review: full
 source_images: 6
 source_replies: 0
-source_reviewed_at: "2026-11-23"
+source_reviewed_at: "2026-11-30"
 status: archived
 cluster: 1
 cluster_role: "Neon+AGY效應"
@@ -40,14 +40,14 @@ tags:
 
 ---
 
-## 1. 原始資料盤點（正文、5 張圖片與評論區）
+## 1. 原始資料盤點（正文、6 張圖片〔封面 1＋正文 5〕與評論區）
 
 - **Neon 定位與速度優勢**：
   - 2026-11-18 發布，為 Google DeepMind 七週內的第四款 Gemini 4 模型（Argon → Carbon → Hydrogen → Neon）。
-  - **high 檔 Artificial Analysis 智能指數 60 分**（與 Carbon high 並列），但單任務成本 **$3.74**（Carbon 標準價 $7.76，Neon 低 52%）；xhigh 檔升至 $6.44，仍比 Carbon 標準價低 17%。
+  - **high 檔 Artificial Analysis 智能指數 60 分**（與 Carbon high 並列），單任務成本 **$3.74**（Carbon 標準價 **$7.76**，依兩者計算低約 52%）；xhigh 檔升至 $6.44，仍比 Carbon 標準價低 17%。
   - 生成速度約 **110 tokens/s**（Carbon 約 57 tokens/s，接近兩倍；Artificial Analysis 原文未註明這組速度的推理檔位）。
   - **token 與耗時比較是 Neon xhigh 對 Carbon high**（不是上面的 high 對 high）：Neon xhigh 每題多用約 15% 輸出 token，但每題約 21 分鐘，比 Carbon high 的約 36 分鐘少約四成。
-  - 註：Artificial Analysis 原文對 high 檔只寫「與 Carbon high 同分、每題成本不到 Carbon 標準價的一半」，沒有列出 `$3.74`；`$3.74`／低 52% 是 InfoQ 的數字，未在 Artificial Analysis 原文找到。
+  - 註：Artificial Analysis 原文對 high 檔只寫「與 Carbon high 同分、每題成本不到 Carbon 標準價的一半」，沒有列出 `$3.74`；`$3.74` 與 `$7.76` 是 InfoQ 的數字（InfoQ 小標僅寫「不到一半」），低約 52%（約 51.8%）是本筆記依兩者計算，未在 Artificial Analysis 原文找到。
   - API 定價：輸入 $3 / 輸出 $15（每 1M tokens）；Carbon / Argon 首發優惠至 11/30 為 $2/$10，12/1 漲至 $4/$20。
 
 - **SWE-sweep Harness 配對比較（Google 自行計算）**：

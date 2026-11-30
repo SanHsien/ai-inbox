@@ -7,7 +7,7 @@ author: "小步學習"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-11-30"
 source_review: full
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -40,7 +40,7 @@ short_title: "GPT-6+Images2.5 實測"
 - **作者與網友留言重點**（已讀取 `14/14` 則，含 7 則主留言與 7 則作者回覆）：
   - `@simonliu749` 詢問是否需付費版；影片作者 `@inspiredcanvas_m` 留言轉述當時方案差異：**GPT-6 Astra 屬付費方案限定：Plus 方案可在 Work 和 Codex 使用，一般 Chat 裡的 GPT-6 則需 Pro 以上方案**（屬二手資訊，尚未取得官方文件核實）。
   - 其餘 12 則為觀眾感謝與互動回覆，無技術勘誤。
-- **對分析的影響**：留言區補充了作者對當時（`2026-09`）Chat / Work / Codex 方案權限的二手轉述（Plus vs. Pro，尚未經官方文件核實）；逐字稿第 `05:40`–`06:14` 分鐘確認高鐵訂票實測中途曾因原指定日期無法訂票而由人類介入重新調整日期後才完成，屬於「人機協作（human-in-the-loop）」完成而非全自動一次到底。
+- **對分析的影響**：留言區補充了作者對當時（`2026-09`）Chat / Work / Codex 方案權限的二手轉述（Plus vs. Pro，尚未經官方文件核實）；逐字稿第 `07:22`–`07:28` 分鐘確認高鐵訂票實測中途曾因原指定日期無法訂票而由人類介入重新調整日期後才完成（完成與停止點位於 `07:28`–`07:39`），屬於「人機協作（human-in-the-loop）」完成而非全自動一次到底。
 
 ---
 
@@ -48,7 +48,7 @@ short_title: "GPT-6+Images2.5 實測"
 
 - **Who（作者背景）**：`小步學習`（繁體中文 AI 教學頻道），面向日常工作與一般使用者進行實測。
 - **What（實測項目）**：
-  1. **Chat（GPT-5.6）vs. Work（GPT-6 Astra）vs. Codex（GPT-6 Astra）同提示詞生圖對照**（皆呼叫 Images 2.5）：於「繁體中文資訊圖卡」與「YouTube 縮圖」兩輪測試中，作者主觀偏好 Chat（畫面元素較豐富），Work 與 Codex 結果接近（Work 設計細節略多）。
+  1. **Chat（GPT-5.6）vs. Work（GPT-6 Astra）vs. Codex（GPT-6 Astra）同提示詞生圖對照**（影片作者依官方說法推測三者皆呼叫 Images 2.5，實際模型版本未取得呼叫紀錄或官方對照核實）：於「繁體中文資訊圖卡」與「YouTube 縮圖」兩輪測試中，作者主觀偏好 Chat（畫面元素較豐富），Work 與 Codex 結果接近（Work 設計細節略多）。
   2. **Images 2.5 三項應用實測**：
      - **白板轉資訊圖表**：先語意拆解白板上的日期、時間、人數與流程，再重組為設計感圖表。
      - **手機版 Sketch**：於 ChatGPT App 輸入 `@` 選「繪圖」叫出畫板（手繪愛心卡片、室內照片標註窗邊臥榻位置），作為精準空間參考。

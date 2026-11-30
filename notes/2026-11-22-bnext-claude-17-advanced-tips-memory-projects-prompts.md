@@ -7,11 +7,11 @@ author: "蘇柔瑋 (整理 Ruben Hassid 與 Anthropic 官方研究)"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
 written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; codex/gpt-6.1-sol@01a21248-1b6a-7223-8678-a9a474c169fa"
-revised_at: "2026-11-25"
+revised_at: "2026-11-30"
 source_review: full
 source_images: 1
 source_replies: 0
-source_reviewed_at: "2026-11-23"
+source_reviewed_at: "2026-11-30"
 status: archived
 cluster: 1
 cluster_role: "Claude記憶與提示"
@@ -31,7 +31,7 @@ tags:
 - **來源文章**：[你只用到Claude的一成功力？17個進階技巧，記憶、Projects、提示詞設定一次學（數位時代 BusinessNext）](https://www.bnext.com.tw/article/93067/claude-17-advanced-tips-memory-projects-prompts)
 - **發布平台 / 作者**：`bnext.com.tw` / `蘇柔瑋`（整理 Ruben Hassid〈Claude 101〉與 Anthropic 官方研究，發布於 `2026-11-18`）
 - **分析日期**：`2026-11-22`
-- **當前狀態**：`🔴 待辦 (Pending)`
+- **當前狀態**：`📦 已歸檔 (Archived)`
 - **相關交叉參照**：
   - [`notes/2026-10-17-claude-mem-autocompact-context.md`](./2026-10-17-claude-mem-autocompact-context.md)（Claude-Mem 記憶架構與跨 Session 沉澱）
   - [`notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md`](./2026-10-17-claude-code-idle-compaction-cc-session-reader.md)（長對話壓縮與清理）
@@ -45,14 +45,14 @@ tags:
 - **第一類：記憶與專案管理（技巧 1～3）**：
   - **Anthropic 官方研究量化佐證（技巧 1）**：引用 2026-11-06 Anthropic〈The components of agent memory〉，Claude Opus 5.5 在 CL-Bench 資料庫代理評測中，啟用跨工作階段記憶後平均得分由 `0.655` 大幅躍升至 `0.838`，**相對提升幅度達約 28%**。
   - **精簡記憶治理（技巧 2，案例觀察）**：引述 [Anthropic《寶可夢 紅》代理測試](https://www.anthropic.com/research/components-of-agent-memory)——Sonnet 3.7 建立 413 個記憶檔分散於 225 資料夾，僅獲 1 枚徽章；Fable 5 約 10 檔（9 檔分兩資料夾加 `global.md`），獲 4 枚徽章、沒有通關；**通關的是 Opus 5.5**，官方只說它的記憶資料夾很小，沒有給檔案數。依官方原文，Sonnet 3.7 與 Fable 5 的比較各取一次（約一萬步時）的紀錄，而 Opus 5.5 通關為另述案例、實驗次數未公布；這項觀察沒有控制模型能力來單獨驗證檔案數的效果，**不能宣稱檔案越少必然越好**。官方指出的問題是：Sonnet 3.7 記下大量可直接從畫面讀到、很快過時的狀態，維護與翻找記憶耗掉資源；Fable 5 保留的是自己推出來、驗證過的策略與規則。可採用的做法：不保存可直接取得、容易過時的狀態，保留策略與驗證過的規則。Hassid 建議定期以「保留、修正、刪除」三分法重構記憶（如將 105 條收斂至 26 條），屬二手轉述，待測。
-  - **Projects 隔離邊界（技巧 3）**：若要隔離不同專案，可在 Project 的 Memory 設定中關閉「Use account memory」，減少全域帳號偏好干擾專案專屬脈絡（文章建議，非一律必須；本次未能重開原文核對，依獨立審查報告修正）。
+  - **Projects 隔離邊界（技巧 3）**：若要隔離不同專案，可在 Project 的 Memory 設定中關閉「Use account memory」，減少全域帳號偏好干擾專案專屬脈絡（文章建議，非一律必須；2026-11-30 獨立審查已核對原文相符）。
 - **第二類：改善回答品質與除錯機制（技巧 4～6）**：
   - **答錯時回頭編輯原提問（技巧 4，可選策略）**：錯誤內容會留在後續脈絡裡，可能持續影響回答。若反覆受錯誤前提影響（需求描述不清、方向被誤解），**僅在介面提供編輯／分支功能時**，可回到出錯前的使用者原提問，修改後重送以建立新分支，不是重置整段上下文。依 [Anthropic 新整合介面說明](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)（2026-11-25 查證），逐步推出的 Chat／Cowork 整合介面目前不支援從較早節點分支；已切換者改為整理已確認資訊另開對話。這項限制不代表舊介面也不支援。若只是單一事實錯誤，直接指出並提供正確資料即可（原文也這樣寫）；Anthropic 官方文件也建議用後續提示要求模型查核、修正先前回答（iterative refinement），所以不是一律禁止後續糾正。兩種策略的效果尚未在本機比較實測。
-  - **長對話 10 行摘要切換（技巧 6，二手轉述，待測）**：長任務跨日接續時，先產出包含「目標、已確認決定、重要背景、未完成事項」的結構化摘要，再開新 Session 接手，防止上下文退化。
+  - **長對話 10 行摘要切換（技巧 6，二手轉述，待測）**：長任務跨日接續時，先產出包含「目標、已確認決定、重要背景、未完成事項」的結構化摘要，再開新 Session 接手，方便接續進度、減少不必要的歷史訊息；原文亦提醒摘要可能遺漏細節，重要決策與數據應另外保存。
 - **第三類：高槓桿提示詞工程（技巧 7～11）**：
   - **「目標＋背景＋反問」結構（技巧 7）**：要求模型「若缺少重要資訊，請先向我提問」，有助減少資訊不足時的猜測，但**不能保證消除幻覺**；Anthropic 官方減少幻覺的做法是允許說「不知道」、以原文引用為依據、逐項核對引用，且明說這些技巧也無法完全消除幻覺，事實仍須查證。
   - **明確完成標準 DoD（技巧 8）**：定義交付規格與暫停確認閾值。
-  - **反向批判提問（技巧 9）**：避免引導模型贊同的問句，改請模型提出反對理由（例如「3 個最強的反對理由」；屬 Hassid 建議的範例，非強制格式，本次未能重開原文核對）。
+  - **反向批判提問（技巧 9）**：避免引導模型贊同的問句，改請模型提出反對理由（例如「3 個最強的反對理由」；屬 Hassid 建議的範例，非強制格式，2026-11-30 獨立審查已核對原文相符）。
   - **具體多樣性約束（技巧 10）**：Hassid 原技巧為「要求產出 20 個差異明顯的選項，並請模型估計其他 AI 給出相同答案的可能性」（二手轉述）；文章接著附註但書，提醒 AI 自估的機率不能當作真實統計數據，並另外建議可改用指定不同客群、價格策略、風格或使用情境來讓選項差異可比較。
   - **多模態截圖與語音輔助（技巧 11）**：視覺與排版可直接提供參考截圖，或以語音口述交代複雜需求。
 - **第四類：檔案生成與外部整合（技巧 12～15）**：
@@ -61,7 +61,7 @@ tags:
   - **回饋資料隱私提醒（技巧 16）**：依 [Anthropic 隱私中心](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)，提交回饋（讚 / 倒讚）可能使相關完整對話保留最長 5 年，並**可能**用於研究及模型訓練（不是每筆必然用於訓練；使用前會與使用者 ID 脫鉤）。該頁說明的是商業方案，個人方案另有說明。涉密任務提交回饋前先確認規則；銀行 CSV 上傳前先做個資去標識化。
   - **精簡或清空過長的自訂指令（技巧 17，Hassid 個人主張，二手）**：Hassid 主張移除過度定義「我的風格」的自訂指令以免回答僵化；惟原文明確標註這是 **Hassid 的個人主張、並非 Anthropic 官方要求，也不一定適合所有人**——若工作需要維持一致的品牌語氣或固定輸出格式，保留清楚的自訂指令仍然有用（文末限制表亦將「自訂指令全部清空」列為應視為個人建議而非通則的項目）。
 - **研究邊界與個人經驗嚴格區分**：
-  - 文章特別提醒：28% 提昇僅限於 Claude Managed Agents 之 CL-Bench 基準，非一般聊天視窗日常任務；清空自訂指令（技巧 17）屬 Hassid 個人建議而非官方通則；至於模型自動降級（技巧 5），特定安全檢查觸發 Opus 5 / 5.5 自動降級已有[官方說明文件](https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5)（聊天介面預設啟用並顯示切換通知），但作者個案是否屬此安全降級機制尚未確認，不可外推為一般對話會任意切換模型。
+  - 文章特別提醒：28% 提昇僅限於 Claude Managed Agents 之 CL-Bench 基準，非一般聊天視窗日常任務；清空自訂指令（技巧 17）屬 Hassid 個人建議而非官方通則。至於模型自動降級（技巧 5），文章未能從官方文件確認這項機制與對應設定是否普遍存在，將其視為 Hassid 個人說法，並在限制表列為缺乏官方驗證。本筆記另行查到，特定安全檢查觸發 Opus 5 / 5.5 自動降級已有[官方說明文件](https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5)（聊天介面預設啟用並顯示切換通知），但作者個案是否屬此安全降級機制尚未確認，不可外推為一般對話會任意切換模型。
 
 ---
 
