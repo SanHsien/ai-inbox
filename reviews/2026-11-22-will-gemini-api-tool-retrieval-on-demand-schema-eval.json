@@ -146,6 +146,24 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval/2026-11-28-09-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-11-30",
+   "reviewer": "claude/opus-5.5@b89109a0-80a5-4267-a16d-23ab72a8e751",
+   "role": "audit",
+   "scope": [
+    "source",
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f5207f7c4353290ba19534bcbae96ef3479ce49cb1dbf152081fe760ea089006",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval/2026-11-30-10-audit-claude.md"
   }
  ]
 }
