@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 294 項任務：🔴 未做 28／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 295 項任務：🔴 未做 29／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -74,6 +74,7 @@
 | `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
 | `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文部落格數據並評估 `Sourcebot`（MIT）、`CocoIndex Code`（Apache-2.0）與 `Graphify`（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
 | `T-20261130-03` | 🔴 未做 | 低 | 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md` | `C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md` | [2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | 2026-11-30 |
+| `T-20261201-02` | 🔴 未做 | 低 | 將 Prompt Caching 四項前綴／斷點觀測指標與 `/teamwork` vs `/swarm` 額度分級提醒補入 `docs/model-burn-rate-routing-matrix.md` | `C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md` | [2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | 2026-12-01 |
 
 ### 🟢 已做（Done）
 
@@ -591,6 +592,7 @@
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
+| 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -651,6 +653,7 @@
 - 精簡代理框架評估：[Webwright與AgentsSDK](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md)
 - 程式代理知識庫評測：[JioHotstar知識庫評測](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md)
 - 規則轉Hook護欄：[Ratchet規則轉Hook](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)
+- NeonPrompt快取：[Neon+teamwork快取](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)、[Canva 中文字型貼文評估](./notes/2026-11-07-threads-canva-chinese-fonts-share-evaluation.md)
