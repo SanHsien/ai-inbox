@@ -406,3 +406,12 @@
   - **AI 自動賺錢實況討論**（3 處）：限縮為可見 25/101 則樣本之分析者歸納；各案例改列網友自述／展示（實際獲利未查證）；社群海巡服務改為附官方條款之條件式風險評估。
 - **Craft Anything 補充退修**（`044c8f9`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-11-29-02-review-codex.md)，1 處）：對照 docs/reverse-engineering-pipeline-spec.md 第 3.4 節，將既有 REA 實測改述為「功能重寫與比對實測（同一 Agent／對話完成，未達嚴格 Cleanroom 角色與脈絡隔離）」。
 - **PHP2Shell 與 XAMPP 加固退修**（`627268d`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-11-29-01-review-codex.md)，5 處＋	ask_impact 1 處）：更正 CVE-2026-109619 根因為跨請求殘留全域狀態生命週期（關閉上傳進度僅降單一路徑暴露）、CVE-2026-109618 取消記憶體上限仍存底層配置失敗觸及漏洞之殘餘風險、URL 三態與發行版回補之區別、C:\xampp\phpMyAdmin 預設本機限制路徑、以及 llow_url_fopen 屬遠端資源存取而非版本洩漏；同步更新 [docs/xampp-php2shell-hardening-checklist.md](docs/xampp-php2shell-hardening-checklist.md) 第 1.2、2.1、2.2 節。
+
+## 23. 四篇筆記 fix 道修正（2026-12-01，Chrome 道審查）
+
+- **修復方式**：由 Antigravity 修正，派工方對照審查報告驗收後提交。既有審查報告與紀錄未修改，本節只記修正結果，不代替獨立放行；4 篇都要再審。
+- **Darkschen 開源模型備份**（`5481223`，2026-12-01，[來源複審](reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-05-review-claude.md)，3 處）：冷備份的說法改標為本筆記判斷；ModelScope 拿掉「鏡像」，標為網友說法、未查證；備份經驗改為迷你電腦空間不足，不再歸給尚未到貨的 Mac Studio。
+- **Gemini Tool Retrieval**（`cd0ffde`，2026-12-01，[覆核報告](reviews/reports/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval/2026-11-30-10-audit-claude.md)，3 處＋task_impact 1 處）：更正貼文已提到預覽階段；區分伺服器端檢索（預設）與客戶端檢索，同步更新 `docs/gemini-tool-retrieval-and-mcp-spec.md`；刪除「目前多數既有串接」的無出處說法。
+  - 修訂驗收時另外改了 3 點：「同名工具」改為「名稱相似的工具」；客戶端檢索只寫官方範例的 Schema 回傳方式，不推論之後各輪是否要重傳；「再次呼叫通常不必重新搜尋」改標為推論、尚未實測。
+- **Polycam／Home Assistant**（`3256ec5`，2026-12-01，[來源複審](reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-01-06-review-claude.md)，3 處）：更正燈光狀態的先後順序；補上三個 `PLACEHOLDER` 佔位區；補上「每個物件都是真實裝置」的作者主張，並寫明影片能證明的範圍。
+- **Cultiwise Gemini Notebook 短影音**（`21a1201`，2026-12-01，[來源審查](reviews/reports/2026-11-24-cultiwise-gemini-notebook-shorts-video-eval/2026-12-01-05-review-claude.md)，4 處）：分開寫兩支示範的主題設定；拼貼風格改為影片中的中文輸入，`"collage style"` 另列為留言建議；動態比較改標為本筆記判斷；旁白發音改為未評估。讀完度依報告改為 `full`，畫面依據註明來自審查報告。
