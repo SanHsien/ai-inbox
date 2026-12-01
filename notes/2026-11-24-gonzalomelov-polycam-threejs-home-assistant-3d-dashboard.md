@@ -6,13 +6,13 @@ source_platform: "x"
 author: "Gonzalo Melo (@gonzalomelov)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@14dc1114-84af-47d6-8b5d-66165d56f02a"
+revised_at: "2026-12-01"
 source_review: full
 source_images: 1
 source_replies: 2
 source_reviewed_at: "2026-11-26"
-source_review_note: "依 2026-11-25 Chrome review 報告：影片 1 部（source_images 依報告計 1，靜態圖 0 張），登入後回覆計數 2、讀到 2，全部顯示，改為 full。兩則留言依報告，未自行核對；前次已直連 X 公開影片核對 00:01、00:04、00:26 畫面。 2026-11-26 Chrome 再審另查得 1 則引用，未計入回覆數。此次引用內容依再審報告。"
+source_review_note: "依 2026-11-25 Chrome review 報告：影片 1 部（source_images 依報告計 1，靜態圖 0 張），登入後回覆計數 2、讀到 2，全部顯示，改為 full。兩則留言依報告，未自行核對；前次已直連 X 公開影片核對 00:01、00:04、00:26 畫面。 2026-11-26 Chrome 再審另查得 1 則引用，未計入回覆數。2026-12-01 依 Chrome 複審報告修正書房燈光抽看時序（9～24 秒 Floor lamp off、27.2～30.5 秒 100% · 6500 K、33～41 秒 100% · 2700 K，未逐格確認）、補註三處 PLACEHOLDER 佔位區、並補述作者「每個物件都是真實裝置」主張與影片證據範圍；本次未重讀原始來源，全依審查報告修正、未自行核對。"
 status: pending
 cluster: 2
 cluster_role: "3D智慧家庭儀表板"
@@ -45,17 +45,17 @@ tags:
 
 - **貼文脈絡與正文（逐字重點）**：
   - 該貼文為參與 `@OpenAIDevs`「What can you ship with GPT-6 Astra? (24 hours)」活動之展示，互動數據為 2 則回覆、2 則轉貼、38 個喜歡、29 個書籤、4,800 次瀏覽。
-  - 核心作法：以 **Polycam**（`@Polycam3D`）室內掃描加上**每個房間 4 張照片**與一份**一頁規格書（one-page spec）**作為輸入，由 **GPT-6 Astra** 為每個房間生成**程序化 Three.js（procedural Three.js）**程式碼，整合進 **Home Assistant**（`@home_assistant`）成為即時 3D 儀表板；點擊 3D 渲染場景中的燈具即可控制實體燈光開關。
+  - 核心作法：以 **Polycam**（`@Polycam3D`）室內掃描加上**每個房間 4 張照片**與一份**一頁規格書（one-page spec）**作為輸入，由 **GPT-6 Astra** 為每個房間生成**程序化 Three.js（procedural Three.js）**程式碼，整合進 **Home Assistant**（`@home_assistant`）成為即時 3D 儀表板；作者主張渲染畫面裡每個物件都是真實裝置，且點擊燈具即可控制實體燈光開關（屬作者主張；依 [2026-12-01 Chrome 複審報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-01-06-review-claude.md)，未自行核對：影片只示範一盞 WiZ 燈的控制卡與介面狀態變化，沒有證明所有物件都有裝置連線，也沒有拍到實體燈）。
 - **附帶媒體（靜態圖 0 張、示範影片 1 部 `00:43`，最高解析度 `1440×900`）**：
-  - `00:00–00:04`：先顯示 Home Assistant 的 `Overview` 頁；`00:01` 可見歡迎文字與 Areas 卡片（Living Room、Kitchen、Bedroom、Study、Barbecue、Bathroom、Devices），約 `00:04` 切到 `Home` 頁後才呈現空白載入。本次直接核對公開影片；報告將 `Barbecue` 誤記為 `Balcony`，此處依畫面更正。
-  - `00:09–00:20`：載入完成後呈深色背景**全屋等角視角（Isometric）3D 數位孿生模型**，右上角顯示即時天氣（`8.5 °C`、`cloudy · 54% humidity · wind 22 km/h`）。場景內各房間標註即時感測器與裝置狀態：`Sofa camera offline`、`DINING`、`Fridge 5°`、`HALLWAY`、`BEDROOM`、`Bedroom TV off`、`Floodlight off`，以及 `STUDY` 內的雙螢幕桌、`Gonzalo` 人員追蹤標籤、`Floor lamp off`、智慧燈泡（`100% · 2700 K` / `100% · 6500 K`）、智慧插座即時功耗（`0 W`）、電暖器等。示範者可拖曳旋轉並縮放拉近視角。
+  - `00:00–00:04`：先顯示 Home Assistant 的 `Overview` 頁；`00:01` 可見歡迎文字與 Areas 卡片（Living Room、Kitchen、Bedroom、Study、Barbecue、Bathroom、Devices），約 `00:04` 切到 `Home` 頁後才呈現空白載入。前次直接核對公開影片；報告將 `Barbecue` 誤記為 `Balcony`，此處依畫面更正。
+  - `00:09–00:20`：載入完成後呈深色背景**等角視角（Isometric）3D 數位孿生模型**（場景有整體平面，但 `BARBECUE`、`CLOSET`、`GARAGE HALL` 三區標為 `PLACEHOLDER`，不能當作每個區域都已完成；依 2026-12-01 Chrome 複審報告，未自行核對），右上角顯示即時天氣（`8.5 °C`、`cloudy · 54% humidity · wind 22 km/h`）。場景內各房間標註即時感測器與裝置狀態：`Sofa camera offline`、`DINING`、`Fridge 5°`、`HALLWAY`、`BEDROOM`、`Bedroom TV off`、`Floodlight off`，以及 `STUDY` 內的雙螢幕桌、`Gonzalo` 人員追蹤標籤、書房燈光標籤於抽看的 9～24 秒為 `Floor lamp off`（依審查報告，未自行核對；這是抽看時間點，沒有逐格確認切換瞬間）、智慧插座即時功耗（`0 W`）、電暖器等。示範者可拖曳旋轉並縮放拉近視角。
   - `00:26`：點擊 3D 書房場景中的燈具後，介面彈出 Home Assistant 原生裝置控制卡片：`Study > WiZ 824512`（副標題 `Wiz`；省略畫面中的區域網路 IP），顯示 `Off (1 minute ago)`、亮度滑桿、開關／模式切換、4 個色溫預設按鈕及底部 `Effect` 按鈕；裝置名稱已直接核對公開影片。
-  - `00:30–00:41`：顯示書房燈光狀態變更為開啟（`100% · 2700 K`）並將鏡頭拉回全屋 3D 俯視角度。
+  - `00:27.2–00:41`：依 2026-12-01 Chrome 複審報告（未自行核對），抽看的 27.2～30.5 秒書房同一位置燈光標籤為 `100% · 6500 K`（27.2 秒控制卡顯示 100%），33～41 秒為 `100% · 2700 K`，並將鏡頭拉回 3D 整體平面俯視角度；此處時間點均為抽看，沒有逐格確認切換瞬間。
 - **留言區**：依 [Chrome review 報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-11-25-01-review-claude.md)，登入後回覆計數 2、讀到 2，全部顯示；以下兩則依報告，未自行核對：
   - John Perrone（`@jjperrone`，9 月 25 日）：原以為需要會 3D 建模，看到掃描加每房 4 張照片後覺得可行，想當週末專案；無技術質疑或更正。
   - `@oprfwa`（9 月 28 日）：正面稱讚，無技術補充。
 - **引用貼文**：依 [2026-11-26 Chrome 再審報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-11-26-02-review-claude.md)，Polycam 官方帳號 @Polycam3D 於 9 月 11 日引用貼文，稱這是 Polycam 掃描資料搭配 Astra 的創意用法。這則引用未提供技術驗證，另計於 2 則串內回覆之外。
-- **前次修正影響與來源**：依登入後報告解除留言缺漏、改為 `full`；另從 [X 公開媒體資料](https://cdn.syndication.twimg.com/tweet-result?id=2096610464545325097&token=1) 取得[公開影片](https://video.twimg.com/amplify_video/2096609477940142080/vid/avc1/1440x900/6tJKyVMwPz4coyMz.mp4)，核對開場時序與燈具名稱。這些更正不增加原始碼或可重現性的證據。
+- **修訂與核對說明**：前次（2026-11-25／11-26）依登入後報告解除留言缺漏、改為 `full`；另從 [X 公開媒體資料](https://cdn.syndication.twimg.com/tweet-result?id=2096610464545325097&token=1) 取得[公開影片](https://video.twimg.com/amplify_video/2096609477940142080/vid/avc1/1440x900/6tJKyVMwPz4coyMz.mp4)，自行核對 00:01、00:04、00:26 的開場時序與燈具名稱，兩則留言與引用貼文則依審查報告、未自行核對。本次（2026-12-01）未重讀原始來源，依 [2026-12-01 Chrome 複審報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-01-06-review-claude.md) 修正書房燈光抽看時間點的狀態順序、補註三處 `PLACEHOLDER` 佔位區，並補述作者主張與影片證據邊界，均為依審查報告修正、未自行核對。這些更正不增加原始碼或可重現性的證據。
 
 ---
 
@@ -76,7 +76,7 @@ tags:
 
 ### 證據分級與關鍵限制（不當作已驗證量產規格）
 
-1. **已確認（影片與貼文直接可證）**：作者成功在 Home Assistant 介面中嵌入可拖曳縮放的 Three.js 全屋 3D 場景，並實作「點擊 3D 場景中的燈具 → 開啟 Home Assistant 原生裝置控制卡（WiZ 燈具）→ 狀態即時更新（`100% · 2700 K`）」的完整互動閉環（底層是否使用 `THREE.Raycaster` 因未開源而屬可能實作方案、未查證）。
+1. **已確認（影片與貼文直接可證；以下佔位區、燈光抽看時序與證據邊界依 2026-12-01 Chrome 複審報告，未自行核對）**：作者成功在 Home Assistant 介面中嵌入可拖曳縮放的 Three.js 3D 場景，場景有整體平面，但 `BARBECUE`、`CLOSET`、`GARAGE HALL` 三區標為 `PLACEHOLDER`，不能當作每個區域都已完成；互動展示只示範「點擊 3D 場景中的書房燈具 → 開啟 Home Assistant 原生裝置控制卡（WiZ 燈具）→ 介面狀態變化（抽看 27.2～30.5 秒為 `100% · 6500 K`，33～41 秒為 `100% · 2700 K`，未逐格確認切換瞬間）」的一盞 WiZ 燈控制卡與介面狀態變化。雖有作者主張渲染畫面裡每個物件都是真實裝置，但影片未證明所有物件都有裝置連線，也未拍到實體燈（底層是否使用 `THREE.Raycaster` 因未開源而屬可能實作方案、未查證）。
 2. **未揭露／未查證（黑盒展示限制）**：
    - **無開源原始碼與 Prompt**：貼文未附 GitHub repo，亦未公開該「一頁規格書（one-page spec）」、Polycam 匯出格式（OBJ/glTF/點雲）或 Home Assistant Custom Card / Panel 實作代碼。
    - **無生成成本與修正次數數據**：雖係參加 24 小時挑戰的作品，但貼文未說明 Astra 是一次生成抑或歷經多次人工除錯與視覺校準才完成。
@@ -89,7 +89,7 @@ tags:
 | :--- | :--- | :--- |
 | **空間採集端** | 自寫 iOS App（LiDAR + RoomPlan + `frames.json` 相機內參） | 現成商業工具 **Polycam** 掃描 + 每房 4 張照片 |
 | **生成模型與做法** | GPT-6 Astra + `scan-to-threejs` Skill（含 `cmp.sh` 同位姿比對閉環） | GPT-6 Astra 依一頁規格與照片撰寫程序化 Three.js |
-| **核心目標** | 高擬真可漫遊 3D 空間模型（Dollhouse / Walking / Overlay） | **IoT 數位孿生監控與雙向控制**（綁定感測器數值與實體開關） |
+| **核心目標** | 高擬真可漫遊 3D 空間模型（Dollhouse / Walking / Overlay） | **IoT 數位孿生監控與控制介面**（作者主張每個物件皆為真實裝置；影片只示範單一 WiZ 燈控制卡與介面狀態變化，未證明所有物件連線且未拍到實體燈） |
 | **開源與可重現性** | 程式碼與技能採 MIT，展示素材另有條款（`LICENSE` 排除 `data/` 與宣傳縮圖，見 [`ASSETS-LICENSE.md`](https://raw.githubusercontent.com/wesbos/3d-model-anything/main/ASSETS-LICENSE.md)） | **無開源代碼**（僅 43 秒演示影片與概念驗證） |
 
 - **對本專案空間資產的具體補強點**：
