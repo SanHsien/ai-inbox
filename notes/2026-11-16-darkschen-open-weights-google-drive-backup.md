@@ -6,12 +6,13 @@ source_platform: "Facebook"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-16"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-30"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@fbc35608-6a8f-48b8-b481-b3644d355a95"
+revised_at: "2026-12-01"
 source_review: full
 source_images: 1
 source_replies: 93
 source_reviewed_at: "2026-11-30"
+source_review_note: "2026-11-30 已於先前修訂盤點 1 張作者圖與 93 則可見留言；2026-12-01 未重讀 Facebook 原始貼文與留言，本次三處更正（第 2 節冷備份判斷歸屬、第 0/1/3 節 ModelScope 用語、第 3 節迷你電腦空間不足與 Mac Studio 關係）均依審查報告（reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-05-review-claude.md）修訂，未自行核對原文，僅自行核對筆記全文一致性。"
 status: archived
 cluster: 3
 cluster_role: "開源模型雲端冷備"
@@ -40,6 +41,7 @@ tags:
 ## 0. 原始資料盤點
 
 > 2026-11-17 補上本段：照範本格式整理本筆記既有的盤點內容（原本寫在第 1 節），沒有重開瀏覽器，也沒有新增資料。
+> 2026-12-01 修訂：本次未重讀 Facebook 原始貼文與留言，第 0、1、2、3 節的三處更正（第 2 節冷備份判斷歸屬、第 0／1／3 節 ModelScope 描述、第 3 節迷你電腦空間不足與 Mac Studio 關係）均依審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-05-review-claude.md`）修訂，未自行核對原文；僅自行核對筆記全文（標題、第 0～4 節）一致性。
 
 - **作者圖片**（1 張）：兩顆 5TB Google Drive 的備份清單與進度表。第一顆是無審查版（5 個項目，194GB～423GB），第二顆是官方原版（7 個項目，328GB～854GB，含 753B 與 MLX 格式）；各項標示已完成、傳輸中或排隊中。逐項清單見第 1 節。
 - **作者留言補充**：作者在回覆裡說明動機是輝達內部異動、網路上有人擔心開源環境可能有變，以及自己有閒置空間，主要是先備份，也剛好為之後到貨的 Mac Studio 512GB 做準備（預計一月中到貨，並考慮另買 20TB 硬碟、之後發正式備份清單；清單另有 756GB、854GB、595GB 三項檔案大小超過 512GB）；被問到取回成本時，作者回應手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）；另說只靠 Agent 處理基本傳輸，沒有導入企業儲存工具。
@@ -47,7 +49,7 @@ tags:
   - 動機與監管討論：`Yen Yun-Chen`、`簡楷易` 談及監管與管制風險（網友說法，作者回簡楷易只說先入袋為安）。
   - 反駁與風險提醒：`林恆宇`指出雲端冷備份日後抓回本地很耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代的大流量限流門檻；`Po Huang`、`Died Liu`、`樂燁電腦` 提醒 Google 可能掃描或處理使用者檔案（網友說法，未查證；作者回 Po Huang 說該買大硬碟了，`Aiao Fj Sa` 提議先壓縮加密碼，作者表示知道）；`霍伊森` 說無審查清單裡除了千問 3.8 Flash Next BF16 之外都是舊版，可以重新下載（網友說法，未查證）。
   - 替代方案：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（仍受帳號上傳配額〔作者採每日 750GB 假設，個人 AI Pro 條款待確認〕與 Colab 執行時長限制）；`KT Thomas Wong` 提到先前用過 `HammerSpace`，另稱 WhatsApp 備份由該公司處理、向量資料庫備份與一般資料庫不同（網友說法，未查證）。
-  - 補充：有網友提到模型網站已陸續下架部分版權 LoRA／Embedding，並補了中國鏡像來源 ModelScope。
+  - 補充：有網友提到模型網站已陸續下架部分版權 LoRA／Embedding，以及網友劉宇城提到的中國模型平台 ModelScope（網友說法，未查證；依審查報告，未自行核對）。
 - **對分析的影響**：只看主貼文會以為是一般開源小模型備份；看了截圖與留言才確定目標權重是 194GB～854GB，主要是先備份，也剛好為之後到貨的 Mac Studio 512GB 做準備（且部分官方原版項目超過 512GB），同時看出「家用寬頻限流」、「雲端取回耗時」、「平台掃描／處理檔案風險（網友提醒，未查證）」與「無審查清單多為舊版（網友說法，未查證）」等限制。結論維持封存、不開任務。
 
 ---
@@ -59,7 +61,7 @@ tags:
   - **第一顆（無審查版清單）**：包含 `Orca 千問 3.8 Flash Next 無審查 BF16`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 無審查 MLX`（423GB，已完成）、`GLM-5.3 Flash 無審查 MLX 8bit`（346GB，傳輸中 226GB）、`MiniMax M3 無審查 Q5`（317GB，排隊中）、`千問 3.8 Heretic 無審查 Q8`（194GB，排隊中）。
   - **第二顆（官方原版清單）**：包含 `千問 3.8 Flash Next 官方`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 官方`（510GB，已完成）、`GLM-5.3 Flash 官方`（328GB，傳輸中 129GB）、`GLM-5.3 官方 (753B)`（756GB）、`MiniMax M3 官方`（854GB）、`Kimi K2.6 官方`（595GB）、`Kimi K2.6 MLX 3.6bit`（459GB）。
 - **網友回應與作者回覆摘要（貼文計數 94 則，平台顯示 93 則已全部讀完，差 1 則登入後也不顯示）**：
-  1. **動機補充（陳重光／劉宇城／Yen Yun-Chen／簡楷易／So Nadameru Agaru）**：作者於回覆中說明動機為輝達內部異動、網路上有人擔心開源環境可能有變、自己有閒置空間，主要是先備份，也剛好為之後到貨的 **Mac Studio 512GB** 做準備（預計一月中到貨，並考慮另買 20TB 硬碟；清單另有 `756GB`、`854GB`、`595GB` 三項檔案大小超過 512GB）；監管與管制則為網友 `Yen Yun-Chen`、`簡楷易` 的說法（作者回簡楷易只說先入袋為安）。網友另補充模型網站已陸續下架部分版權 LoRA/Embedding，以及中國鏡像來源 ModelScope（`https://www.modelscope.cn/models`）。
+  1. **動機補充（陳重光／劉宇城／Yen Yun-Chen／簡楷易／So Nadameru Agaru）**：作者於回覆中說明動機為輝達內部異動、網路上有人擔心開源環境可能有變、自己有閒置空間，主要是先備份，也剛好為之後到貨的 **Mac Studio 512GB** 做準備（預計一月中到貨，並考慮另買 20TB 硬碟；清單另有 `756GB`、`854GB`、`595GB` 三項檔案大小超過 512GB）；監管與管制則為網友 `Yen Yun-Chen`、`簡楷易` 的說法（作者回簡楷易只說先入袋為安）。網友另補充模型網站已陸續下架部分版權 LoRA/Embedding，以及網友劉宇城提到的中國模型平台 ModelScope（`https://www.modelscope.cn/models`；網友說法，未查證；依審查報告，未自行核對）。
   2. **技術路徑反駁、風險提醒與替代方案（林恆宇／Guo Ting／山下 くるな／KT Thomas Wong／Po Huang／Died Liu／樂燁電腦／Aiao Fj Sa／霍伊森）**：
      - **取回成本與家用頻寬瓶頸**：`林恆宇`指出雲端冷備份日後抓回本地極耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代大流量限流門檻；作者回應目前手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）。
      - **平台掃描風險與清單時效（網友說法，未查證）**：`Po Huang`、`Died Liu`、`樂燁電腦` 提醒 Google 可能掃描或處理使用者檔案（作者回 Po Huang 說該買大硬碟了；`Aiao Fj Sa` 提議先壓縮加密碼，作者表示知道）；`霍伊森` 說無審查清單裡除了千問 3.8 Flash Next BF16 之外都是舊版，可以重新下載。
@@ -74,14 +76,14 @@ tags:
 - **硬體定位差異**：本機環境為 Windows 11 開發機（無 512GB 統一記憶體工作站），主要仰賴雲端多模型協作（Claude / Codex / Gemini）與輕量本地工具模型，沒有囤積數 TB 級別 753B/BF16 原版權重的實務需求。
 - **可借鏡的操作技巧**：
   - **邊載邊傳（Streaming）＋限速估算與配額邊界（2026-11-28 依審查更正）**：作者做法是以 `8 MB/s` 限速串流傳輸（理論上連續跑滿 24 小時約 `691.2 GB` 十進位流量，低於 `750 GB` 數字）；惟依 [Google Workspace 官方儲存與上傳限制說明](https://knowledge.workspace.google.com/admin/drive/storage-and-upload-limits-for-google-workspace)，每日 `750 GB` 上限**合併計算同一使用者的所有上傳與雲端複製流量**，且該官方文件適用對象為 Google Workspace（Google AI Pro 個人帳號是否適用完全相同條款尚待確認），因此單靠 `8 MB/s` 限速**不能保證必能避開配額鎖定**。若改用 Colab 掛載寫入，同樣計入該帳號當日上傳／複製總量。
-  - **備份前先分清「冷備份」與「熱推論」**：如網友實務提醒，Google Drive 適合防下架冷備份，惟須留意平台仍可能掃描或處理使用者檔案（網友說法，未查證；若存放敏感或特定內容應考慮壓縮加密或本地硬碟）；若經常需要載入本地推論，仍應以本地 NVMe/HDD 為優先。
+  - **備份前先分清「冷備份」與「熱推論」**（2026-12-01 依審查報告更正，未自行核對）：本筆記判斷：Google Drive 可當防下架的冷備份之一，惟須留意日後取回耗時（網友林恆宇說法，未查證）以及平台仍可能掃描或處理使用者檔案（網友說法，未查證；若存放敏感或特定內容應考慮壓縮加密或本地硬碟）；若經常需要載入本地推論，仍應以本地 NVMe/HDD 為優先。
 
 ---
 
 ## 3. 評估結論與待辦事項決策
 
 - **是否納入開發／工作流待辦**：**暫不建立工程任務**（維持 `status: archived`）。
-  - **理由**：本貼文屬特定大記憶體工作站（Mac Studio 512GB）的開源大模型權重冷備份經驗分享，對本機 Windows 11 日常開發工作流無直接缺口；保留「串流邊載邊傳與限速估算（須併計同帳號其他上傳／複製流量，個人 AI Pro 條款待確認）」與網友提醒的「Colab 雲對雲備援 / 寬頻限流 / ModelScope 鏡像」作為未來參考即可。
+  - **理由**（2026-12-01 依審查報告更正，未自行核對）：本貼文是作者因迷你電腦空間不足，把大型開源模型權重邊載邊傳到 Google Drive 的備份經驗，也順便為尚未到貨的 Mac Studio 512GB 做準備，對本機 Windows 11 日常開發工作流無直接缺口；保留「串流邊載邊傳與限速估算（須併計同帳號其他上傳／複製流量，個人 AI Pro 條款待確認）」與網友提到的「Colab 雲對雲備援 / 寬頻限流」及網友劉宇城提到的中國模型平台 ModelScope（網友說法，未查證）作為未來參考即可。
 
 ---
 
