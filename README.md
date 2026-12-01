@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 295 項任務：🔴 未做 29／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 296 項任務：🔴 未做 30／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -75,6 +75,7 @@
 | `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文部落格數據並評估 `Sourcebot`（MIT）、`CocoIndex Code`（Apache-2.0）與 `Graphify`（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
 | `T-20261130-03` | 🔴 未做 | 低 | 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md` | `C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md` | [2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | 2026-11-30 |
 | `T-20261201-02` | 🔴 未做 | 低 | 將 Prompt Caching 四項前綴／斷點觀測指標與 `/teamwork` vs `/swarm` 額度分級提醒補入 `docs/model-burn-rate-routing-matrix.md` | `C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md` | [2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | 2026-12-01 |
+| `T-20261201-03` | 🔴 未做 | 低 | 將三段式對話輔助架構（無障礙優先＋OCR 兜底不存圖＋Jev 門檻判斷）與 Vercel AI Gateway Free Tier `HTTP 400` 實測限制補入 `docs/system-one-decision-model-landscape.md` | `C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md` | [2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | 2026-12-01 |
 
 ### 🟢 已做（Done）
 
@@ -594,6 +595,7 @@
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
+| 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 <!-- END GENERATED: index -->
@@ -757,6 +759,7 @@
 - 本機記憶與瀏覽MCP：[MemPalace與瀏覽MCP](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md)
 - Agent 原生文件設計：[Claude 原生文件架構思考](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md)
 - MCP技能與任務規範：[MCP兩週年四大升級](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md)
+- Jev三段式路由：[Jev三段對話與Vercel限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md)
 - Skill裝前審查：[Skill裝前審查提示詞](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
