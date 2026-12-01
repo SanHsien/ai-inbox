@@ -94,6 +94,21 @@
    "author_claim": "full",
    "corrections": 5,
    "report": "reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-06-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-01",
+   "reviewer": "claude/opus-5.5@03194b5c-9276-45de-8206-c16cb699ad82",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "659708171eec2682c4d063f0f94944f03dd4f98031ae560b16df71a4e4de142e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-07-review-claude.md"
   }
  ]
 }
