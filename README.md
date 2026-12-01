@@ -593,6 +593,7 @@
 | 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
+| 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 <!-- END GENERATED: index -->
 
@@ -769,6 +770,7 @@
 - 開源資助與生態動態：[Codex for OSS第二輪](./notes/2026-11-26-charliermarsh-openai-codex-for-oss-round2.md)
 - ComfyUI漫劇拆解：[ComfyUI漫劇工作流查證](./notes/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check.md)
 - AI變現實態調查：[AI自動賺錢實態討論](./notes/2026-11-28-mason276752-ai-automated-income-reality-check.md)
+- 低價訂閱變現：[GoodJob低價訂閱評估](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval.md)
 <!-- END GENERATED: clusters -->
 
 ---
