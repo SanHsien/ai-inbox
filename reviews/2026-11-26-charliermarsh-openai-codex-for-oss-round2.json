@@ -32,6 +32,21 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-02",
+   "reviewer": "claude/opus-5.5@9830e162-627d-4192-a853-df13b4db71d2",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "c1132d854a7deabf08e2d471c12328151a03fa3fe393fd3225074ea612eb6aeb",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-02-03-review-claude.md"
   }
  ]
 }
