@@ -599,6 +599,7 @@
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
+| 2026-12-02 | ⚪ | ⏳ 待獨立審查｜[Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
 | 2026-12-02 | ⚪ | ⏳ 待獨立審查｜[Threads 評估：伊森說介紹 Claude Code + Remotion 動畫工作流——「零程式碼」話術反駁、單場景漸進修改與 3 人授權邊界](./notes/2026-12-02-eason13419-claude-remotion-animation-eval.md) | `remotion`, `claude-code`, `code-as-video` | 0 / 0 |
 | 2026-12-02 | 🔴 | ⏳ 待獨立審查｜[事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 <!-- END GENERATED: index -->
@@ -662,6 +663,7 @@
 - 程式代理知識庫評測：[JioHotstar知識庫評測](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md)
 - 規則轉Hook護欄：[Ratchet規則轉Hook](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)
 - NeonPrompt快取：[Neon+teamwork快取](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md)
+- 18元件Harness：[18元件Harness評估](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md)
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
