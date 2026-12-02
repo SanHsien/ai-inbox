@@ -6,8 +6,8 @@ source_platform: "Facebook"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-16"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@fbc35608-6a8f-48b8-b481-b3644d355a95"
-revised_at: "2026-12-01"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@fbc35608-6a8f-48b8-b481-b3644d355a95; codex/gpt-6.2-sol@01a23639-1b13-7c61-bd23-7ba81632610c"
+revised_at: "2026-12-02"
 source_review: full
 source_images: 1
 source_replies: 93
@@ -42,9 +42,10 @@ tags:
 
 > 2026-11-17 補上本段：照範本格式整理本筆記既有的盤點內容（原本寫在第 1 節），沒有重開瀏覽器，也沒有新增資料。
 > 2026-12-01 修訂：本次未重讀 Facebook 原始貼文與留言，第 0、1、2、3 節的三處更正（第 2 節冷備份判斷歸屬、第 0／1／3 節 ModelScope 描述、第 3 節迷你電腦空間不足與 Mac Studio 關係）均依審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-05-review-claude.md`）修訂，未自行核對原文；僅自行核對筆記全文（標題、第 0～4 節）一致性。
+> 2026-12-02 修訂：依第 07 號審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-07-review-claude.md`），調整 AI Pro 容量來源的歸屬，並修正第 0、1 節對工具與 Agent 的轉述。
 
 - **作者圖片**（1 張）：兩顆 5TB Google Drive 的備份清單與進度表。第一顆是無審查版（5 個項目，194GB～423GB），第二顆是官方原版（7 個項目，328GB～854GB，含 753B 與 MLX 格式）；各項標示已完成、傳輸中或排隊中。逐項清單見第 1 節。
-- **作者留言補充**：作者在回覆裡說明動機是輝達內部異動、網路上有人擔心開源環境可能有變，以及自己有閒置空間，主要是先備份，也剛好為之後到貨的 Mac Studio 512GB 做準備（預計一月中到貨，並考慮另買 20TB 硬碟、之後發正式備份清單；清單另有 756GB、854GB、595GB 三項檔案大小超過 512GB）；被問到取回成本時，作者回應手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）；另說只靠 Agent 處理基本傳輸，沒有導入企業儲存工具。
+- **作者留言補充**：作者在回覆裡說明動機是輝達內部異動、網路上有人擔心開源環境可能有變，以及自己有閒置空間，主要是先備份，也剛好為之後到貨的 Mac Studio 512GB 做準備（預計一月中到貨，並考慮另買 20TB 硬碟、之後發正式備份清單；清單另有 756GB、854GB、595GB 三項檔案大小超過 512GB）；被問到取回成本時，作者回應手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）；作者說不用特別工具，都叫 Agent 處理。網友 `KT Thomas Wong` 提到 `HammerSpace`（網友說法，未查證），作者回覆沒聽過。
 - **網友留言重點**（2026-11-16 原盤點 15 串共 38 則；2026-11-30 補盤點：貼文計數 94 則，平台顯示 93 則〔35 則主留言、58 則回覆〕已全部讀完，差 1 則登入後也不顯示）：
   - 動機與監管討論：`Yen Yun-Chen`、`簡楷易` 談及監管與管制風險（網友說法，作者回簡楷易只說先入袋為安）。
   - 反駁與風險提醒：`林恆宇`指出雲端冷備份日後抓回本地很耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代的大流量限流門檻；`Po Huang`、`Died Liu`、`樂燁電腦` 提醒 Google 可能掃描或處理使用者檔案（網友說法，未查證；作者回 Po Huang 說該買大硬碟了，`Aiao Fj Sa` 提議先壓縮加密碼，作者表示知道）；`霍伊森` 說無審查清單裡除了千問 3.8 Flash Next BF16 之外都是舊版，可以重新下載（網友說法，未查證）。
@@ -56,7 +57,7 @@ tags:
 
 ## 1. 原始資料盤點（主文、作者截圖與 93 則可見留言）
 
-- **主貼文核心**：作者準備兩顆透過 Google AI Pro 取得的 5TB Google Drive，讓 Agent 設定「邊下載邊上傳」（避免迷你電腦本機空間不足），並以作者採用的 **8 MB/s** 限速掛機全天傳輸，藉此試圖貼近而不觸發其假設的 Google Drive 單日 **750 GB** 上傳配額上限（個人 AI Pro 帳號實際適用條款待確認，且限速不能保證避開配額鎖定）。
+- **主貼文核心**：作者準備兩顆 5TB Google Drive，讓 Agent 設定「邊下載邊上傳」（避免迷你電腦本機空間不足），並以作者採用的 **8 MB/s** 限速掛機全天傳輸，藉此試圖貼近而不觸發其假設的 Google Drive 單日 **750 GB** 上傳配額上限（個人 AI Pro 帳號實際適用條款待確認，且限速不能保證避開配額鎖定）。
 - **作者上傳截圖（1 張，兩顆 5TB 備份清單與進度表）**：
   - **第一顆（無審查版清單）**：包含 `Orca 千問 3.8 Flash Next 無審查 BF16`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 無審查 MLX`（423GB，已完成）、`GLM-5.3 Flash 無審查 MLX 8bit`（346GB，傳輸中 226GB）、`MiniMax M3 無審查 Q5`（317GB，排隊中）、`千問 3.8 Heretic 無審查 Q8`（194GB，排隊中）。
   - **第二顆（官方原版清單）**：包含 `千問 3.8 Flash Next 官方`（360GB，已完成）、`DeepSeek V4.1 Flash 1017 官方`（510GB，已完成）、`GLM-5.3 Flash 官方`（328GB，傳輸中 129GB）、`GLM-5.3 官方 (753B)`（756GB）、`MiniMax M3 官方`（854GB）、`Kimi K2.6 官方`（595GB）、`Kimi K2.6 MLX 3.6bit`（459GB）。
@@ -66,7 +67,8 @@ tags:
      - **取回成本與家用頻寬瓶頸**：`林恆宇`指出雲端冷備份日後抓回本地極耗時，不如實體 HDD；`Guo Ting`點出中華電信光世代大流量限流門檻；作者回應目前手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）。
      - **平台掃描風險與清單時效（網友說法，未查證）**：`Po Huang`、`Died Liu`、`樂燁電腦` 提醒 Google 可能掃描或處理使用者檔案（作者回 Po Huang 說該買大硬碟了；`Aiao Fj Sa` 提議先壓縮加密碼，作者表示知道）；`霍伊森` 說無審查清單裡除了千問 3.8 Flash Next BF16 之外都是舊版，可以重新下載。
      - **Colab 中繼提速**：`山下 くるな`建議用 Google Colab 掛載 Google Drive 抓取（比家用寬頻快；惟實務上仍受帳號上傳配額〔作者以 750GB 規劃，個人帳號條款待確認〕與 Colab runtime 時長限制，並非完全無上限）。
-     - **AI 儲存架構補充**：`KT Thomas Wong` 提到先前用過 `HammerSpace`，另稱 WhatsApp 備份由該公司處理、向量資料庫（Vector DB）備份與一般資料庫不同（網友說法，未查證）；作者表示僅靠 Agent 幫處理基本傳輸，未導入企業儲存工具。
+     - **AI 儲存架構補充**：`KT Thomas Wong` 提到先前用過 `HammerSpace`，另稱 WhatsApp 備份由該公司處理、向量資料庫（Vector DB）備份與一般資料庫不同（網友說法，未查證）。作者說不用特別工具，都叫 Agent 處理。網友 `KT Thomas Wong` 提到 `HammerSpace`（網友說法，未查證），作者回覆沒聽過。
+  3. **容量來源**：網友 `Sam Lin` 提到訂閱 AI Pro（網友說法，未查證），作者回覆兩個 5T 都來自 PRO。
 - **原始資料如何改變分析結論**：若只看主貼文會以為作者只是「一般開源小模型備份」；但核對截圖與留言後，才明確看見其目標權重高達 **194GB～854GB（含 753B 與 MLX 格式）**，主要是先備份，也剛好為之後到貨的 **Mac Studio 512GB** 做準備（部分項目超過 512GB），同時暴露出「家用寬頻限流」、「雲端取回耗時」與「平台可能掃描／處理檔案（網友提醒，未查證）」等限制。
 
 ---

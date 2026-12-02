@@ -6,13 +6,13 @@ source_platform: "X (@charliermarsh) / OpenAI"
 author: "Charlie Marsh (@charliermarsh)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
-source_review: partial
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23638-ef5c-7490-86bd-0ef034e42151"
+revised_at: "2026-12-02"
+source_review: full
 source_images: 1
-source_replies: 3
-source_reviewed_at: "2026-11-26"
-source_review_note: "已透過內建瀏覽器完整閱讀 @charliermarsh 主貼文、連結預覽卡片縮圖、2 則作者續寫串文及 1 則可見回覆（頁標 200 則回覆，其餘需登入 X 檢視），並以 search_web 查證 OpenAI Codex for Open Source 申請內容與條件。"
+source_replies: 210
+source_reviewed_at: "2026-12-02"
+source_review_note: "Relevant＋Recent 兩種排序合併讀到 210 則，多於貼文計數 200 則；回覆依 2026-12-02 獨立審查報告補讀"
 status: archived
 cluster: 4
 cluster_role: "開源資助與生態動態"
@@ -45,7 +45,12 @@ tags:
   - 以白金贊助商身分贊助 Rust Foundation `\$600,000` 美元。
 - **申請門檻比較（2026-11-28 依官方現行條款更正）**：
   - OpenAI 的 Codex for Open Source 不設單一硬性星數下限，依專案在生態系中的重要性與活躍維護狀態評估。對照 Anthropic 的 [`Claude for Open Source`](https://claude.com/contact-sales/claude-for-oss)（[官方條款](https://www.anthropic.com/claude-for-oss-terms)，現行方案提供 **Claude Ultra**），其現行資格除 `5,000+` GitHub Stars 或每月 `100 萬+` npm／套件下載量外，**亦已並列生態影響力例外與其他貢獻途徑**，並非單一死板硬門檻。
-- **可見回覆**：`@uwukko` 詢問上週剛重申請者是否須再次重填；未登入下其餘回覆摺疊。
+- **作者在回覆區的答覆**：
+  - 上週剛重新申請的人不必再申請，作者會很快開始處理。
+  - 舊碼因方案續辦失效，正在發放新碼，作者請受影響者重新申請並私訊。
+  - 已在舊 20x 方案的 Apache PMC 成員，現有方案到期後可再獲一筆資助。
+  - 其他個案，作者請對方私訊電子郵件地址，或表示會確認。
+- **2026-12-02 修訂**：依 [2026-12-02 獨立審查報告](../reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-02-03-review-claude.md) 補錄作者答覆，並更新來源讀完度與回覆數。
 
 ---
 

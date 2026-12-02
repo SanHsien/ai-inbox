@@ -6,13 +6,13 @@ source_platform: "Anthropic (claude.com / X @claudeai)"
 author: "Anthropic (@claudeai)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23639-27d1-7521-a23d-f3a025fbeadb"
+revised_at: "2026-12-02"
 source_review: full
-source_images: 2
-source_replies: 2
-source_reviewed_at: "2026-11-26"
-source_review_note: "已透過內建瀏覽器完整閱讀 X 貼文 2102840851538080172（含配圖與未登入可見之 2 則回覆，頁標 272 則）、claude.com/blog/claude-marketplace（重導向至 resources/articles/claude-marketplace）、claude.com/marketplace 及三大子分頁（connectors-plugins / agents-products / service-partners），並延伸讀取 claude.com/docs/connectors/building/review-criteria 官方審查標準；未另行點擊外部新聞轉載。"
+source_images: 1
+source_replies: 251
+source_reviewed_at: "2026-12-02"
+source_review_note: "貼文計數 271 則，平台顯示 251 則（Relevant＋Recent 兩種排序合併）已全部讀完，差 20 則登入後也不顯示；回覆依 2026-12-02 獨立審查報告補讀"
 status: pending
 cluster: 2
 cluster_role: "MCP市集與審查"
@@ -41,6 +41,8 @@ tags:
 ---
 
 ## 0. 原始資料盤點（市集三大目錄、採購雙軌與 MCP 官方審查準則）
+
+依 2026-12-02 獨立審查報告，X 官方貼文的 1 張配圖已看完，圖中有 Claude Marketplace 搜尋框與三類標誌。貼文計數 271 則，Relevant 與 Recent 兩種排序合併去重後，平台顯示的 251 則回覆已全部讀完，另有 20 則登入後也不顯示。依審查報告，回覆多為反應、提問與品牌帳號致意，沒有新的實測、官方補充或反駁。
 
 ### 0.1 市集目錄實查規模（`2026-11-26` 頁面實測）
 1. **Connectors & Plugins**：公告整體宣稱逾 2,000 項；`/connectors-plugins` 目錄實測列示 Top connectors `1,227`＋Top plugins `545`（合計 `1,772` 公開可見項，另含 Trending `9` / New `7`，分 17 類），代表包含 Google Workspace、Microsoft 365、Slack、Notion、Figma、Atlassian MCP、HubSpot、Superpowers、Code Review、Context7、Playwright 等。
