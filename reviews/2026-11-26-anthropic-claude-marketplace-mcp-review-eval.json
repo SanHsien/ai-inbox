@@ -51,6 +51,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-anthropic-claude-marketplace-mcp-review-eval/2026-11-29-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-02",
+   "reviewer": "claude/opus-5.5@9830e162-627d-4192-a853-df13b4db71d2",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "b7a9015e452c34a0689eacc4c8315c82b202bcc272b51175a21c12f15763c370",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-anthropic-claude-marketplace-mcp-review-eval/2026-12-02-04-review-claude.md"
   }
  ]
 }
