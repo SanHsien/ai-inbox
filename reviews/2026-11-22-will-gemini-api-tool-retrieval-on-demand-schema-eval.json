@@ -179,6 +179,23 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval/2026-12-01-11-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-02",
+   "reviewer": "codex/gpt-6.1-sol@01a23651-13c6-7e33-a1c6-ad1079593e58",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7ce39c32405622abb34a981c948a8e22cfab9646f725027976a9800dd91f2284",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval/2026-12-02-12-review-codex.md"
   }
  ]
 }

@@ -49,6 +49,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-24-cubelv-handoff-cards-progressive-autonomy/2026-11-30-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-02",
+   "reviewer": "codex/gpt-6.1-sol@01a23659-e037-7181-a152-f807303965b4",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "90543a26f31d18a5ad6a773b7fee75cef4ae8364233473047f4662448f5c041a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-24-cubelv-handoff-cards-progressive-autonomy/2026-12-02-04-review-codex.md"
   }
  ]
 }
