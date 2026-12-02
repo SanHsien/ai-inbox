@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 296 項任務：🔴 未做 30／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 297 項任務：🔴 未做 31／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -55,6 +55,7 @@
 | `T-20261129-01` | 🔴 未做 | 中 | 唯讀檢閱 `scottpuppylu/cld-DIRECTOR-WORKER` 與 `agy-DIRECTOR-WORKER` 之單行程 `PostToolUse` 分派器與安全設定，整理可採納項目至 `docs/director-work-hooks-eval.md` | `C:\GitHub\ai-inbox\docs\director-work-hooks-eval.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
 | `T-20261129-03` | 🔴 未做 | 中 | 唯讀檢閱 `browser-use/video-use`（MIT）、`VoltAgent/awesome-design-md`（MIT）與 `alchaincyf/huashu-design`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md`／品牌資產協議範本並產出 `docs/video-use-and-design-md-eval.md`（承接原 `T-20261129-06` 合併範圍） | `C:\GitHub\ai-inbox\docs\video-use-and-design-md-eval.md` | [2026-11-29-agent-video-edit-and-design-md-eval](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md) | 2026-11-29 |
 | `T-20261201-01` | 🔴 未做 | 中 | 唯讀檢閱 `itsthecsguy/ratchet`（`v0.1.2`，MIT）原始碼與 `docs/GUIDE.md`，評估靜態規則 Linter（`W102`–`W108`）、`fail_closed: true` 與 Windows 11 原生編譯可行性，產出 `docs/ratchet-rule-linter-and-hook-eval.md` | `C:\GitHub\ai-inbox\docs\ratchet-rule-linter-and-hook-eval.md` | [2026-12-01-aiposthub-ratchet-agents-md-hooks-eval](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | 2026-12-01 |
+| `T-20261202-01` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶漂移掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md` | `C:\GitHub\ai-inbox\docs\silent-sabotage-and-cross-model-guard-eval.md` | [2026-12-02-schirano-donotsabotage-claude-research-guard-eval](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | 2026-12-02 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度（Flow 點數、Antigravity 基本配額與溢出點數開關）與 8 大工具能力邊界梳理至 `docs/google-ai-pro-ecosystem-and-credit-routing.md` | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
 | `T-20261124-01` | 🔴 未做 | 低 | 在 `docs/scan-to-threejs-spatial-agent-spec.md` 增補「3D 數位孿生裝置節點（`entityId`）綁定、狀態 HUD 投影與點擊事件（Raycasting）回呼契約」章節 | `C:\GitHub\ai-inbox\docs\scan-to-threejs-spatial-agent-spec.md`（收錄於集群 2；僅擴充規格，不強制引入 Home Assistant 實機部署） | [2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard](./notes/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard.md) | 2026-11-24 |
 | `T-20261125-03` | 🔴 未做 | 低 | 將 Claude `Install as app` 之「三級權限分層、版本綁定重授權與作者來源閘門」安全模型及離線選型對照補入 `docs/visual-agent-artifacts-engineering-spec.md` | `C:\GitHub\ai-inbox\docs\visual-agent-artifacts-engineering-spec.md`（收錄於集群 2） | [2026-11-25-kocpc-claude-install-as-app-artifacts-desktop](./notes/2026-11-25-kocpc-claude-install-as-app-artifacts-desktop.md) | 2026-11-25 |
@@ -598,6 +599,7 @@
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
 | 2026-12-01 | ⚪ | ⏳ 待獨立審查｜[Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | ⏳ 待獨立審查｜[Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
+| 2026-12-02 | 🔴 | ⏳ 待獨立審查｜[事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -659,6 +661,7 @@
 - 程式代理知識庫評測：[JioHotstar知識庫評測](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md)
 - 規則轉Hook護欄：[Ratchet規則轉Hook](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)
 - NeonPrompt快取：[Neon+teamwork快取](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md)
+- 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)、[Canva 中文字型貼文評估](./notes/2026-11-07-threads-canva-chinese-fonts-share-evaluation.md)
