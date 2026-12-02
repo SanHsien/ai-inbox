@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "李厂长来了 (@lichangzhanglaile)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374e-97de-7760-9cc4-e87eb827dc79"
+revised_at: "2026-12-02"
 source_review: partial
 source_images: 0
 source_replies: 83
@@ -91,7 +91,7 @@ tags:
   3. **跨模型對帳（作者經驗建議，待驗證）**：將跨模型分歧處作為人工複核候選清單（惟模型一致不代表零漏報）。
 - **需標註限制與不採納處**：
   - **「四個員工」僅為單代理角色隱喻**：不應誤當成多 Agent 平行編排架構（Multi-Agent Orchestration）。
-  - **片中引用之第三方統計數據**（如微軟 *Breaking Down the Infinite Workday* 日均 117 封信／被打斷 275 次、JDP 調查 93% 面試焦慮／70% 出聲練習、Pew 2025 調查 64% vs 39%）為影片轉述之二手數字，本筆記僅記錄出處宣稱，未獨立查證原始報告。
+  - **片中引用之第三方統計數據**（如微軟 *Breaking Down the Infinite Workday* 日均 117 封信／被打斷 275 次、JDP 調查 93% 面試焦慮／70% 出聲練習、Pew 2025 調查 64% vs 39%）為影片轉述之二手數字，原筆記僅記錄出處宣稱。微軟報告補註：275 次僅統計收到通知最多的前 20% 使用者，按全天 24 小時計算。日均 117 封郵件為另一項統計。[微軟原始報告](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday)
 
 ---
 

@@ -6,12 +6,13 @@ source_platform: "X (@ChatGPT)"
 author: "ChatGPT (@ChatGPT / OpenAI)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-source_review: partial
-source_reviewed_at: "2026-11-27"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a2374b-bf13-7f00-ab7c-24c2a11c77a7"
+revised_at: "2026-12-02"
+source_review: full
+source_reviewed_at: "2026-12-02"
 source_images: 1
-source_replies: 3
-source_review_note: "已完整讀取原貼文文字、10 秒示範影片全段（00:00–00:10 逐幀介面流程）與前 3 則公開回覆；其餘回覆（總計 272 則）受 X 未登入牆阻擋無法載入，亦未另行實機測試 ChatGPT Desktop 設定頁。"
+source_replies: 262
+source_review_note: "貼文計數 272 則，平台顯示 262 則（Relevant＋Recent 兩種排序合併去重）已全部讀完，差 10 則登入後也不顯示；回覆依 2026-12-02 獨立審查報告補讀"
 tags:
   - chatgpt-desktop
   - chatgpt-pets
@@ -35,7 +36,7 @@ short_title: "ChatGPT Pets與Mini"
 
 ## 0. 原始資料盤點
 
-> 以無頭瀏覽器開啟原貼文，讀取完整貼文正文、逐幀檢視附帶之 `00:10` 示範影片，並讀取未登入狀態可見之前 3 則回覆；第 4 則起遭 X 未登入牆（`查看所有回覆` / `繼續前往 X`）阻擋。
+> 已讀完整貼文正文並逐幀檢視附帶的 `00:10` 示範影片。依 2026-12-02 獨立審查報告補讀，Relevant 與 Recent 兩種排序合併去重後，平台顯示的 262 則回覆已全數讀完，貼文計數中的另外 10 則登入後也未顯示。
 
 - **貼文原文與核心糾偏**：
   - 原文：*「Your pet has a job now. Pets help you keep track of your chats while you’re away from the desktop app. Now, you can start a new chat right from your pet, too. Not a pet person? Meet Mini: the same shortcuts and updates, taking up less space on your screen. Pick your pet—or go Mini—in the ChatGPT desktop app settings.」*
@@ -45,8 +46,11 @@ short_title: "ChatGPT Pets與Mini"
   2. `00:01`–`00:05`：點擊開新對話後，膠囊橫向展開為圓角懸浮輸入框（`+` 附件鍵、`Start new chat` 佔位文字、藍色送出箭頭），使用者輸入 `I need to focus. Clear my 1:1s today`。
   3. `00:06`–`00:07`：送出後懸浮框下方出現獨立狀態膠囊卡，標題為 `I need to focus. Clear my 1:1s today`（隨即濃縮為 `Clear today's 1:1s`），副標題顯示 `Thinking`。
   4. `00:08`–`00:10`：Mini 主列自動收合為三鍵精簡條（`[New chat | Voice | Down chevron]`），下方狀態卡更新為 `Clear today's 1:1s` / `OK. I moved your 1:1s to tomorrow.` 並附上綠色打勾完成圖示。
-- **留言區重點（可見 3 則）**：
-  - 無作者後續串文補充；可見前 3 則網友回覆分別為寵物迷因圖（`@android_stern`）、要求恢復 `4o`（`@stark4833`），以及回報測試時遇 `usage limit reached`（`@SuryaSelva70845`）。
+- **留言區重點（兩種排序合併去重，讀到 262／272 則）**：
+  - 兩種排序都未見作者續樓。
+  - **寵物卡住、點不到（網友說法，未查證）**。`@vixi626` 說寵物卡在同一處，好幾週都點不到動作。`@dawoodkhan` 說在 Windows 上幾週來都點不到也拖不動。`@scarfbarf6` 也回報點不到寵物。
+  - **寵物與 Codex／工作對話綁定（網友說法，未查證）**。`@Zken101` 和 `@electr1fy0` 希望一般 ChatGPT 對話也能用寵物。`@BeatzCreativeHQ` 說寵物只在 Codex 裡有動畫，沒在用時也會跳出來。`@victormorenos` 說移動寵物會切到 Codex 視窗。
+  - **只更新 Mac（網友說法，未查證）**。`@MelansonIndus` 抱怨只更新 Mac，Windows、Linux 沒有。
 - **對分析的影響**：
   - 釐清該功能本質上是「**桌面端輕量懸浮啟動器＋背景任務狀態卡**」，而非自主排程觸發的後台 Agent。
 
@@ -54,8 +58,8 @@ short_title: "ChatGPT Pets與Mini"
 
 ## 1. 核心內容摘要（5W1H 初篩）
 
-- **Who**：OpenAI ChatGPT Desktop 團隊（示範畫面為 macOS 桌面端；Windows 端實際上線時間與外觀差異未於本貼文說明）。
-- **What**：為既有的 ChatGPT Desktop **Pets** 桌面寵物加入「離開主視窗時追蹤會話進度」與「直接從桌面懸浮元件開新對話」能力，並同步推出不帶寵物造型、佔用更少螢幕空間的 **Mini** 模式（於桌面版設定切換）。
+- **Who**：OpenAI ChatGPT Desktop 團隊（示範畫面為 macOS 桌面端；Windows 端實際上線時間與外觀差異未於本貼文說明）。有網友回報 Windows 上已有寵物，但點不到也拖不動（網友說法，未查證）。
+- **What**：為既有的 ChatGPT Desktop **Pets** 桌面寵物加入「離開主視窗時追蹤會話進度」與「直接從桌面懸浮元件開新對話」能力，並同步推出不帶寵物造型、佔用更少螢幕空間的 **Mini** 模式（於桌面版設定切換）。有網友回報寵物與 Codex／工作對話綁定，並希望一般 ChatGPT 對話也能使用（網友說法，未查證）。
 - **Why**：減少使用者為了下達單次指令或確認長任務進度而反覆切換／打開完整 ChatGPT 主視窗的心智與畫面切換成本。
 - **How（三段式懸浮介面狀態機）**：
   ```text
