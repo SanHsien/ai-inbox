@@ -34,6 +34,21 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-claude-md-global-papercuts-log-pattern/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "claude/opus-5.5@f06cb376-dd00-4bb2-996d-0f6e46b7886c",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "9c9c2170bef4c80337dbe450084ee0ec67c7eaf52c7827bbc8ed5eee3845ca19",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "unavailable",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-26-claude-md-global-papercuts-log-pattern/2026-12-03-03-review-claude.md"
   }
  ]
 }
