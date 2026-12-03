@@ -34,6 +34,21 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-codex-plus-quota-reset-auto-wake-tool/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "claude/opus-5.5@f06cb376-dd00-4bb2-996d-0f6e46b7886c",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "0468744ce89cae53dcbda222d2c0f2d3f716c638e8cbd86f983dcd2502ecaada",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "unavailable",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-26-codex-plus-quota-reset-auto-wake-tool/2026-12-03-03-review-claude.md"
   }
  ]
 }
