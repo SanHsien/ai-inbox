@@ -34,6 +34,21 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-26-claude-long-thread-pr-intent-drift-prompt/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "claude/opus-5.5@f06cb376-dd00-4bb2-996d-0f6e46b7886c",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "9533ca19dac6b14898c9482b13692ac9f48c64d3b741b0854588e7359bf691c6",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-claude-long-thread-pr-intent-drift-prompt/2026-12-03-03-review-claude.md"
   }
  ]
 }
