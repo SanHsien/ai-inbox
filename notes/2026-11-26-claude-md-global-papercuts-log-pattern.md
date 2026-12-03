@@ -1,18 +1,18 @@
 ---
 id: "2026-11-26-claude-md-global-papercuts-log-pattern"
 title: "CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與按需載入的故障查詢觸發"
-source_url: "https://github.com/SanHsien/ai-inbox"
-source_platform: "使用者直接提供全文（CLAUDE.md 規則片段，無原始 URL）"
-author: "未具名（使用者提供）"
+source_url: "https://x.com/richardchang/status/2101133409364144327"
+source_platform: "X（RichChat 轉引；原貼文未找到，初始為使用者直接提供規則全文）"
+author: "Pedram Navid（據 RichChat 轉引圖卡；原貼文未找到）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-28"
-source_review: unavailable
-source_images: 0
-source_replies: 0
-source_reviewed_at: "2026-11-26"
-source_review_note: "使用者於對話直接提供 CLAUDE.md「小問題（papercuts.md）」規則片段原文（無原始來源 URL）。"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen-tiered-high@0f92bdbe-1e0c-4361-bbe7-11f5e56f2136"
+revised_at: "2026-12-03"
+source_review: partial
+source_images: 1
+source_replies: 1
+source_reviewed_at: "2026-12-03"
+source_review_note: "依 2026-12-03 審查報告（未自行核對）：Pedram Navid 原貼文未找到，改採 X 轉引貼文（RichChat，2026-09-19，圖卡 1 張、留言 1/1 則、引用 1 則未計入留言）。報告已試搜尋詞：Threads「papercuts.md」、Facebook「papercuts.md Claude」、X「\"papercuts.md\"」（命中轉引）、「\"anything that slowed down development\"」、「papercuts \"all my Claude sessions\"」。"
 status: archived
 cluster: 1
 cluster_role: "跨會話小問題日誌"
@@ -27,8 +27,9 @@ tags:
 
 # CLAUDE.md 實戰模式評析：跨會話共享的《開發小問題日誌（papercuts.md）》與按需載入的故障查詢觸發
 
-- **來源**：使用者直接提供 `CLAUDE.md` 規則原文：
+- **來源**：[RichChat（@richardchang）2026-09-19 X 轉引貼文](https://x.com/richardchang/status/2101133409364144327)（原貼文未找到；最初由使用者直接提供 `CLAUDE.md` 規則原文；依審查報告，未自行核對）：
   > `Maintain ~/code/papercuts.md, a global log shared by all my Claude sessions of anything that slowed down development. When you lose time to one mid-session, append date · symptom · fix · project. Check this file first when tooling fails mysteriously.`
+- **作者**：Pedram Navid（據 RichChat 轉引圖卡；原貼文未找到）
 - **分析日期**：`2026-11-26`
 - **當前狀態**：`🔴 待辦 (Pending)`
 - **相關交叉參照**：
@@ -38,6 +39,14 @@ tags:
 ---
 
 ## 0. 核心機制拆解
+
+> **修訂說明（2026-12-03）**：依審查報告 [`2026-12-03-03-review-claude.md`](../reviews/reports/2026-11-26-claude-md-global-papercuts-log-pattern/2026-12-03-03-review-claude.md)（未自行核對原頁面）將 `source_review` 由 `unavailable` 更正為 `partial`、補入 X 轉引貼文為 `source_url` 與第 0 節原始資料盤點，並將 `author` 更正為「Pedram Navid（據 RichChat 轉引圖卡；原貼文未找到）」。
+
+- **原始資料盤點（依審查報告，未自行核對）**：
+  - **X 轉引貼文**：[RichChat（@richardchang）2026-09-19](https://x.com/richardchang/status/2101133409364144327)（原貼文未找到，該貼文另記錄 RichChat 的試行規劃：將 `papercuts` 定位為未篩選的 inbox、掛進月度回顧、升格即刪）。
+  - **作者圖片（1 張圖卡）**：內容含與本筆記逐字相同的 `CLAUDE.md` 規則原文，前後另有兩句脈絡——作者懷疑不再盯 session 後有很多時間花在繞過沒注意到的問題（答案是有），以及這份日誌已抓到很多反覆出現的問題；圖卡署名「Pedram Navid, Engineer at Anthropic」。
+  - **網友留言（1 則；引用 1 則未計入留言）**：青雲（`@echo_vic`）認為靜默繞過從外面看不出來，日誌記的仍是剛好看見的那些（網友說法，未查證）。
+  - **原貼文搜尋紀錄**：審查報告已試 Threads `papercuts.md`、Facebook `papercuts.md Claude`、X `"papercuts.md"`（命中上述轉引）、`"anything that slowed down development"` 與 `papercuts "all my Claude sessions"`，Pedram Navid 本人的原貼文皆未找到。
 
 1. **解決「遠距監督時代」的隱形時間流失**：
    - 當開發者不再逐行盯著會話時，Agent 常在背景撞到相同的環境小坑（例如 Windows 編碼、PATH 漏掛、特定套件版本衝突、Shell 語法差異），當場修好後便隨會話結束而遺忘，下一輪又重踩一次。
