@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-14-will-baoge-howtolivebetter-taiwan-edition-life-guide-restored",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c2c-9f37-7790-9c5b-38f7061a1fd3",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b825622d16f0911a91f9e96b7d1195abc7830235b9c69702f23f35eb46494a9b",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-14-will-baoge-howtolivebetter-taiwan-edition-life-guide-restored/2026-12-03-01-review-codex.md"
+  }
+ ]
+}

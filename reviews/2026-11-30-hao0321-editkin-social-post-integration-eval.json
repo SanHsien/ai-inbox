@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-30-hao0321-editkin-social-post-integration-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c5f-ec11-7043-9d3d-c5bce8a717f2",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b6ef26d5f4ac61b04eb13945fcfa164cd3a19c6cb9a1a1972876ca96a623557c",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-30-hao0321-editkin-social-post-integration-eval/2026-12-03-01-review-codex.md"
+  }
+ ]
+}

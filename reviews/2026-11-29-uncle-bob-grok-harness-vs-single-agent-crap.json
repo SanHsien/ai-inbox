@@ -16,6 +16,23 @@
    "author_claim": "partial",
    "corrections": 3,
    "report": "reviews/reports/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap/2026-11-29-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c5b-b8ba-7390-9fc5-802d4e8f54e1",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a8363cb695a1b9e60647a55c1097bf5c874eb2d057e1f135ea0ca3b7fee63826",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap/2026-12-03-02-review-codex.md"
   }
  ]
 }

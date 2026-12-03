@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-dochub-offline-toolkit-security-eval-restored",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c2f-b075-75a1-a543-885e59c0d606",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "0860908e0daca3f49abe05a93c20f6035028505f79f26f77cdd9c08e1b63a1b1",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 6,
+   "report": "reviews/reports/2026-11-15-dochub-offline-toolkit-security-eval-restored/2026-12-03-01-review-codex.md"
+  }
+ ]
+}

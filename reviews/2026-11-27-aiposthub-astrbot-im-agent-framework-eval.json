@@ -32,6 +32,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-27-aiposthub-astrbot-im-agent-framework-eval/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c37-e69f-73b0-acdb-65618d5c9764",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "baf8efed7da32755fe67a25141b410ea7578294b53d38106ff777df673a9da40",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-27-aiposthub-astrbot-im-agent-framework-eval/2026-12-03-03-review-codex.md"
   }
  ]
 }

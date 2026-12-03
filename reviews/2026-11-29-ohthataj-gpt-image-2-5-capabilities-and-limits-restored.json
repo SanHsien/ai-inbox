@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits-restored",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c55-4ebb-7a22-94c8-691548e987d8",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "728758e4c8dc756accf70df12eefc0df23a3df6806301df0d5abfe6c3b18a527",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits-restored/2026-12-03-01-review-codex.md"
+  }
+ ]
+}
