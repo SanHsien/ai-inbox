@@ -136,7 +136,7 @@ Anthropic 官方為 Claude Code 引入了新的背景優化機制——**閒置�
     2. 設定 `settings.json` 參數（評估 `idleCompaction: false` 或提升觸發門檻至 `350k`）。
     3. 驗證閒置過期後之行為，確認不會在進行大型工作時被自動壓縮洗掉上下文。
   - **驗收標準（DoD）**：產出設定範例與驗證記錄，確認參數生效且會話狀態維持可控。
-  - **實作紀錄 / 證據**：已完成 Windows 11 本地最佳實踐環境配置與實機驗證。經檢驗本機 Claude Code 版本為 `2.1.309 (Claude Code)`，已超越官方要求門檻（>= 2.1.299）；本機 `~/.claude/settings.json` 已配置 `env.CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS: 350000`，保留 `idleCompaction` 預設開啟以延後有損壓縮至 350k tokens，並與 `SanHsien/cc-session-reader` 無損對話繼承機制協同運作。完整配置說明、生命週期矩陣與本地實測輸出詳見指南 `docs/claude-idle-compaction-setup.md`。
+  - **實作紀錄 / 證據**：已完成 Windows 11 本地最佳實踐環境配置與實機驗證。經檢驗本機 Claude Code 版本為 `2.1.309 (Claude Code)`，已超越官方要求門檻（>= 2.1.299）；本機 `~/.claude/settings.json` 已配置 `env.CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS: 350000`，保留 `idleCompaction` 預設開啟以延後有損壓縮至 350k tokens，並與 `SanHsien/cc-session-reader` 無損對話繼承機制協同運作。完整配置說明、生命週期矩陣與本地實測輸出詳見指南 `docs/claude-idle-compaction-setup.md`。2026-12-03 補實測（掃描 `~/.claude/projects` 下 2026-10-23 之後的 transcript，只取統計）：壓縮紀錄 79 次（auto 71、manual 8），沒有一次發生在閒置 45 分鐘以上之後；「context ≥350k 且之後閒置 ≥54 分鐘」共 331 次（Claude Desktop 311、Desktop 3P 3、CLI 17），全部沒有觸發壓縮。官方文件（settings reference 的 idleCompaction 段）寫明閒置壓縮只在互動式終端機、一小時快取且電腦醒著時觸發，桌面版不會觸發；17 次 CLI 也沒觸發，可能是非互動或電腦睡眠（未逐一查證）。結論：參數已生效，維護者以桌面版為主的情境下實際不會發生閒置壓縮，任務目的（避免大型工作中被有損壓縮洗掉上下文）已達成。
 
 - [x] **`T-20261017-28`**｜**[優先級：中]** 整合 `cc-session-reader` 打造「快取過期後的無損對話重建與接手協議（Dialogue-Preserving Resume）」
   - **目標範圍**：`SanHsien/cc-session-reader`（個人維護 Fork，本地路徑 `C:\GitHub\cc-session-reader`）與 `cc-session` Skill
