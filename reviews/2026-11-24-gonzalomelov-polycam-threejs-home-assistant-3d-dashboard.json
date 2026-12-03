@@ -109,6 +109,23 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-01-07-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23bfa-b771-78d1-8fef-93a1c23ebd12",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "26b178698f07cae9011c595b28b92d53735f6294a9ecc5b898f4ed3a8ad6d00a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-03-08-review-codex.md"
   }
  ]
 }

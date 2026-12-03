@@ -34,6 +34,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-26-vista-researcher-tw-gemini-notebook-academic-guide/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c26-24d1-7383-8674-a9f1cdfd98b9",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7f4ae5a049871f1ac9b3bb0f0985bf33a012294c32ba9781b11206e5548435b5",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-vista-researcher-tw-gemini-notebook-academic-guide/2026-12-03-03-review-codex.md"
   }
  ]
 }

@@ -47,6 +47,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-11-29-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c04-7de1-7563-a6a8-a223a74248d9",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "3c492319ea5c33e9a14bbc9f4126c5c0902b051a3f098af5d68cad8fadf1decf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-12-03-04-review-codex.md"
   }
  ]
 }

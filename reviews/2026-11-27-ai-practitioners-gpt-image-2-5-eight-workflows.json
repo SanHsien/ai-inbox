@@ -32,6 +32,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c29-4c4c-79e2-9d22-a5d067dc0b00",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e84732bb1ccd60275006aa56df11f226996cfecee527cf26c864d2bd5b548c5d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows/2026-12-03-03-review-codex.md"
   }
  ]
 }

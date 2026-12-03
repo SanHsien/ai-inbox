@@ -47,6 +47,23 @@
    "author_claim": "partial",
    "corrections": 1,
    "report": "reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-02-03-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c13-8239-7e92-ac9e-6daeed48666d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "820ca64aa9cd2684f56f8f05b2d7b574ef5f8601c56124c3b56dc05f404bf8fd",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-03-04-review-codex.md"
   }
  ]
 }

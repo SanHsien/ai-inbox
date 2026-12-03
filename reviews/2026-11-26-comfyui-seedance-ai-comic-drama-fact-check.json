@@ -33,6 +33,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check/2026-11-29-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23c1c-4bdb-7960-9bd4-5a3ee940f362",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e81f3d805182ed867a7fd61c9b3b0a68bd14ef9ebdbce5398d06747f2949794b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check/2026-12-03-03-review-codex.md"
   }
  ]
 }

@@ -135,6 +135,21 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog/2026-12-02-08-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-03",
+   "reviewer": "codex/gpt-6.1-sol@01a23bef-dde5-7121-820d-772412cb1ee6",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "717a01bcb9fdb171a7033d1c1ba58f25466b48834b04f4dbf20227e7ca07d1a3",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog/2026-12-03-09-review-codex.md"
   }
  ]
 }
