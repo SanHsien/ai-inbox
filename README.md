@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 298 項任務：🔴 未做 32／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
+> 共 299 項任務：🔴 未做 33／🟡 進行中 0／🟢 已做 181／⚪ 不做 85
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -78,6 +78,7 @@
 | `T-20261130-03` | 🔴 未做 | 低 | 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md` | `C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md` | [2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | 2026-11-30 |
 | `T-20261201-02` | 🔴 未做 | 低 | 將 Prompt Caching 四項前綴／斷點觀測指標與 `/teamwork` vs `/swarm` 額度分級提醒補入 `docs/model-burn-rate-routing-matrix.md` | `C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md` | [2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | 2026-12-01 |
 | `T-20261201-03` | 🔴 未做 | 低 | 將三段式對話輔助架構（無障礙優先＋OCR 兜底不存圖＋Jev 門檻判斷）與 Vercel AI Gateway Free Tier `HTTP 400` 實測限制補入 `docs/system-one-decision-model-landscape.md` | `C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md` | [2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | 2026-12-01 |
+| `T-20261203-01` | 🔴 未做 | 低 | 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九大單一職責分類」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md` | `C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md` | [2026-12-03-yangmicky-anthropic-9-skill-categories-eval](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | 2026-12-03 |
 
 ### 🟢 已做（Done）
 
@@ -604,6 +605,7 @@
 | 2026-12-02 | ⚪ | ⏳ 待獨立審查｜[Threads 評估：伊森說介紹 Claude Code + Remotion 動畫工作流——「零程式碼」話術反駁、單場景漸進修改與 3 人授權邊界](./notes/2026-12-02-eason13419-claude-remotion-animation-eval.md) | `remotion`, `claude-code`, `code-as-video` | 0 / 0 |
 | 2026-12-02 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
 | 2026-12-02 | 🔴 | ⏳ 待獨立審查｜[事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
+| 2026-12-03 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -771,6 +773,7 @@
 - MCP技能與任務規範：[MCP兩週年四大升級](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md)
 - Jev三段式路由：[Jev三段對話與Vercel限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md)
 - Skill裝前審查：[Skill裝前審查提示詞](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)
+- 9類Skill分類：[Anthropic9類Skill盤點](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
