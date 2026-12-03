@@ -13,7 +13,7 @@ source_images: 1
 source_replies: 0
 source_reviewed_at: "2026-11-26"
 source_review_note: "已透過內建瀏覽器完整閱讀 blog.google 公告全文（含主視覺圖與 2 支嵌入影片）及 data.un.org（首頁、Explore 12 主題、Partners 26 實體、Build/Connect 與 MCP/REST 入口），並以 gh api 查證 datacommonsorg/agent-toolkit 與 MafiAtUN/un-data-commons-field-guide。"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "UN統計MCP知識圖譜"
 short_title: "UN數據圖譜與MCP評析"
@@ -65,6 +65,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261126-06`**｜**[優先級：低]** 將 UN System Data Commons（`data.un.org`）、官方 MCP／REST 文件入口與 `datacommonsorg/agent-toolkit` 補入 `docs/free-public-apis.md`
+  - **狀態**：⚪ 不做（UN System Data Commons 屬聯合國統計資料集，與日常開發及 AI 變現無直接關聯）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\free-public-apis.md`（收錄於集群 3）
   - **執行步驟**：
     1. 在 `docs/free-public-apis.md` 的開放資料／統計分類新增 **UN System Data Commons (`data.un.org`)** 條目，註明涵蓋 26 個 UN 實體、12 大主題、支援 CSV 匯出與出處溯源。

@@ -13,7 +13,7 @@ source_images: 1
 source_replies: 6
 source_reviewed_at: "2026-11-26"
 source_review_note: "依 2026-11-26 Chrome 登入審查報告，已讀主貼文、1 張連結預覽卡及平台顯示的全部 6 則串內回覆（3 則作者續樓、3 則留言）。貼文計數為 7 則，差 1 則登入後也不顯示。另讀 2 則引用，未計入串內回覆。本次修正採用審查報告的登入可見內容。"
-status: pending
+status: archived
 cluster: 2
 cluster_role: "純Rust逆向重建"
 short_title: "Craft Anything評析"
@@ -73,6 +73,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261125-05`**｜**[優先級：低]** 唯讀對照 `storytold/craft-anything` 的 `Study → Build → Check → Ready` 目錄契約、`core_evidence_browse` 分頁模式與三視窗視覺比對規格，補入 `docs/reverse-engineering-pipeline-spec.md`
+  - **狀態**：⚪ 不做（storytold/craft-anything 屬 Early Alpha 且本機無即時逆向重建需求，保留筆記備查即可）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\reverse-engineering-pipeline-spec.md`（收錄於集群 2；僅做規格對照，不編譯或安裝 Early Alpha 二進位依賴）
   - **執行步驟**：
     1. 在 `docs/reverse-engineering-pipeline-spec.md` 補充 `Craft Anything` 與 `REA` 的架構對照表（Clean room vs Deep 模式邊界、證據先摘要後分頁 `core_evidence_browse`、專案標準目錄 `capture/` / `checks/` / `inbox/`）。

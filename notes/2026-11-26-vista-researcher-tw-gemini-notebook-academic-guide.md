@@ -13,7 +13,7 @@ source_images: 29
 source_replies: 0
 source_reviewed_at: "2026-11-26"
 source_review_note: "已透過內建瀏覽器完整讀取 deck.researcher.tw/decks/gemini-notebook-research-guide/ 全部 101 頁正文、28 張自製 SVG 圖表（含 aria-label）與第 101 頁書籍封面點陣圖；簡報頁面無留言區（0 則）。"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "學術語料庫工作流"
 short_title: "GeminiNotebook學術指南"
@@ -76,6 +76,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261126-03`**｜**[優先級：低]** 將《Gemini Notebook 學術用法指南》之「外圍／核心兩層語料切分、四大約束（含『無法確認』退路）、草稿出處反查與掃描 PDF 抽查／引用遺漏對帳紀律」補入 `templates/academic-reading-prompt.md`
+  - **狀態**：⚪ 不做（學術論文閱讀工作流非本機工程與變現核心需求，暫不增補範本）
   - **目標範圍**：`C:\GitHub\ai-inbox\templates\academic-reading-prompt.md`（收錄於集群 3）
   - **執行步驟**：
     1. 在 `templates/academic-reading-prompt.md` 新增「多篇跨文獻語料庫與草稿反查模組」，納入 7 欄文獻矩陣 Prompt、四大約束（範圍／欄位／出處／「找不到就填無法確認」）與「草稿上傳做逐段出處體檢」步驟。

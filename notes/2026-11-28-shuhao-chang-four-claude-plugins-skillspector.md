@@ -88,6 +88,7 @@ short_title: "Claude四外掛與Skill安檢"
   - **實作紀錄 / 證據**：
 
 - [ ] **`T-20261128-05`**｜**[優先級：低]** 唯讀檢閱 `lemomo-ai/lemo-opuscar`（先核對授權條款），萃取無影片模型之電影風格編排原則補入 `docs/code-as-video-creative-patterns.md`
+  - **狀態**：⚪ 不做（既有 docs/code-as-video-creative-patterns.md 與 code-as-video-studio 已覆蓋程式化動畫管線，不需再堆疊單一電影風格外掛）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（收錄於集群 2；因 repo 授權為 `NOASSERTION`，若無明確開源授權則僅記錄高階風格架構概念，嚴禁搬運程式碼或直接安裝）
   - **具體做法**：透過 GitHub API 檢查 `lemomo-ai/lemo-opuscar` 的實際授權檔案、風格定義結構與高 effort／token 消耗說明，將可跨模型復用的編排概念補充至 `docs/code-as-video-creative-patterns.md` 供 `code-as-video-studio` 參考。
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補並寫明授權核對結果，`python tools/verify_inbox.py` 驗證通過。

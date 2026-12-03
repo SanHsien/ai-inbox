@@ -1,0 +1,99 @@
+{
+  "removed": [
+    {
+      "slug": "2026-11-07-threads-canva-chinese-fonts-share-evaluation",
+      "removed_at": "2026-12-03",
+      "reason": "Canva 封閉字型分享，無工程關聯與後續任務"
+    },
+    {
+      "slug": "2026-11-14-will-baoge-howtolivebetter-taiwan-edition-life-guide",
+      "removed_at": "2026-12-03",
+      "reason": "生活與人生建議指南，與 AI 工程工作流無關"
+    },
+    {
+      "slug": "2026-11-15-dochub-offline-toolkit-security-eval",
+      "removed_at": "2026-12-03",
+      "reason": "閉源辦公工具包，已評估排除不採納"
+    },
+    {
+      "slug": "2026-11-15-pound0423-single-html-glitch-vfx-eval",
+      "removed_at": "2026-12-03",
+      "reason": "單檔視覺故障特效玩具，無工程需求"
+    },
+    {
+      "slug": "2026-11-19-agentprompts-claude-instagram-insights-prompts",
+      "removed_at": "2026-12-03",
+      "reason": "IG Insights 提示詞與 Gumroad 導流貼文，無技術參考價值"
+    },
+    {
+      "slug": "2026-11-19-ai-portrait-gallery-cc0-face-reference",
+      "removed_at": "2026-12-03",
+      "reason": "日系人臉 CC0 圖片參考庫，無工程任務需求"
+    },
+    {
+      "slug": "2026-11-19-shengan231202-guanyu-swiss-riso-poster-prompt",
+      "removed_at": "2026-12-03",
+      "reason": "單一海報風格提示詞案例，無延伸工程價值"
+    },
+    {
+      "slug": "2026-11-25-hirakujira-nein-line-ios-macos-patcher-eval",
+      "removed_at": "2026-12-03",
+      "reason": "LINE iOS/macOS 二進位修補工具，非 Windows 11 環境且具風險"
+    },
+    {
+      "slug": "2026-11-26-aiarttw-birdchord-v1-suno-workflow",
+      "removed_at": "2026-12-03",
+      "reason": "音樂旋律與 Suno 提示詞，偏離核心開發與變現方向"
+    },
+    {
+      "slug": "2026-11-26-threads-animated-website-5-step-prompt-framework",
+      "removed_at": "2026-12-03",
+      "reason": "已被 docs/code-as-video-creative-patterns.md 與 DESIGN.md 覆蓋"
+    },
+    {
+      "slug": "2026-11-26-vvsvs-cinematique-prompt-library",
+      "removed_at": "2026-12-03",
+      "reason": "純靜態電影攝影提示詞網站，無工具或規格價值"
+    },
+    {
+      "slug": "2026-11-27-openai-chatgpt-pets-mini-mode-eval",
+      "removed_at": "2026-12-03",
+      "reason": "桌面寵物懸浮列娛樂功能，無工程參考價值"
+    },
+    {
+      "slug": "2026-11-28-stockvistaai-modernist-editorial-collage-prompt",
+      "removed_at": "2026-12-03",
+      "reason": "單一雜誌拼貼風格提示詞，無延伸工程價值"
+    },
+    {
+      "slug": "2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits",
+      "removed_at": "2026-12-03",
+      "reason": "GPT Image 2.5 重複評測，已有 lingtalkai / ai-practitioners / dannie-tech 覆蓋"
+    },
+    {
+      "slug": "2026-11-29-vicky-mommy-chatgpt-flexclip-ppt-to-video",
+      "removed_at": "2026-12-03",
+      "reason": "新手向閉源扣點 SaaS FlexClip 教學，已排除"
+    },
+    {
+      "slug": "2026-11-29-xiaobu-gpt-6-astra-images-2-5-hands-on",
+      "removed_at": "2026-12-03",
+      "reason": "GPT-6 Astra 與 Images 2.5 重複評測，已有 guijilab / lingtalkai / ai-practitioners 覆蓋"
+    },
+    {
+      "slug": "2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval",
+      "removed_at": "2026-12-03",
+      "reason": "Threads 海巡封號問答，無新技術，已有 mason276752 / hao0321 覆蓋"
+    },
+    {
+      "slug": "2026-12-01-goodjobai-claude-nt60-fb-subscription-eval",
+      "removed_at": "2026-12-03",
+      "reason": "NT$60 粉專訂閱導流貼，無開源工具或技術規格"
+    },
+    {
+      "slug": "2026-12-02-eason13419-claude-remotion-animation-eval",
+      "removed_at": "2026-12-03",
+      "reason": "Remotion 入門輪播教學，已被 docs/code-as-video-creative-patterns.md 與 code-as-video-studio 覆蓋"
+    }
+  ]
+}

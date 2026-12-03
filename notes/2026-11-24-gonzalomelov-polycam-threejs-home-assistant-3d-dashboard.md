@@ -13,7 +13,7 @@ source_images: 1
 source_replies: 2
 source_reviewed_at: "2026-11-26"
 source_review_note: "依 2026-11-25 Chrome review 報告：影片 1 部（source_images 依報告計 1，靜態圖 0 張），登入後回覆計數 2、讀到 2，全部顯示，改為 full。兩則留言依報告，未自行核對；前次已直連 X 公開影片核對 00:01、00:04、00:26 畫面。 2026-11-26 Chrome 再審另查得 1 則引用，未計入回覆數。2026-12-01 依 Chrome 複審報告修正書房燈光抽看時序（9～24 秒 Floor lamp off、27.2～30.5 秒 100% · 6500 K、33～41 秒 100% · 2700 K，未逐格確認）、補註三處 PLACEHOLDER 佔位區、並補述作者「每個物件都是真實裝置」主張與影片證據範圍；本次未重讀原始來源，全依審查報告修正、未自行核對。"
-status: pending
+status: archived
 cluster: 2
 cluster_role: "3D智慧家庭儀表板"
 short_title: "3D智慧家庭數位孿生"
@@ -101,6 +101,7 @@ tags:
 ## 3. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261124-01`**｜**[優先級：低]** 在 `docs/scan-to-threejs-spatial-agent-spec.md` 增補「3D 數位孿生裝置節點（`entityId`）綁定、狀態 HUD 投影與點擊事件（Raycasting）回呼契約」章節
+  - **狀態**：⚪ 不做（本機無 Home Assistant / Polycam 智慧家庭 3D 數位孿生實務需求，暫不擴寫規格）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\scan-to-threejs-spatial-agent-spec.md`（收錄於集群 2；僅擴充規格，不強制引入 Home Assistant 實機部署）
   - **執行步驟**：
     1. 參照 `@gonzalomelov` 示範之裝置標籤（開關狀態、色溫/亮度、功耗 `W`、離線警告與人員位置）與點擊控制卡互動模式，定義 Three.js 裝置 Mesh 的 `userData` 綁定欄位（`entityId`、`domain`、`deviceClass`、`labelAnchor`）。

@@ -20,7 +20,7 @@ tags:
   - music-video
   - prompt-engineering
   - workflow
-status: pending
+status: archived
 cluster: 2
 cluster_role: "Blender灰盒控片"
 short_title: "Claude+Blender控片教學"
@@ -31,7 +31,7 @@ short_title: "Claude+Blender控片教學"
 - **來源連結**：[完全不會 Blender 也能做 AI 電影？Claude＋Blender＋Edimakor 完整教學，輸入歌曲和人物圖片，3分鐘打造專屬音樂MV](https://www.youtube.com/watch?v=KEPovpoio9U)
 - **發布平台 / 作者**：`YouTube` / `Tracy AI小妹 (@Tracy_AI-Channel)`（訂閱 1.45 萬，2026-09-12 發布，片長 `09:17`，觀看 2,726 次，按讚 39）
 - **分析日期**：`2026-11-27`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`
 
 ---
 
@@ -108,6 +108,7 @@ short_title: "Claude+Blender控片教學"
 ## 4. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261127-01`**｜**[優先級：低]** 在 `docs/3d-gui-agent-control-bridge.md` 補充「免 MCP 之 `bpy` 灰盒運鏡參考片 → Video-to-Video 雙輸入控片」輕量替代路徑
+  - **狀態**：⚪ 不做（Edimakor 商業剪輯軟體 MV 工作流非本機核心開發需求）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\3d-gui-agent-control-bridge.md`（收錄於集群 2）
   - **具體做法**：於文件既有 Blender 控制章節補充一節，說明何時不需架設 `blender-mcp` / `CLI-Anything`，直接由 LLM 產生一次性 `bpy` 腳本產出灰盒運鏡 MP4，並搭配多視角角色資料卡餵給 Video-to-Video 模型（對照自來影片 2026-11-27 實測模式，註明不綁定特定商業軟體 Edimakor）。
   - **驗收標準（DoD）**：`docs/3d-gui-agent-control-bridge.md` 完成增補，且執行 `python tools/verify_inbox.py` 驗證通過。

@@ -13,7 +13,7 @@ source_images: 4
 source_replies: 0
 source_reviewed_at: "2026-11-25"
 source_review_note: "已透過內建瀏覽器完整閱讀電腦王阿達全文（含 4 張配圖、1 支內嵌 YouTube 封面圖與 7 個官方／示範連結），並檢查 DOM 確認該頁面未啟用留言區（0 則留言）。"
-status: pending
+status: archived
 cluster: 2
 cluster_role: "工具桌面化權限"
 short_title: "Claude桌面App權限評析"
@@ -72,6 +72,7 @@ tags:
 ## 2. 拆解出的待辦任務 (Action Items)
 
 - [ ] **`T-20261125-03`**｜**[優先級：低]** 將 Claude `Install as app` 之「三級權限分層、版本綁定重授權與作者來源閘門」安全模型及離線選型對照補入 `docs/visual-agent-artifacts-engineering-spec.md`
+  - **狀態**：⚪ 不做（Claude Install as app 屬官方內建 UI 功能，對本機開發工作流無急迫缺口）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\visual-agent-artifacts-engineering-spec.md`（收錄於集群 2）
   - **執行步驟**：
     1. 在 `docs/visual-agent-artifacts-engineering-spec.md` 新增「桌面化衍生部署（Host-Wrapped Artifacts）權限與選型對照」小節，整理三級權限（預設／應用程式權限／完整電腦存取）、版本綁定重授權與組織外程式碼阻斷原則。
