@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 300 項任務：🔴 未做 27／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 301 項任務：🔴 未做 28／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -73,6 +73,7 @@
 | `T-20261201-03` | 🔴 未做 | 低 | 將三段式對話輔助建議架構（無障礙抽出／必要時 OCR 兜底 → Jev 門檻判斷 → 回覆生成）與 Vercel AI Gateway Free Tier `HTTP 400` 截圖診斷補入 `docs/system-one-decision-model-landscape.md` | `C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md` | [2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | 2026-12-01 |
 | `T-20261203-01` | 🔴 未做 | 低 | 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md` | `C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md` | [2026-12-03-yangmicky-anthropic-9-skill-categories-eval](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | 2026-12-03 |
 | `T-20261204-01` | 🔴 未做 | 低 | 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案） | `C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**） | [2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | 2026-12-04 |
+| `T-20261204-02` | 🔴 未做 | 低 | 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md` | `C:\GitHub\ai-inbox\docs\cross-agent-mcp-parity-spec.md`（收錄於集群 1；對照 `C:\GitHub\agent-assets\docs\DECISIONS.md`，**嚴禁讀取、印出或寫入任何 API Key、Token、Header 憑證內容，且不得未經核准同步安裝或啟用新 MCP**） | [2026-12-04-raymondhouch-claude-code-codex-migration-eval](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | 2026-12-04 |
 
 ### 🟢 已做（Done）
 
@@ -594,6 +595,7 @@
 | 2026-12-02 | 🔴 | ⏳ 待獨立審查｜[事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 | 2026-12-03 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 | 2026-12-04 | 🔴 | ⏳ 待獨立審查｜[小眾軟體《Windows SSH 啟用後量子加密》查證與本機環境實測：Win32-OpenSSH Preview 邊界、PATH 優先序與 Git for Windows 10.6p1 對照](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | `windows-11`, `openssh`, `post-quantum-cryptography` | 0 / 1 |
+| 2026-12-04 | 🔴 | ⏳ 待獨立審查｜[雷蒙三十《AI Agent 搬家教學：Claude Code 轉 Codex》評估：對照 agent-assets 四端 SSOT、Windows Symlink 陷阱與跨端 MCP 盤點缺口](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | `claude-code`, `codex`, `ssot` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -657,6 +659,7 @@
 - 18元件Harness：[18元件Harness評估](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md)
 - AGY條款第6條更新：[AGY條款允許agy-p](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md)
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
+- 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
