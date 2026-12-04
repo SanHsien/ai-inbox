@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24013-64e2-72d1-bc08-151492388873",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "8f4e4b8d6f71fe8a402caaf2a9d1a5c01c7ff04f7c17530d1809c7c8ca6ff4ad",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
