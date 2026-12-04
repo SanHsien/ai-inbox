@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-03-yangmicky-anthropic-9-skill-categories-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24002-462e-7471-b108-1b97a6b4b9a4",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7d13ca659195bf5d4ac04458215a2882f85b086735b9f2a8a5f6d680f926ef57",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-03-yangmicky-anthropic-9-skill-categories-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
