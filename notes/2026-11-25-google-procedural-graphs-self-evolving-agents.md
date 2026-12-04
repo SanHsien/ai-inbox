@@ -6,8 +6,8 @@ source_platform: "arXiv (Google / Georgia Tech / Peking University)"
 author: "Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed"
+revised_at: "2026-12-04"
 source_review: partial
 source_images: 0
 source_replies: 0
@@ -40,16 +40,17 @@ tags:
 
 ## 0. 原始資料盤點與查證
 
+- **2026-12-04 修訂**：依 [獨立審查報告](../reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-03-04-review-codex.md) 補上驗證集執行前的結構檢查，並更正兩篇論文的附錄名稱。
 - **核心結構（Procedural Graphs, PG）**：
   - 類比知識圖譜用 `(entity, relation, entity)` 組織「是什麼」，PG 用 **`(procedure, relation, procedure)` 三元組**組織「該怎麼做」：節點代表工具、技能、推理步驟或任務狀態，**邊（edge）附帶三個文字屬性：`condition`、`guidance` 與 `pitfalls`（避錯規則）**（見 [論文 §3.1](https://arxiv.org/html/2609.09153v1#S3.SS1)），作為模型權重之外可讀、可編輯的顯式控制層。
 - **線上執行期導引（Online Guidance）**：
   - 每一步動態定位 Agent 當前所在節點：成功配對節點時抽取局部子圖（典型為 **2-hop 鄰域**），**若節點配對失敗則回退使用全圖**（見 [論文 §3.2](https://arxiv.org/html/2609.09153v1#S3.SS2)），翻譯為當下情境提示與避錯提醒，在不完全剝奪模型自主推理彈性的前提下抑制長程目標漂移與重複空轉。
 - **離線自我演化閉環（Offline Self-Evolution）**：
   1. **成功／失敗軌跡對比**：Refiner LLM 在任務批次間比較成功與失敗執行軌跡，提出拓撲或屬性修訂（增刪改節點、邊與轉移條件）。
-  2. **驗證集守門（Validation Gating）**：所有修改必須在保留的驗證集上實測，**僅保留提升或維持表現的修訂**。
-  3. **拒絕記憶（Rejection Memory）**：明確記錄被驗證集退回的失敗修訂，避免未來演化迴圈重複提出相同的錯誤改法。
+  2. **驗證集守門（Validation Gating）**：先套用候選修改並做結構檢查，通過才在保留的驗證集上實測，**分數持平或提升才接受**。結構不合格的候選直接拒絕。[論文 §3.3](https://arxiv.org/html/2609.09153v1#S3.SS3)、[附錄 B.6](https://arxiv.org/html/2609.09153v1#A2.SS6)
+  3. **拒絕記憶（Rejection Memory）**：記錄未通過結構檢查或被驗證集退回的候選修訂，避免未來演化迴圈重複提出相同的錯誤改法。附錄 E.2 的第五輪因結構檢查未通過而跳過驗證。[論文附錄 E.2](https://arxiv.org/html/2609.09153v1#A5.SS2)
 - **EnterpriseArena 實測數據（132 個月新創企業 CFO 長程模擬，2026-11-28 依審查拆開測試集與驗證集指標）**：
-  - 依 [論文附錄 A5](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均全部工具呼叫次數**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**）。
+  - 依 [論文附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均全部工具呼叫次數**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**）。
 - **已知代價**：執行期每次決策須額外查詢圖譜並呼叫導引模型，會增加單步 Token 與延遲開銷（須靠長程任務減少空轉來攤平）。
 
 ---
@@ -57,8 +58,8 @@ tags:
 ## 1. 與本專案現有架構的對照與啟發
 
 1. **與 `Harness²` 的守門與負向經驗機制對照（2026-11-28 依審查限縮）**：
-   - 本庫先前收錄的 [`Harness²` (`arXiv:2610.14224`)](./2026-11-08-google-research-harness2-recursive-agent-harnessing.md) 針對無標準答案的開放世界修改平鋪 Harness 模組：它本身已具備候選執行行為對照、較差時保留原設定與針對有害修改的反思經驗（見該論文 §2、附錄 A8），但**缺少固定保留驗證集的量化分數守門**，第三方實測（issue #201）亦曾出現「七成任務改了設定卻量不到分數提升」的現象。
-   - **Procedural Graphs** 則針對**有明確評估指標／驗證集**的場景，把守門具體化為 **Validation Gating（保留驗證集分數提升或持平皆接受，僅下降時回滾）** 與結構化的 **Rejection Memory（顯式記錄被驗證集退回的候選修訂）**，適合套用到具備可量化驗收閘門的規則／Skill 迭代流程。
+   - 本庫先前收錄的 [`Harness²` (`arXiv:2610.14224`)](./2026-11-08-google-research-harness2-recursive-agent-harnessing.md) 針對無標準答案的開放世界修改平鋪 Harness 模組：它本身已具備候選執行行為對照、較差時保留原設定與針對有害修改的反思經驗（見該論文 §2、[附錄 H](https://arxiv.org/html/2610.14224v1#A8)），但**缺少固定保留驗證集的量化分數守門**，第三方實測（issue #201）亦曾出現「七成任務改了設定卻量不到分數提升」的現象。
+   - **Procedural Graphs** 則針對**有明確評估指標／驗證集**的場景，把守門具體化為 **Validation Gating（通過結構檢查才跑保留驗證集，分數提升或持平才接受）** 與結構化的 **Rejection Memory（記錄因結構檢查或驗證集評分而被拒絕的候選修訂）**，適合套用到具備可量化驗收閘門的規則／Skill 迭代流程。
 2. **局部 2-hop 導引相較全圖生成式導引的 Token 權衡**：
    - 論文 §3.2 與 §5.5 表 3 顯示，由導引模型先讀取狀態圖節點的 **2-hop 局部子圖**再產生提示給求解模型，可比「全圖生成式導引」節省 Token（但表 3 中局部生成式導引的總 Token 在三個基準仍高於全圖直接注入）；若要套用於本地規則庫替代全量 `system prompt`，實際效益仍待實測。
 
@@ -70,5 +71,5 @@ tags:
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1）
   - **執行步驟**：
     1. 在 `docs/harness2-recursive-agent-harnessing-spec.md` 新增「與 Procedural Graphs (`arXiv:2609.09153`) 的有驗證集對照模式」小節。
-    2. 整理三項核心機制（經導引模型將 2-hop 局部子圖轉為提示——限縮為相較全圖生成式導引之對照，本地規則庫效益待實測；離線 Validation Gating 防回歸，分數提升或持平皆接受、僅下降才回滾；Rejection Memory 防重複失敗修訂）與單步導引額外 Token 成本權衡，並註明不採用無驗證的盲目自我改寫。
+    2. 整理三項核心機制（經導引模型將 2-hop 局部子圖轉為提示——限縮為相較全圖生成式導引之對照，本地規則庫效益待實測；離線 Validation Gating 防回歸，通過結構檢查才跑保留驗證集，分數提升或持平才接受；Rejection Memory 防重複失敗修訂）與單步導引額外 Token 成本權衡，並註明不採用無驗證的盲目自我改寫。
   - **驗收標準（DoD）**：`docs/harness2-recursive-agent-harnessing-spec.md` 完成上述對照節補充，且 `python tools/verify_inbox.py` 驗證通過。

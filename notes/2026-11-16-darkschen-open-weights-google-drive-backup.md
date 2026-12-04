@@ -6,8 +6,8 @@ source_platform: "Facebook"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-16"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@fbc35608-6a8f-48b8-b481-b3644d355a95; codex/gpt-6.2-sol@01a23639-1b13-7c61-bd23-7ba81632610c"
-revised_at: "2026-12-02"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@fbc35608-6a8f-48b8-b481-b3644d355a95; codex/gpt-6.2-sol@01a23639-1b13-7c61-bd23-7ba81632610c; codex/gpt-6.2-sol@01a23d08-40e8-70c2-aca4-5a9459ba1b51"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 1
 source_replies: 93
@@ -43,6 +43,7 @@ tags:
 > 2026-11-17 補上本段：照範本格式整理本筆記既有的盤點內容（原本寫在第 1 節），沒有重開瀏覽器，也沒有新增資料。
 > 2026-12-01 修訂：本次未重讀 Facebook 原始貼文與留言，第 0、1、2、3 節的三處更正（第 2 節冷備份判斷歸屬、第 0／1／3 節 ModelScope 描述、第 3 節迷你電腦空間不足與 Mac Studio 關係）均依審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-05-review-claude.md`）修訂，未自行核對原文；僅自行核對筆記全文（標題、第 0～4 節）一致性。
 > 2026-12-02 修訂：依第 07 號審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-01-07-review-claude.md`），調整 AI Pro 容量來源的歸屬，並修正第 0、1 節對工具與 Agent 的轉述。
+> 2026-12-04 修訂：依第 08 號審查報告（`reviews/reports/2026-11-16-darkschen-open-weights-google-drive-backup/2026-12-03-08-review-codex.md`），補計 DeepSeek REAP192-L3 執行必需的 Engram 資料，並將三款無審查屬性未確認的版本移出無審查候選比較。
 
 - **作者圖片**（1 張）：兩顆 5TB Google Drive 的備份清單與進度表。第一顆是無審查版（5 個項目，194GB～423GB），第二顆是官方原版（7 個項目，328GB～854GB，含 753B 與 MLX 格式）；各項標示已完成、傳輸中或排隊中。逐項清單見第 1 節。
 - **作者留言補充**：作者在回覆裡說明動機是輝達內部異動、網路上有人擔心開源環境可能有變，以及自己有閒置空間，主要是先備份，也剛好為之後到貨的 Mac Studio 512GB 做準備（預計一月中到貨，並考慮另買 20TB 硬碟、之後發正式備份清單；清單另有 756GB、854GB、595GB 三項檔案大小超過 512GB）；被問到取回成本時，作者回應手邊沒有空的 HDD，而且只是掛著跑、不急（沒有直接回應日後取回的耗時）；作者說不用特別工具，都叫 Agent 處理。網友 `KT Thomas Wong` 提到 `HammerSpace`（網友說法，未查證），作者回覆沒聽過。
@@ -91,12 +92,16 @@ tags:
 
 ## 4. 本機篩選與下載進度紀錄（`2026-11-27` 下載、`2026-11-28` 補齊限制）
 
-- **查證與篩選範圍**：針對本篇第一顆硬碟的 5 款無審查模型家族，於 `2026-11-27` 透過 `huggingface_hub` 查詢代表性 Windows `GGUF / Strata` 無審查倉庫（排除官方原版與 Mac MLX 版），並依本機規格（Windows 11 / RTX 3060 12GB VRAM / 32GB RAM）設定單模型（含分片總和）`<= 22 GB` 篩選門檻。
+- **查證與篩選範圍**：針對本篇第一顆硬碟清單的 5 款模型家族，於 `2026-11-27` 透過 `huggingface_hub` 查詢代表性 Windows `GGUF / Strata` 倉庫（排除官方原版與 Mac MLX 版），並依本機規格（Windows 11 / RTX 3060 12GB VRAM / 32GB RAM）設定單模型（含所有分片與執行必需的外部資料）`<= 22 GB` 篩選門檻。
 - **已下載並完成檔案完整性校驗（存放於 `D:\AgentData\uncensored-open-models\`）**：
   - `千問 3.8 Heretic 無審查` → 選用 [`0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF`](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) 的 [`RVN-Q4_K_M-multilingual.gguf`](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/main/RVN-Q4_K_M-multilingual.gguf)（單檔 `16,547,400,224` bytes / `16.55 GB`，SHA-256 `9ed40ccc8b8432f38b9a85d0ca67928167f5719e8c10bd299e56d34facaf6e61` 與遠端 ETag 一致，GGUF Header `b'GGUF'`）。
-- **截至 `2026-11-27` 於所查代表性倉庫中未找到 `<= 22 GB` 獨立模型者（已略過；不推論全站絕對不存在更小版本，查詢時未釘選各倉庫 git commit SHA）**：
-  - `Orca 千問 3.8 Flash Next 無審查`：所查倉庫（含 [`SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF`](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF)、[`hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF`](https://huggingface.co/hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF)、[`orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF`](https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF)）中最小獨立量化為 `TQ1_0-noPLE`（`29,686,877,568` bytes / `29.69 GB`）與 `UD-IQ1_S`（`37.52 GB`）。
-  - `DeepSeek V4.1 Flash 1017 無審查`：所查倉庫（含 [`patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF`](https://huggingface.co/patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF)、[`huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF)）中最小獨立量化為 `REAP192-L3`（3 分片總和 `91,862,148,960` bytes / `91.86 GB`）與 `IQ1_M`（4 分片總和 `120.72 GB`）。
-  - `GLM-5.3 Flash 無審查`：所查倉庫（含 [`mradermacher/GLM-5.3-Flash-REAP50-FP8-v2-GGUF`](https://huggingface.co/mradermacher/GLM-5.3-Flash-REAP50-FP8-v2-GGUF)、[`BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF`](https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF)、[`huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF)）中最小獨立量化為 `REAP50 Q2_K`（`61,401,015,296` bytes / `61.40 GB`）與 `IQ1S`（2 分片 `76.79 GB`）。
+- **截至 `2026-11-27` 於所查有明確去拒答來源的代表性倉庫中未找到 `<= 22 GB` 獨立模型者（已略過；不推論全站絕對不存在更小版本，查詢時未釘選各倉庫 git commit SHA）**：
+  - `Orca 千問 3.8 Flash Next 無審查`：所查倉庫包括 [`SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF`](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF) 與 [`orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF`](https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF)，記錄的量化版本為 `TQ1_0-noPLE`（`29,686,877,568` bytes / `29.69 GB`）。
+  - `DeepSeek V4.1 Flash 1017 無審查`：[`huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF) 記錄的量化版本為 `IQ1_M`（4 分片總和 `120.72 GB`）。
+  - `GLM-5.3 Flash 無審查`：所查倉庫包括 [`BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF`](https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF) 與 [`huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF`](https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF)，記錄的量化版本為 `IQ1S`（2 分片 `76.79 GB`）。
   - `MiniMax M3 無審查`：所查倉庫（含 [`orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF`](https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF)、[`spiritfather/MiniMax-M3-uncensored-GGUF`](https://huggingface.co/spiritfather/MiniMax-M3-uncensored-GGUF)）中最小獨立量化為 `M3.1-Flash Mix-128G`（3 分片總和 `111,935,953,728` bytes / `111.94 GB`）；另 [`LucyAI886/MiniMax-M3.1-Flash-abliterated-IQ3_S-GGUF`](https://huggingface.co/LucyAI886/MiniMax-M3.1-Flash-abliterated-IQ3_S-GGUF)（`2.07 GB`）實測檔頭為 `0x00000000` 非有效 GGUF 已排除。
+- **無審查屬性未確認（排除於無審查候選體積比較，皆超過 `22 GB`，已略過下載）**：發布者文件僅說明量化分片的載入相容性修補或官方模型的專家剪枝，未提供足以確認已移除拒答行為的證據。
+  - [`hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF`](https://huggingface.co/hum-ma/Qwen3.8-Flash-Next-UD-IQ1_Strata-GGUF) 的 `UD-IQ1_S`（`37.52 GB`）是 Unsloth 量化分片的 Strata 載入修補版。
+  - DeepSeek `REAP192-L3` 是專家剪枝版，三份 GGUF 合計 `91,862,148,960` bytes（`91.86 GB`），執行還需要 `202,758,040,592` bytes 的外部 Engram 資料檔。完整必要資料共 `294,620,189,552` bytes（約 `294.62 GB`），選用附件另計。[發布者模型卡](https://huggingface.co/patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF#quickstart)
+  - GLM `REAP50 Q2_K`（`61,401,015,296` bytes / `61.40 GB`）是專家剪枝版的量化檔。[GGUF 倉庫](https://huggingface.co/mradermacher/GLM-5.3-Flash-REAP50-FP8-v2-GGUF)、[上游模型卡](https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-FP8-v2)
 - **結案狀態**：詳見 `D:\AgentData\uncensored-open-models\MANIFEST.md`。符合 `<= 22 GB` 門檻之候選無審查權重**下載與檔頭／SHA-256 完整性檢查已完成**；**本機實際載入與推論生成尚未執行驗證**。

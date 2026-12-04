@@ -6,8 +6,8 @@ source_platform: "Threads (@mason276752)"
 author: "mason276752 (@mason276752)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d56-b5dc-7f40-ac1e-a17bc7826408"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 4
@@ -39,7 +39,7 @@ short_title: "AI自動賺錢實態討論"
 - **主貼文**：`有人真的用AI做 全自動（或半自動）賺錢機器嗎😬 教課割韭菜不算。`
 - **4 張實證附圖與 2 張外連卡**：
   1. **`uni.islandwork`（1 張截圖）**：稱用 AI 產 SEO 文章，單篇月入約 `15,000` 台幣，但需等半年以上且不確定是否會被取消（截圖顯示 5 筆 `2026-07` `Pending` 紀錄與 `$100.00 Required` 門檻）。
-  2. **`yt_red_cat`（1 張手機截圖）**：展示 AI 協助開發的 `huca.tw`（呼卡 Huca，PTCG 寶可夢卡牌比價平台，整合 `Snkrdunk` 與 `eBay` 即時成交價及 `PSA` 行情），畫面顯示 `1.1萬+ 註冊人數`、`415.7萬+ 卡片查詢總次數`，採免費限額＋訂閱制變現。
+  2. **`yt_red_cat`（1 張手機截圖）**：展示 `huca.tw`（呼卡 Huca）畫面，稱由 AI 協助開發（網友說法，未查證）。呼卡是 PTCG 寶可夢卡牌比價平台，整合 `Snkrdunk` 與 `eBay` 成交紀錄及 `PSA` 行情。依審查報告引用的官網說明，成交紀錄每日自動同步（[呼卡官網](https://huca.tw/)）。畫面顯示 `1.1萬+ 註冊人數`、`415.7萬+ 卡片查詢總次數`，採免費限額＋訂閱制變現。
   3. **`agares_zhou`（2 張截圖）**：用 `Codex` 製作的「AI 創業紅綠燈」6 題開工前評估工具，主打「AI 做得出來，不代表值得投入」，在投入開發前先行檢核需求、定價、交付與執行風險。
   4. **`jeffyu520`（`Toolkit.tw` 連結卡）**與 **`morton17start`（`birblh_AZR`「食安雷達」連結卡）**：分別以工程師線上工具箱廣告變現，以及內部測試中的垂直到位偵測微方案為主。
 

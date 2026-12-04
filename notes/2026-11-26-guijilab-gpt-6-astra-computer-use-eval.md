@@ -6,8 +6,8 @@ source_platform: "YouTube"
 author: "硅基实验室 (@GuijiLab)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d37-3dab-7340-aea9-e121e66d80de"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -36,14 +36,16 @@ tags:
 
 ## 核心結論
 
-這支影片是針對 2026-09-03 OpenAI 發布 `GPT-6 Astra` 與 `ChatGPT Work` 資料的二手拆解，聚焦三個實務議題：**以 Computer Use 接管無 API 老系統、以細粒度授權勾選與 Human-in-the-loop 控管風險、以及長鏈多路並跑時的累積 Token 費用風險**。因屬發布初期的功能與定價評析（且後續已有 GPT-6.1 / 6.2 實戰筆記落地），歸檔作為成本試算與授權設計參考，不另開實作任務。
+OpenAI 於 2026-07-09 推出 `ChatGPT Work`，於 2026-09-03 推出 `GPT-6 Astra`。[官方更新紀錄](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
+
+這支影片二手拆解兩者，聚焦三個實務議題：**以 Computer Use 嘗試操作受支援且已授權的無 API 舊系統、以細粒度授權勾選與 Human-in-the-loop 控管風險、以及長鏈多路並跑時的累積 Token 費用風險**。因屬發布初期的功能與定價評析（且後續已有 GPT-6.1 / 6.2 實戰筆記落地），歸檔作為成本試算與授權設計參考，不另開實作任務。
 
 ---
 
 ## 一、核心能力演進（影片拆解重點）
 
 1. **跨產物管線銜接**：不再只交單一張圖或文字草稿，而是能讓前一階段輸出直接進入下一工序（例如會後逐字稿一次產出可編輯的執行摘要文件、含負責人與截止日的行動項表、以及排版完成的簡報原件）。
-2. **Computer Use 接管網頁與舊系統**：模型直接看螢幕、移動滑鼠與敲鍵盤（如填寫 Workday 請假單至最後一步），使「沒有開放 API 的十幾年老系統」只要人類點得動，AI 就能操作。
+2. **Computer Use 操作網頁與舊系統**。影片示範模型直接看螢幕、移動滑鼠與敲鍵盤，例如填寫 Workday 請假單至最後一步。即使系統沒有開放 API，AI 仍可嘗試操作受支援且已授權的介面。可完成程度取決於網站支援、存取權限及操作步驟，須逐一驗證各流程的成功率和需要人工確認的步驟。[官方瀏覽器說明](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)
 3. **「流程存成技能」與確認停靠點（影片描述，細節待官方文件核實）**：
    - 影片口播稱在最終提交前會停在「待確認清單（Human-in-the-loop）」且企業管理員開關預設關閉（**尚未對照官方文件確認具體適用產品版本、管理員開關名稱與強制攔截的操作範圍，不視為通用安全保證**）。
    - 支援把跑通的步驟存成可重複呼叫的 Skill（首次人教、二次自動跑），但同時警示「一條存錯的流程也會被照樣執行一百遍」。

@@ -7,8 +7,8 @@ author: "AI郵報 (@aiposthub) / Philo / AstrBotDevs"
 github_repo: "https://github.com/AstrBotDevs/AstrBot"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d46-9cc1-7e30-b2e7-d5451faf680b"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 1
 source_replies: 236
@@ -37,7 +37,7 @@ tags:
 
 ## 核心結論
 
-`AstrBot` 是目前活躍度極高的 **Python 3.12+ 多平台 IM AI Agent 框架**（實機核實 `47.6k` Stars、`3.7k` Forks、最新 `v4.30.0-beta.2` 於 `2026-11-26` 發布），透過「IM 適配層 → LLM/Agent 核心（MCP + Skills + FAISS RAG + 沙盒）→ 1,000+ 插件市集」的解耦架構，讓個人或小團隊用 `uv` 或 Docker 就能把 AI 接進 LINE、Telegram、Discord、Slack 等通訊軟體。惟實務落地須注意三個關鍵邊界：**Threads 留言觀點指出 LINE 官方帳號有推播訊息量上限、高頻對話可能不如 Telegram 划算（屬未驗證之成本推論，未依官方計費規則與訊息類型實算）**、**公開 README 僅列出 LLM API 與 Ollama/LM Studio 等服務端點（本次未逐一查核固定 commit 全部適配器與第三方插件是否支援直接呼叫本機 Codex / Claude Code CLI）**、以及 **`AGPL-3.0` 授權對外 SaaS 化有開源義務**。目前專案已有獨立的本地 Coding Agent 協作通道，尚無架設公用 LINE Bot 需求，歸檔備查。
+`AstrBot` 是目前活躍度極高的 **Python 3.12+ 多平台 IM AI Agent 框架**（實機核實 `47.6k` Stars、`3.7k` Forks、最新 `v4.30.0-beta.2` 於 `2026-11-26` 發布），透過「IM 適配層 → LLM/Agent 核心（MCP + Skills + FAISS RAG + 沙盒）→ 1,000+ 插件市集」的解耦架構，讓個人或小團隊用 `uv` 或 Docker 就能把 AI 接進 LINE、Telegram、Discord、Slack 等通訊軟體。惟實務落地須注意三個關鍵邊界：**Threads 留言觀點指出 LINE 官方帳號有推播訊息量上限、高頻對話可能不如 Telegram 划算（屬未驗證之成本推論，未依官方計費規則與訊息類型實算）**、**公開 README 僅列出 LLM API 與 Ollama/LM Studio 等服務端點（本次未逐一查核固定 commit 全部適配器與第三方插件是否支援直接呼叫本機 Codex / Claude Code CLI）**、以及 **修改 AstrBot 並讓使用者透過網路與修改版本互動時，須依 AGPL 第 13 節向所有這些使用者顯著提供免費取得該版本完整對應原始碼的機會**。目前專案已有獨立的本地 Coding Agent 協作通道，尚無架設公用 LINE Bot 需求，歸檔備查。
 
 ---
 
@@ -45,7 +45,7 @@ tags:
 
 1. **技術棧與授權**：
    - **語言比例**：`Python`（73.9%，嚴格要求 `3.12+`）、`Vue`（18.7%，管理後台 WebUI）、`TypeScript`（4.5%）。
-   - **授權條款**：`AGPL-3.0`（根目錄附 `EULA.md` 與 `FIRST_NOTICE`）。個人、社群與公司內部自用免費；若修改核心原始碼並對外提供網路服務或收費 SaaS，依 AGPL-3.0 須公開修改後原始碼。
+   - **授權條款**：`AGPL-3.0`（根目錄附 `EULA.md` 與 `FIRST_NOTICE`）。修改 AstrBot 後，若修改版本支援遠端網路互動，須向所有透過網路與該版本互動的使用者顯著提供免費取得該版本完整對應原始碼的機會。義務的對象是這些使用者，與是否修改核心、是否對外提供服務或是否收費無關。公司內部用途也無明文豁免。[AGPL 第 13 節](https://github.com/AstrBotDevs/AstrBot/blob/v4.30.0-beta.2/LICENSE#L479-L488)
    - **OpenClaw 定位**：Repo About 寫明 `can be your openclaw alternative`，但文章僅複述此定位，未提供逐項功能對比。
 2. **三層解耦與核心能力**：
    - **IM 平台適配層**：官方支援 `QQ`、`OneBot v11`、`Telegram`、`企業微信`、`微信公眾號`、`飛書`、`釘釘`、`Slack`、`Discord`、`LINE`、`Satori`、`KOOK`、`Misskey`、`Mattermost`（`WhatsApp` 標示 Coming Soon），另有內建 `WebUI` 與 `Web ChatUI`。

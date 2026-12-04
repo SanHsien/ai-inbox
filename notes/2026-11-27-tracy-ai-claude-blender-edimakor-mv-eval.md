@@ -6,8 +6,8 @@ source_platform: "YouTube (@Tracy_AI-Channel)"
 author: "Tracy AI小妹"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-27"
 source_images: 11
@@ -53,7 +53,7 @@ short_title: "Claude+Blender控片教學"
 - **留言區重點（共 2 則）**：
   - 置頂留言與第二則留言皆為頻道主 `@Tracy_AI-Channel` 本人發布，分別放 Edimakor 下載短網址與與資訊欄相同的 13 段章節時間軸；無其他網友實測回覆或勘誤。
 - **對分析的影響**：
-  - 確認本片屬 **HitPaw Edimakor 商業推廣／導流教學**（無開源專案或可審查程式碼）；但畫面證實「免費版 Claude 生成 `bpy` 灰盒跑酷片 → 作為 Video-to-Video 運鏡參考輸入」的具體接法可獨立於 Edimakor 存在。
+  - 確認本片屬 **HitPaw Edimakor 商業推廣／導流教學**（無開源專案或可審查程式碼）；片中示範「免費版 Claude 生成 `bpy` 灰盒跑酷片 → 作為 Video-to-Video 運鏡參考輸入」在 Edimakor 內的接法，移植至其他模型或工具仍待驗證。
 
 ---
 
@@ -86,7 +86,7 @@ short_title: "Claude+Blender控片教學"
   - 模型效果僅以單一提示詞展示片段成片，無多組對照實驗或失敗率統計。
 - **Reasoning（推論局限與商業偏誤）**：
   - 標題後半段寫「輸入歌曲和人物圖片，3 分鐘打造專屬音樂 MV」（對應片中第二條獨立的 `Edimakor.ai` 網頁版歌曲 MV 路徑，該路徑本身不需經過前半段的 Blender 建模）；即便僅看該網頁版 MV 步驟，作者口白亦說明按下產生後約需等待 `3–5 分鐘`（尚未計入前置準備音樂、歌詞與角色圖時間，完整端到端製作耗時片中未實際計時）。
-  - 片中將 `MiniMax H3`、`Wan 3.0`、`Kling 3.0 Motion Control`、`GPT Image` 包裝在 HitPaw Edimakor 桌面授權／桌面 AI 點數與 `Edimakor Online`（官方購買頁另列試用及月費續訂條款；桌面買斷與線上方案之費用或點數是否互通尚未確認）下推廣；對已具備獨立模型／API 或本機工具鏈的開發者而言，商業整合軟體並非必要依賴，且「終身 10,000 點」受限於高消耗模型（例如轉影片估計約 63 次）仍屬消耗型點數。
+  - 片中將 `MiniMax H3`、`Wan 3.0`、`Kling 3.0 Motion Control`、`GPT Image` 包裝在 HitPaw Edimakor 桌面授權／桌面 AI 點數與 `Edimakor Online`（官方購買頁另列試用及月費續訂條款；桌面買斷與線上方案之費用或點數是否互通尚未確認）下推廣；對已具備獨立模型／API 或本機工具鏈的開發者而言，能否以既有工具鏈取代 Edimakor 的相關功能仍待驗證。「終身 10,000 點」仍屬消耗型點數，高消耗功能例如轉影片估計可用約 63 次。
 
 ---
 
@@ -101,7 +101,7 @@ short_title: "Claude+Blender控片教學"
     1. **免 MCP / 零訂閱「`bpy` 灰盒運鏡參考片」搭配多模態參考輸入（待實測）**：不部署 `blender-mcp` 或 `CLI-Anything`，改由 LLM 輸出一次性 `bpy` 腳本在 Blender 算圖出灰盒動態片，再搭配「角色資料卡」餵給**同時支援參考影片與參考圖片輸入**的影片生成模型——片中僅為 Edimakor 內 `MiniMax H3` 的單次無對照展示，在其他獨立模型／API 上的輸入契約與實際鏡頭控制效果仍待本機實測驗證。
     2. **音樂 MV 提示詞的節奏錨點寫法**：資訊欄示範的「每記鼓聲觸發硬切／快速變焦、鈸響定格、高潮隨滾奏堆疊拼貼」可作為 `code-as-video-studio` 音畫同步分鏡提示詞的參考語彙。
   - **不適用 / 不採納的部分**：
-    - **不採納 HitPaw Edimakor 軟體與其點數方案**：屬閉源商業包裝且具明顯分潤導流性質，功能可由現有獨立模型 API 或開源／本機工作流取代，不列入採購或部署待辦。
+    - **不採納 HitPaw Edimakor 軟體與其點數方案**：屬閉源商業包裝且具明顯分潤導流性質，不列入採購或部署待辦。以獨立模型 API 或開源／本機工作流取代相關功能屬推算，仍待驗證參考影片與參考圖片能否同時輸入，以及實際鏡頭控制效果。
 
 ---
 
@@ -110,7 +110,7 @@ short_title: "Claude+Blender控片教學"
 - [ ] **`T-20261127-01`**｜**[優先級：低]** 在 `docs/3d-gui-agent-control-bridge.md` 補充「免 MCP 之 `bpy` 灰盒運鏡參考片 → Video-to-Video 雙輸入控片」輕量替代路徑
   - **狀態**：⚪ 不做（Edimakor 商業剪輯軟體 MV 工作流非本機核心開發需求）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\3d-gui-agent-control-bridge.md`（收錄於集群 2）
-  - **具體做法**：於文件既有 Blender 控制章節補充一節，說明何時不需架設 `blender-mcp` / `CLI-Anything`，直接由 LLM 產生一次性 `bpy` 腳本產出灰盒運鏡 MP4，並搭配多視角角色資料卡餵給 Video-to-Video 模型（對照自來影片 2026-11-27 實測模式，註明不綁定特定商業軟體 Edimakor）。
+  - **具體做法**：於文件既有 Blender 控制章節補充一節，說明何時不需架設 `blender-mcp` / `CLI-Anything`，直接由 LLM 產生一次性 `bpy` 腳本產出灰盒運鏡 MP4，並搭配多視角角色資料卡餵給 Video-to-Video 模型（參考影片示範，註明 Edimakor 以外的模型能否同時接收參考影片與參考圖片，以及實際鏡頭控制效果，仍待驗證）。
   - **驗收標準（DoD）**：`docs/3d-gui-agent-control-bridge.md` 完成增補，且執行 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：

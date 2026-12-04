@@ -6,8 +6,8 @@ source_platform: "X (@charliermarsh) / OpenAI"
 author: "Charlie Marsh (@charliermarsh)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23638-ef5c-7490-86bd-0ef034e42151"
-revised_at: "2026-12-02"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23638-ef5c-7490-86bd-0ef034e42151; codex/gpt-6.2-sol@01a23d30-d2f0-7461-8ffc-49895c210bb7"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 1
 source_replies: 210
@@ -43,14 +43,23 @@ tags:
   - 第一輪 `5,000` 份 Codex-for-OSS 資助；
   - 透過 GitHub Sponsors 直接贊助 `\$160,000` 美元；
   - 以白金贊助商身分贊助 Rust Foundation `\$600,000` 美元。
-- **申請門檻比較（2026-11-28 依官方現行條款更正）**：
-  - OpenAI 的 Codex for Open Source 不設單一硬性星數下限，依專案在生態系中的重要性與活躍維護狀態評估。對照 Anthropic 的 [`Claude for Open Source`](https://claude.com/contact-sales/claude-for-oss)（[官方條款](https://www.anthropic.com/claude-for-oss-terms)，現行方案提供 **Claude Ultra**），其現行資格除 `5,000+` GitHub Stars 或每月 `100 萬+` npm／套件下載量外，**亦已並列生態影響力例外與其他貢獻途徑**，並非單一死板硬門檻。
+- **申請門檻比較（2026-12-04 依官方現行條款更正）**：
+  - OpenAI 的 Codex for Open Source 不設單一硬性星數下限，依專案在生態系中的重要性與活躍維護狀態評估。Anthropic 的 Claude for Open Source 現行方案提供 **Claude Ultra**。[申請頁](https://claude.com/contact-sales/claude-for-oss)
+  - Anthropic 官方條款第 2.1 節的維護者途徑列出六項條件，符合其中一項即可列入考量：
+    - 維護的專案合計有至少 500 個相依儲存庫或 100 個相依套件。
+    - 維護的套件在公開套件註冊平台的每月下載量合計至少 20 萬次。
+    - 名列受認可基金會或程式語言專案的提交者或維護者。
+    - 申請前 12 個月內，自己提出的至少 100 筆合併請求（PR）已併入他人擁有的公開儲存庫。
+    - 維護的某個儲存庫在申請前 12 個月內，至少有 20 位不同的外部貢獻者曾有 PR 獲合併。
+    - 維護的某個儲存庫的 OpenSSF 關鍵性分數（criticality score）達 0.4。
+  - 第 2.2 節保留**生態影響力例外**。未達第 2.1 節條件，若維護或對開源生態系仰賴的專案有重大貢獻，仍可說明專案的重要性，由 Anthropic 個案審核。兩種途徑皆須符合第 2.3 節的一般資格。[官方條款](https://www.anthropic.com/claude-for-oss-terms)
 - **作者在回覆區的答覆**：
   - 上週剛重新申請的人不必再申請，作者會很快開始處理。
   - 舊碼因方案續辦失效，正在發放新碼，作者請受影響者重新申請並私訊。
   - 已在舊 20x 方案的 Apache PMC 成員，現有方案到期後可再獲一筆資助。
   - 其他個案，作者請對方私訊電子郵件地址，或表示會確認。
 - **2026-12-02 修訂**：依 [2026-12-02 獨立審查報告](../reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-02-03-review-claude.md) 補錄作者答覆，並更新來源讀完度與回覆數。
+- **2026-12-04 修訂**：依 [2026-12-03 Codex 獨立審查報告](../reviews/reports/2026-11-26-charliermarsh-openai-codex-for-oss-round2/2026-12-03-04-review-codex.md) 更正 Anthropic 現行申請資格，並保留生態影響力例外。
 
 ---
 
