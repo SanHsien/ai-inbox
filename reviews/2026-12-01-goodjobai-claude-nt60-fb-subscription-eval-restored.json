@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2401b-8eda-70d2-a503-072bdfb09fac",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "afde009c0bb136bc4bb1f5a558a62540a4763727717cf49a68fd82708302fbb3",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
