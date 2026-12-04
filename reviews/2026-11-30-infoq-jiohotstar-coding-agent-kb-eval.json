@@ -17,6 +17,22 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval/2026-12-04-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24148-e654-75d2-8e35-6cb4039f4f9c",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5509703b6e74f418ac3bccc8fb81c9a7332882fc84187a2b34f8a65232235fc9",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval/2026-12-04-02-review-codex.md"
   }
  ]
 }
