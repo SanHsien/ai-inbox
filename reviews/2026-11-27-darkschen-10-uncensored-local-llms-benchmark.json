@@ -49,6 +49,23 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-27-darkschen-10-uncensored-local-llms-benchmark/2026-12-03-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24165-89ac-7ef3-80b9-9bcac82e6a90",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1a7ae33511696ea4742a356b4f4dd2cd78dd57c7a10dbd2c8a2bdfae6b705bab",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-27-darkschen-10-uncensored-local-llms-benchmark/2026-12-04-04-review-codex.md"
   }
  ]
 }
