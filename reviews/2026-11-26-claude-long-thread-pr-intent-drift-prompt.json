@@ -67,6 +67,24 @@
    "author_claim": "unavailable",
    "corrections": 2,
    "report": "reviews/reports/2026-11-26-claude-long-thread-pr-intent-drift-prompt/2026-12-04-04-audit-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2403a-e019-70a2-b4f1-7266e41feb77",
+   "role": "review",
+   "scope": [
+    "source",
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2e1e5b3007874764b83b67c4c63093677ad3679e06c12865cb6aee58d218ee17",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-26-claude-long-thread-pr-intent-drift-prompt/2026-12-04-05-review-codex.md"
   }
  ]
 }
