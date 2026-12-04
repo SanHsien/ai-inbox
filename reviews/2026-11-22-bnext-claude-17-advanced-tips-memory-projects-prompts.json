@@ -196,6 +196,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts/2026-12-02-12-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "claude/opus-5.5@d5b0b4eb-fd4d-4dae-96fe-891779042d3d",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "b62ef36dacc37379737d9cf88eb157aa32efe852767eb6e1fe6fcf7e537677c5",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts/2026-12-04-13-review-claude.md"
   }
  ]
 }
