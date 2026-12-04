@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 4,
    "report": "reviews/reports/2026-12-02-charliehills-claude-code-18-part-harness-eval/2026-12-04-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24052-8f2e-7400-87ee-d8becab234da",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ec3bc3dfcb4cc557260532e15e97b0bf0f2cf5654fa152b536e2b048eea92210",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-02-charliehills-claude-code-18-part-harness-eval/2026-12-04-02-review-codex.md"
   }
  ]
 }
