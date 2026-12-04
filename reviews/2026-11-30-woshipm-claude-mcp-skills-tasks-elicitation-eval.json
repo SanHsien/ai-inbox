@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24025-8e45-7bd0-8e87-1fc270eb8cff",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "652a7a49dad359dbe53457990fda0e3b05f8ffb9b4251f90a8076657a1c0808d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
