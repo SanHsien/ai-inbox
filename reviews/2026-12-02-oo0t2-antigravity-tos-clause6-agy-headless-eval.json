@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 1,
    "report": "reviews/reports/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval/2026-12-04-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2404f-451e-7561-bd93-ef9adffa174f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7c5b9147cc9ab341dc8c9885d908c47692f2b40e435e4328082b8f87b72e4b9b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval/2026-12-04-02-review-codex.md"
   }
  ]
 }
