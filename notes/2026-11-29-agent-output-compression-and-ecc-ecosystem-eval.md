@@ -6,8 +6,8 @@ source_platform: "LINE 歷史筆記 / GitHub"
 author: "社群分享（JuliusBrussee / notoriouslab / affaan-m / msitarzewski / agentsmd）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -39,10 +39,10 @@ short_title: "caveman與ECC生態系"
 - **官方倉庫即時核對（`2026-11-29`）**：
   | 專案 | 倉庫 | 授權 / 星數 | 實查摘要與對本機價值 |
   | :--- | :--- | :--- | :--- |
-  | `ECC`（原 `everything-claude-code`） | [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | `MIT` / `312,638` stars | 跨 Claude Code / Codex / Cursor 的效能優化系統；支持選擇性載入 MCP（原社群轉述「保持 `< 10` 個 MCP」屬經驗建議，非官方節錄已確認之硬性限制） |
+  | `ECC`（原 `everything-claude-code`） | [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | `MIT` / `312,638` stars | 跨 Claude Code / Codex / Cursor 的效能優化系統；支持選擇性載入 MCP（[官方 README `#context-window-management`](https://github.com/affaan-m/ECC#context-window-management) 提出每專案 `< 10` 個啟用 MCP、`< 80` 個啟用工具的操作建議，屬官方建議而非平台硬性上限，2026-12-03 查核；該段加入版本與日期未另考證） |
   | `agency-agents` | [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) | `MIT` / `171,168` stars | 144 個跨 12 部門 AI 員工角色庫（模板參考，不宜全數掛載以免污染上下文） |
   | `caveman` | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | `Apache-2.0` / `123,587` stars | Skill + CLI/Proxy/Auto/Cloud：壓縮回覆與工具輸出；官方節錄僅明確提到記憶檔壓縮會備份，工具輸出是否普遍可還原標為未查證（CLI 預設傳送使用統計，Auto/Cloud 另有傳輸） |
-  | `bu-ketao`（不客套） | [`notoriouslab/bu-ketao`](https://github.com/notoriouslab/bu-ketao) | `MIT` / `57` stars | 繁體中文去客服腔規則集（宣稱 10 組實測省 ~72% tokens） |
+  | `bu-ketao`（不客套） | [`notoriouslab/bu-ketao`](https://github.com/notoriouslab/bu-ketao) | `MIT` / `57` stars | 繁體中文去客服腔規則集（現行官方 [`#實測結果`](https://github.com/notoriouslab/bu-ketao#實測結果) 公布 14 組範例合計由 8,853 降至 2,459 tokens，約省 72%，2026-12-03 查核；尚未取得早先筆記所寫 10 組說法之歷史版本快照） |
   | `agents.md` | [`agentsmd/agents.md`](https://github.com/agentsmd/agents.md) | `MIT` / `25,752` stars | 跨平台 `AGENTS.md` 開放格式規範（本機 `agent-assets` 與 `ai-inbox` 已採用） |
   | `turboquant_plus` | [`TheTom/turboquant_plus`](https://github.com/TheTom/turboquant_plus) | `Apache-2.0` / `7,026` stars | 論文 TurboQuant 開源實作（本機推論 KV Cache／量化研究備查） |
   | `KohakuTerrarium` | [`Kohaku-Lab/KohakuTerrarium`](https://github.com/Kohaku-Lab/KohakuTerrarium) | `Other` / `556` stars | 內建 Web UI / TUI 與 Codex OAuth 協作頻道（Terrarium-SWE）；社群轉述低額度方案易觸發限流（未附測試條件，列為未查證） |
@@ -55,7 +55,7 @@ short_title: "caveman與ECC生態系"
 
 - **What（核心收斂）**：
   1. **輸出與工具回傳壓縮**：本機全域規則已內建「語氣平實冷靜、極簡輸出、禁客套話」（與 `bu-ketao` 目標重合）；`JuliusBrussee/caveman` 進一步在 **工具輸出層（tool output）** 進行壓縮，直擊 Coding Agent 最耗 Token 的長 log／長 diff 回傳痛點（工具輸出還原機制、保存期限與失效條件尚待查證）。
-  2. **MCP 選擇性載入與數量控制**：`affaan-m/ECC` 官方節錄支持按需選擇性載入 MCP，避免工具 Schema 在對話開始前吃掉大量 Context Window（原筆記所稱 `< 10` 個 MCP 屬社群經驗建議，非官方節錄硬性紅線，且須區分伺服器數、工具數與實際上下文成本）。
+  2. **MCP 選擇性載入與數量控制**：`affaan-m/ECC` [官方 README](https://github.com/affaan-m/ECC#context-window-management)（2026-12-03 查核版本）建議每專案保持少於 `10` 個啟用 MCP、少於 `80` 個啟用工具，並支持按需選擇性載入 MCP，避免工具 Schema 在對話開始前吃掉大量 Context Window；該條目屬**官方 README 的操作建議而非平台硬性上限**，評估時應分開考量 MCP 伺服器數、啟用工具數與實際上下文成本（該段加入版本未考證）。
   3. **多角色與全自動團隊框架警訊**：`agency-agents`（144 角色）與 `KohakuTerrarium`（開網頁直跑 Codex OAuth SWE 團隊）展示開箱即用體驗；基於本機成本與額度節流偏好（呼應 `token-optimizer` 原則），暫不導入高併發自動消耗額度的外部團隊編排框架（先前轉述之 `$20` 方案限流說法因缺實測來源已不作為普遍結論）。
 
 ---

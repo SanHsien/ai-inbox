@@ -6,8 +6,8 @@ source_platform: "Facebook (Claude Taiwan) / GitHub"
 author: "Casper Lu"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 1
@@ -54,8 +54,8 @@ short_title: "DIRECTOR-WORK防呆"
 - **Who（作者與專案）**：`Casper Lu`（`scottpuppylu`），MIT 開源 `DIRECTOR-WORK 3.0.0` 作者。
 - **What（五大實戰痛點與解法）**：
   1. **規則寫在 `CLAUDE.md` 會被遺忘**：改以專案層級 `.claude/settings.local.json` 掛 `PreToolUse` Hook 搭配 `"onFailure": "block"`（Claude Code `2.1.295+`），規格未鎖定前直接從工具層攔截改碼與派工；並將 `.claude/settings.local.json` 寫入 `.git/info/exclude` 避免污染團隊 `.gitignore`。
-  2. **多支 `PostToolUse` Hook 造成工具呼叫延遲**：在 Claude Code 中將「操作稽核紀錄」、「輸出機密遮罩（`updatedToolOutput`）」與「防 Prompt Injection 掃描」收斂成**單一一支 `PostToolUse` Python 分派器**，僅啟動一次直譯器、讀一次 `stdin` 並合併回傳 `hookSpecificOutput`（跨平台差異：依 `agy-DIRECTOR-WORKER` README，Antigravity Hook 不支援 `updatedToolOutput`，改採執行前阻擋憑證讀取與稽核紀錄遮罩；此為官方文件宣稱之防禦設計，實際攔截效果未驗證，且 Claude README 亦明示規格閘門屬護欄而非安全邊界）。
-  3. **不可輕信「All Tests Passed」與單純 `git diff`**：驗收時聯集檢查「已提交＋暫存＋工作區＋未追蹤檔案」，鎖定既有測試檔「只准尾端追加、不准改舊測試」，比對 `PostToolUse` 真實指令紀錄，交付前甚至從 Git objects 匯出至暫存目錄乾淨重跑測試。
+  2. **多支 `PostToolUse` Hook 造成工具呼叫延遲**：在 Claude Code 中將「操作稽核紀錄」、「輸出機密遮罩（透過平台 `updatedToolOutput` 介面）」與「防 Prompt Injection 掃描」收斂成**單一一支 `PostToolUse` Python 分派器**，僅啟動一次直譯器、讀一次 `stdin` 並合併回傳 `hookSpecificOutput`。需注意實作涵蓋範圍限制：依 [`tools/audit_log.py`](https://github.com/scottpuppylu/cld-DIRECTOR-WORKER/blob/main/tools/audit_log.py#L316-L326)，其 `masked_output()` **僅處理 `Bash` 工具的 `stdout`／`stderr`（檔頭亦明載 PowerShell 尚未驗證、保留原樣），其餘工具不經 `masked_output()` 遮罩**，不可將 Claude 平台介面支援等同於該工具包全面實作（另依 `agy-DIRECTOR-WORKER` README，Antigravity Hook 不支援 `updatedToolOutput`，改採執行前阻擋憑證讀取與稽核紀錄遮罩；實際攔截效果未驗證，且 Claude README 亦明示規格閘門屬護欄而非安全邊界）。
+  3. **不可輕信「All Tests Passed」與單純 `git diff`**：驗收時聯集檢查「已提交＋暫存＋工作區＋未追蹤檔案」，並依設定條件提供兩種不同測試保護機制：**`scope_check.py`（[`#L228-L258`](https://github.com/scottpuppylu/DIRECTOR-WORK/blob/main/tools/scope_check.py#L228-L258)）**在設定有 `protected_tests` 或鎖定路徑時，允許既有測試檔尾端追加而禁止改舊測試；而 **`TESTS_LOCKED` 整檔雜湊檢查（[`safety_gate.py#L383-L419`](https://github.com/scottpuppylu/DIRECTOR-WORK/blob/main/tools/safety_gate.py#L383-L419)）**則要求檔案內容完全不變，連尾端追加都會失敗（若兩者皆未設定鎖定條件則無此限制）。同時比對 `PostToolUse` 真實指令紀錄，交付前甚至從 Git objects 匯出至暫存目錄乾淨重跑測試。
   4. **黑名單指令過濾永遠有繞過法**：採分層防護——`settings` 中用 `permissions.deny` 直接封鎖 `Read` 讀取 `.env*`、`*.pem`、`*.key`、`~/.ssh/**`，加上環境變數 `"CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1"`，並以獨立 `git worktree` 隔離多 Agent 開發。
   5. **跨對話交接檔只掃過去沒讀懂**：嚴格限制狀態檔格式與大小檢查，且開局必讀文件鏈連同平台規則上限為 24 KB（註：提供文件僅支持狀態檔大小檢查與文件鏈 24 KB 上限，開局自動注入機制本身尚未取得實作證據，列為未確認）；並針對**變體發版前的換手測試**（固定版本範本 `templates/DIRECTOR_HANDOFF.md` 為 15 題至少答對 14 題，日常接手則先驗證交接資料並依恢復程序處理）設計「開卷考題」，本機 `T-20261129-02` 擬評估調整為 3–5 題作為新對話開工門檻（屬自行調整方案）。
 - **Why（核心痛點）**：解決長對話遺忘規則、多支 Python Hook 累加延遲、AI 偷改斷言假報綠燈、黑名單繞過外洩機密，以及跨對話交接失真五大問題。
@@ -94,7 +94,7 @@ short_title: "DIRECTOR-WORK防呆"
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\director-work-hooks-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `cld-DIRECTOR-WORKER`（`adapters/claude/post_tool_hook.py`、`spec_gate_hook.py`）與 `agy-DIRECTOR-WORKER`（`adapters/antigravity/agy_hook_bridge.py`、`hooks.antigravity.json`、`agy_guard.py`），必要時執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <暫存只讀目錄>` 掃描（不執行其安裝腳本）。
-    2. 分列 Claude 與 Antigravity 平台能力差異（Claude 支援 `updatedToolOutput` 合併輸出遮罩；Antigravity 不支援 `updatedToolOutput`，改採執行前阻擋憑證讀取與稽核紀錄遮罩），評估「單行程 `PostToolUse` 分派器」、「`PreToolUse` + `onFailure: block`」、「`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1`」與「`permissions.deny` + `.git/info/exclude`」與本機現有 Hook 之差異及待驗證項目。
+    2. 分列 Claude 與 Antigravity 平台能力與工具包實作限制（Claude 平台支援 `updatedToolOutput`，但 `cld-DIRECTOR-WORKER` 之 `masked_output()` 僅處理 `Bash` `stdout`/`stderr`，且檔頭明列 PowerShell 未驗證、其他工具略過；Antigravity 不支援 `updatedToolOutput`，改採執行前阻擋憑證讀取與稽核紀錄遮罩），評估「單行程 `PostToolUse` 分派器」、「`PreToolUse` + `onFailure: block`」、「`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1`」與「`permissions.deny` + `.git/info/exclude`」與本機現有 Hook 之差異及待驗證項目。
   - **驗收標準（DoD）**：產出 `docs/director-work-hooks-eval.md`，完整記錄檢閱檔案路徑、安全掃描結果與具體採納建議，且 `python tools/verify_inbox.py` 通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：

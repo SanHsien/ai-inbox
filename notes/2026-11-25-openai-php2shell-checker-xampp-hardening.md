@@ -6,8 +6,8 @@ source_platform: "GitHub (openai/php2shell-checker) / 資安公告與 XAMPP 維�
 author: "OpenAI / Wiz / Calif（PHP2Shell 揭露）"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_images: 0
 source_replies: 0
@@ -60,13 +60,14 @@ tags:
 
 XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議直接用於生產環境。若目前仍以 XAMPP 承載對外或內網服務，除 PHP2Shell 外還須同步處理以下常見架站風險：
 
-1. **套件綑綁導致修補滯後（針對 PHP2Shell）**：
-   - 舊版 XAMPP 內建舊版 PHP；若新版 XAMPP 尚未跟進 `8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+`，需從 PHP Windows 官方下載對應的 **Thread Safe (TS) Zip** 就地替換 `C:\xampp\php` 並重設 `php.ini`、重啟 Apache（同時建議在 `php.ini` 先關閉 `session.upload_progress.enabled = 0` 與 `expose_php = Off`）。
+1. **套件綑綁導致修補滯後（針對 PHP2Shell，須逐機驗證相容條件）**：
+   - 舊版 XAMPP 內建舊版 PHP；若新版 XAMPP 尚未跟進 `8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+`，可評估從 PHP Windows 官方下載對應位元架構與 **Thread Safe (TS) Zip**，並依 [PHP Apache Windows 指引](https://www.php.net/manual/en/install.windows.apache2.php) 與 [Windows 安裝條件](https://www.php.net/manual/en/install.windows.manual.php) 同步核對對應之 **Visual C runtime 版本、Apache handler 配置與 `LoadModule` 模組檔名**（PHP 7 與 PHP 8 模組檔名不同），替換後必須驗證網站實際執行的 PHP 版本（不可視為各版本 XAMPP 通用的直接替換保證；暫時止血建議在 `php.ini` 設 `session.upload_progress.enabled = 0` 與 `expose_php = Off`）。
 2. **資料庫網路／帳號檢查與 `phpMyAdmin` 存取限制（分開檢核）**：
    - **MariaDB**：需逐機檢查 `root` 是否仍無密碼、是否存在匿名帳號與 `test` 庫（依安裝之 XAMPP 版本而異），並確認 `my.ini` 已設定 `bind-address = 127.0.0.1` 避免對外監聽。
    - **`phpMyAdmin`**：依 [XAMPP Windows 官方 FAQ](https://www.apachefriends.org/faq_windows.html)，實際安裝目錄為 `C:\xampp\phpMyAdmin`（由 Apache `httpd-xampp.conf` 的 `Alias` 掛載，基本設定預設僅允許本機存取）；對外架站時須檢查該設定是否曾被放寬暴露於公網，不需要時應移除或維持嚴格本機／白名單 IP 限制。
-3. **Windows 權限與多餘常駐服務（LPE 放大風險）**：
-   - 若 Apache 以高權限（如 `LocalSystem`）運行，且 `C:\xampp` 保留一般使用者寫入權限（ACL），一旦 PHP2Shell 或網站弱點遭突破，攻擊者可直接提權控制整台 Windows 主機；未使用的 FileZilla FTP／Mercury Mail 亦應停用。
+3. **Windows 權限暴露面與多餘常駐服務（拆開高權限執行與本機提權風險）**：
+   - **高權限服務遭遠端執行（RCE）之影響**：PHP2Shell 成功利用後，程式碼會以網站工作程序帳號權限執行；若 Apache 服務本身已採 `LocalSystem` 運行，攻擊者遭突破後即直接具備 SYSTEM 權限，無須再仰賴可寫 ACL 提權。應改為獨立低權限服務帳號。
+   - **可寫服務目錄之本機提權（LPE）風險**：若 `C:\xampp` 對一般使用者保留可寫 ACL，本機低權限使用者亦可能透過服務載入或執行的目錄元件進行本機提權（兩者為不同風險路徑，應分開稽核）；未使用的 FileZilla FTP／Mercury Mail 亦應停用。
 4. **Apache / PHP 資訊洩漏、目錄暴露與遠端檔案包裝器風險**：
    - **資訊洩漏與目錄暴露**：檢查 `httpd.conf`／`httpd-default.conf` 是否開啟 `Options Indexes`（目錄列表）、`ServerSignature On` / `ServerTokens Full`，以及 `php.ini` 的 `expose_php = On`、`display_errors = On`（會向外部洩漏伺服器版本或本機路徑細節）。
    - **遠端資源存取表面積（獨立評估）**：`php.ini` 的 `allow_url_fopen` 控制檔案函式能否使用 URL 包裝器存取遠端資源（見 [PHP 官方說明](https://www.php.net/manual/en/filesystem.configuration.php)，本身非版本／路徑洩漏開關）；應保持 `allow_url_include = Off`，並依應用程式是否確實需要透過檔案函式讀遠端網址來決定是否一併關閉 `allow_url_fopen`。
@@ -80,13 +81,13 @@ XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議
 - [ ] **`T-20261125-06`**｜**[優先級：高]** 建立 Windows XAMPP 架站安全加固與 PHP2Shell（`CVE-2026-109618` / `109619`）應變檢核表 `docs/xampp-php2shell-hardening-checklist.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\xampp-php2shell-hardening-checklist.md`（收錄於集群 2）
   - **執行步驟**：
-    1. 整理「先診斷（`php -v` / `php2shell-checker`）→ 暫時止血（`php.ini` 設 `session.upload_progress.enabled = 0` 與 `memory_limit = -1` 之 DoS 權衡＋`post_max_size`/`LimitRequestBody` 限制）→ 根本修補（升級 XAMPP 或替換 Thread Safe PHP 8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+）」標準作業流程。
-    2. 納入 Windows XAMPP 生產加固五項清單：MariaDB（`root` 強密碼、刪匿名與 `test`、`bind-address = 127.0.0.1`）、移除或 IP 鎖定 `phpMyAdmin`、Apache（關 `Indexes` 與 `ServerTokens Prod`）、Windows `C:\xampp` ACL 最小權限與停用 FileZilla/Mercury、防火牆封鎖 `3306` 與前置 HTTPS／WAF。
+    1. 整理「先診斷（`php -v` / `php2shell-checker`）→ 暫時止血（`php.ini` 設 `session.upload_progress.enabled = 0` 與 `memory_limit = -1` 之 DoS 權衡＋`post_max_size`/`LimitRequestBody` 限制）→ 根本修補（升級 XAMPP 或依 Apache `LoadModule`、位元架構與 VC runtime 條件替換 Thread Safe PHP 8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+ 並逐機實測版本）」標準作業流程。
+    2. 納入 Windows XAMPP 生產加固五項清單：MariaDB（`root` 強密碼、刪匿名與 `test`、`bind-address = 127.0.0.1`）、移除或 IP 鎖定 `phpMyAdmin`、Apache（關 `Indexes` 與設 `ServerTokens Prod` 減少版本資訊暴露；與 PHP `expose_php = Off` 隱藏 `X-Powered-By` 分開檢查）、Windows 服務低權限帳號與 `C:\xampp` ACL 最小權限（分開防護）並停用 FileZilla/Mercury、防火牆封鎖 `3306` 與前置 HTTPS／WAF。
   - **驗收標準（DoD）**：產出 `docs/xampp-php2shell-hardening-checklist.md`，指令與 `php.ini` / `httpd.conf` / `my.ini` 區段清晰可直接對照檢查，且 `python tools/verify_inbox.py` 驗證通過。
 
 - [ ] **`T-20261125-07`**｜**[優先級：中]** 評估將「運行期版本與標頭暴露檢查（參考 `openai/php2shell-checker`）」納入 `docs/production-smoke-security-checklist.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 2）
   - **執行步驟**：
-    1. 參考 `openai/php2shell-checker` 的非侵入式雙模態檢查（URL 標頭 `X-Powered-By` / `Server` 與本地執行期版本比對），在 `docs/production-smoke-security-checklist.md` 補充「伺服器標頭隱藏（`expose_php = Off` / `ServerTokens Prod`）與執行期 CVE 基準版本門檻檢核」條目。
+    1. 參考 `openai/php2shell-checker` 的非侵入式雙模態檢查（URL 標頭 `X-Powered-By` / `Server` 與本地執行期版本比對），在 `docs/production-smoke-security-checklist.md` 補充「隱藏 PHP 標頭（`expose_php = Off`）、減少 Apache 版本與模組資訊暴露（`ServerTokens Prod`，仍會送出 `Server: Apache`）與執行期 CVE 基準版本門檻檢核」條目。
     2. 明確區分 `OK` / `POTENTIALLY VULNERABLE` / `UNKNOWN` 三態判讀，避免隱藏標頭時誤判為安全。
   - **驗收標準（DoD）**：`docs/production-smoke-security-checklist.md` 完成補充且 `python tools/verify_inbox.py` 驗證通過。

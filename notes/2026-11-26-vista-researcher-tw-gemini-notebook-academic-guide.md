@@ -6,8 +6,8 @@ source_platform: "deck.researcher.tw (研究者基地)"
 author: "Vista Cheng（鄭緯筌）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 29
 source_replies: 0
@@ -60,7 +60,7 @@ tags:
   - **Samaan et al. (2026 預印本，[PMID: 42396330](https://pubmed.ncbi.nlm.nih.gov/42396330/))**（57 篇 / 1,710 格）：格層級正確率 **91.17%**，該流程耗時 **17.7 人時**，對比作者依既有文獻基準**推估之人工工時 165.1 人時**（非同場人工對照實測），主要錯誤型態為**遺漏（抽取不完整）**；匹茲堡大學實測 3 篇火星火山學語音摘要則全在結尾段出錯。
 - **外部串接與五大踩雷（p.81–95）**：
   - 用 **Zotero MCP** 取代 `Discover sources` 找文獻；用一次性腳本把多篇 PDF 合併為帶分隔標記的 Markdown（順便 OCR＋省來源額度），輸出矩陣轉 CSV 並與 Zotero 對帳存本地版控。
-  - 消費者版無公開 API，社群工具（`roomi-fields/notebooklm-mcp` 使用未公開內部介面與瀏覽器備援、`tmc/nlm` 使用逆向協定、`PleasePrompto` 主要驅動 Chrome 並於 2026/9/10 封存）均屬**非官方自動化工具，依賴逆向協定或瀏覽器操作，缺乏官方相容性保障**（是否違反特定條款須依適用條款另行查證），不建議放進不可出錯的交稿流程。
+  - 個人 Google 帳號已有官方 [Gemini Notebook API 與官方 MCP 公開預覽](https://developers.google.com/notebook/docs)（[Quickstart](https://developers.google.com/notebook/docs/quickstart) 載明更新日期 2026-11-19，目前僅支援個人 Google 帳號、尚不支援 Workspace 帳號；與企業版 Enterprise API 分開），支援建立與管理筆記本及匯入來源，但讀取筆記本資訊與產生成品仍列在 [官方路線圖](https://developers.google.com/notebook/docs/roadmap)（尚無完整讀取、問答或生成能力不等於沒有公開 API）。至於社群工具（`roomi-fields/notebooklm-mcp` 使用未公開內部介面與瀏覽器備援、`tmc/nlm` 使用逆向協定、`PleasePrompto` 主要驅動 Chrome 並於 2026/9/10 封存）均屬**非官方自動化工具，依賴逆向協定或瀏覽器操作，缺乏官方相容性保障**（是否違反特定條款須依適用條款另行查證），不建議放進不可出錯的交稿流程。
 
 ---
 

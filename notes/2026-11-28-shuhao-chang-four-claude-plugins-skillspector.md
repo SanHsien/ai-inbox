@@ -6,8 +6,8 @@ source_platform: "Threads (@eric_chang_tinyamzseller)"
 author: "SHUHAO CHANG (@eric_chang_tinyamzseller)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-28"
 source_images: 0
@@ -42,7 +42,7 @@ short_title: "Claude四外掛與Skill安檢"
 | 貼文推薦項目 | GitHub 倉庫 | 授權 / 星數（`2026-11-28` `gh api`） | README 實查定位與風險邊界 | 本庫既有狀態 |
 | --- | --- | --- | --- | --- |
 | 1. `FreeLLMAPI` | [`tashfeenahmed/freellmapi`](https://github.com/tashfeenahmed/freellmapi) | `MIT` / `59,402` stars | 聚合 87 家免費 LLM 供應商、1,313 個免費端點於單一 `/v1` OpenAI 相容路由器（加密存金鑰、自動故障轉移、單 key 用量追蹤）；**明言「Personal experimentation only」**，多供應商免費額度與 ToS 變動高，不適合作為正式生產依賴。 | 尚未收錄 |
-| 2. `Lemo Opuscar` | [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) | `NOASSERTION` / `22,050` stars | 免影片模型、純程式碼生成 99 種電影風格短片（為 Claude Code 設計，註記以 Claude Fable 5.2 審計改進、建議 `/effort high`）。**授權顯示 `NOASSERTION`，搬運前須先核對授權條款。** | 可對接 [`SanHsien/code-as-video-studio`](https://github.com/SanHsien/code-as-video-studio) 設計參考 |
+| 2. `Lemo Opuscar` | [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) | API 顯示 `NOASSERTION`（實際分項授權見 [`v2.0.0 LICENSE`](https://github.com/lemomo-ai/lemo-opuscar/blob/v2.0.0/LICENSE)） / `22,050` stars | 免影片模型、純程式碼生成 99 種電影風格短片（為 Claude Code 設計，註記以 Claude Fable 5.2 審計改進、建議 `/effort high`）。**實查 `v2.0.0 LICENSE` 採分項授權：自有程式碼為 MIT、文件與提示詞為 CC BY-NC 4.0（另含文件額外使用許可）、示範影片及圖片主要為 CC BY 4.0，並明訂第三方素材與排除項目（未判定特定商業用途合規性，引用前須按資產類別核對條款）。** | 可對接 [`SanHsien/code-as-video-studio`](https://github.com/SanHsien/code-as-video-studio) 設計參考 |
 | 3. `Ponytail` | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | `MIT` / `200,243` stars | 主打讓 AI 像「最懶的資深工程師：少寫程式、高風險邏輯附測試」（`works with 20 agents`、npm `@dietrichgebert/ponytail`）。 | 舊筆記 [`2026-11-08-dustin-gmat-danyuchn-claude-work-mode-session-modes`](./2026-11-08-dustin-gmat-danyuchn-claude-work-mode-session-modes.md) 曾被留言提及省 token 但當時未知其詳 |
 | 4. `SkillSpector` | [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector) | `Apache-2.0` / `27,972` stars | NVIDIA 技能安全掃描器（Python 3.12+）；README 數據指 31,132 份研究樣本中 **26.1% 含弱點、5.2% 具潛在惡意意圖**。 | **已納入全域規範與 `SanHsien/agent-safety-checks` 前置流程** |
 
@@ -89,8 +89,8 @@ short_title: "Claude四外掛與Skill安檢"
 
 - [ ] **`T-20261128-05`**｜**[優先級：低]** 唯讀檢閱 `lemomo-ai/lemo-opuscar`（先核對授權條款），萃取無影片模型之電影風格編排原則補入 `docs/code-as-video-creative-patterns.md`
   - **狀態**：⚪ 不做（既有 docs/code-as-video-creative-patterns.md 與 code-as-video-studio 已覆蓋程式化動畫管線，不需再堆疊單一電影風格外掛）
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（收錄於集群 2；因 repo 授權為 `NOASSERTION`，若無明確開源授權則僅記錄高階風格架構概念，嚴禁搬運程式碼或直接安裝）
-  - **具體做法**：透過 GitHub API 檢查 `lemomo-ai/lemo-opuscar` 的實際授權檔案、風格定義結構與高 effort／token 消耗說明，將可跨模型復用的編排概念補充至 `docs/code-as-video-creative-patterns.md` 供 `code-as-video-studio` 參考。
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（收錄於集群 2；GitHub API 顯示 `NOASSERTION`，實查 `v2.0.0 LICENSE` 為自有程式碼 MIT、文件與提示詞 CC BY-NC 4.0 含額外許可、影片與圖片主要為 CC BY 4.0 並含第三方排除項目；僅記錄高階風格架構概念，嚴禁直接搬運非商業授權之提示詞／素材或直接安裝）
+  - **具體做法**：透過 GitHub API 檢視 `lemomo-ai/lemo-opuscar` 各類資產授權邊界、風格定義結構與高 effort／token 消耗說明，將可跨模型復用的編排概念補充至 `docs/code-as-video-creative-patterns.md` 供 `code-as-video-studio` 參考。
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補並寫明授權核對結果，`python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：

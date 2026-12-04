@@ -6,8 +6,8 @@ source_platform: "YouTube (@AIPractitioners123)"
 author: "AI实战派 (Alpha)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-27"
 source_images: 12
@@ -66,15 +66,15 @@ short_title: "AI實戰派Image2.5實測"
   7. **16 種商業設計互動模板**：畫面顯示涵蓋海報、Logo、插畫、包裝、網站與產品攝影，採「上傳素材 → 選擇風格方向提問 → 出圖」引導式流程。
   8. **產品棚拍合成示範**：示範將既有馬克杯圖套入大理石底座棚拍預覽圖。
 - **When & Where**：適合需要快速製作電商海報、產品示意圖、貼紙素材或建築／空間草圖驗證的非專業設計者。
-- **Key Metrics / Numbers**：無量化基準；作者於開場（`00:16`）轉述「更快、更清晰」的官方宣傳（原始公告尚未查證），並主觀評價體感並不明顯（「有點虛」），實際有感升級主要在於工具整合與指令理解（「更智能」）。
+- **Key Metrics / Numbers**：無量化基準；OpenAI 於 [2026-09-08 官方公告](https://openai.com/index/introducing-chatgpt-images-2-5/) 與 [Images API 生成文件](https://developers.openai.com/api/reference/resources/images/methods/generate) 一手確認了 Images 2.5、`Sketch`、評論編修、模板、提示詞分享與透明 PNG／WebP 輸出等產品功能支援，並官方宣稱速度與清晰度提升（屬官方宣傳，未代表跨工作流獨立驗證）；作者於開場（`00:16`）主觀評價速度體感並不明顯（「有點虛」），認為實際有感升級主要在於工具整合與指令理解（「更智能」）。
 
 ---
 
 ## 2. CQR 深入論證檢驗
 
 - **Claim**：Images 2.5 相比 2.0 顯著減少多輪局部修改的人臉「造臉／失真」，並以原生透明背景與草圖畫板大幅降低商業設計門檻。
-- **Evidence**：影片展示同一套 DeepSeek 封面提示詞在 2.0 與 2.5 多輪生成後的人臉對比，以及 Photoshop 開啟透明棋盤格確認馬克杯為透明背景 PNG。
-- **Reasoning**：屬於單一創作者的經驗展示（未提供隨機種子、失敗率或批次測試樣本）；對創作者轉述之「更快、更清晰」說法（原始公告尚未查證）持保留態度較為客觀，但「省去全部平面設計成本」仍屬教學影片常見的泛化說法（商業印刷與精準品牌規範仍需後製）。
+- **Evidence**：一手官方資料（[2026-09-08 公告](https://openai.com/index/introducing-chatgpt-images-2-5/)與 [API 規格](https://developers.openai.com/api/reference/resources/images/methods/generate)）確認產品功能與透明 PNG／WebP 支援；影片案例（DeepSeek 封面人臉對比與 Photoshop 透明棋盤格確認馬克杯為透明背景 PNG）屬單一創作者二手個案觀察。
+- **Reasoning**：產品機能支援屬一手已確認、速度與品質改善屬官方宣稱；影片呈現的效果屬於單一創作者的經驗展示（未提供隨機種子、失敗率或批次測試樣本，亦未經本庫獨立重現），對速度提升持保留態度較為客觀，「省去全部平面設計成本」仍屬教學影片常見的泛化說法（商業印刷與精準品牌規範仍需後製）。
 
 ---
 

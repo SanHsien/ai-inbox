@@ -7,7 +7,7 @@ author: "Gonzalo Melo (@gonzalomelov)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@14dc1114-84af-47d6-8b5d-66165d56f02a"
-revised_at: "2026-12-01"
+revised_at: "2026-12-04"
 source_review: full
 source_images: 1
 source_replies: 2
@@ -48,7 +48,7 @@ tags:
   - 核心作法：以 **Polycam**（`@Polycam3D`）室內掃描加上**每個房間 4 張照片**與一份**一頁規格書（one-page spec）**作為輸入，由 **GPT-6 Astra** 為每個房間生成**程序化 Three.js（procedural Three.js）**程式碼，整合進 **Home Assistant**（`@home_assistant`）成為即時 3D 儀表板；作者主張渲染畫面裡每個物件都是真實裝置，且點擊燈具即可控制實體燈光開關（屬作者主張；依 [2026-12-01 Chrome 複審報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-12-01-06-review-claude.md)，未自行核對：影片只示範一盞 WiZ 燈的控制卡與介面狀態變化，沒有證明所有物件都有裝置連線，也沒有拍到實體燈）。
 - **附帶媒體（靜態圖 0 張、示範影片 1 部 `00:43`，最高解析度 `1440×900`）**：
   - `00:00–00:04`：先顯示 Home Assistant 的 `Overview` 頁；`00:01` 可見歡迎文字與 Areas 卡片（Living Room、Kitchen、Bedroom、Study、Barbecue、Bathroom、Devices），約 `00:04` 切到 `Home` 頁後才呈現空白載入。前次直接核對公開影片；報告將 `Barbecue` 誤記為 `Balcony`，此處依畫面更正。
-  - `00:09–00:20`：載入完成後呈深色背景**等角視角（Isometric）3D 數位孿生模型**（場景有整體平面，但 `BARBECUE`、`CLOSET`、`GARAGE HALL` 三區標為 `PLACEHOLDER`，不能當作每個區域都已完成；依 2026-12-01 Chrome 複審報告，未自行核對），右上角顯示即時天氣（`8.5 °C`、`cloudy · 54% humidity · wind 22 km/h`）。場景內各房間標註即時感測器與裝置狀態：`Sofa camera offline`、`DINING`、`Fridge 5°`、`HALLWAY`、`BEDROOM`、`Bedroom TV off`、`Floodlight off`，以及 `STUDY` 內的雙螢幕桌、`Gonzalo` 人員追蹤標籤、書房燈光標籤於抽看的 9～24 秒為 `Floor lamp off`（依審查報告，未自行核對；這是抽看時間點，沒有逐格確認切換瞬間）、智慧插座即時功耗（`0 W`）、電暖器等。示範者可拖曳旋轉並縮放拉近視角。
+  - `00:09–00:20`：載入完成後呈深色背景**等角視角（Isometric）3D 數位孿生模型**（場景有整體平面，但 `BARBECUE`、`CLOSET`、`GARAGE HALL` 三區標為 `PLACEHOLDER`，不能當作每個區域都已完成；依 2026-12-01 Chrome 複審報告，未自行核對），右上角顯示即時天氣（`8.5 °C`、`cloudy · 54% humidity · wind 22 km/h`）。場景內各房間出現文字標籤：`Sofa camera offline`、`DINING`、`Fridge 5°`、`HALLWAY`、`BEDROOM`、`Bedroom TV off`、`Floodlight off`，以及 `STUDY` 內的雙螢幕桌、`Gonzalo` 人物名稱標籤、書房燈光標籤於抽看的 9～24 秒為 `Floor lamp off`（依審查報告，未自行核對；這是抽看時間點，沒有逐格確認切換瞬間）、功耗數字標籤（`0 W`）、電暖器文字標籤等——上述功耗與人物名稱標籤僅確認畫面存在文字標籤，實際來源裝置類型、資料即時更新方式與人員追蹤功能均未查證（依 2026-12-01 複審報告，畫面無裝置類型證據）。示範者可拖曳旋轉並縮放拉近視角。
   - `00:26`：點擊 3D 書房場景中的燈具後，介面彈出 Home Assistant 原生裝置控制卡片：`Study > WiZ 824512`（副標題 `Wiz`；省略畫面中的區域網路 IP），顯示 `Off (1 minute ago)`、亮度滑桿、開關／模式切換、4 個色溫預設按鈕及底部 `Effect` 按鈕；裝置名稱已直接核對公開影片。
   - `00:27.2–00:41`：依 2026-12-01 Chrome 複審報告（未自行核對），抽看的 27.2～30.5 秒書房同一位置燈光標籤為 `100% · 6500 K`（27.2 秒控制卡顯示 100%），33～41 秒為 `100% · 2700 K`，並將鏡頭拉回 3D 整體平面俯視角度；此處時間點均為抽看，沒有逐格確認切換瞬間。
 - **留言區**：依 [Chrome review 報告](../reviews/reports/2026-11-24-gonzalomelov-polycam-threejs-home-assistant-3d-dashboard/2026-11-25-01-review-claude.md)，登入後回覆計數 2、讀到 2，全部顯示；以下兩則依報告，未自行核對：
@@ -70,7 +70,7 @@ tags:
         ▼ (交由 GPT-6 Astra 生成)
 [程序化 Three.js 房間模組]
   ├── 幾何物件分層（牆面、地板、家具與可點擊裝置物件）
-  ├── 裝置狀態標籤疊加（溫度、功耗 W、人員追蹤、開關/色溫）
+  ├── 畫面文字標籤疊加（溫度、功耗 W 標籤、人物名稱標籤、燈光狀態；來源裝置、更新方式與追蹤功能未查證）
   └── 3D 物件點擊互動（底層實作未公開，Three.js 常見做法為 Raycaster）──► 觸發 Home Assistant 原生對話框 (`more-info` / WiZ 燈控卡)
 ```
 

@@ -7,7 +7,7 @@ author: "@hao0321_studio"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-11-30"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-30"
 source_images: 1
@@ -75,7 +75,7 @@ Editkin + Social Post                       1. Editkin (v0.32.0): 閉源安裝�
                                                  └─ live_browser_actuation_enabled 預設 false
 ```
 
-- **行銷敘事 vs. 工程紀律的反差**：Threads 貼文以「還有錢賺」與單張成長截圖作為吸睛切入點，但在底層開源專案 `Hao0321/claude-skill-social-post`（`v2.6.1`）中，作者其實維持相當嚴格的工程邊界——包含明確撤下「保證二次推播」說法、禁止把時間與成效混為因果（`causal_claim_allowed: false`），並預設關閉瀏覽器自動發文／回覆送出開關。
+- **行銷敘事 vs. 工程紀律的反差**：Threads 貼文以「還有錢賺」與單張成長截圖作為吸睛切入點，但在底層開源專案 `Hao0321/claude-skill-social-post`（`v2.6.1`）中，作者其實維持相當嚴格的工程邊界——包含明確撤下「保證二次推播」說法、禁止把時間與成效混為因果（`causal_claim_allowed: false`），並依操作模組切分權限邊界：`live_browser_actuation_enabled` 預設 `false` 關閉 **P5 泛用留言回覆送出**（見 [`SKILL.md`](https://raw.githubusercontent.com/Hao0321/claude-skill-social-post/v2.6.1/social-post/SKILL.md)），而 **P2 貼文發布**（[`generate_and_publish.md`](https://raw.githubusercontent.com/Hao0321/claude-skill-social-post/v2.6.1/social-post/references/generate_and_publish.md)）則另依當輪明確授權與平台發布流程控管。
 - **發行型態差異**：Editkin 本體自 `v0.16` 起已採閉源安裝檔發行（本次不納入依賴）；相對地，`Hao0321/claude-skill-social-post` 為 **MIT 開源 Skill**，其「確定性 Ask Gate」、「雙重雜湊學習紀錄」與「`SUBMIT_CLAIM` 送出前帳本＋唯讀 Recovery」設計，與本倉庫強調的「確定性防線＋零靜默失敗」高度契合，可作為跨平台 Skill 與瀏覽器操作防重送架構的參考樣本。
 
 ---

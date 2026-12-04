@@ -6,8 +6,8 @@ source_platform: "Facebook (Generative AI 技術交流中心)"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_images: 1
 source_replies: 40
@@ -61,8 +61,8 @@ tags:
 
 - **硬體分級**：
   - `≤24GB` 顯卡：選 `Inkling 2 Mini 26B`、`Qwen3.8 27B` 或 `Occamy 1.0 35B`。
-  - 影片理解：選 `Nemotron 3.5 Bolt 74B`（對應引擎須用 `llama.cpp`）。
-  - `12GB GPU + 64GB RAM`（如 RTX 5070 / 4070 Ti Super）：用 **Strata** 引擎卸載運行 `Qwen3.8 Flash Next 125B`（留言 `RedSuns Chan` 建議 `IQ3_XXS`；`Longtime Chou` 回報公司 10 人團隊用 RTX 6000 跑 Strata 版極流暢）。
+  - 影片理解：選 `Nemotron 3.5 Bolt 74B`（貼文作者測試該 GGUF 配置時採用 `llama.cpp`；依 [NVIDIA 官方模型卡](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/main/README.md)，官方另提供 `vLLM` 影片輸入部署設定，其他權重格式依官方支援選擇引擎，勿推定社群 GGUF 可直接用於 `vLLM`）。
+  - `12GB GPU + 64GB RAM`（如 RTX 5070 / 4070 / 4070 Ti；註：RTX 4070 Ti SUPER 官方規格為 `16GB`，不屬 12GB 級距）：用 **Strata** 引擎卸載運行 `Qwen3.8 Flash Next 125B`（留言 `RedSuns Chan` 建議 `IQ3_XXS`；`Longtime Chou` 回報公司 10 人團隊用 RTX 6000 跑 Strata 版極流暢）。
   - `64GB–128GB` 統一記憶體：直跑 `Qwen3.8 Flash Next`，高階觀望 `Hy4-Flash`。
 - **模型 Repo ID（純文字整理自原貼文）**：
   - 通用：`SC117/Inkling-2-Mini-abliterated-Strata`、`SC117/occamy-1.0-abliterated-FIT-GGUF`、`BoldingBuilds/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Abliterated-24GB-GGUF`、`SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF`、`SC117/Qwen3.8-Flash-Next-abliterated-UD-GGUF`

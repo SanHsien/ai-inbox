@@ -6,8 +6,8 @@ source_platform: "社群轉貼"
 author: "社群分享（轉述 Uncle Bob & Pieter Levels）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -76,7 +76,7 @@ short_title: "UncleBob單Agent對比編排"
   - **可能解釋與不確定性**：在單一任務上過度切分角色確實可能引入協調損耗，但因轉述案例中編排方式、Gherkin、提示詞與 CRAP 門檻同時改變，不能據此分離編排的單一因果影響。
   - **過度泛化之處**：
     1. **混淆「重型多角色編排」與「確定性驗證閘門」**：Uncle Bob 自身在 `ub-mode`／`crapper`／`mutator` 的核心立場是「不逐行讀碼，改靠確定性測試與複雜度閘門把關」；單 Agent 在這場實驗仍保有「CRAP ≤ 12 指標與測試」作為外部驗收邊界，並非完全零約束裸跑。
-    2. **單任務不等於長週期多倉工程**：跨多 repo 平行開發、長時背景執行與權限隔離（worktree）仍需輕量協調層，不能由單次 40 分鐘實驗推導出「所有 harness 皆無價值」或「軟體已死」。
+    2. **單任務不等於長週期多倉工程**：跨多 repo 平行開發與工作目錄／分支隔離（`git worktree`——註：依 [Git 官方說明](https://git-scm.com/docs/git-worktree#_description)，`worktree` 僅分開工作目錄與部分狀態、共用儲存庫資料，本身不建立存取權限隔離，若需權限隔離須另配沙箱或作業系統權限設定）仍需輕量協調層，不能由單次 40 分鐘實驗推導出「所有 harness 皆無價值」或「軟體已死」。
 
 ---
 

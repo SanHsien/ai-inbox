@@ -6,8 +6,8 @@ source_platform: "Facebook (陳盟升 @darkschen)"
 author: "陳盟升 (darkschen)"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-29"
 source_images: 1
@@ -55,7 +55,7 @@ short_title: "Claude+Higgsfield接案實測"
   - 選題與工具鏈：`Claude Pro`（\$20）＋ `Higgsfield` 連接器（\$59 基礎方案＋接長片升級 \$310，合計 \$369）。
   - 執行漏斗：Google Maps / IG / FB 找 50 家本地小店 → 1 天內依官網與 IG 產出 50 份品牌客製樣品圖（含包裝盒 Logo）→ 冷寄信「不推銷、免費送樣品圖＋免費做一支片、滿意再依價值付費」。
   - 成交結果：`50` 家寄出 → `4` 家答應（麵包店、拳擊館、行動房屋園區、及自己曾開過的模型店）→ `3` 家 7 天內付款，總收入 **\$1,047**（麵包店 \$672、拳擊館 \$200、房屋園區 \$175），扣除訂閱成本 **\$389**，**淨利 \$658**（未計入本人開發與反覆調片工時）。
-- **Why（核心觀察）**：AI 讓「客製化免費樣品（Free Sample）」的邊際成本趨近於零，大幅降低冷開發（Cold Outreach）的首次信任門檻；同時反映出第一版畫面常太過平淡，必須透過具體修改運鏡／電影感與多輪重試才能交付。
+- **Why（核心推論，尚待量化驗證）**：本案例顯示可用 AI 為冷開發流程製作客製樣品；但是否能真正讓整體邊際成本趨近於零並顯著提升首次信任回覆率，**仍屬待驗證推論**（依 [Higgsfield 官方點數規則](https://higgsfield.ai/creator-hub/help-center/credits/how-credits-work)，圖片、重試及 MCP 生成皆會消耗點數，需補齊每份樣品點數消耗、重試次數、人工工時與對照組結果方能判定）。同時反映出第一版畫面常太過平淡，必須透過具體修改運鏡／電影感與多輪重試才能交付。
 - **How（執行管線）**：
   ```text
   找 50 家小店建表 ──▶ Claude 讀官網/IG + Higgsfield Connector 1 天產 50 份免費樣品圖

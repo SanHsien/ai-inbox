@@ -7,7 +7,7 @@ author: "Will 保哥（doggy8088）"
 analyzed_at: "2026-11-14"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-03"
+revised_at: "2026-12-04"
 status: archived
 cluster: 3
 cluster_role: "人生指南Skill"
@@ -49,7 +49,7 @@ tags:
 - **對分析的影響**：
   - **原稿寫「Facebook 全文被截斷，只取得 og 摘要」，這次已讀到全文與留言**，資料來源說明已改。貼文另外寫明授權是 CC-BY-4.0 與 MIT，並說修改意見會經討論與投票後補入。
   - **留言印證了原稿的主要疑慮，而且給了具體例子**：發文當下 README 還留著大陸語境的句子、正文還有大陸用語、電話有錯。「內容由大陸語境轉換而來、可信度要打折」不是推測。
-  - **但修正速度比原稿描述的快**：以 GitHub API 查（2026-11-17），台灣版 repo 從發文當天到 11-10 共開了 24 個 Issue／PR，全部已關閉，內容包括全書電話查證（26 支號碼，24 支正確、1 支過時、1 份文件整篇仍是大陸版）、制度數字第一輪查核、人民幣成本欄全面改台灣價格、11-08 全書掃描修 12 處錯誤、常備藥用語、育兒文件改寫為台灣版。原稿「自動化只驗電話與地域說明，其餘靠人工」仍成立，但人工查核是有紀錄、走 Issue→PR 的。風險表與結論已補上這段。
+  - **但修正速度比原稿描述的快**：以 GitHub API 查（2026-11-17），台灣版 repo 從發文當天到 11-10 共開了 24 個 Issue／PR，全部已關閉，內容包括全書電話查證（26 支號碼，24 支正確、1 支過時、1 份文件整篇仍是大陸版）、制度數字第一輪查核、人民幣成本欄全面改台灣價格、11-08 全書掃描修 12 處錯誤、常備藥用語、育兒文件改寫為台灣版。自動化檢查雖涵蓋急難電話、地域說明、部分制度殘句、結構與引用/統計檢查，仍不等於逐條事實查核，法規與制度正確性仍須人工校訂。風險表與結論已補上這段。
   - **「譯者自述全書還沒逐條核完」仍然有效**：`其他語言.md` 台灣列 2026-11-17 仍是這句話。評分與處置不變。
   - **登入補讀多一個疑慮：引用的資料年份偏舊**。留言舉的例子是 2005 年的日本數據；「每條都有來源」不等於來源夠新。台灣版 README 開頭現在有一段說明（2026-11-17 查）：內容可能過時或有錯，辦事、看病、打官司以當地機關、醫師與律師說法為準。風險表「未驗證」列原本就涵蓋證據等級未逐條查核，不另加列；幣值一項與上面「成本欄改台灣價格」的 Issue 紀錄相符。評分與處置不變。
   - 星數更新：台灣版 120 stars、17 forks（2026-11-17）。
@@ -67,7 +67,7 @@ tags:
 - **原專案**：`eternity4719/HowToLiveBetter`，**75,646 stars、6,703 forks**（貼文時為 74.1K），CC-BY-4.0，2026-09-07 建立，2026-11-12 仍在更新，open issues 17。
 - **台灣版**：`doggy8088/HowToLiveBetter`（fork，預設分支 `zh-tw`），116 stars、16 forks，2026-11-04 建立，線上版 `how-to-live-better.gh.miniasp.com`。
 - **個人維護 Fork**：`SanHsien/HowToLiveBetter`（fork 自 `doggy8088/HowToLiveBetter`，root upstream 為 `eternity4719`），本地路徑 `C:\GitHub\HowToLiveBetter`。
-- 內容：772 條建議，每條標「花掉什麼、換回什麼、證據等級 A/B/C」，來源只引期刊論文與官方文件；書分 30 多節（不要早死、不要浪費錢、法律紅線、緊急情況、租房與買房、看病、出國等）。
+- 內容：772 條建議，每條標「花掉什麼、換回什麼、證據等級 A/B/C」，主要引用期刊論文與官方文件（少數案件依規則可收錄署名原創新聞報導並附存檔）；書分 30 多節（不要早死、不要浪費錢、法律紅線、緊急情況、租房與買房、看病、出國等）。
 - **譯者自述「全書還沒逐條核完」**（`其他語言.md` 台灣列），內容可信度需打折。
 
 ---
@@ -85,7 +85,7 @@ doggy8088/HowToLiveBetter (zh-tw)
 ├── AGENTS.md / CLAUDE.md (123 KB) # 改書規則（檔名 CLAUDE.md 只是歷史原因）
 ├── index.html                    # 線上檢索頁 + 性價比篩選 + 生活自查
 ├── .github/workflows/{book,links,zh-tw-locale}.yml
-├── tools/check-zh-tw-locale.mjs  # 檢查急難電話與地域說明
+├── tools/check-zh-tw-locale.mjs  # 檢查急難電話、地域說明與大陸制度殘句（審限、跨省就醫、ICP、公積金等）
 └── LICENSE (CC BY 4.0) + LICENSE-CODE
 ```
 
@@ -101,10 +101,10 @@ doggy8088/HowToLiveBetter (zh-tw)
    ▼
 人工校訂：SKILL.md「法律支持你」審限、急難電話、制度內容
    ▼
-zh-tw-locale workflow：只檢查急難電話與地域說明（不建 EPUB、不發布、不用憑證）
+zh-tw-locale workflow & book.yml：檢查急難電話、地域說明、部分制度殘句、skill 結構說明與引用／統計檢查（不建 EPUB、不發布、不用憑證）
 ```
 
-重點：**自動化只驗證「電話與地域說明」**，法規、健保、勞保等實質內容的台灣化靠人工校訂，且譯者承認尚未逐條核完。
+重點：**自動化僅涵蓋急難電話、地域說明、部分大陸制度殘句（如審限、跨省就醫、ICP、公積金）及結構／引用一致性檢查**，仍不等於逐條事實查核；法規、健保、勞保等實質內容是否正確仍須人工校訂，且譯者承認尚未逐條核完。
 
 ### 上游寫作規則（CLAUDE.md 節錄，值得借鏡）
 
@@ -146,7 +146,7 @@ zh-tw-locale workflow：只檢查急難電話與地域說明（不建 EPUB、不
 ## 與本機防線對照
 
 - **來源明確**：作者 Will 保哥（doggy8088）長期經營台灣技術社群，倉庫與 Facebook 貼文互相對得上；上游身分為 `eternity4719`。
-- **本地 Fork 與安全配置**：本機已完成個人維護 fork（`SanHsien/HowToLiveBetter`）並 clone 至標準路徑 `C:\GitHub\HowToLiveBetter`。遠端防線依全域規範嚴格配置：`origin` 鎖定 `SanHsien/HowToLiveBetter`，而 `upstream`（`doggy8088`）與 `upstream-root`（`eternity4719`）之 push URL 均設為 `DISABLE`，確保任何變更或 PR 絕不誤推上游。
+- **本地 Fork 與安全配置**：本機已完成個人維護 fork（`SanHsien/HowToLiveBetter`）並 clone 至標準路徑 `C:\GitHub\HowToLiveBetter`。遠端防線將 `origin` 設為 `SanHsien/HowToLiveBetter`，並將 `upstream`（`doggy8088`）與 `upstream-root`（`eternity4719`）之 push URL 設為 `DISABLE`，可阻止經指定 `upstream` remote 名稱的一般 Git 推送；但 GitHub CLI（`gh pr create`）仍可另選 PR 目標倉庫，開立 PR 時仍須明寫 `--repo SanHsien/HowToLiveBetter` 並核對建立後 URL。
 - **零信任**：skill 為只讀指引，不含 hook 或安裝腳本；唯一的外部取得是 `git clone`/`curl` 抓 Markdown。若要採用，直接使用本地 `C:\GitHub\HowToLiveBetter` 離線副本，避免讓 agent 即時抓外部活分支。
 - **可借用的設計**：「沒查到就別答、每條指回出處」與本機「回報前要實跑」的原則同源，可移植到本機知識庫型 skill。
 - **不建議**：以此 skill 取代專業醫療或法律意見；任何涉及用藥、急救、訴訟的結論都要回到官方原文核對。
@@ -159,7 +159,7 @@ zh-tw-locale workflow：只檢查急難電話與地域說明（不建 EPUB、不
 
 作為「引用導向」的知識庫與 skill 設計範例，品質高：證據分級、來源規範、在地化急難電話與「沒查到就別答」都做得扎實。扣分：內容由大陸語境轉換而來，**譯者自述未逐條核完**，高風險領域的可信度無法保證；貼文本身是推薦與宣傳，沒有新的技術細節。
 
-**處置**：本機已 fork 並 clone 至 `C:\GitHub\HowToLiveBetter`，具備獨立維護與離線查閱環境。若要試用 skill，直接引用本地副本（`references/book/`），切勿讓 agent 聯網即時抓外部活分支；高風險條目（健保、勞保、租賃、急救電話）須先抽樣對照台灣法規官方原文再決定是否採納。
+**處置**：本機已 fork 並 clone 至 `C:\GitHub\HowToLiveBetter`，具備獨立維護與離線查閱環境。若要查閱正文或試用 skill，應直接引用本地 clone 正文目錄（`C:\GitHub\HowToLiveBetter\book\`；若要使用壓縮包內的 `references/book/` 配置，須先建置並解開離線 skill 包），切勿讓 agent 聯網即時抓外部活分支；高風險條目（健保、勞保、租賃、急救電話）須先抽樣對照台灣法規官方原文再決定是否採納。
 
 **參考連結**：
 - 個人 Fork：https://github.com/SanHsien/HowToLiveBetter

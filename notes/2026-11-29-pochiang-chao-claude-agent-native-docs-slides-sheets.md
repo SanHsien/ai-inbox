@@ -6,8 +6,8 @@ source_platform: "LinkedIn"
 author: "Po-chiang Chao"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -50,13 +50,15 @@ short_title: "Claude 原生文件架構思考"
 
 - **Who（作者背景 / 討論對象）**：`Po-chiang Chao`（LinkedIn 產品設計／AI 應用觀察者），討論 Anthropic 在 Claude 內建 Slides、Sheets、Docs 的產品設計取向。
 - **What（核心觀點 / 產品對照）**：
-  - 對比兩種 AI 辦公整合路線：**「將 AI 塞進既有 Office」**（微軟、Google，由 Agent 模擬人類操作按鈕與既有格式）vs. **「讓文件長在 Agent 原生環境裡」**（Anthropic，文件本質是 Agent 可直接讀寫的結構，人類在介面內檢視、修改、分享，必要時再匯出 `.pptx` 等傳統格式）。
-  - **官方現況（未查證，尚未補齊官方公告連結）**：整理自既有產品認知（本篇尚未附上對應 Anthropic 官方公告或文件連結，下列功能適用範圍、匯出限制與外掛並行細節均標為**未查證**）——據傳 Anthropic 在 `claude.ai` Artifacts 框架下提供 Claude Docs / Slides / Sheets（及 Claude Data 儀表板），支援對話內共同編輯、簡報播放與匯出 `.pptx`/`.xlsx`/PDF（複雜圖表轉點陣圖限制待官方文件核實），並另提供 PowerPoint Add-in 與 Google Workspace 側欄外掛。
-- **Why（核心痛點）**：若只在既定人類 UI 與檔案格式裡加入 AI，天花板往往停留在「更快產出舊形式簡報或表格」；從 Agent 原生資料結構出發，才可能長出過去沒有的互動與協作形式。
-- **How（PM 設計提問，含分析者推論）**：
+  - **作者設計觀點對比**：「將 AI 整合進既有辦公文件環境（微軟、Google，作者評為常受限於既有文書介面與格式框架；註：微軟官方已說明 [Copilot 可用 Python 分析資料](https://support.microsoft.com/en-us/excel/get-direct-answers-to-your-data-analysis-questions)，非僅模擬操作介面，且 Anthropic 本身亦提供 [Google Workspace 整合](https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides)）」vs. **「Claude 內建協作環境（Agent 原生資料結構，人類在介面內檢視、修改、分享，必要時再匯出 `.pptx`/`.xlsx` 等傳統格式）」**。以上對照屬作者產品設計評論，不從中推導底層資料模型或能力上限。
+  - **官方現況分級查核（`2026-12-03` 依一手文件補證；反映查核當下狀態，不回推 `2026-11-18` 原貼文發布當日之供應情況）**：
+    - **一手已確認功能與匯出邊界**：[`Artifacts` 官方說明](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) 確認 Docs、Slides、Data 與 Sheets 存在，且 Slides 可於對話內播放並匯出 PowerPoint（`.pptx`）／PDF；[`Claude Sheets` 官方說明](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets) 確認 Sheets 目錄目前處於 beta，支援匯出 `.xlsx`／CSV，**目前不支援 PDF 匯出**；另依 [PowerPoint 外掛文件](https://claude.com/docs/office-agents/powerpoint) 與 [Google Workspace 官方說明](https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides)，PowerPoint Add-in 與 Google Docs／Sheets／Slides 側欄確實存在（後者為 beta）。
+    - **二手轉述與仍未查證項目**：作者 11/25 回報「撞到上限」屬二手轉述（未讀完整原留言，不升級為官方架構證據）；至於內部 Schema、沙盒安全實作與複雜圖表點陣化限制仍標為**推算／未查證**，不從功能存在反推。
+- **Why（核心痛點）**：若只在既定人類 UI 與檔案格式裡加入 AI，表現形式容易停留在既有簡報或表格框架；從 Agent 原生協作環境出發，才較容易發展新的互動與協作體驗。
+- **How（產品設計架構對照，含分析者推論）**：
   ```text
-  傳統路線：人類格式（.docx/.pptx） ◀── AI 透過既有 API/UI 按鈕操作
-  原生路線：Agent 可讀寫結構（內部安全／格式邊界推論未核實） ──▶ 即時渲染給人類看/改 ──▶ 按需匯出 .pptx/.xlsx
+  既有文件環境整合路線：傳統辦公套件／檔案格式 ◀── AI 外掛／內建分析功能輔助（如 Copilot Python、Workspace 側欄）
+  Claude 內建協作路線 ：Agent 可讀寫結構（內部安全／格式邊界推論未核實） ──▶ 即時渲染檢視與協作 ──▶ 按需匯出相容格式（Slides→.pptx/PDF；Sheets→.xlsx/CSV，不支援PDF）
   ```
 - **When & Where（適用場景）**：設計以 AI Agent 為一等公民（first-class user）的知識庫、文件工具、協作介面與生成式 UI 產品規劃階段。
 - **Key Metrics / Numbers**：無基準測試數據（貼文互動 86、留言 6 則）。
@@ -69,7 +71,7 @@ short_title: "Claude 原生文件架構思考"
   - [`ai-inbox`](../README.md) 與 `agent-assets`（SSOT）：本倉庫本身即採用「Agent 原生結構優先、人類介面衍生匯出」的架構——以純文字 Markdown + YAML frontmatter（`notes/*.md`）作為單一資料來源，透過 `tools/verify_inbox.py` 維持嚴格 Schema 邊界（分析者將其類比於作者 11/25 回饋中提到「為了安全性鎖定格式邊界」的設計考量），再由 `tools/build_index.py` 與 `tools/render_artifact_html.py` 產生 `README.md` 總表與單檔 HTML 產物。
 - **落差與採納判斷**：
   - **值得採納的部分**：產品與工具設計時可將「如果一半使用者是 Agent，資料結構與邊界該如何定義」作為架構檢核問題，區分「內部 Agent 讀寫結構」與「對外人類匯出格式」。
-  - **不適用 / 需修正的部分**：作者實測亦遇功能邊界限制，不宜將原生文件理解為無限制自由生成；至於官方外掛雙軌並存與內部安全／Schema 機制細節，本篇尚未補齊官方一手文件，暫不作為已確認事實引用。
+  - **不適用 / 需修正的部分**：作者實測亦遇功能邊界限制，不宜將原生文件理解為無限制自由生成；現行產品供應狀態（如 Sheets 為 beta 且暫不支援 PDF 匯出）與既有辦公外掛並存已補齊一手文件對照，至於內部安全／Schema 實作細節與複雜圖表點陣化限制仍未取得官方實作證據，不作為已確認事實引用。
 
 ---
 
