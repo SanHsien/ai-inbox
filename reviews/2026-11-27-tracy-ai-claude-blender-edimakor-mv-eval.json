@@ -51,6 +51,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval/2026-12-03-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24033-4c46-7511-b6fc-c53f2648c207",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "dcf61bf50243c1de3b3c4c5706bfef3c63b9df2132c265ff8321426be8e5e622",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval/2026-12-04-04-review-codex.md"
   }
  ]
 }
