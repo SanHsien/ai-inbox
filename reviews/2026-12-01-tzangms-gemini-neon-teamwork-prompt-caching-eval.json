@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2400f-b97f-7e73-9c71-0f91ce0579fd",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1718efb8fcb5fef47044441f96966a079d401cf6feee1ac1791b26dbe7949e75",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
