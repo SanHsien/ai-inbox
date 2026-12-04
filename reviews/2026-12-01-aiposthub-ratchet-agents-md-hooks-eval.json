@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-01-aiposthub-ratchet-agents-md-hooks-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24021-f863-7653-ad61-d0034d4fa15f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d6105ed086ae3631a9f9c1f81a09c32f92ec34efe78e05a9bc6915babeddbc80",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
