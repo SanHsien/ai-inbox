@@ -17,6 +17,23 @@
    "author_claim": "unavailable",
    "corrections": 3,
    "report": "reviews/reports/2026-12-02-schirano-donotsabotage-claude-research-guard-eval/2026-12-04-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2404b-2b48-7ad3-9496-81a56b82cf74",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "40997a0a0e335c655166db6933b703c806c81b76da921c4d6365051437235967",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-02-schirano-donotsabotage-claude-research-guard-eval/2026-12-04-02-review-codex.md"
   }
  ]
 }
