@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24017-8dd7-7193-b2ac-0fd147aa1b3d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "84f151621b25dd34519d48a068614845a05e66884c6c4a44c2432ca01fef0645",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 4,
+   "report": "reviews/reports/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
