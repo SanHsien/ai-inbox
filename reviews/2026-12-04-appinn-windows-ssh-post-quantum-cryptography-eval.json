@@ -1,0 +1,20 @@
+{
+ "note": "2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a24136-6f9f-7a32-890c-66ffa4d7e496",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "876c05976e6dde2550c3af0b65153f98978a5113593b0d04096818c865a8eaa5",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
