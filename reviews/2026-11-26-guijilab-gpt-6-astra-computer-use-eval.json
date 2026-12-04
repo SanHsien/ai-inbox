@@ -49,6 +49,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-26-guijilab-gpt-6-astra-computer-use-eval/2026-12-03-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2416e-76b7-7040-b371-b25b235c3f63",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "775dde30a694c8ee2f9560f02be3e5d88d47fb8178f89f1d0410381c0ca29b2f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-26-guijilab-gpt-6-astra-computer-use-eval/2026-12-04-04-review-codex.md"
   }
  ]
 }
