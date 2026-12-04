@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-02-charliehills-claude-code-18-part-harness-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "codex/gpt-6.1-sol@01a2400c-3640-7340-b0f5-277d32c68909",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "29928be855b8a083d48531b1242b16979b96d0a61d20898e2ccd1b364d21a55a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 4,
+   "report": "reviews/reports/2026-12-02-charliehills-claude-code-18-part-harness-eval/2026-12-04-01-review-codex.md"
+  }
+ ]
+}
