@@ -6,13 +6,13 @@ source_platform: "arXiv (Google / Georgia Tech / Peking University)"
 author: "Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
 revised_at: "2026-12-04"
 source_review: partial
 source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-25"
-source_review_note: "已核對使用者提供摘要並透過 search_web 查證原論文 arXiv:2609.09153（作者群、三元組圖譜架構、2-hop 局部導引與 EnterpriseArena 81.8% 工具呼叫降幅）及社群重實作 vikm2o/proceduralgraph；未下載全文 PDF 或執行第三方程式碼。"
+source_review_note: "已核對使用者提供摘要並透過 search_web 查證原論文 arXiv:2609.09153（作者群、三元組圖譜架構、2-hop 局部導引與 EnterpriseArena 81.8% 環境資訊工具呼叫降幅）及社群重實作 vikm2o/proceduralgraph；未下載全文 PDF 或執行第三方程式碼。"
 status: pending
 cluster: 1
 cluster_role: "程序圖譜自我演化"
@@ -40,7 +40,7 @@ tags:
 
 ## 0. 原始資料盤點與查證
 
-- **2026-12-04 修訂**：依 [獨立審查報告](../reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-03-04-review-codex.md) 補上驗證集執行前的結構檢查，並更正兩篇論文的附錄名稱。
+- **2026-12-04 修訂**：依 [前次審查報告](../reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-03-04-review-codex.md) 補上驗證集執行前的結構檢查並更正附錄名稱；另依 [2026-12-04 審查報告](../reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-04-05-review-codex.md) 限縮 `Tools/Mo` 指標統計範圍。
 - **核心結構（Procedural Graphs, PG）**：
   - 類比知識圖譜用 `(entity, relation, entity)` 組織「是什麼」，PG 用 **`(procedure, relation, procedure)` 三元組**組織「該怎麼做」：節點代表工具、技能、推理步驟或任務狀態，**邊（edge）附帶三個文字屬性：`condition`、`guidance` 與 `pitfalls`（避錯規則）**（見 [論文 §3.1](https://arxiv.org/html/2609.09153v1#S3.SS1)），作為模型權重之外可讀、可編輯的顯式控制層。
 - **線上執行期導引（Online Guidance）**：
@@ -50,7 +50,7 @@ tags:
   2. **驗證集守門（Validation Gating）**：先套用候選修改並做結構檢查，通過才在保留的驗證集上實測，**分數持平或提升才接受**。結構不合格的候選直接拒絕。[論文 §3.3](https://arxiv.org/html/2609.09153v1#S3.SS3)、[附錄 B.6](https://arxiv.org/html/2609.09153v1#A2.SS6)
   3. **拒絕記憶（Rejection Memory）**：記錄未通過結構檢查或被驗證集退回的候選修訂，避免未來演化迴圈重複提出相同的錯誤改法。附錄 E.2 的第五輪因結構檢查未通過而跳過驗證。[論文附錄 E.2](https://arxiv.org/html/2609.09153v1#A5.SS2)
 - **EnterpriseArena 實測數據（132 個月新創企業 CFO 長程模擬，2026-11-28 依審查拆開測試集與驗證集指標）**：
-  - 依 [論文附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均全部工具呼叫次數**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**）。
+  - 依 [論文附錄 C.1](https://arxiv.org/html/2609.09153v1#A3.SS1) 與 [附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均環境資訊工具呼叫次數（`Tools/Mo`）**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**——依附錄 C.1 定義，`Tools/Mo` 僅計環境資訊查詢工具呼叫，排除記憶操作與改變狀態的動作，不可解讀為整個代理的總工具呼叫降幅）。
 - **已知代價**：執行期每次決策須額外查詢圖譜並呼叫導引模型，會增加單步 Token 與延遲開銷（須靠長程任務減少空轉來攤平）。
 
 ---

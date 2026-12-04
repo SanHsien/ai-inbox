@@ -6,7 +6,7 @@ source_platform: "YouTube (@Tracy_AI-Channel)"
 author: "Tracy AI小妹"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
 revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-27"
@@ -59,7 +59,7 @@ short_title: "Claude+Blender控片教學"
 
 ## 1. 核心內容摘要（5W1H 初篩）
 
-- **Who**：YouTube 創作者 `Tracy AI小妹`（`2026-09-12` 發布，含 HitPaw Edimakor 分潤導流連結）。
+- **Who**：YouTube 創作者 `Tracy AI小妹`（`2026-09-12` 發布，含 HitPaw Edimakor 產品下載導流連結，是否涉及分潤尚未確認）。
 - **What**：示範一條結合「LLM 生成 Blender Python 腳本」與「商業 AI 剪輯軟體 HitPaw Edimakor（桌面端＋`Edimakor.ai` 網頁端）」的影片／音樂 MV 製作流程。
 - **Why**：單純靠文字提示詞難以精準控制 AI 生成影片的運鏡與角色動態；作者主張先用 Blender 產出低門檻灰盒（graybox）動作與鏡頭參考片，再交由影片生成模型重繪風格與場景。
 - **How**：
@@ -101,7 +101,7 @@ short_title: "Claude+Blender控片教學"
     1. **免 MCP / 零訂閱「`bpy` 灰盒運鏡參考片」搭配多模態參考輸入（待實測）**：不部署 `blender-mcp` 或 `CLI-Anything`，改由 LLM 輸出一次性 `bpy` 腳本在 Blender 算圖出灰盒動態片，再搭配「角色資料卡」餵給**同時支援參考影片與參考圖片輸入**的影片生成模型——片中僅為 Edimakor 內 `MiniMax H3` 的單次無對照展示，在其他獨立模型／API 上的輸入契約與實際鏡頭控制效果仍待本機實測驗證。
     2. **音樂 MV 提示詞的節奏錨點寫法**：資訊欄示範的「每記鼓聲觸發硬切／快速變焦、鈸響定格、高潮隨滾奏堆疊拼貼」可作為 `code-as-video-studio` 音畫同步分鏡提示詞的參考語彙。
   - **不適用 / 不採納的部分**：
-    - **不採納 HitPaw Edimakor 軟體與其點數方案**：屬閉源商業包裝且具明顯分潤導流性質，不列入採購或部署待辦。以獨立模型 API 或開源／本機工作流取代相關功能屬推算，仍待驗證參考影片與參考圖片能否同時輸入，以及實際鏡頭控制效果。
+    - **不採納 HitPaw Edimakor 軟體與其點數方案**：屬閉源商業包裝且含產品下載導流連結（是否涉及分潤尚未確認），不列入採購或部署待辦。以獨立模型 API 或開源／本機工作流取代相關功能屬推算，仍待驗證參考影片與參考圖片能否同時輸入，以及實際鏡頭控制效果。
 
 ---
 
