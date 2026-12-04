@@ -148,6 +148,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval/2026-12-02-09-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-04",
+   "reviewer": "claude/opus-5.5@d5b0b4eb-fd4d-4dae-96fe-891779042d3d",
+   "role": "review",
+   "scope": [
+    "source"
+   ],
+   "content_sha256": "30fb3c71ed60993068fd4f241c4b270511d12b3ecf895524daaab3da9ce8b8bb",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval/2026-12-04-10-review-claude.md"
   }
  ]
 }
