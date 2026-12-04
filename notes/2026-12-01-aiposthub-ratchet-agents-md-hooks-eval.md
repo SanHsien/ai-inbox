@@ -7,7 +7,7 @@ author: "@aiposthub (AI郵報)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-01"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-12-01"
 source_images: 1
@@ -54,7 +54,7 @@ tags:
   - **證實預設 `fail-open`**：`CHANGELOG.md`（`v0.1.2`，`2026-11-30`）明載 `on_opaque` 預設為 `allow`（可選 `allow|ask|deny`），`fail_closed` 預設為 `false`（可改設 `fail_closed: true` 讓 hook 逾時、panic 或損毀輸入時改採 fail-closed）。
   - **證實直讀指令繞過邊界**：`CHANGELOG.md`（`v0.1.2`）明文承認 hook 僅讀取單行指令文字、不執行 shell，因此**不追蹤萬用字元或大括號展開（如 `cat .e*`）、先前的 `cd`、管道傳參（`xargs`）、目錄遞迴搜尋、直譯器（`python -c`）、`git show`、或先前呼叫已匯出的變數／腳本**；`v0.1.2` 另已補上 symlink 解析目標檢查，且拒絕 Agent 透過 shell 呼叫 `ratchet wrong / off / demote / uninstall / approve`。
   - **證實支援 Antigravity `.agent/` 與 `.agents/`**：`v0.1.2`（`#3`）明確支援掃描 `.agent/rules/**/*.md`、`.agent/skills/**/SKILL.md` 與 `.agent/AGENTS.md`。
-  - **Windows 11 安裝落差**：`README.md` 預編譯釋出檔僅提供 **Linux（`x86_64/arm64`）與 macOS（`arm64/x86_64`）**，Windows 須自行用 Rust 1.82+ 透過 `cargo install` 編譯，且 Windows 11 原生環境下的 shell 解析與 symlink 行為尚未實測。
+  - **Windows 11 安裝落差**：`README.md` 預編譯釋出檔僅提供 **Linux（`x86_64/arm64`）與 macOS（`arm64/x86_64`）**；依 [`v0.1.2` 官方指南 `Limits and what is not built`](https://raw.githubusercontent.com/itsthecsguy/ratchet/v0.1.2/docs/GUIDE.md#limits-and-what-is-not-built) 明載**原生 Windows 支援尚未完成**（`README.md` 的一般原始碼安裝說明無法證明 Windows 可成功編譯或正常運作），實際於 Windows 11 原生環境下的編譯、shell 解析與 symlink 執行可行性尚待 `T-20261201-01` 評估。
 
 ---
 

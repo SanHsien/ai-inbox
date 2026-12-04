@@ -7,7 +7,7 @@ author: "0t2 (@oo0t2)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-02"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-12-02"
 source_images: 3
@@ -30,6 +30,7 @@ tags:
 # Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理
 
 - **來源貼文**：[Threads 0t2 (`DgZG4MaoOvB`)](https://www.threads.com/@oo0t2/post/DgZG4MaoOvB)（原分享連結 `https://www.threads.com/share/BAMCMp9wiE`；發布時間 `2026-12-01 12:20 UTC+8`；瀏覽 `1.5 萬`、讚 `172`、回覆 `21`、轉發 `8`、分享 `75`；作者首則回覆附 Varun Mohan X 公告連結 `https://x.com/_mohansolo/status/2127598572006744189`）
+- **官方一手文件核對（`2026-12-04` 確認現行頁面文字）**：[Antigravity Terms of Service 第 6 條](https://antigravity.google/terms) ｜ [Antigravity FAQ（headless / 跨 harness / 共用帳戶條款）](https://antigravity.google/docs/faq#can-i-use-antigravity-cli-headless-mode-from-another-harness-or-share-accounts)（註：官方條款頁面未標示最後更新日期，因此「`2026-12-01` 修訂日期」與 Varun Mohan X 公告內容仍列為社群截圖轉述，待直接核對原 X 公告）
 - **發布平台 / 作者**：`threads` / `0t2 (@oo0t2)`
 - **分析日期**：`2026-12-02`
 - **當前狀態**：`🔴 未做 (Pending)`
@@ -60,9 +61,9 @@ tags:
 ## 1. 對現有系統的啟發與規範對齊
 
 ```text
-[Antigravity 條款第 6 條邊界（2026-12-01 更新後）]
-  ├── 明確禁止（紅線不變）
-  │     ├── (a) 抽離 OAuth token 至第三方程式
+[Antigravity 條款第 6 條現行邊界（2026-12-04 一手官網與 FAQ 確認；2026-12-01 更新日為截圖轉述）]
+  ├── 明確禁止（官方 ToS 紅線不變）
+  │     ├── (a) 抽離 OAuth token / 權益憑證至第三方程式
   │     ├── (b) 修改／繞過 runtime 或作為原始模型代理 (raw model proxy)
   │     └── (c) 多人共用／轉售個人額度
   └── 明確放行（未修改之官方執行環境）
@@ -71,7 +72,10 @@ tags:
         └── 第三方 UI 包裝 (ACP) 與官方擴充（MCP / Skills / Rules / Hooks / Plugins）
 ```
 
-- **區分「官方條款紅線」與「本機派工偏好」**：本倉庫 [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md) 目前寫著「不使用 `agy -p`，也不經本機轉送代理去消耗訂閱額度」。條款更新後，「禁止經 OAuth 抽離／raw model proxy」仍是不可觸碰的官方紅線，但「`agy -p` 無頭呼叫與跨 harness 子代理呼叫」已獲官方條款第 6 條放行——因此「只開 Desktop 左側欄可見對話」應明確改標為**維護者操作可見性偏好**，而非與官方條款混淆，以利跨 Agent 腳本（如 `agent_relay`／Codex／Claude）在合法範圍內精準協作。
+- **證據分級與規範對齊（「官方條款紅線」vs「本機派工偏好」）**：
+  - **一手來源已確認（`2026-12-04` 核對 [官方條款第 6 條](https://antigravity.google/terms) 與 [官方 FAQ](https://antigravity.google/docs/faq#can-i-use-antigravity-cli-headless-mode-from-another-harness-or-share-accounts)）**：現行官方條款確實禁止憑證抽離、修改／繞過 runtime、raw model proxy 及帳號共用／轉售，同時明確允許未修改 runtime 下的 `agy -p` 無頭模式、ACP、跨 harness 工具／子代理呼叫與支援擴充；違規亦僅暫停 Antigravity 存取（提供申訴管道，不影響其他 Google 帳戶服務）。
+  - **仍待核實之轉述項目**：官方條款頁未標更新日期，故 `2026-12-01` 修訂時間點與 Varun Mohan X 貼文全文仍暫列為社群截圖轉述（待於 `T-20261202-02` 開啟 X 原公告查證）。
+  - **本機派工文件調整方向**：本倉庫 [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md) 目前寫著「不使用 `agy -p`，也不經本機轉送代理去消耗訂閱額度」。經核對現行條款後，「禁止經 OAuth 抽離／raw model proxy」確屬不可觸碰的官方紅線，而「`agy -p` 無頭呼叫與跨 harness 子代理呼叫」在未修改 runtime 下屬現行條款允許介面——「只開 Desktop 左側欄可見對話」應明確改標為**維護者操作可見性偏好（維護者政策不會自動因條款放行而解除，須另經決策調整）**，避免與官方條款禁令混淆。
 
 ---
 

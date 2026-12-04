@@ -7,7 +7,7 @@ author: "Micky Yang (@yangmicky)"
 analyzed_at: "2026-12-03"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-03"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-12-03"
 source_images: 9
@@ -66,8 +66,8 @@ tags:
 
 ## 1. 對現有系統的啟發與落差評估
 
-- **對齊並強化本機 Skill 策展規範**：[`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md) 已規範 `SKILL.md` 大小與重疊檢查；本篇進一步提供了可落地的三大治理基準：
-  1. **單一分類歸屬檢核**：新增或整理 Skill 時先歸入 9 類之一，跨多類者應拆開。
+- **對齊並強化本機 Skill 策展規範**：[`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md) 已規範 `SKILL.md` 大小與重疊檢查；本篇進一步提供了可參考的三大治理基準：
+  1. **單一主要職責參考（非官方強制規範）**：[Anthropic 原文（`Types of skills`）](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/#types-of-skills) 將九類定位為內部經驗框架並明言分類並非定論，而非普遍強制規則。建議新增或整理 Skill 時**參考九類判斷主要職責**，出現責任混雜或觸發混淆時再評估拆分（若本 repo 後續選擇設為單一分類強制門檻，須明標為本 repo 自訂策展政策）。
   2. **觸發式 `description` 範本**：把使用者實際口語指令與觸發時機寫進 `description`，避免佔用啟動上下文卻叫不準。
   3. **目錄衛生與 `Gotchas` 實證原則**：定期清理 Skill 資料夾內累積的舊備份／無用檔案（比照圖 8 清出 114 份舊備份），且 `Gotchas` 只記錄真實發生過的坑。
 
@@ -75,10 +75,10 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261203-01`**｜**[優先級：低]** 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九大單一職責分類」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md`
+- [ ] **`T-20261203-01`**｜**[優先級：低]** 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md`
   - **執行步驟**：
     1. 唯讀開啟 `https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills`、`https://code.claude.com/docs/en/skills` 與 `https://developers.openai.com/codex/skills`，核對九大分類英文原文、Product Verification（第 2 類）官方建議與 `Gotchas` 範例。
-    2. 在 `docs/agent-skills-curation-and-context-budget-spec.md` 新增或補充對應章節：九大單一分類對照表、觸發式 `description` 正反例、實戰 `Gotchas` 增補規則，以及定期檢查 Skill 資料夾是否夾帶舊備份／死檔的衛生條款。
+    2. 在 `docs/agent-skills-curation-and-context-budget-spec.md` 新增或補充對應章節：九類職責參考表（明標係 Anthropic 內部經驗框架而非強制分類；若本庫採單一主要職責原則，明標為本 repo 自訂策展政策，責任混雜／觸發混淆時評估拆分）、觸發式 `description` 正反例、實戰 `Gotchas` 增補規則，以及定期檢查 Skill 資料夾是否夾帶舊備份／死檔的衛生條款。
     3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
-  - **驗收標準（DoD）**：更新 `docs/agent-skills-curation-and-context-budget-spec.md`，附官方原文查證日期與網址，包含九類分類表、觸發式描述準則與 `Gotchas`／目錄清理規範，且 `python tools/verify_inbox.py` 驗證通過。
+  - **驗收標準（DoD）**：更新 `docs/agent-skills-curation-and-context-budget-spec.md`，附官方原文查證日期與網址，包含九類職責參考與自訂政策標註、觸發式描述準則與 `Gotchas`／目錄清理規範，且 `python tools/verify_inbox.py` 驗證通過。

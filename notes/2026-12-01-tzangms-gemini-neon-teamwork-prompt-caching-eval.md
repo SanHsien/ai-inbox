@@ -7,7 +7,7 @@ author: "海總理 (@tzangms)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-01"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-12-01"
 source_images: 1
@@ -69,17 +69,17 @@ tags:
 
 ## 1. 對現有系統的啟發與落差評估
 
-- **Prompt Caching 最佳化應拆分「前綴穩定度」與「品質回歸」觀測**：相較僅看總成本，圖表列出的 **System Prefix 一致命中率**、**Tools Prefix 一致命中率（達 `100.0%`）**、**History Breakpoint 啟用率**與 **Live 對話品質 Rubric 通過率（維持 `100.0%`）**，能直接定位快取失效是因為工具順序變動、系統前綴漂移還是斷點設定缺失，並確保省成本不以品質退化為代價。
-- **`/teamwork` vs `/swarm` 實戰額度紀律**：社群一線實測（包含 Ultra 方案使用者）共同印證 `/teamwork` 具單日燒光週額度的風險，而多數場景以 `/swarm`（或先 `/grill-me` 對齊再 `/swarm`）即可覆蓋；應將「預設 `/swarm`、高耗額 `/teamwork` 限大型跨階段任務」補入本機路由矩陣。
+- **Prompt Caching 最佳化可拆分觀測的候選指標**：相較僅看總成本，圖表列出的 **System Prefix 一致命中率**、**Tools Prefix 一致命中率（`100.0%`）**、**History Breakpoint 啟用率**與 **Live 對話品質 Rubric 通過率（`100.0%`）** 可作為輔助觀測的**候選指標**，有助初步檢視工具順序、系統前綴或斷點設定是否影響快取（註：貼文未提供指標定義、逐請求紀錄、測試樣本數與 Rubric 評分規則，不能由此彙總表推論已完成歸因定位或保證縮減提示詞後品質必然無退化，品質結論限於作者自述之未知私有測試集）。
+- **`/teamwork` 與 `/swarm` 額度節制（區分社群回饋與官方用途指南）**：留言區社群使用者（包含 Ultra 方案使用者與作者自述）回報 `/teamwork` 具**一天內耗盡可用額度**的風險（註：留言未交代所耗盡的是 5 小時額度或每週額度，官方 [Antigravity 方案文件](https://antigravity.google/docs/plans/) 同時設有 5 小時與每週限制，週期歸屬暫不指定、待補讀確認）。同時依 [官方模式選擇指南](https://antigravity.google/docs/swarm/#choose-between-swarm-teamwork-boost-and-subagents)，官方建議**日常一般開發工作優先使用單一 agent**，能拆分為多個獨立並行子工作時才選用 `/swarm`（並提醒 `/swarm` 同樣會加速額度消耗），而 `/teamwork` 則定位於長時間、多里程碑專案；留言中偏好「大多用 `/swarm`」屬社群經驗取向，補入本機路由矩陣時應清楚分列官方用途與耗額提醒。
 
 ---
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261201-02`**｜**[優先級：低]** 將 Prompt Caching 四項前綴／斷點觀測指標與 `/teamwork` vs `/swarm` 額度分級提醒補入 `docs/model-burn-rate-routing-matrix.md`
+- [ ] **`T-20261201-02`**｜**[優先級：低]** 將 Prompt Caching 四項前綴／斷點觀測候選指標與單一 agent / `/swarm` / `/teamwork` 官方用途及高耗額提醒補入 `docs/model-burn-rate-routing-matrix.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md`
   - **執行步驟**：
-    1. 在 `docs/model-burn-rate-routing-matrix.md` 第 6 節補充 Prompt Caching 觀測指標（System Prefix 一致命中率、Tools Prefix 一致命中率、History Breakpoint 啟用率、品質 Rubric 通過率對照），並明確註記來源為單一私有專案前後實測個案（未公開原始碼、未獨立複現）。
-    2. 補充 `/swarm`（含 `/grill-me` 前置對齊）與 `/teamwork` 的額度消耗分級準則，限制高耗額 `/teamwork` 僅用於大型跨階段重構，防止單日耗盡週額度。
+    1. 在 `docs/model-burn-rate-routing-matrix.md` 第 6 節補充 Prompt Caching 觀測候選指標（System Prefix 一致命中率、Tools Prefix 一致命中率、History Breakpoint 啟用率、品質 Rubric 通過率對照），並明確註記來源為單一私有專案前後實測個案（缺指標定義、逐請求紀錄與評分規則，未公開原始碼、未獨立複現）。
+    2. 分開補充官方模式選擇準則（日常優先單一 agent、可並行拆分子任務才用 `/swarm`、大型多里程碑專案用 `/teamwork`）與社群單日耗盡可用額度警訊（註明「一天燒完」未標示 5 小時或每週週期），提醒控管高耗額模式之觸發門檻。
     3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py` 驗證。
   - **驗收標準（DoD）**：更新 `docs/model-burn-rate-routing-matrix.md`，納入前綴命中指標與 `/teamwork` 額度分級提醒，標清個案證據邊界，且 `python tools/verify_inbox.py` 驗證通過。

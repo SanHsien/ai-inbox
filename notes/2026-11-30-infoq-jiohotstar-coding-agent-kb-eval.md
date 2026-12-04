@@ -7,7 +7,7 @@ author: "Leela Kumili（譯者：田橙）"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-11-30"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-30"
 source_images: 3
@@ -83,9 +83,9 @@ tags:
    └── 決策脈絡與避坑邊界 ──▶ 補齊 DECISIONS.md / REVIEW.md（非程式碼索引可取代）
 ```
 
-- **印證本機「先輕量原語、不盲目疊加 RAG」的原則**：實證顯示簡單或明確任務下，硬加知識庫／MCP 檢索層反而可能徒增工具呼叫與 Token 開銷。本機日常開發維持 `rg`＋分段 `read_file` 基線是合理且具成本優勢的選擇。
+- **與本機基線的關係（採用假設，尚待實測）**：上述外部評測（Claude Sonnet 搭配 SWE-bench Lite 部分子集）顯示簡單或明確任務下，硬加知識庫／MCP 檢索層反而可能增加工具呼叫與 Token 開銷；據此提出本機日常開發維持 `rg`＋分段 `read_file` 基線的**採用假設**，實際本機成本與準確率優勢仍須經同模型、同任務對照實測後確認。
 - **補齊「決策與事故脈絡」缺口**：Siddharth Vaithinathan 提出的「程式碼索引無法捕捉決策理由與事故經驗」，直接呼應本機全域規範要求維護 `REVIEW.md`（修復回註）與 `DECISIONS.md` 的必要性——這類脈絡必須結構化沉澱在 Markdown 文件中，而非期待向量資料庫自動推論。
-- **授權與整合篩選**：`sourcebot-dev/sourcebot`（`MIT`）、`Graphify-Labs/graphify`（`Apache-2.0`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）授權友善；`repowise-dev/repowise` 採 `AGPL-3.0`，僅適合獨立觀察或對照參考，不宜直接嵌入閉源或商用工作流。
+- **授權與整合篩選**：`sourcebot-dev/sourcebot`（`MIT`）、`Graphify-Labs/graphify`（`Apache-2.0`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）授權友善；`repowise-dev/repowise` 採 `AGPL-3.0`（依 [官方 LICENSE 第 2、13 節](https://github.com/repowise-dev/repowise/blob/main/LICENSE) 規範執行權利與修改後透過網路互動時須公開對應原始碼之義務，並非一律禁止執行或商用）。為降低授權合規與網路互動對應碼管理成本，**本機採用政策**暫選擇僅將其列為獨立觀察／對照參考，不納入預設整合管線。
 
 ---
 
@@ -95,7 +95,7 @@ tags:
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md`
   - **執行步驟**：
     1. 唯讀檢閱 JioHotstar 原文部落格（`https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727`），補齊 InfoQ 中文編譯版未列出的各方案具體準確率、Token 消耗與多次執行變異數說明。
-    2. 唯讀檢閱 `sourcebot-dev/sourcebot`（`MIT`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）與 `Graphify-Labs/graphify`（`Apache-2.0`）官方 README 與工具原語，確認 Windows 11 原生執行條件與依賴；`repowise-dev/repowise` 因 `AGPL-3.0` 僅列對照不納入整合。
+    2. 唯讀檢閱 `sourcebot-dev/sourcebot`（`MIT`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）與 `Graphify-Labs/graphify`（`Apache-2.0`）官方 README 與工具原語，確認 Windows 11 原生執行條件與依賴；`repowise-dev/repowise`（`AGPL-3.0`）依本機採用政策暫僅列對照不納入整合（明註係本機政策選擇，區分單純執行、修改散布與網路互動對應碼義務）。
     3. 制定本機檢索分流準則：明確區分「檔案系統基線（`rg` + 讀檔）」、「結構化／符號索引（大型跨檔修改）」與「語意檢索（模糊需求）」的觸發條件，並納入 `DECISIONS.md` / `REVIEW.md` 作為架構決策與事故脈絡來源。
     4. 產出 `docs/coding-agent-retrieval-routing.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/coding-agent-retrieval-routing.md`，含原文補齊數據或缺失聲明、各倉庫授權與 Windows 11 相容性評估、檢索分流決策表，且 `python tools/verify_inbox.py` 驗證通過。

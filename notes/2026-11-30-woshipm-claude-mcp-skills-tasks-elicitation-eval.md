@@ -7,7 +7,7 @@ author: "易安说AI"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-11-30"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-11-30"
 source_images: 3
@@ -43,9 +43,9 @@ tags:
 ## 0. 原始資料盤點（正文、3 張圖片、1 則留言與第三方外連風險）
 
 - **正文核心（MCP 兩週年四項升級）**：
-  1. **`Skills over MCP`（Public Beta，Claude 與 Claude Code 測試中）**：讓 MCP Server 在工具之外發布結構化業務規則與多步驟工作流（涵蓋適用條件、前置檢查、操作流程、失敗處理、驗收條件），按需載入、不永久佔用上下文，並隨伺服器同步更新。文章轉述 Anthropic 說法稱按需載入可讓工具定義佔用上下文減少 **85% 以上**（官方一手原文口徑待查證）。
-  2. **`Tasks`（已開放部分訂閱用戶並逐步推向 Team／Enterprise）**：允許將耗時任務甚至完整 Agent 執行流程委派給 MCP Server 後台非同步運行，需保存四類狀態（任務 ID／目標／建立時間、目前階段／已完成／下一步、工具呼叫／錯誤／重試／回執、最終結果／產物／已讀狀態），並補齊逾時、重試、冪等、取消與回調。
-  3. **`Elicitation`（把使用者確認變成協議能力）**：允許 MCP Server 在執行中暫停，透過表單或連結向使用者請求資訊或授權（如刪除倉庫、建立付費資源），收到回覆後重新檢查目標物件版本與權限再續跑，並記錄審計鏈。
+  1. **`Skills over MCP`（Public Beta，Claude 與 Claude Code 測試中）**：讓 MCP Server 在工具之外發布結構化業務規則與多步驟工作流（涵蓋適用條件、前置檢查、操作流程、失敗處理、驗收條件），按需載入、不永久佔用上下文，並隨伺服器同步更新。文章轉述 Anthropic 說法稱按需載入可減少 **85% 以上**工具定義上下文（依 [Claude 官方公告](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)，該 85% 數據係指 `Tool Search` 減少工具定義上下文之效果，非 Skills 獨立成效，與官方說法口徑對齊）。
+  2. **`Tasks`（已開放部分訂閱用戶並逐步推向 Team／Enterprise）**：允許將耗時任務甚至完整 Agent 執行流程委派給 MCP Server 後台非同步運行。**區分協議與文章設計建議**：[官方 Tasks 文件](https://modelcontextprotocol.io/extensions/tasks/overview)定義任務識別、生命週期、輪詢、結果與輸入處理（通知為選用），並未強制保存完整 Agent 步驟、業務回執或使用者已讀狀態；而文章建議於實務應用補齊四類業務狀態（任務 ID／目標／建立時間、目前階段／已完成／下一步、工具呼叫／錯誤／重試／回執、最終結果／產物／已讀狀態）及逾時、重試、冪等、取消與回調機制。
+  3. **`Elicitation`（把使用者確認納入協議能力）**：允許 MCP Server 在執行中暫停，透過表單或 URL 模式向使用者請求資訊或授權。**區分協議與文章治理建議**：[官方 Elicitation 規格](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation)規定資訊請求格式、能力宣告與安全要求；而文章提出於回覆後重檢目標物件版本與權限、綁定目標／參數／風險／有效期與記錄完整審計鏈等，屬文章建議與本機加強治理措施，並非協議本身訂定的通用必備條件。
   4. **`File Uploads`（即將上線）**：允許直接向 MCP Server 傳輸 PDF、試算表與圖片而不必整份塞入模型上下文，但伺服器須管理租戶隔離、工具讀取權限、保存期限與事後刪除。
 - **3 張編輯圖片盤點**：
   - **圖 1（`Skills over MCP [BETA]` 架構圖）**：分三層——`Skills`（領域知識、依使用者或組織客製）、`Tools`（Claude 可執行動作）、`Resources`（Claude 可拉取脈絡），註明「按需載入且隨伺服器更新」。
@@ -68,7 +68,7 @@ tags:
 ```
 
 - **遠端技能無聲更新的風險缺口**：本機 `agent-assets` 與 `verify_agent_skill_pack_safety.py` 目前針對「本機靜態技能包」做安全檢查；當 `Skills over MCP` 允許遠端 MCP Server 動態下發並更新 `SKILL.md` 流程時，若客戶端未鎖定版本或內容雜湊，就可能出現「同一指令昨天安全、今天被遠端靜默改寫步驟」的供應鏈漂移風險。
-- **`Elicitation` 與 `Tasks` 對齊本機高風險閘門**：`Elicitation` 強調「確認必須綁定目標物件、參數、風險與有效期，且回覆後重檢版本、禁止永久總授權」，可直接作為本機工具執行前審批與多輪狀態恢復的協議設計標準。
+- **`Elicitation` 與 `Tasks` 對齊本機高風險閘門**：在 [官方協議必要欄位](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation)（訊息格式、表單／URL 模式、能力宣告與基礎安全要求）之外，文章提出並可供本機作為**加強治理措施**的做法包含：「確認必須綁定目標物件、參數、風險與有效期，回覆後重檢版本、禁止永久總授權」與「`Tasks` 補齊四類業務狀態紀錄、逾時、重試、冪等與回調」——這些屬於應用層與本機治理補強，而非 MCP 協議本身提供的保證。
 
 ---
 
@@ -77,8 +77,8 @@ tags:
 - [ ] **`T-20261130-03`**｜**[優先級：低]** 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md`
   - **執行步驟**：
-    1. 唯讀檢閱 `modelcontextprotocol/modelcontextprotocol` 倉庫與官方規範頁（釘選 commit SHA 與規格日期），核對 `Skills over MCP`、85% 上下文節省數據與 7 億次 SDK 下載之官方原始出處及統計口徑。
+    1. 唯讀檢閱 `modelcontextprotocol/modelcontextprotocol` 倉庫與官方規範頁（釘選 commit SHA 與規格日期），核對 `Skills over MCP`、85% 上下文節省數據（區分 `Tool Search` 公告與 Skills 本身）與 7 億次 SDK 下載之官方原始出處及統計口徑（區分協議成熟度如 `experimental-ext-file-uploads` 與正式推出狀態）。
     2. 針對遠端 `Skills over MCP` 動態更新風險（留言區指出之規則解釋權外移與無聲漂移），設計客戶端雜湊釘選（content-hash pinning）與變更差異提示規則，明確排除文內非官方第三方代理連結。
-    3. 整理 `Tasks`（四類狀態與冪等／取消／回調）、`Elicitation`（綁定目標、參數、版本重檢與有效期）與 `File Uploads`（租戶隔離與暫存清除）之本機實作檢核表。
+    3. 整理 `Tasks`（區分官方協議必要生命週期與文章建議之四類業務紀錄／重試／冪等／回調）、`Elicitation`（區分官方協議格式與本機加強之目標／版本重檢／禁永久授權措施）與 `File Uploads`（租戶隔離與暫存清除）之本機實作檢核表。
     4. 產出 `docs/mcp-skills-tasks-elicitation-governance.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/mcp-skills-tasks-elicitation-governance.md`，含官方規格 SHA／出處、遠端技能防漂移機制與三項協議安全檢核表，且 `python tools/verify_inbox.py` 驗證通過。

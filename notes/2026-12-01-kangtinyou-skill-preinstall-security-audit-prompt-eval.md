@@ -7,7 +7,7 @@ author: "Kangtin You (@kangtinyou)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-01"
+revised_at: "2026-12-04"
 source_review: full
 source_reviewed_at: "2026-12-01"
 source_images: 4
@@ -29,7 +29,7 @@ tags:
 # Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照
 
 - **來源貼文**：[Facebook Kangtin You 貼文 (`10229577093930737`)](https://www.facebook.com/kangtinyou/posts/pfbid0MZ9JxAsydLHhJmQUMztLTz2CAnwHGvQpkXCHACrk4VLZHwWZtjJjsRWgAG4Di9qil)（原分享連結 `https://www.facebook.com/share/1GJkWmVqBx/`；發布時間 `2026-11-27 12:17 UTC+8`；反應 `119`〔讚 `116`〕、留言 `3`、分享 `115`）
-- **外部事實核實（`2026-12-01`）**：Snyk《ToxicSkills》研究報告（公開掃描 `3,984` 個 AI Agent Skills，含 ClawHub 與 `skills.sh`）——其中 **`13.4%`（534 個）至少帶有一項嚴重（critical）安全漏洞**（惡意程式散布、寫死金鑰／憑證外洩或主動提示詞注入），整體 **`36.82%`（1,467 個）至少含有一項安全問題**。
+- **外部事實核實（`2026-12-01`）**：[Snyk《ToxicSkills》研究報告](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/#the-toxicskills-threat-taxonomy)（**`2026-02-05` 研究快照**，公開掃描 `3,984` 個 AI Agent Skills，含 ClawHub 與 `skills.sh`）——其中 **`13.4%`（534 個）至少帶有一項 `CRITICAL` 嚴重安全問題**（依官方詳細分類表為惡意程式散布 `Malware`、可疑下載或主動提示詞注入 `Prompt Injection`），另有寫死金鑰偵測（`Secret Detection`）與不安全憑證處理（`Credential Handling`）於詳細分類表列為 **`HIGH` 嚴重度**；整體 **`36.82%`（1,467 個）至少含有一項安全問題**。
 - **發布平台 / 作者**：`facebook` / `Kangtin You (@kangtinyou)`
 - **分析日期**：`2026-12-01`
 - **當前狀態**：`📦 已歸檔 (Archived)`
@@ -56,8 +56,8 @@ tags:
 
 - **與本機確定性安檢的互補位置**：
   - 本機全域規範已強制要求採納第三方 Skill 前執行 `SkillSpector` 與 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <目錄>`，並搭配 [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md) 第 12 節查核清單。
-  - 本貼文提示詞的優勢在於面向非工程師、格式完整，且其中的「**比對現有 Skill `description` 觸發重疊與 `CLAUDE.md` 規則衝突**」與「**鎖定 commit SHA 安裝**」與本機治理一致；但**純 LLM 提示詞審查本身仍屬機率判斷**，不能取代確定性靜態掃描與人工覆核，也不宜讓 Agent 在未隔離環境直接 `git clone` 未受信任倉庫後任由其他 Hook 讀取。
-- **處置決策（歸檔不另開任務）**：Snyk 數據已核實，相關裝前唯讀安檢與查核清單已在本機規則及既有文件落地，無新增開源工具或系統缺口，歸檔備查（`status: archived`）。
+  - 本貼文提示詞的優勢在於面向非工程師、格式完整，且其中的「**比對現有 Skill `description` 觸發重疊與 `CLAUDE.md` 規則衝突**」與「**鎖定審查當下 commit SHA 再安裝**」符合本機治理精神——其中**比對現有規範重疊**已見於現有策展規範，而「強制鎖定審查 commit SHA 安裝」在現行全域規範、`skill-vetting` 與第 12 節查核清單中**尚未明文落地為強制要求**，列為後續可供補強之建議規則。此外，**純 LLM 提示詞審查本身仍屬機率判斷**，不能取代確定性靜態掃描與人工覆核，也不宜讓 Agent 在未隔離環境直接 `git clone` 未受信任倉庫後任由其他 Hook 讀取。
+- **處置決策（歸檔不另開任務）**：Snyk 研究快照數據已核實，本機已具備確定性靜態掃描與第 12 節裝前查核清單（上述「鎖定審查 commit SHA 安裝」建議補強項可視需求併入後續 Skill 策展規範維護），本次不另開獨立任務，維持歸檔備查（`status: archived`）。
 
 ---
 

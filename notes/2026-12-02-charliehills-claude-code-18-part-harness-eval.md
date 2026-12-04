@@ -7,7 +7,7 @@ author: "Charlie Hills (@charliehills)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-02"
+revised_at: "2026-12-04"
 source_review: partial
 source_reviewed_at: "2026-12-02"
 source_images: 1
@@ -49,20 +49,20 @@ tags:
 - **留言區技術反駁（`12/18` 則可見；6 則未登入不顯示；已排除 1 則 WhatsApp 交易垃圾廣告 `@leighness7`）**：
   1. **`100+ Hooks` 的延遲與脆弱性警告（`@gorkemkaranet`／`@ai.lounge.ai`／`@therelayfox`）**：
      - `@gorkemkaranet` 指出 279 個 Skills 僅在需要時載入沒問題，但 **100+ 個 Hooks 會在每次匹配的工具呼叫上觸發**，造成延遲且多出上百個因單一不穩定檢查而卡死整趟執行的風險。
-     - `@ai.lounge.ai` 試算「10 個各 0.5 秒的檢查等於每次編輯多 5 秒」，建議量測耗時並把慢速檢查移往 CI。
+     - `@ai.lounge.ai` 以**依序執行假設**做條件式試算：「10 個各 0.5 秒的檢查等於每次編輯多 5 秒」，建議量測耗時並把慢速檢查移往 CI（註：依 [Claude Code Hooks 官方文件](https://code.claude.com/docs/en/hooks#configuration)，同一事件匹配的多個 Hooks 會**平行執行**，因此作者真實延遲不可直接假定為串行耗時總和，仍須依事件與匹配條件實測）。
      - `@therelayfox` 追問這 100+ 個 Hooks 究竟是硬攔截還是僅警告。
   2. **缺少的第 19 個元件——依規格獨立重算的驗證器（`@owntheblueprint`）**：
-     - 指出決定能否放心離線放手（walk away）的是「**第 19 個元件：依原始規格（Spec）獨立重算並大聲失敗的驗證器**」。Hooks 只能把關單次動作前後，無法驗證最終工作是否正確完成；無人值守最危險的不是崩潰，而是「看起來像做完但其實錯誤的自信回答」——且驗證器**不可由實作同一個任務的 Agent 自己寫**。
+     - 指出決定能否放心離線放手（walk away）的是「**第 19 個元件：依原始規格（Spec）獨立重算並大聲失敗的驗證器**」。僅靠單次工具動作前後的檢查不會自動保證最終工作正確完成（雖依 [Claude Code `Stop` Hook 文件](https://code.claude.com/docs/en/hooks#stop) 可於結束時串接驗收檢查，但最終把關是否充分取決於驗收條件內容與證據，與工具驗證器並非互斥關係）；無人值守最危險的不是崩潰，而是「看起來像做完但其實錯誤的自信回答」——且驗證器**不可由實作同一個任務的 Agent 自己寫**。
   3. **其他參考（`@hemanth.with.ai`）**：提及 `tokentelemetry.com/docs/features/recall/`（跨 20+ harness 索引，第三方商業／產品連結，未查證）。
 
 ---
 
 ## 1. 對現有系統的啟發與處置結論
 
-- **本機架構已覆蓋多數元件，且留言反駁正好印證本機設計紀律**：
+- **本機架構已「部分對應」核心理念（尚非完整自動化覆蓋）**：
   - **Hooks 延遲分層**：本機將重型檢查（全量契約檢查、`verify_inbox.py`、CI CodeQL）留在提交／CI 階段，工具呼叫前僅放輕量確定性閘門，避免 `100+` Hook 堆疊拖慢編輯迴圈。
-  - **獨立規格驗證（第 19 元件）**：`@owntheblueprint` 的論點與本機 [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py)、`blind-review`（跨模型盲審）完全一致——驗證條件須獨立於執行者之外。
-- **處置決策（歸檔不開任務）**：貼文屬個人工具棧盤點與候補名單導流（無公開原始碼），本機已有完整對應架構，不另開重複任務，歸檔備查（`status: archived`）。
+  - **獨立規格驗證（第 19 元件部分對應）**：`@owntheblueprint` 的論點與本機 [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py) 及 `blind-review`（**新脈絡獨立審查**；註：僅另搭配 `ai-review` 時才具跨不同模型能力）方向一致——但實讀 `tools/generate_dod_verifier.py`（L301–329）可知，該產生器僅將 DoD 拆分為有限機械檢查與人工項目清單、**未驗證產生者與作者是否獨立**，且預設未帶 `--strict` 時在仍有人工或略過項目的情況下仍可能回傳 `0`，須搭配 `--strict` 或另行獨立審查才足以落實第 19 元件要求。
+- **處置決策（歸檔不開任務）**：貼文屬個人工具棧盤點與候補名單導流（無公開原始碼）；上述部分對應與待搭配獨立審查的邊界已明註於筆記，評估不另開重複任務、維持歸檔備查（`status: archived`）。
 
 ---
 
