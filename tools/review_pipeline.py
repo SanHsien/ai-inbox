@@ -71,30 +71,19 @@ def is_social(note: bi.Note) -> bool:
 
 
 def orders_for(note: bi.Note, st: rl.ReviewState) -> list[WorkOrder]:
-    """一篇待審筆記下一步要派的工作。順序：先修錯→補審範圍→覆核。"""
+    """一篇待審筆記下一步要派的工作。2026-12-05 精簡為單道收斂：只針對核心範圍 REQUIRED_SCOPES 派審，
+    不再自動拆 chrome/codex 雙道引發全文雜湊乒乓；chrome 保留給手動補讀爭議留言時使用。"""
     base = dict(slug=note.slug, sha=st.content_sha256)
-    # 寬限逾期與「待審期間任務被結案」不是紀錄本身的錯，不該擋住派審
     record_errors = [e for e in st.errors if e != st.overdue_error and e not in st.task_errors]
     if record_errors or any(n.startswith("修正後再審") for n in st.needs):
         reason = "；".join(record_errors or [n for n in st.needs if n.startswith("修正後再審")])
         return [WorkOrder(lane="fix", role="review", scopes=[], reason=reason, **base)]
-    missing = [s for s in rl.SCOPES if s not in st.covered]
+    missing = [s for s in rl.REQUIRED_SCOPES if s not in st.covered]
     if missing:
-        if missing == ["source"] and not is_social(note):
-            return [WorkOrder(lane="chrome", role="review", scopes=["source"], reason="Codex 讀不到原始來源，改用瀏覽器補審讀完度", **base)]
-        if is_social(note):
-            out = []
-            if "source" in missing:
-                out.append(WorkOrder(lane="chrome", role="review", scopes=["source"], reason="社群貼文：留言與圖片要用登入的瀏覽器讀", **base))
-            rest = [s for s in missing if s != "source"]
-            if rest:
-                out.append(WorkOrder(lane="codex", role="review", scopes=rest, reason="官方來源查證", **base))
-            return out
-        return [WorkOrder(lane="codex", role="review", scopes=missing, reason="非社群來源，全部由 Codex 查證", **base)]
+        return [WorkOrder(lane="codex", role="review", scopes=missing, reason="核心事實與任務影響查證（單道收斂）", **base)]
     audit = next((n for n in st.needs if n.startswith("強模型覆核")), None)
     if audit:
-        lane = "chrome" if is_social(note) else "codex"
-        return [WorkOrder(lane=lane, role="audit", scopes=list(rl.SCOPES), reason=audit, **base)]
+        return [WorkOrder(lane="codex", role="audit", scopes=list(rl.REQUIRED_SCOPES), reason=audit, **base)]
     return []
 
 
@@ -148,26 +137,34 @@ def build_prompt(note: bi.Note, order: WorkOrder, root: Path | None = None) -> s
         f"- 角色：`{order.role}`；這次要審的範圍：`{', '.join(order.scopes)}`（只對這些範圍下結論）",
         f"- 作者聲明：source_review = `{str(note.meta.get('source_review', '')).strip()}`；作者 written_by = `{note.meta.get('written_by', '')}`",
         "",
-        "審查標準是 repo 裡的 `docs/source-review-sop.md`，以下兩段從它原文擷取：",
+        "審查標準是 repo 裡的 `docs/source-review-sop.md`，以下從它原文擷取：",
         "",
         sop_section("REVIEW-CHECKLIST", root),
-        "",
-        sop_section("FULL-CRITERIA", root),
     ]
+    if "source" in order.scopes:
+        parts += ["", sop_section("FULL-CRITERIA", root)]
     if order.lane == "chrome":
         parts += ["", "## 瀏覽器（用 Claude in Chrome，維護者的 Chrome 已登入；先 tabs_create_mcp 開自己的分頁，不碰別人的分頁）", "",
                   sop_section("BROWSER-PRACTICE", root)]
     else:
         parts += ["", "## 工具", "",
                   "- 你在唯讀沙箱，用網頁搜尋與讀取查證；Reddit 可限定 reddit.com 搜尋並讀貼文 JSON。",
-                  "- Threads／Facebook／X／Instagram 的留言你讀不到：範圍不含 `source` 時不必讀留言，只查證主張；"
-                  "需要留言才能判斷的主張寫「需 Chrome 道補讀」而不是猜。"]
+                  "- Threads／Facebook／X／Instagram 的留言你讀不到：範圍不含 `source` 時不必讀留言，只查證核心事實與任務前提。"]
+    if prior and order.role == "review":
+        parts += ["", "## 複審節省原則（重要）", "",
+                  f"- 這篇已有前次審查報告（最近一份：`{prior[-1].relative_to(root).as_posix()}`）。",
+                  "- **只核對前次報告列出的退修項目與這次修改處**，確認已修正即可，不要從頭全文重審浪費 token。"]
     if order.role == "audit":
         parts += ["", "## 覆核（audit）", "",
-                  "你是第二層：除了照清單審，還要**逐條重驗前一位審查者的報告**，特別是把推算寫成事實、下修 full 的理由、更正是否有一手出處。"
+                  "你是第二層：除了照清單審，還要**逐條重驗前一位審查者的報告**，特別是把推算寫成事實、更正是否有一手出處。"
                   "前一位審查者錯了就在 findings 寫出來。前面的報告："]
         parts += [f"- `{p.relative_to(root).as_posix()}`" for p in prior] or ["- （沒有）"]
     parts += [
+        "",
+        "## 嚴重度分級（避免為小瑕疵退修重跑）",
+        "",
+        "- **Blocking（才列進 `findings` 並給 `changes_requested`）**：核心事實錯誤、工具／作者／版本認錯、會誤導待辦實作或產出檔的錯誤前提。",
+        "- **Minor（不列進 `findings`，寫在報告正文即可，直接給 `pass`）**：單純語氣標註微調、留言計數差額寫法、格式小瑕疵。",
         "",
         "## 交付格式",
         "",
@@ -300,9 +297,8 @@ def ingest(slug: str, report_text: str, reviewer: str, lane: str, role: str, sco
         raise PipelineError(f"筆記在審查期間被改過（派工 {sha[:12]}，現在 {current[:12]}），這份審查作廢，重派")
     result = parse_result(report_text, scopes)
     scopes = result["scope"]  # 審查者實際審完的範圍（派工範圍的子集）
-    if role == "audit" and set(scopes) != set(rl.SCOPES):
-        raise PipelineError(f"audit 要涵蓋全部範圍（{'/'.join(rl.SCOPES)}），這份只有 {'/'.join(scopes)}；"
-                            "讀不到來源時 audit 要改派能讀的那一道（例如社群貼文改派 chrome 道）")
+    if role == "audit" and not set(rl.REQUIRED_SCOPES).issubset(set(scopes)):
+        raise PipelineError(f"audit 要涵蓋核心範圍（{'/'.join(rl.REQUIRED_SCOPES)}），這份只有 {'/'.join(scopes)}")
     if "source" not in scopes:
         result["source_review"] = author_claim  # 範圍不含 source 的審查者不判定讀完度
 

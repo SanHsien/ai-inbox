@@ -225,13 +225,16 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(vi.check_home_paths({self.tmp / "a.md": ok}), [])
 
     def test_render_moves_done_task_to_done_table(self):
-        out = bi.render_tasks([make_note(self.tmp)])
+        note = make_note(self.tmp)
+        out = bi.render_tasks([note])
         pending, done = out.split("### 🟢 已做")
         self.assertIn("T-20261020-02", pending)
         self.assertIn("🟡 進行中", pending)
         self.assertNotIn("T-20261020-01", pending)
-        self.assertIn("T-20261020-01", done)
-        self.assertIn("commit abc123", done)
+        self.assertIn("docs/ARCHIVE_INDEX.md", done)
+        archive = bi.render_archive_index([note])
+        self.assertIn("T-20261020-01", archive)
+        self.assertIn("commit abc123", archive)
 
     def test_render_archived_task_as_not_doing(self):
         archived_note = """---
@@ -260,8 +263,10 @@ tags:
         active_part, rest = out.split("### 🟢 已做")
         self.assertNotIn("T-20261020-03", active_part)  # 不污染待辦佇列
         self.assertIn("⚪ 不做 1", out)
-        self.assertIn("### ⚪ 不做 / 已關閉（Archived）", rest)
-        self.assertIn("| `T-20261020-03` | ⚪ 不做 | 低 | 已過時任務 | 已過時退役 |", rest)
+        self.assertIn("docs/ARCHIVE_INDEX.md", rest)
+        archive = bi.render_archive_index([note])
+        self.assertIn("## 3. 不做 / 已關閉任務明細（Archived", archive)
+        self.assertIn("| `T-20261020-03` | ⚪ 不做 | 低 | 已過時任務 | 已過時退役 |", archive)
 
     def test_expected_note_status_handles_done_plus_archived(self):
         n = make_note(self.tmp)

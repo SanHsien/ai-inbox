@@ -633,10 +633,24 @@ class GovernanceTest(Base):
         self.assertEqual([], st.errors)
         self.assertTrue(st.warnings)
 
-    def test_pending_after_grace_fails(self):
+    def test_pending_after_grace_warns_without_failing_ci(self):
         st = self.state(self.write_note(), today=dt.date(2026, 11, 30))
-        self.assertTrue(any("超過寬限" in e for e in st.errors), st.errors)
+        self.assertEqual([], st.errors)
         self.assertTrue(st.overdue)
+        self.assertTrue(any("提醒線" in w for w in st.warnings), st.warnings)
+
+    def test_zero_task_note_is_exempt(self):
+        path = self.note_path()
+        self.write_note()
+        # 移除任務區段，成為純閱讀 archived 筆記
+        txt = path.read_text(encoding="utf-8")
+        txt = txt.replace("status: pending", "status: archived")
+        txt = txt.split("- [ ] **`T-20261122-01`**")[0]
+        path.write_text(txt, encoding="utf-8")
+        st = self.state(bi.parse_note(path), today=dt.date(2026, 11, 30))
+        self.assertFalse(st.governed)
+        self.assertFalse(st.pending)
+        self.assertEqual([], st.errors)
 
     def test_grace_counts_from_revised_at(self):
         st = self.state(self.write_note(extra_meta="revised_at: 2026-11-28\n"), today=dt.date(2026, 12, 4))
@@ -721,9 +735,11 @@ class FlaggedLegacyTest(Base):
     def test_grace_counts_from_the_review_date(self):
         st, _, _ = self.flagged(today=dt.date(2026, 11, 30))  # 審查 11-23，第 7 天
         self.assertEqual([], st.errors)
-        st, _, _ = self.flagged(today=dt.date(2026, 12, 1))  # 第 8 天
+        self.assertFalse(st.overdue)
+        st, _, _ = self.flagged(today=dt.date(2026, 12, 1))  # 第 8 天：標記 overdue 並提醒，不紅燈擋全庫
         self.assertTrue(st.overdue)
-        self.assertTrue(any("超過寬限" in e for e in st.errors), st.errors)
+        self.assertEqual([], st.errors)
+        self.assertTrue(any("提醒線" in w for w in st.warnings), st.warnings)
 
     def test_audit_pass_clears_the_flag(self):
         _, legacy, note = self.flagged()
@@ -834,11 +850,11 @@ class ReviewTest(Base):
 
     def test_scope_must_be_covered(self):
         self.write_note()
-        self.add_review(scope=["facts", "evidence", "task_impact"])
+        self.add_review(scope=["facts", "evidence"])
         st = self.state()
         self.assertFalse(st.reviewed)
-        self.assertTrue(any("source" in n for n in st.needs), st.needs)
-        self.add_review(reviewer=CHROME_REVIEWER, scope=["source"])
+        self.assertTrue(any("task_impact" in n for n in st.needs), st.needs)
+        self.add_review(reviewer=CHROME_REVIEWER, scope=["task_impact"])
         self.assertTrue(self.state().reviewed)
 
     def test_review_on_other_hash_does_not_count(self):
@@ -1090,22 +1106,20 @@ class EscalationTest(Base):
         path = self.note_path()
         path.write_text(path.read_text(encoding="utf-8").replace("本文主張", "本文修正後主張"), encoding="utf-8")
 
-    def test_downgrade_full_requires_audit(self):
+    def test_downgrade_full_does_not_force_audit(self):
         self.write_note()
         self.add_review(verdict="changes_requested", source_review="partial", corrections=1)
         path = self.note_path()
         path.write_text(path.read_text(encoding="utf-8").replace("source_review: full", "source_review: partial\nsource_review_note: 留言讀到 3／共 5 則"), encoding="utf-8")
         self.add_review(source_review="partial", author_claim="partial")
-        self.assert_needs_audit()
-        self.add_review(reviewer=AUDITOR, role="audit", source_review="partial", author_claim="partial")
         self.assertTrue(self.state().reviewed, self.state().needs)
 
-    def test_two_corrections_require_audit(self):
+    def test_two_corrections_do_not_force_audit(self):
         self.write_note()
         self.add_review(verdict="changes_requested", corrections=2)
         self.fix_note()
         self.add_review()
-        self.assert_needs_audit()
+        self.assertTrue(self.state().reviewed, self.state().needs)
 
     def test_weak_reviewer_requires_audit(self):
         self.write_note()
@@ -1157,14 +1171,14 @@ class EscalationTest(Base):
         self.add_review(reviewer=OTHER_WEAK)
         self.assert_needs_audit()
 
-    def test_audit_must_cover_every_scope(self):
-        """F6：audit 少範圍（例如讀不到來源就拿掉 source）不算數。"""
+    def test_audit_must_cover_required_scopes(self):
+        """audit 少核心範圍（REQUIRED_SCOPES）不算數。"""
         self.write_note()
         self.add_review(reviewer=WEAK)
-        self.add_review(reviewer=AUDITOR, role="audit", scope=["facts", "evidence", "task_impact"])
+        self.add_review(reviewer=AUDITOR, role="audit", scope=["facts", "evidence"])
         st = self.state()
         self.assertFalse(st.reviewed)
-        self.assertTrue(any("audit 的 scope 必須涵蓋全部範圍" in e for e in st.errors), st.errors)
+        self.assertTrue(any("audit 的 scope 必須涵蓋核心範圍" in e for e in st.errors), st.errors)
 
 
 class TaskCliGuardTest(Base):

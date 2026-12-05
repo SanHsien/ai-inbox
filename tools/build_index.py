@@ -20,6 +20,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 NOTES_DIR = REPO_ROOT / "notes"
 README_FILE = REPO_ROOT / "README.md"
+ARCHIVE_INDEX_FILE = REPO_ROOT / "docs" / "ARCHIVE_INDEX.md"
+RECENT_INDEX_LIMIT = 30  # README.md 只顯示最新 30 篇，全庫歷史索引與已完成任務表拆至 docs/ARCHIVE_INDEX.md
 
 TASK_ID = r"T-\d{8}-\d{2}"
 PRIORITIES = ("高", "中", "低")
@@ -337,38 +339,10 @@ def render_tasks(notes: list[Note]) -> str:
 
     out += [
         "",
-        "### 🟢 已做（Done）",
+        f"### 🟢 已做（{done_count} 項）與 ⚪ 不做（{archived_count} 項）歷史紀錄",
         "",
-        f"<details><summary>展開查看已完成任務（共 {done_count} 項）</summary>",
-        "",
-        "| 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |",
-        "| :--- | :---: | :--- | :--- | :--- |",
+        f"> 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。",
     ]
-    for t in done_tasks:
-        out.append(
-            f"| `{t.id}` | {_cell(t.fields.get('完成日期', ''))} | {_cell(t.title)} "
-            f"| {_cell(t.fields.get('實作紀錄 / 證據', ''))} | [{t.note.slug}]({t.note.link}) |"
-        )
-    if not done_tasks:
-        out.append("| *（尚無已完成任務）* | - | - | - | - |")
-    out += ["", "</details>"]
-
-    if archived_tasks:
-        out += [
-            "",
-            "### ⚪ 不做 / 已關閉（Archived）",
-            "",
-            f"<details><summary>展開查看已關閉或評估不做的任務（共 {archived_count} 項）</summary>",
-            "",
-            "| 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 關閉理由 | 來源分析文章 |",
-            "| :--- | :---: | :---: | :--- | :--- | :--- |",
-        ]
-        for t in archived_tasks:
-            out.append(
-                f"| `{t.id}` | ⚪ 不做 | {t.priority} | {_cell(t.title)} | {_cell(t.archive_reason)} "
-                f"| [{t.note.slug}]({t.note.link}) |"
-            )
-        out += ["", "</details>"]
 
     return "\n".join(out) + "\n"
 
@@ -377,14 +351,17 @@ STATUS_LABEL = {"pending": "🔴", "in-progress": "🟡", "done": "🟢", "archi
 
 
 def render_index(notes: list[Note]) -> str:
+    recent = list(reversed(notes))[:RECENT_INDEX_LIMIT]
     out = [
+        f"> 顯示最近 {len(recent)} 篇（全庫共 {len(notes)} 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。",
+        "",
         "| 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |",
         "| :---: | :---: | :--- | :--- | :---: |",
     ]
     import review_ledger  # 延後匯入：review_ledger 也匯入本模組
 
     pending = review_ledger.pending_slugs(notes)
-    for n in notes:
+    for n in recent:
         tags = ", ".join(f"`{t}`" for t in n.tags[:3])
         mark = "⏳ 待獨立審查｜" if n.slug in pending else ""
         done = sum(t.done for t in n.tasks)
@@ -395,6 +372,66 @@ def render_index(notes: list[Note]) -> str:
             f"| {n.meta.get('analyzed_at', '-')} | {STATUS_LABEL.get(n.meta.get('status', ''), '?')} "
             f"| {mark}[{_cell(n.meta.get('title', n.slug))}]({n.link}) | {tags or '-'} | {progress} |"
         )
+    return "\n".join(out) + "\n"
+
+
+def render_archive_index(notes: list[Note]) -> str:
+    """全庫歷史索引與已完成／已關閉任務總表（存於 docs/ARCHIVE_INDEX.md，由 build_index.py 自動產生）。"""
+    tasks = sorted((t for n in notes for t in n.tasks), key=lambda t: t.id)
+    done_tasks = [t for t in tasks if t.done]
+    archived_tasks = [t for t in tasks if t.archived]
+
+    out = [
+        "# AI Inbox 全庫歷史索引與已結案任務（自動產生）",
+        "",
+        "> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。",
+        "",
+        f"## 1. 全庫分析筆記索引（共 {len(notes)} 篇，最新在前）",
+        "",
+        "| 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |",
+        "| :---: | :---: | :--- | :--- | :---: |",
+    ]
+    for n in reversed(notes):
+        tags = ", ".join(f"`{t}`" for t in n.tags[:3])
+        done = sum(t.done for t in n.tasks)
+        archived = sum(t.archived for t in n.tasks)
+        active_total = len(n.tasks) - archived
+        progress = f"{done} / {active_total}" + (f"（+{archived} 不做）" if archived else "")
+        out.append(
+            f"| {n.meta.get('analyzed_at', '-')} | {STATUS_LABEL.get(n.meta.get('status', ''), '?')} "
+            f"| [{_cell(n.meta.get('title', n.slug))}](../notes/{n.path.name}) | {tags or '-'} | {progress} |"
+        )
+
+    out += [
+        "",
+        f"## 2. 已做任務明細（Done，共 {len(done_tasks)} 項）",
+        "",
+        "| 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |",
+        "| :--- | :---: | :--- | :--- | :--- |",
+    ]
+    for t in done_tasks:
+        out.append(
+            f"| `{t.id}` | {_cell(t.fields.get('完成日期', ''))} | {_cell(t.title)} "
+            f"| {_cell(t.fields.get('實作紀錄 / 證據', ''))} | [{t.note.slug}](../notes/{t.note.path.name}) |"
+        )
+    if not done_tasks:
+        out.append("| *（尚無已完成任務）* | - | - | - | - |")
+
+    out += [
+        "",
+        f"## 3. 不做 / 已關閉任務明細（Archived，共 {len(archived_tasks)} 項）",
+        "",
+        "| 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 關閉理由 | 來源分析文章 |",
+        "| :--- | :---: | :---: | :--- | :--- | :--- |",
+    ]
+    for t in archived_tasks:
+        out.append(
+            f"| `{t.id}` | ⚪ 不做 | {t.priority} | {_cell(t.title)} | {_cell(t.archive_reason)} "
+            f"| [{t.note.slug}](../notes/{t.note.path.name}) |"
+        )
+    if not archived_tasks:
+        out.append("| *（尚無已關閉任務）* | - | - | - | - | - |")
+
     return "\n".join(out) + "\n"
 
 
@@ -594,19 +631,28 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="從 notes/ 重產 README.md 的任務表、文章索引與知識圖譜")
     parser.add_argument("--check", action="store_true", help="只檢查 README 是否過期，不寫檔（過期時 exit 1）")
     args = parser.parse_args(argv)  # 先解析：--help 只印說明，不可重寫 README
+    notes = load_notes()
+    archive_expected = render_archive_index(notes)
+    archive_current = ARCHIVE_INDEX_FILE.read_text(encoding="utf-8") if ARCHIVE_INDEX_FILE.exists() else ""
+    changed = False
+    if not args.check and archive_current != archive_expected:
+        ARCHIVE_INDEX_FILE.write_text(archive_expected, encoding="utf-8", newline="\n")
+        changed = True
     current = README_FILE.read_text(encoding="utf-8")
-    expected = build_readme(current, load_notes())
+    expected = build_readme(current, notes)
     if args.check:
-        if current != expected:
-            print("[FAIL] README.md 自動產生區塊已過期，請執行：python tools/build_index.py")
+        if current != expected or archive_current != archive_expected:
+            print("[FAIL] README.md 或 docs/ARCHIVE_INDEX.md 自動產生區塊已過期，請執行：python tools/build_index.py")
             return 1
-        print("[PASS] README.md 與 notes/ 同步。")
+        print("[PASS] README.md 與 docs/ARCHIVE_INDEX.md 皆與 notes/ 同步。")
         return 0
     if current != expected:
         README_FILE.write_text(expected, encoding="utf-8", newline="\n")
-        print("[*] README.md 已更新。")
+        changed = True
+    if changed:
+        print("[*] README.md 與 docs/ARCHIVE_INDEX.md 已更新。")
     else:
-        print("[*] README.md 已是最新。")
+        print("[*] README.md 與 docs/ARCHIVE_INDEX.md 已是最新。")
     return 0
 
 

@@ -48,34 +48,34 @@ class LaneTest(PipelineBase):
         st = rl.evaluate(note, legacy or {}, dt.date(2026, 11, 23), self.root)
         return rp.orders_for(note, st)
 
-    def test_social_note_splits_source_to_chrome(self):
+    def test_social_note_converges_to_single_codex_lane(self):
         note = self.write_note()
         note.meta["source_url"] = "https://www.threads.com/@someone/post/abc"
         lanes = {(o.lane, tuple(o.scopes)) for o in self.orders(note)}
-        self.assertEqual({("chrome", ("source",)), ("codex", ("facts", "evidence", "task_impact"))}, lanes)
+        self.assertEqual({("codex", rl.REQUIRED_SCOPES)}, lanes)
 
     def test_non_social_note_goes_to_codex(self):
         note = self.write_note()
         orders = self.orders(note)
-        self.assertEqual([("codex", list(rl.SCOPES))], [(o.lane, o.scopes) for o in orders])
+        self.assertEqual([("codex", list(rl.REQUIRED_SCOPES))], [(o.lane, o.scopes) for o in orders])
 
     def test_changes_requested_goes_to_fix_lane(self):
         self.write_note()
         self.add_review(verdict="changes_requested", corrections=1)
         self.assertEqual(["fix"], [o.lane for o in self.orders(bi.parse_note(self.note_path()))])
 
-    def test_only_source_missing_goes_to_chrome_even_for_non_social(self):
+    def test_required_scopes_covered_produces_no_more_orders(self):
         self.write_note()
         self.add_review(scope=["facts", "evidence", "task_impact"])
         orders = self.orders(bi.parse_note(self.note_path()))
-        self.assertEqual([("chrome", ["source"])], [(o.lane, o.scopes) for o in orders])
+        self.assertEqual([], orders)
 
     def test_weak_review_produces_audit_order(self):
         self.write_note()
         self.add_review(reviewer=WEAK)
         orders = self.orders(bi.parse_note(self.note_path()))
         self.assertEqual([("codex", "audit")], [(o.lane, o.role) for o in orders])
-        self.assertEqual(list(rl.SCOPES), orders[0].scopes)
+        self.assertEqual(list(rl.REQUIRED_SCOPES), orders[0].scopes)
 
     def test_flagged_legacy_note_goes_to_fix_lane(self):
         """F7：免審舊筆記補審被要求修改，進預設佇列的 fix 道。"""
@@ -100,13 +100,16 @@ class PromptTest(PipelineBase):
         note = self.write_note()
         order = rp.orders_for(note, rl.evaluate(note, {}, dt.date(2026, 11, 23), self.root))[0]
         prompt = rp.build_prompt(note, order, self.root)
-        for name in ("REVIEW-CHECKLIST", "FULL-CRITERIA"):
-            self.assertIn(rp.sop_section(name, self.root), prompt)
+        self.assertIn(rp.sop_section("REVIEW-CHECKLIST", self.root), prompt)
+        self.assertNotIn(rp.sop_section("FULL-CRITERIA", self.root), prompt)  # 非 source 範圍不塞 4KB 捲留言細則
         self.assertIn(order.sha, prompt)
         self.assertIn("source_review = `full`", prompt)  # 作者聲明從筆記讀
         self.assertNotIn(rp.sop_section("BROWSER-PRACTICE", self.root), prompt)  # codex 道不需要瀏覽器實務
         order.lane = "chrome"
-        self.assertIn(rp.sop_section("BROWSER-PRACTICE", self.root), rp.build_prompt(note, order, self.root))
+        order.scopes = ["source"]
+        chrome_prompt = rp.build_prompt(note, order, self.root)
+        self.assertIn(rp.sop_section("FULL-CRITERIA", self.root), chrome_prompt)
+        self.assertIn(rp.sop_section("BROWSER-PRACTICE", self.root), chrome_prompt)
 
     def test_sop_edit_flows_into_prompt(self):
         sop = self.root / "docs" / "source-review-sop.md"
@@ -204,13 +207,13 @@ class IngestTest(PipelineBase):
             self.ingest(report(), reviewer=WEAK, role="audit")
 
     def test_audit_missing_scope_rejected(self):
-        """F6：audit 少範圍（例如讀不到來源就拿掉 source）要被擋，訊息說明改派。"""
+        """audit 缺少核心範圍（REQUIRED_SCOPES）要被擋。"""
         self.write_note()
         with self.assertRaises(rp.PipelineError) as ctx:
-            self.ingest(report(scope=["facts", "evidence", "task_impact"]), reviewer=AUDITOR, role="audit")
-        self.assertIn("改派", str(ctx.exception))
+            self.ingest(report(scope=["facts", "evidence"]), reviewer=AUDITOR, role="audit")
+        self.assertIn("核心範圍", str(ctx.exception))
         self.assertFalse((self.root / "reviews" / f"{self.slug}.json").exists())
-        self.assertEqual("pass", self.ingest(report(), reviewer=AUDITOR, role="audit")["verdict"])
+        self.assertEqual("pass", self.ingest(report(scope=list(rl.REQUIRED_SCOPES)), reviewer=AUDITOR, role="audit")["verdict"])
 
     def test_author_claim_comes_from_the_note(self):
         """F5：author_claim 不由呼叫端給，一律是筆記現在的 source_review。"""
@@ -244,12 +247,12 @@ class IngestTest(PipelineBase):
 
     def test_reviewer_may_drop_scope_it_could_not_do(self):
         self.write_note()
-        entry = self.ingest(report(scope=["facts", "evidence", "task_impact"], source_review="partial"))
-        self.assertEqual(["facts", "evidence", "task_impact"], entry["scope"])
+        entry = self.ingest(report(scope=["facts", "evidence"], source_review="partial"))
+        self.assertEqual(["facts", "evidence"], entry["scope"])
         self.assertEqual("full", entry["source_review"])  # 沒審 source 就不判定讀完度
         st = rl.evaluate(bi.parse_note(self.note_path()), {}, dt.date(2026, 11, 23), self.root)
         self.assertFalse(st.reviewed)
-        self.assertTrue(any("source" in n for n in st.needs), st.needs)
+        self.assertTrue(any("task_impact" in n for n in st.needs), st.needs)
 
     def test_report_taken_from_events_not_last_message(self):
         body = report()

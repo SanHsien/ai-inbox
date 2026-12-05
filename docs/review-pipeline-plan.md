@@ -1,6 +1,10 @@
 # 新筆記獨立審查管線：規劃
 
-> 2026-11-21 起。目標：每篇新筆記都由**沒寫過它的 agent** 審過，審查紀錄能被 `tools/verify_inbox.py` 機器檢查；審查本身出錯時有覆核機制。
+> 2026-11-21 起；**2026-12-05 精簡改版**（詳見 [`docs/review-pipeline-postmortem.md`](review-pipeline-postmortem.md)）：
+> - **分級納管**：僅「仍有未完成有效待辦任務」的筆記須走獨立審查；純閱讀／`archived`／無待辦筆記免審。
+> - **單道收斂**：必審範圍改為核心 3-scope（`facts`、`evidence`、`task_impact`），預設由 `codex` 單道完成，不再強制每篇跑 `chrome` 捲社群留言（避免雙道全文雜湊乒乓）。
+> - **Blocking vs Minor**：只有影響核心事實或實作前提的錯誤才退修；minor 瑕疵記在報告正文直接 `pass`；複審只核對上次退修清單與 diff。
+> - **精簡覆核與寬限**：取消「歷史 ≥2 處更正」與「下修 `full`」強制觸發 `audit`，抽查降為 1/10；超過 7 天僅發 warning（不再讓全庫 CI 紅燈），實質閘門由 `task_cli` 在 `claim`/`complete` 前把關。
 > 審查標準的唯一來源是 [`docs/source-review-sop.md`](source-review-sop.md)；本文件只講管線怎麼運作，不另寫規則。
 
 ## 1. 要解決的問題

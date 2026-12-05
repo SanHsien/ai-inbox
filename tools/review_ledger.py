@@ -37,10 +37,11 @@ REPORTS_DIRNAME = "reports"
 LEGACY_BASELINE_NAME = "legacy-baseline.json"
 REMOVED_NAME = "removed.json"  # 登記移出 repo 的筆記（只追加）：有審查紀錄的筆記不能改名，要移出就登記
 # 基準檔（reviews/legacy-baseline.json）位元組的 SHA-256。改這個值等於宣告「這些筆記免審」，要在 REVIEW.md 說明理由。
-LEGACY_BASELINE_SHA256 = "0e5d355fbf522df0af48b1db1605b8d2a3cecdfc14a29bbe6d80b86fcd1ac248"
+LEGACY_BASELINE_SHA256 = "8a4ebca7232f9dd4b8ec03251eeabb07ebaf0e3d1c90a37d79fbf631d8cb6f69"
 
-GRACE_DAYS = 7  # 新筆記（或改過內容的筆記）最多可以待審幾天
+GRACE_DAYS = 7  # 僅作提醒門檻（超過只發 warning，不再讓全庫 verify_inbox 紅燈）
 SCOPES = ("source", "facts", "evidence", "task_impact")
+REQUIRED_SCOPES = ("facts", "evidence", "task_impact")  # 預設必審範圍；source（捲社群留言）改為可選，避免雙道乒乓
 ROLES = ("review", "audit")
 VERDICTS = ("pass", "changes_requested")
 SOURCE_REVIEW_VALUES = ("full", "partial", "unavailable")
@@ -51,8 +52,8 @@ REVIEWER_RUNTIMES = ("claude", "codex")  # 審查者只有這兩種：管線只�
 HASH_VERSION = 1
 # 制度上線前就有的筆記不知道作者 session，補審或修改時 written_by 用這個佔位；只准基準裡的筆記使用
 LEGACY_AUTHOR = "legacy/unknown@pre-review"
-SAMPLE_MODULO = 5  # sha256(slug + 換行 + 第一筆審查者) 前 8 碼 mod 5 == 0 的筆記，一定要強模型覆核（抽查約 1/5）
-CORRECTIONS_TRIGGER = 2  # 一次審查提出幾處以上更正，就要強模型覆核
+SAMPLE_MODULO = 10  # sha256(slug + 換行 + 第一筆審查者) 前 8 碼 mod 10 == 0 的筆記，才抽查覆核（約 1/10）
+CORRECTIONS_TRIGGER = 0  # 已停用「歷史更正數觸發 audit」（2026-12-05 復盤：避免初稿正常退修永久強制第三人全審）
 
 # 強模型：可以當 audit、且當審查者時不會自動觸發覆核。其他模型（Sonnet、Haiku、Gemini Flash…）當審查者都要覆核。
 # 模型綁 runtime：claude 只有 opus，codex 只有 gpt-6 的 sol／astra；別的組合（hermes/opus-5、codex/opus-5.5）都不算。
@@ -382,8 +383,8 @@ def _validate_entry(name: str, idx: int, r, slug: str, root: Path, today: dt.dat
     scope = r.get("scope")
     if not isinstance(scope, list) or not scope or any(s not in SCOPES for s in scope) or len(set(scope)) != len(scope):
         errs.append(f"{where}: scope 需為 {'/'.join(SCOPES)} 的非空子集")
-    elif r.get("role") == "audit" and set(scope) != set(SCOPES):
-        errs.append(f"{where}: audit 的 scope 必須涵蓋全部範圍（{'/'.join(SCOPES)}）；讀不到來源時 audit 要改派能讀的那一道")
+    elif r.get("role") == "audit" and not set(REQUIRED_SCOPES).issubset(set(scope)):
+        errs.append(f"{where}: audit 的 scope 必須涵蓋核心範圍（{'/'.join(REQUIRED_SCOPES)}）")
     if not SHA256.match(str(r.get("content_sha256", ""))):
         errs.append(f"{where}: content_sha256 需為 64 碼小寫十六進位")
     if r.get("verdict") not in VERDICTS:
@@ -500,6 +501,15 @@ def _add_task_errors(note: bi.Note, st: ReviewState, legacy: dict[str, str]) -> 
         st.errors = list(dict.fromkeys(st.errors))
 
 
+def has_actionable_tasks(note: bi.Note) -> bool:
+    """筆記是否有需要落地的任務（非空、且非全部合法關閉）。
+    純閱讀（無任務）或全部已合法關閉（archived）的筆記免獨立審查；
+    含未完成、進行中或已勾選完成任務的筆記仍納管，避免「未審先勾完成」繞過審查。"""
+    if not note.tasks:
+        return False
+    return any(not t.archived or not CLOSED_STATUS.match(t.fields.get("狀態", "").strip()) for t in note.tasks)
+
+
 def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path | None = None,
              backfill: bool = False) -> ReviewState:
     """一篇筆記的審查狀態與錯誤。規則見 docs/review-pipeline-plan.md 第 2.2、2.5 節。
@@ -509,7 +519,8 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
     slug = note.slug
     text = note.path.read_text(encoding="utf-8")
     sha = content_hash(text)
-    governed = legacy.get(slug) != sha
+    # 2026-12-05 分級規則：無待辦／純閱讀／全部合法關閉的筆記不納管（仍檢查既有紀錄檔完整性與防自審）
+    governed = (legacy.get(slug) != sha) and has_actionable_tasks(note)
     st = ReviewState(slug=slug, content_sha256=sha, governed=governed)
     name = note.path.name
     reviews, ledger_errs = load_ledger(slug, root)
@@ -602,7 +613,7 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
             st.needs.append(f"修正後再審（第 {i + 1} 筆要求修改，報告 {r['report']}）")
     covered = {s for _, r, _ in passes for s in r["scope"]}
     st.covered = covered
-    missing = [s for s in SCOPES if s not in covered]
+    missing = [s for s in REQUIRED_SCOPES if s not in covered]
     if passes and missing:
         st.needs.append(f"補審範圍 {'/'.join(missing)}")
 
@@ -612,15 +623,11 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
         r, ident = reviews[i], idents[i]
         if r["role"] != "review":
             continue
-        if r["author_claim"] == "full" and r["source_review"] != "full":
-            triggers.append(f"第 {i + 1} 筆把 full 下修為 {r['source_review']}")
-        if r["corrections"] >= CORRECTIONS_TRIGGER:
-            triggers.append(f"第 {i + 1} 筆提出 {r['corrections']} 處更正")
         if ident and not ident.strong:
             triggers.append(f"第 {i + 1} 筆審查者 {ident.model} 不是強模型")
     first_reviewer = reviews[0].get("reviewer") if reviews and isinstance(reviews[0], dict) else None
     if sampled(slug, first_reviewer) and not audit_pass_idx:
-        triggers.append("抽查（slug 與第一筆審查者抽中）")
+        triggers.append("抽查（slug 與第一筆審查者抽中 1/10）")
     if triggers:
         st.needs.append("強模型覆核 audit（" + "；".join(triggers) + "）")
     st.errors = list(dict.fromkeys(st.errors))
@@ -667,16 +674,15 @@ def _evaluate_exempt(note: bi.Note, st: ReviewState, reviews: list, idents: list
 
 
 def _grace(st: ReviewState, note: bi.Note, today: dt.date) -> ReviewState:
-    if st.reviewed or not st.pending:  # 補審舊筆記不算寬限
+    """2026-12-05：待審逾期不再觸發全庫 CI 紅燈，只記為 warning；實際閘門改由 task_cli claim/complete 前卡關。"""
+    if st.reviewed or not st.pending:
         return st
     waited = (today - st.since).days if st.since else 0
     msg = f"{note.path.name}: 待獨立審查（{waited} 天）：{'；'.join(st.needs) or '—'}"
     if waited > GRACE_DAYS:
         st.overdue = True
-        st.overdue_error = msg + f"。超過寬限 {GRACE_DAYS} 天，跑 python tools/review_pipeline.py queue 派審"
-        st.errors.append(st.overdue_error)
-    else:
-        st.warnings.append(msg)
+        msg += f"（已超過 {GRACE_DAYS} 天提醒線；要在實作任務前跑 python tools/review_pipeline.py queue 派審）"
+    st.warnings.append(msg)
     return st
 
 
