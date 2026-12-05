@@ -88,11 +88,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 226 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 227 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
+| 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
@@ -121,7 +122,6 @@
 | 2026-11-29 | ⚪ | [Facebook「只照 Claude 建議接案 7 天實測：Claude + Higgsfield 商業冷開發覆盤」評估](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | `claude`, `higgsfield`, `ai-video` | 0 / 0 |
 | 2026-11-29 | ⚪ | [「AI Agent 自學網（陳盟升 Darks）」Pi Agent 課程架構、收費分層與設計理念評估](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md) | `pi-agent`, `codex`, `curriculum` | 0 / 0 |
 | 2026-11-29 | ⚪ | [YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
-| 2026-11-29 | ⚪ | [LINE 舊筆記精選：Claude-Mem 三層遞進檢索、夜間 Cron 壓縮與語義記憶分類設計覆盤](./notes/2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron.md) | `claude-mem`, `agent-memory`, `progressive-disclosure` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -227,6 +227,7 @@
 - Threads海巡風險：[Threads海巡與封號風險](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md)
 - Agent原生簡報框架：[open-slide簡報框架](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md)
 - 零樣本語音合成參考：[IndexTTS語音合成評估](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md)
+- 長片轉短片工具棧核實：[長片轉短片8工具核實](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
