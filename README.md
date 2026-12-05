@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 311 項任務：🔴 未做 38／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 312 項任務：🔴 未做 39／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -84,6 +84,7 @@
 | `T-20261205-06` | 🔴 未做 | 低 | 在隔離暫存目錄實測 `npx -y forma-3d`（WASM CLI）於 Windows 11 的 3D 建模、`.glb`／4 視圖 PNG／SVG 匯出與 `lint` 檢驗，產出 `docs/forma-rust-3d-eval.md` | `C:\GitHub\ai-inbox\docs\forma-rust-3d-eval.md`（收錄於集群 2；**僅於系統暫存目錄以 `npx -y forma-3d` CLI 實測，不安裝全域 MCP Server，不內嵌 GPL-3.0 原始碼**） | [2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | 2026-12-05 |
 | `T-20261205-08` | 🔴 未做 | 低 | 對 `Domush/antigravity-plugin-context-mode` 執行靜態安全掃描並評估其與本機 Context 壓縮規範的差異，同時整理 `modelcontextprotocol/ext-apps` 側欄開發邊界至 `docs/antigravity-context-mode-and-ext-apps-eval.md` | `C:\GitHub\ai-inbox\docs\antigravity-context-mode-and-ext-apps-eval.md`（收錄於集群 1；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接安裝進 `~/.gemini/config/plugins/`，亦不以 `cospan` 取代既有 `agent-relay`**） | [2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | 2026-12-05 |
 | `T-20261205-09` | 🔴 未做 | 低 | 驗證 `firecrawl-local` 在 Windows 11 的編譯／運行可行性、純離線不回退雲端設定與對照 `Scrapling` 分工，產出 `docs/firecrawl-local-windows-eval.md` | `C:\GitHub\ai-inbox\docs\firecrawl-local-windows-eval.md`（收錄於集群 3；**不直接寫入全域 `~/.claude.json`／Hermes 預設設定，對外測試僅抓少量公開靜態文件頁並設限速，避免被封本機 IP**） | [2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | 2026-12-05 |
+| `T-20261205-10` | 🔴 未做 | 低 | 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md` | `C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**） | [2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -95,7 +96,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 236 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 237 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -109,6 +110,7 @@
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
@@ -128,7 +130,6 @@
 | 2026-11-30 | 🔴 | [Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 | 2026-11-30 | 🔴 | [InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
 | 2026-11-30 | 🔴 | [Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
-| 2026-11-29 | ⚪ | [LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md) | `webwright`, `openai-agents-sdk`, `hermes-self-evolution` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -315,6 +316,7 @@
 - AI變現實態調查：[AI自動賺錢實態討論](./notes/2026-11-28-mason276752-ai-automated-income-reality-check.md)
 - 低價訂閱變現：[GoodJob低價訂閱評估](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md)
 - 黑箱資安驗收：[黑箱紅軍資安評估](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md)
+- 台灣個人跨國金流：[台灣個人MoR金流選型](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md)
 <!-- END GENERATED: clusters -->
 
 ---
