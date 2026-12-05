@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 303 項任務：🔴 未做 30／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 304 項任務：🔴 未做 31／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -76,6 +76,7 @@
 | `T-20261204-01` | 🔴 未做 | 低 | 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案） | `C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**） | [2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | 2026-12-04 |
 | `T-20261204-02` | 🔴 未做 | 低 | 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md` | `C:\GitHub\ai-inbox\docs\cross-agent-mcp-parity-spec.md`（收錄於集群 1；對照 `C:\GitHub\agent-assets\docs\DECISIONS.md`，**嚴禁讀取、印出或寫入任何 API Key、Token、Header 憑證內容，且不得未經核准同步安裝或啟用新 MCP**） | [2026-12-04-raymondhouch-claude-code-codex-migration-eval](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | 2026-12-04 |
 | `T-20261205-01` | 🔴 未做 | 低 | 在隔離測試目錄實測 `open-slide`（`@open-slide/cli`）於 Windows 11 的中文簡報製作與 HTML／PDF／PPTX 匯出品質，產出 `docs/open-slide-windows-export-eval.md` | `C:\GitHub\ai-inbox\docs\open-slide-windows-export-eval.md`（收錄於集群 2；測試工作區僅限暫存隔離目錄，**不全域安裝 `open-slide` skills 至本機設定目錄，亦不把測試專案提交進本 repo**） | [2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | 2026-12-05 |
+| `T-20261205-02` | 🔴 未做 | 低 | 評估「網頁版 AI（Gemini/ChatGPT）透過 Streamable HTTP MCP 接棒本地工作區」的 Windows 最小安全邊界與唯讀/沙盒設計，整合入 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（銜接 `T-20261122-03`） | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**） | [2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -87,10 +88,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 224 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 225 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
 | 2026-12-04 | 🔴 | [雷蒙三十《AI Agent 搬家教學：Claude Code 轉 Codex》評估：對照 agent-assets 四端 SSOT、Windows Symlink 陷阱與跨端 MCP 盤點缺口](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | `claude-code`, `codex`, `ssot` | 0 / 1 |
@@ -120,7 +122,6 @@
 | 2026-11-29 | ⚪ | [YouTube「ChatGPT Images 2.5 五大玩法＋16 宮格 GIF 貼圖工作流」評估](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md) | `gpt-image-2-5`, `sketch`, `sticker` | 0 / 0 |
 | 2026-11-29 | ⚪ | [LINE 舊筆記精選：Claude-Mem 三層遞進檢索、夜間 Cron 壓縮與語義記憶分類設計覆盤](./notes/2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron.md) | `claude-mem`, `agent-memory`, `progressive-disclosure` | 0 / 0 |
 | 2026-11-29 | 🔴 | [Facebook「Claude Code 實戰 5 大踩坑與純 Python Hook 工具包 DIRECTOR-WORK」評估](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | `claude-code`, `hooks`, `director-work` | 0 / 2 |
-| 2026-11-29 | 🔴 | [LINE 舊筆記精選：Agent 剪輯（video-use）、DESIGN.md 規格庫與 VoxCPM2 開源語音評估](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md) | `video-use`, `design-md`, `voxcpm2` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -280,6 +281,7 @@
 - Skill裝前審查：[Skill裝前審查提示詞](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)
 - 9類Skill分類：[Anthropic9類Skill盤點](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md)
 - SSH後量子加密：[Windows SSH PQC評估](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)
+- 網頁AI本地MCP橋接：[web-ai-local-mcp評估](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
