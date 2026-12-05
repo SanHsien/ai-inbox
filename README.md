@@ -104,7 +104,7 @@
 | 2026-12-01 | ⚪ | [Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
 | 2026-12-01 | 🔴 | [Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
 | 2026-11-30 | 🔴 | [Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
-| 2026-11-30 | 🔴 | ⏳ 待獨立審查｜[InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
+| 2026-11-30 | 🔴 | [InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
 | 2026-11-30 | 🔴 | [Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
 | 2026-11-29 | ⚪ | [LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md) | `webwright`, `openai-agents-sdk`, `hermes-self-evolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | [Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md) | `multi-agent`, `harness`, `crap-score` | 0 / 0 |
