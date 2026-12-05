@@ -89,10 +89,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 228 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 229 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
@@ -122,7 +123,6 @@
 | 2026-11-29 | 🔴 | [LINE 舊筆記精選：本機記憶系統（MemPalace / Honcho / 三層記憶）與最小權限 browser-mcp-lite 評估](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | `agent-memory`, `mempalace`, `honcho` | 0 / 1 |
 | 2026-11-29 | ⚪ | [LINE 舊筆記精選：Huashu Design（HTML 原生設計 Skill）與 notebooklm-py（非官方 NotebookLM API）評估](./notes/2026-11-29-huashu-design-and-notebooklm-py-eval.md) | `huashu-design`, `notebooklm-py`, `generative-ui` | 0 / 0（+1 不做） |
 | 2026-11-29 | ⚪ | [Facebook「只照 Claude 建議接案 7 天實測：Claude + Higgsfield 商業冷開發覆盤」評估](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md) | `claude`, `higgsfield`, `ai-video` | 0 / 0 |
-| 2026-11-29 | ⚪ | [「AI Agent 自學網（陳盟升 Darks）」Pi Agent 課程架構、收費分層與設計理念評估](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md) | `pi-agent`, `codex`, `curriculum` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -187,6 +187,7 @@
 - AGY條款第6條更新：[AGY條款允許agy-p](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md)
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 - 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
+- 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
