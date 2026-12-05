@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 309 項任務：🔴 未做 36／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 310 項任務：🔴 未做 37／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -82,6 +82,7 @@
 | `T-20261205-04` | 🔴 未做 | 低 | 靜態安檢並隔離實測 `escape9th/x-post-reader`（`scripts/xpost.py`）於 Windows 11 免 Cookie 讀取 X 推文、串文與回覆，評估作為 `agent-reach` Twitter 替代路由 | `C:\GitHub\ai-inbox\docs\x-post-reader-fxembed-eval.md`（收錄於集群 3；**先以 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 掃描通過後再於暫存目錄執行，不寫入全域 `~/.claude/skills/` 亦不啟用 MCP server**） | [2026-12-05-ryanchou0210-x-post-reader-fxembed-eval](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | 2026-12-05 |
 | `T-20261205-05` | 🔴 未做 | 低 | 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md` | `C:\GitHub\ai-inbox\docs\openui-vs-json-render-eval.md`（收錄於集群 2；僅做隔離環境實測與選型文件，**不接入 `@openuidev/observability-cloud` 雲端上報，亦不替換既有 `assets/` 單檔 HTML 展示規範**） | [2026-12-05-otto-scope-thesysdev-openui-genui-eval](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | 2026-12-05 |
 | `T-20261205-06` | 🔴 未做 | 低 | 在隔離暫存目錄實測 `npx -y forma-3d`（WASM CLI）於 Windows 11 的 3D 建模、`.glb`／4 視圖 PNG／SVG 匯出與 `lint` 檢驗，產出 `docs/forma-rust-3d-eval.md` | `C:\GitHub\ai-inbox\docs\forma-rust-3d-eval.md`（收錄於集群 2；**僅於系統暫存目錄以 `npx -y forma-3d` CLI 實測，不安裝全域 MCP Server，不內嵌 GPL-3.0 原始碼**） | [2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | 2026-12-05 |
+| `T-20261205-08` | 🔴 未做 | 低 | 對 `Domush/antigravity-plugin-context-mode` 執行靜態安全掃描並評估其與本機 Context 壓縮規範的差異，同時整理 `modelcontextprotocol/ext-apps` 側欄開發邊界至 `docs/antigravity-context-mode-and-ext-apps-eval.md` | `C:\GitHub\ai-inbox\docs\antigravity-context-mode-and-ext-apps-eval.md`（收錄於集群 1；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接安裝進 `~/.gemini/config/plugins/`，亦不以 `cospan` 取代既有 `agent-relay`**） | [2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -93,10 +94,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 234 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 235 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[yangmicky《Antigravity 4 外掛 + 2 自製側欄 Panel》評估：MCP Apps (ext-apps)、Context Mode 省額度與跨 AI 派工對照](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | `antigravity`, `mcp-apps`, `context-mode` | 0 / 1 |
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
@@ -126,7 +128,6 @@
 | 2026-11-30 | 🔴 | [Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
 | 2026-11-29 | ⚪ | [LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估](./notes/2026-11-29-webwright-and-openai-agents-sandbox-eval.md) | `webwright`, `openai-agents-sdk`, `hermes-self-evolution` | 0 / 0 |
 | 2026-11-29 | ⚪ | [Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md) | `multi-agent`, `harness`, `crap-score` | 0 / 0 |
-| 2026-11-29 | ⚪ | [Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md) | `ponytail`, `yagni`, `coding-agent` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -192,6 +193,7 @@
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 - 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
+- AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
