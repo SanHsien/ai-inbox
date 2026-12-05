@@ -381,6 +381,13 @@ tags:
         self.assertEqual(vi.check_catalog_coverage("<!-- BEGIN GENERATED: catalog -->\n" + cat), [])
         self.assertTrue(len(vi.check_catalog_coverage("<!-- BEGIN GENERATED: catalog -->\n")) > 0)
 
+    def test_catalog_orders_mixed_case_document_names_consistently(self):
+        cat = bi.render_catalog()
+        self.assertLess(
+            cat.index("(./docs/academic-bilingual-paper-reader-guide.md)"),
+            cat.index("(./docs/ARCHIVE_INDEX.md)"),
+        )
+
     def test_stale_readme_detected(self):
         n = make_note(self.tmp)
         readme = self.tmp / "README.md"

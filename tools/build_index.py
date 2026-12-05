@@ -526,6 +526,11 @@ def _extract_md_title(path: Path) -> str:
     return meta.get("title") or meta.get("name") or path.stem
 
 
+def _catalog_path_order(path: Path) -> tuple[str, str]:
+    name = path.as_posix()
+    return name.casefold(), name
+
+
 def render_catalog(notes: list[Note] | None = None) -> str:
     tools_dir = REPO_ROOT / "tools"
     tests_dir = REPO_ROOT / "tests"
@@ -553,7 +558,7 @@ def render_catalog(notes: list[Note] | None = None) -> str:
         rel_test = f"./tests/{test_file.name}"
         out.append(f"| [`tools/{p.name}`]({rel_tool}) | {summary} | [`tests/{test_file.name}`]({rel_test}) |")
 
-    doc_files = sorted(docs_dir.rglob("*.md"))
+    doc_files = sorted(docs_dir.rglob("*.md"), key=_catalog_path_order)
     out += [
         "",
         f"### 2. 技術規範與實測報告（`docs/`，共 {len(doc_files)} 份）",
@@ -568,11 +573,13 @@ def render_catalog(notes: list[Note] | None = None) -> str:
         out.append(f"| [`{rel_doc}`](./{rel_doc}) | {title} |")
     out += ["", "</details>"]
 
-    tpl_files = sorted([*templates_dir.glob("*.md"), *templates_dir.glob("*/SKILL.md")])
+    tpl_files = sorted(
+        [*templates_dir.glob("*.md"), *templates_dir.glob("*/SKILL.md")], key=_catalog_path_order
+    )
     asset_entries: list[tuple[str, str]] = []
     if assets_dir.exists():
-        for d in sorted(p for p in assets_dir.iterdir() if p.is_dir()):
-            htmls = sorted(d.glob("*.html"))
+        for d in sorted((p for p in assets_dir.iterdir() if p.is_dir()), key=_catalog_path_order):
+            htmls = sorted(d.glob("*.html"), key=_catalog_path_order)
             if (d / "index.html").exists():
                 target = d / "index.html"
             elif htmls:
@@ -580,7 +587,7 @@ def render_catalog(notes: list[Note] | None = None) -> str:
             elif (d / ".claude-plugin" / "plugin.json").exists():
                 target = d / ".claude-plugin" / "plugin.json"
             else:
-                files = sorted(d.rglob("*"))
+                files = sorted(d.rglob("*"), key=_catalog_path_order)
                 target = next((f for f in files if f.is_file()), d)
             rel_asset = target.relative_to(REPO_ROOT).as_posix()
             asset_entries.append((d.name, rel_asset))
