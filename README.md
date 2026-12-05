@@ -96,7 +96,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 237 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 238 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -107,6 +107,7 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界](./notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md) | `chatgpt-plugin`, `2d-animation`, `video-generation` | 0 / 0 |
+| 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
@@ -129,7 +130,6 @@
 | 2026-12-01 | 🔴 | [Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
 | 2026-11-30 | 🔴 | [Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 | 2026-11-30 | 🔴 | [InfoQ 評析：JioHotstar 實證六種 AI 編碼代理知識庫方案——檔案搜尋基線仍具競爭力，檢索須依任務特性分流](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | `coding-agent`, `code-search`, `rag` | 0 / 1 |
-| 2026-11-30 | 🔴 | [Threads 評估：Hao0321 將 Social Post 整合進 Editkin——閉源安裝檔路線、911 星 MIT 社群 Skill 與收益圖表證據邊界](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | `editkin`, `social-post`, `threads` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -194,6 +194,7 @@
 - AGY條款第6條更新：[AGY條款允許agy-p](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md)
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 - 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
+- Agent架構節流規範：[Anthropic 8模式評估](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md)
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
 - AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)
 
