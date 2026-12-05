@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 312 項任務：🔴 未做 39／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 313 項任務：🔴 未做 40／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -59,6 +59,7 @@
 | `T-20261202-02` | 🔴 未做 | 中 | 查證 Antigravity 官方服務條款第 6 條最新原文與 Varun Mohan `2026-12-01` 公告，更新 `docs/multi-agent-parallel-dispatch-spec.md` 以區分「官方紅線（禁 OAuth 抽離／raw proxy）」與「合法放行（`agy -p`／跨 harness 呼叫）」 | `C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md` | [2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | 2026-12-02 |
 | `T-20261204-03` | 🔴 未做 | 中 | 補充全端部署後「授權黑箱防禦驗證」檢核規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`） | `C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本，且實測結果與架構圖禁止外傳外部雲端模型**） | [2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | 2026-12-04 |
 | `T-20261205-07` | 🔴 未做 | 中 | 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、遠端執行（`colab exec`）與零 Token 有界重試腳本，產出 `docs/google-colab-cli-gpu-workflow.md` | `C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，並明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界**） | [2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | 2026-12-05 |
+| `T-20261205-11` | 🔴 未做 | 中 | 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「防互敲喚醒節流」規範整理至 `docs/multi-session-engineering-lessons.md` | `C:\GitHub\ai-inbox\docs\multi-session-engineering-lessons.md`（收錄於集群 1；**僅作多 Agent 工程治理規範對照與規格沉澱，不安裝 `desk` 常駐服務，亦不直接修改既有 `agent-relay` 或 `harness-guard` 程式**） | [2026-12-05-chichieh-huang-multi-session-desk-engineering-eval](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | 2026-12-05 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度（Flow 點數、Antigravity 基本配額與溢出點數開關）與 8 大工具能力邊界梳理至 `docs/google-ai-pro-ecosystem-and-credit-routing.md` | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
 | `T-20261125-04` | 🔴 未做 | 低 | 將 Google `Procedural Graphs`（`arXiv:2609.09153`）之「`(procedure, relation, procedure)` 2-hop 局部導引、Validation Gating 與 Rejection Memory」模式補入 `docs/harness2-recursive-agent-harnessing-spec.md` | `C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1） | [2026-11-25-google-procedural-graphs-self-evolving-agents](./notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md) | 2026-11-25 |
 | `T-20261126-01` | 🔴 未做 | 低 | 將 Anthropic Trust Center 揭露之 `CVE-2026-22561`（Windows 安裝程式 DLL 劫持）與商業方案資料保留／BAA 排除邊界補入 `docs/claude-security-guidance-windows-setup.md` | `C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md`（收錄於集群 2） | [2026-11-26-anthropic-small-business-cowork-trust-center](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md) | 2026-11-26 |
@@ -96,7 +97,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 239 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 240 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -114,6 +115,7 @@
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang《#帶AI跑長任務 1（desk / skill-multi-session-engineering）》評估：寫審分離 3 輪停損、防互敲 Token 節流與人類決策收斂](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | `multi-agent`, `claude-code`, `codex` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
@@ -129,7 +131,6 @@
 | 2026-12-01 | ⚪ | [Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
 | 2026-12-01 | ⚪ | [Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
 | 2026-12-01 | 🔴 | [Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
-| 2026-11-30 | 🔴 | [Woshipm 評析：Claude MCP 兩週年四大升級（Skills over MCP、Tasks、Elicitation、File Uploads）與遠端技能防漂移治理](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | `mcp`, `skills-over-mcp`, `anthropic` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -194,6 +195,7 @@
 - AGY條款第6條更新：[AGY條款允許agy-p](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md)
 - 防靜默破壞與轉派：[DoNotSabotage跨模型監控](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)
 - 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
+- 多Session工程治理：[多Session長任務治理](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md)
 - Agent架構節流規範：[Anthropic 8模式評估](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md)
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
 - AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)

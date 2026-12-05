@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 239 篇，最新在前）
+## 1. 全庫分析筆記索引（共 240 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -20,6 +20,7 @@
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](../notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | [enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](../notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
 | 2026-12-05 | 🔴 | [cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](../notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
+| 2026-12-05 | 🔴 | [Chichieh Huang《#帶AI跑長任務 1（desk / skill-multi-session-engineering）》評估：寫審分離 3 輪停損、防互敲 Token 節流與人類決策收斂](../notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | `multi-agent`, `claude-code`, `codex` | 0 / 1 |
 | 2026-12-05 | 🔴 | [ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](../notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | [1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](../notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](../notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
