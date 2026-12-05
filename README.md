@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 313 項任務：🔴 未做 40／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 314 項任務：🔴 未做 41／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -86,6 +86,7 @@
 | `T-20261205-08` | 🔴 未做 | 低 | 對 `Domush/antigravity-plugin-context-mode` 執行靜態安全掃描並評估其與本機 Context 壓縮規範的差異，同時整理 `modelcontextprotocol/ext-apps` 側欄開發邊界至 `docs/antigravity-context-mode-and-ext-apps-eval.md` | `C:\GitHub\ai-inbox\docs\antigravity-context-mode-and-ext-apps-eval.md`（收錄於集群 1；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接安裝進 `~/.gemini/config/plugins/`，亦不以 `cospan` 取代既有 `agent-relay`**） | [2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | 2026-12-05 |
 | `T-20261205-09` | 🔴 未做 | 低 | 驗證 `firecrawl-local` 在 Windows 11 的編譯／運行可行性、純離線不回退雲端設定與對照 `Scrapling` 分工，產出 `docs/firecrawl-local-windows-eval.md` | `C:\GitHub\ai-inbox\docs\firecrawl-local-windows-eval.md`（收錄於集群 3；**不直接寫入全域 `~/.claude.json`／Hermes 預設設定，對外測試僅抓少量公開靜態文件頁並設限速，避免被封本機 IP**） | [2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | 2026-12-05 |
 | `T-20261205-10` | 🔴 未做 | 低 | 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md` | `C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**） | [2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | 2026-12-05 |
+| `T-20261205-12` | 🔴 未做 | 低 | 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md` | `C:\GitHub\ai-inbox\docs\artex-cc-authorized-pentest-eval.md`（收錄於集群 3；**僅作唯讀原始碼審查與隔離規範設計，禁止對任何非本機／非自有授權目標執行測試，亦不得將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA**） | [2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -97,7 +98,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 241 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 242 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -105,6 +106,7 @@
 | 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[SkillsLLM《ARTEX-CC 自主滲透測試 MCP（71 工具＋雙圖探索）》評估：Coverage Matrix 借鏡、AGPL-3.0 與授權自測隔離邊界](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | `mcp`, `security`, `pentest` | 0 / 1 |
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
@@ -130,7 +132,6 @@
 | 2026-12-01 | ⚪ | [Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | [截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
 | 2026-12-01 | ⚪ | [Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
-| 2026-12-01 | ⚪ | [Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -305,6 +306,7 @@
 - ColabGPU申請管線：[Colab GPU自動申請評估](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md)
 - 網頁AI本地MCP橋接：[web-ai-local-mcp評估](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md)
 - 免Cookie讀X工具：[x-post-reader免Cookie讀X](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md)
+- 授權滲透MCP評估：[ARTEX-CC滲透MCP評估](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md)
 - 本機高速爬蟲引擎：[Firecrawl Local評估](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
