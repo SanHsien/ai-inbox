@@ -1,6 +1,7 @@
 # REVIEW — 全庫覆核（latest-only）
 
-- 2026-12-05：`bc56991` 套用六篇的實質更正。JioHotstar 修正 Sourcebot 授權、評測對照與未公布的重跑數據。Windows SSH 修正演算法版本、Git 呼叫來源與設定／協商證據。Anthropic Trust Center 更新 BAA 適用條件與資料保留起算點。NiceKate 兩篇釐清定價與評測範圍。Gemini 4 Neon 更正對照配置及其因果解讀。JioHotstar、Windows SSH、Trust Center 的新版待獨立審查。
+- 2026-12-05：`86ec121` 修正剩餘七篇退修。Will 保哥區分台灣化檢查與電子書發布。DocHUB 區分滾動擷取和一般截圖，限縮替代範圍。Polycam 改為人物名稱標籤。長對話意圖漂移同步封存狀態。GPT-6 Astra 拆分整合權限與操作核准。地端模型短標題改為六種模型、十組量化配置。Charlie Hills 釐清既有任務未含效能量測。七篇各有一份獨立複審通過紀錄。
+- 2026-12-05：`bc56991` 套用六篇的實質更正。JioHotstar 修正 Sourcebot 授權、評測對照與未公布的重跑數據。Windows SSH 修正演算法版本、Git 呼叫來源與設定／協商證據。Anthropic Trust Center 更新 BAA 適用條件與資料保留起算點。NiceKate 兩篇釐清定價與評測範圍。Gemini 4 Neon 更正對照配置及其因果解讀。後續複審均通過：JioHotstar `daf5dd4`、Windows SSH `c63703e`、Trust Center `b004c4c`。
 - 2026-12-05：`bc9dfc3` 修正 Ubuntu 契約 CI 的 README 順序差異。目錄以明確的大小寫排序規則產生。使用 CI 同版 Python 3.11 核對排序、整合驗證及全庫契約，皆以結束碼 0 完成；Ubuntu 實跑待下一次 CI。
 
 - 2026-12-05：`1799f45` 更正 Jev 筆記的 MCP 委派歸因及 Choice／Noul 衍生文件。複審已通過（`c38cf41`，2026-12-05）。`77c3805` 修正契約整合測試複本。保留筆記交叉連結與任務依賴，實跑對照組與缺任務 ID 的用例通過。

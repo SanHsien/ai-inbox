@@ -34,6 +34,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-15-dochub-offline-toolkit-security-eval-restored/2026-12-04-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-05",
+   "reviewer": "codex/gpt-6.2-sol@01a2458c-9046-7430-8dea-27ac023458f0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5129f29daae719c1080427bd3a0ac2f991a9f00a96a7aebb5cddcd37e3211784",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-dochub-offline-toolkit-security-eval-restored/2026-12-05-03-review-codex.md"
   }
  ]
 }
