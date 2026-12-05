@@ -26,7 +26,7 @@
 
 ## 1. System One 決策模型核心機制與判斷原語演進
 
-傳統 LLM（System Two 生成式模型）透過自回歸（Autoregressive）逐 Token 生成自由文字或 JSON；而 **System One 決策模型**不逐字生成自由文字，而是對有界選項或座標空間進行評分，直接回傳結構化結果與校準後的機率分佈（`0.01～0.99`）。在計費上**僅對 Input Token 收費、Output Token 免費**（但注意 API 回應的 `usage.output_tokens` 欄位仍可能為非零值，例如 [Choice 官方回應範例](https://docs.typesafe.ai/primitives/choice#response-structure) 中 `usage.output_tokens` 為 `34`，不可將「輸出免費」誤寫為「回應用量欄位必為 0」）：
+傳統 LLM（System Two 生成式模型）透過自回歸（Autoregressive）逐 Token 生成自由文字或 JSON；而 **System One 決策模型**不逐字生成自由文字，而是對有界選項或座標空間進行評分，直接回傳結構化結果與校準後的機率分佈。在計費上**僅對 Input Token 收費、Output Token 免費**（但注意 API 回應的 `usage.output_tokens` 欄位仍可能為非零值，例如 [Choice 官方回應範例](https://docs.typesafe.ai/primitives/choice#response-structure) 中 `usage.output_tokens` 為 `34`，不可將「輸出免費」誤寫為「回應用量欄位必為 0」）：
 
 ```text
 [輸入：文字 / JSON / 圖片狀態 + 有界判斷題目 (單次請求可含多道題目)]
@@ -36,13 +36,13 @@
       ▼              ▼              ▼              ▼
   [ Noul ]       [ Choice ]     [ Score ]       [ Box ]
  二元是/否判斷   每題 2~255 選項  有序量尺等級評分  2D 邊界框定位
- (Yes/No + p)   (Top-K + p_i)  (0 起算期望值+p) (Jev 2026-10-14 新增)
+ (P(yes))      (單選 + p_i)  (0 起算期望值+p) (Jev 2026-10-14 新增)
 ```
 
 | 判斷原語 | 型別名稱與支援平台 | 輸入與輸出定義（依官方規格核實） | 典型 Agent 應用場景 |
 | :--- | :--- | :--- | :--- |
-| **二元判斷** | `Noul`（Jev） / `noul`（Decisions API） | 針對是非題回傳布林結果與校準機率 $p \in [0.01, 0.99]$ | 指令安全放行審核、工具執行前（`PreToolUse`）多題風險評估、AI 宣稱完工之證據檢核 |
-| **多選分類** | `Choice`（Jev） / `choice`（Decisions API） | **每一道 `Choice` 題目最多 2 至 255 個候選選項**（[官方 Choice 文件](https://docs.typesafe.ai/primitives/choice)；同一 API 請求內可包含多道題目） | 模型與思考深度路由、信件分類、兩階段母表／附表報稅表單辨識、UI 下一步動作選擇 |
+| **二元判斷** | `Noul`（Jev） / `noul`（Decisions API） | Jev 回傳單一的肯定機率 $p \in [0, 1]$，由呼叫端按門檻決策（[官方 Noul 文件](https://docs.typesafe.ai/primitives/noul)） | 指令安全放行審核、工具執行前（`PreToolUse`）多題風險評估、AI 宣稱完工之證據檢核 |
+| **單選分類** | `Choice`（Jev） / `choice`（Decisions API） | Jev 每題選出一項並回傳各選項機率。每題最多 255 個選項，同一請求可包含多題（[官方 Choice 文件](https://docs.typesafe.ai/primitives/choice)） | 模型與思考深度路由、信件分類、兩階段母表／附表報稅表單辨識、UI 下一步動作選擇 |
 | **量尺評分** | `Score`（Jev） / `score`（Decisions API） | 依據 Rubric 量尺（等級從 0 起算）回傳加權評分與信心度 | 程式碼變更風險等級、客服工單緊急度、混合搜尋重排序（Hybrid Reranking）輔助訊號 |
 | **邊界框定位** | `Box`（Jev 於 `2026-10-14` 新增，配合實驗性圖片輸入） | 於圖片輸入上回傳目標物件或 UI 元素之邊界框座標 | 視覺畫面元素定位（注：2026-09 上線初期專案皆未用此功能，係將畫面轉文字或 DOM/A11y 樹處理） |
 
@@ -109,7 +109,7 @@
    - 借鏡 [`anisselbd/jev-phishing-bench`](https://github.com/anisselbd/jev-phishing-bench#controls-added-after-review-17-september-2026) 的控制實驗：純確定性正則規則（`91.8%`）即已顯著優於直接裸判（`62.6%`）與單一拆解訊號（`89.4%`），而唯有將 **5 項拆解子訊號結合 A 組標註資料訓練邏輯迴歸**後，才在 B 組保留集達到 `95.0%`。
    - 因此在設計 Agent 安全閘門時：(a) 第一層必先執行確定性 Regex / AST / `Path.is_relative_to` 硬防線；(b) 第二層若調用 System One 模型，應拆解為具體子訊號（如 [`Sraavan/tripwire`](https://github.com/Sraavan/tripwire#readme) 的 7 道 `PreToolUse` 是非題），並以本地標註集校準權重與門檻，不可假設「只要拆題不經訓練／校準就能自動得到高準確率」。
 2. **置信度雙門檻與灰區降級（Confidence Threshold & Gray-Zone Fallback）**：
-   - 無論使用 Jev（Top-1 ECE `0.0494`）或 Gemini Decision 1（Top-1 ECE `0.0250`），回傳機率皆落在 `[0.01, 0.99]`。建議依官方指引先以本地標註樣本量測校準曲線，設定高信心放行門檻、低信心拒絕門檻，並將**中間低把握度灰區（如 [`kyotofin/tax-doc-classifier`](https://github.com/kyotofin/tax-doc-classifier) 中約 5% 的低信心樣本）強制降級至使用者確認或高階 System Two 模型複審**。
+   - 無論使用 Jev（Top-1 ECE `0.0494`）或 Gemini Decision 1（Top-1 ECE `0.0250`），都應依各自任務與輸出格式設定門檻。建議先以本地標註樣本量測校準曲線，設定高信心放行門檻、低信心拒絕門檻，並將**中間低把握度灰區（如 [`kyotofin/tax-doc-classifier`](https://github.com/kyotofin/tax-doc-classifier) 中約 5% 的低信心樣本）強制降級至使用者確認或高階 System Two 模型複審**。
 3. **工具選擇（When2Call）與百級工具檢索的職責分離**：
    - `Gemini Decision 1` 在 `When2Call` 基準為 `79.9%`（落後 `TypeSafe Jev 1.14` 的 `82.0%`）。在 Gemini `v1beta` Interactions API 環境下，低頻龐大工具集的按需 Schema 載入應交給平台原生 **Tool Retrieval（`tool_search` + `defer_loading: true`）**（詳見 [`docs/gemini-tool-retrieval-and-mcp-spec.md`](./gemini-tool-retrieval-and-mcp-spec.md)），而將 Decision 1 / Jev 用於「模型檔位路由」與「執行期狀態檢核」。
 
