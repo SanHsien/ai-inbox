@@ -1,0 +1,93 @@
+---
+id: "2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval"
+title: "k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界"
+source_url: "https://www.threads.com/@k13080215/post/DgjhjQ9E_Tk"
+source_platform: "Threads / Google Colab"
+author: "k13080215"
+analyzed_at: "2026-12-05"
+analyzed_by: "Hermes"
+written_by: "hermes/gemini-4-hydrogen@20261205-colabcli"
+status: pending
+cluster: 3
+cluster_role: "ColabGPU申請管線"
+short_title: "Colab GPU自動申請評估"
+source_review: full
+source_reviewed_at: "2026-12-05"
+source_images: 0
+source_replies: 8
+source_review_note: "2026-12-05 已完整讀取 Threads 貼文全文（@k13080215/post/DgjhjQ9E_Tk，計 252 讚、18 留言、3.0 萬瀏覽；無附圖）與可見 8 則回覆（含 airo0215、cai.chengkai 等），並查證 Google 官方技術部落格與 Colab FAQ/ToS（googlecolab/google-colab-cli、2026-12-02 Colab 內建 Antigravity CLI 公告、Colab 免費版限制與 CAPTCHA 機制）。"
+tags:
+  - google-colab
+  - gpu
+  - antigravity
+  - colab-cli
+  - workflow
+  - quota-saving
+---
+
+# k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界
+
+- **來源連結**：[k13080215 Threads 貼文（@k13080215/post/DgjhjQ9E_Tk）](https://www.threads.com/@k13080215/post/DgjhjQ9E_Tk)（短網址 `https://www.threads.com/share/BAp-ZZcV7B`）
+- **官方一手資料查證（`2026-12-05`）**：
+  - Google 官方 CLI：[`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli)（2026-06 Google Developers Blog 發布：`colab --gpu T4`／`A100`、`colab exec`、`colab download`、`colab log`）
+  - Colab 內建 Antigravity CLI 公告（2026-12-02）：Colab 執行期已內建 `agy` CLI（免費版可使用 Gemini 4 Hydrogen，Pro/Ultra 可用 Carbon/Neon/Orchestrator；但屬單次執行期暫存環境）
+  - Google Colab FAQ / ToS：明確禁止多帳號繞過資源限制、禁止免費版當作無頭 Web UI 伺服器（如無互動跑外部 Web UI）或無人監督刷機，且隨機彈出 CAPTCHA 驗證
+- **分析日期**：`2026-12-05`
+- **當前狀態**：`🔴 未做 (Pending)`
+- **相關交叉參照**：
+  - [`notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md`](./2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)（回覆中 `@airo0215` 提及的 Blender 白模接影片生成路線）
+  - [`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`](./2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md)（Google AI Pro 與 Antigravity 額度邊界）
+
+---
+
+## 0. 原始資料盤點（Threads 貼文、留言與官方文件查證）
+
+- **貼文與留言（`8` 則可見回覆）**：
+  - 原貼文僅一句心得：叫 Antigravity 操作瀏覽器自動重試開啟 Google Colab 直到開機為止。無附圖、無程式碼。
+  - 回覆區討論重點：(a) 有人指出會導致 GPU 更難搶；(b) `cai.chengkai` 提議寫排隊工具、排到自動載入腳本；(c) `airo0215` 建議用無頭 + Blender 白模 + ComfyUI + Wan/Hunyuan 做成技能定稿（對應既有 `2026-11-27` 筆記）。
+- **官方現況查證（2026-12-05）**：
+  - **2026 年已有官方 `google-colab-cli`**：從本機終端直接用 `colab` 申請 T4／A100 執行期並執行腳本（`colab exec`），根本不需開瀏覽器讓 AI 點網頁按鈕。
+  - **免費版風控紅線**：Colab FAQ 明列免費版若偵測到「繞過 Notebook UI 跑外部 Web UI（如獨立開隧道跑 ComfyUI Web）」、「自動刷重連」或「多帳號搶資源」，隨時可能被斷線甚至停權；且閒置或長跑會觸發隨機人機驗證（CAPTCHA）。
+
+---
+
+## 1. 核心內容摘要（5W1H 初篩）
+
+- **Who**：`k13080215`（Threads 用戶）。
+- **What**：用 AI 瀏覽器代理取代人工點擊，自動重試申請 Google Colab 免費／GPU 執行期。
+- **Why**：Colab 熱門 GPU 執行期經常顯示無可用資源，人工反覆點擊「重新連線」極耗時間。
+- **How（貼文做法 vs 推薦工程正途）**：
+
+```text
+貼文做法（不推薦）：Antigravity 開瀏覽器 ──反覆截圖/點擊重試──▶ 狂燒 AI 額度 + 易觸發風控/CAPTCHA
+                                                                       │
+推薦替代（零 Token）：本機執行 google-colab-cli (colab --gpu T4) ◀────┘
+                        ├── 失敗則本地輕量 Python script 依指數退避重試（0 LLM token）
+                        ├── 申請成功立即桌面/Telegram 通知維護者
+                        └── 跑完 colab exec / colab download 取回結果後主動釋放
+```
+
+- **When & Where**：需要臨時借用 Colab T4/A100 GPU 跑短時間推論、微調或測試腳本，且希望免除人工守在網頁前重按連線時。
+- **Key Metrics / Numbers**：免費版單次執行期上限最多 `12` 小時（依負載與互動動態浮動），Pro+ 連續執行最高 `24` 小時；貼文無實測成功率與耗費 token 數據。
+
+---
+
+## 2. 落差核對與適用性評估
+
+- **對應現有系統 / 專案**：
+  - 維護者明確有「申請並利用 Colab GPU 資源」的實際需求，但**絕對不能照貼文那樣讓 Antigravity 開無頭瀏覽器狂點網頁**——既把珍貴的 Antigravity 週額度燒在毫無價值的重試迴圈上，又容易觸發瀏覽器自動化風控。
+- **採納與風險邊界**：
+  - **改採官方 `google-colab-cli`（`colab`）**：將「申請與排隊等待 GPU」交給純確定性本地腳本（零 LLM token 消耗、帶合理間隔上限與通知），真正申請到執行期後才執行目標 Python 任務或交付給人工／Agent 操作。
+  - **遵守 Colab ToS 底線**：單一帳號、有界限重試（不無限暴力輪詢）、不在免費版跑違規項目（如加密挖礦、多帳號分流、純繞過 UI 的長期 Web 服務）。
+
+---
+
+## 3. 拆解待辦事項（Action Items）
+
+- [ ] **`T-20261205-07`**｜**[優先級：中]** 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、遠端執行（`colab exec`）與零 Token 有界重試腳本，產出 `docs/google-colab-cli-gpu-workflow.md`
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，並明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界**）
+  - **具體做法**：
+    1. 查證 `googlecolab/google-colab-cli` 最新安裝方式、OAuth 登入流程與支援的 GPU/TPU 旗標（如 `--gpu T4`／`A100`），在 Windows 11 實測連線與執行一段簡易 CUDA/PyTorch 驗證腳本（`colab exec`）並取回輸出（`colab download`）。
+    2. 設計一支純本地、**零 LLM token 消耗**的輕量包裝腳本設計：採有上限次數與指數退避（例如最多 N 次、每次間隔數分鐘）呼叫 `colab` 申請執行期，成功即透過通知提醒維護者接手，遇 CAPTCHA 或帳號限制立即停止並回報。
+    3. 將實測結果、免費版禁用項目（Web UI 隧道／無人看管刷機等風險）與「何時改用 Colab 內建 `agy` vs 本機 `colab exec`」整理進 `docs/google-colab-cli-gpu-workflow.md`。
+  - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 建立完成，內含 Windows 11 下 `google-colab-cli` 實測指令與 GPU 驗證輸出、有界重試與通知機制說明、以及 Colab ToS 合規邊界表，且 `python tools/verify_inbox.py` 驗證通過。

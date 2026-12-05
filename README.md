@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 308 項任務：🔴 未做 35／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 309 項任務：🔴 未做 36／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -58,6 +58,7 @@
 | `T-20261202-01` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md` | `C:\GitHub\ai-inbox\docs\silent-sabotage-and-cross-model-guard-eval.md` | [2026-12-02-schirano-donotsabotage-claude-research-guard-eval](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | 2026-12-02 |
 | `T-20261202-02` | 🔴 未做 | 中 | 查證 Antigravity 官方服務條款第 6 條最新原文與 Varun Mohan `2026-12-01` 公告，更新 `docs/multi-agent-parallel-dispatch-spec.md` 以區分「官方紅線（禁 OAuth 抽離／raw proxy）」與「合法放行（`agy -p`／跨 harness 呼叫）」 | `C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md` | [2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | 2026-12-02 |
 | `T-20261204-03` | 🔴 未做 | 中 | 補充全端部署後「授權黑箱防禦驗證」檢核規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`） | `C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本，且實測結果與架構圖禁止外傳外部雲端模型**） | [2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | 2026-12-04 |
+| `T-20261205-07` | 🔴 未做 | 中 | 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、遠端執行（`colab exec`）與零 Token 有界重試腳本，產出 `docs/google-colab-cli-gpu-workflow.md` | `C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，並明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界**） | [2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | 2026-12-05 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度（Flow 點數、Antigravity 基本配額與溢出點數開關）與 8 大工具能力邊界梳理至 `docs/google-ai-pro-ecosystem-and-credit-routing.md` | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
 | `T-20261125-04` | 🔴 未做 | 低 | 將 Google `Procedural Graphs`（`arXiv:2609.09153`）之「`(procedure, relation, procedure)` 2-hop 局部導引、Validation Gating 與 Rejection Memory」模式補入 `docs/harness2-recursive-agent-harnessing-spec.md` | `C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1） | [2026-11-25-google-procedural-graphs-self-evolving-agents](./notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md) | 2026-11-25 |
 | `T-20261126-01` | 🔴 未做 | 低 | 將 Anthropic Trust Center 揭露之 `CVE-2026-22561`（Windows 安裝程式 DLL 劫持）與商業方案資料保留／BAA 排除邊界補入 `docs/claude-security-guidance-windows-setup.md` | `C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md`（收錄於集群 2） | [2026-11-26-anthropic-small-business-cowork-trust-center](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md) | 2026-11-26 |
@@ -92,7 +93,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 232 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 233 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -101,6 +102,7 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
@@ -125,7 +127,6 @@
 | 2026-11-29 | ⚪ | [Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估](./notes/2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap.md) | `multi-agent`, `harness`, `crap-score` | 0 / 0 |
 | 2026-11-29 | ⚪ | [Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）](./notes/2026-11-29-ponytail-yagni-decision-order-eval.md) | `ponytail`, `yagni`, `coding-agent` | 0 / 0 |
 | 2026-11-29 | ⚪ | [LinkedIn「Anthropic 將 Slides、Sheets、Docs 放進 Claude」Agent 原生文件架構設計評估](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md) | `agent-native-ui`, `claude`, `artifacts` | 0 / 0 |
-| 2026-11-29 | ⚪ | [YouTube「GPT Image 2.5 解析度實測、模板問答與局部改圖限制」評估](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits-restored.md) | `gpt-image-2-5`, `image-editing`, `resolution` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -291,6 +292,7 @@
 - 9類Skill分類：[Anthropic9類Skill盤點](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md)
 - SSH後量子加密：[Windows SSH PQC評估](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)
 - 瀏覽器除錯CLI：[ChromeDevToolsMCP評估](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md)
+- ColabGPU申請管線：[Colab GPU自動申請評估](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md)
 - 網頁AI本地MCP橋接：[web-ai-local-mcp評估](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md)
 - 免Cookie讀X工具：[x-post-reader免Cookie讀X](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md)
 
