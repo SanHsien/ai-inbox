@@ -1,8 +1,9 @@
 # REVIEW — 全庫覆核（latest-only）
 
+- 2026-12-05：`bc56991` 套用六篇的實質更正。JioHotstar 修正 Sourcebot 授權、評測對照與未公布的重跑數據。Windows SSH 修正演算法版本、Git 呼叫來源與設定／協商證據。Anthropic Trust Center 更新 BAA 適用條件與資料保留起算點。NiceKate 兩篇釐清定價與評測範圍。Gemini 4 Neon 更正對照配置及其因果解讀。JioHotstar、Windows SSH、Trust Center 的新版待獨立審查。
 - 2026-12-05：`bc9dfc3` 修正 Ubuntu 契約 CI 的 README 順序差異。目錄以明確的大小寫排序規則產生。使用 CI 同版 Python 3.11 核對排序、整合驗證及全庫契約，皆以結束碼 0 完成；Ubuntu 實跑待下一次 CI。
 
-- 2026-12-05：`1799f45` 更正 Jev 筆記的 MCP 委派歸因及 Choice／Noul 衍生文件。複審仍待入帳。`77c3805` 修正契約整合測試複本。保留筆記交叉連結與任務依賴，實跑對照組與缺任務 ID 的用例通過。
+- 2026-12-05：`1799f45` 更正 Jev 筆記的 MCP 委派歸因及 Choice／Noul 衍生文件。複審已通過（`c38cf41`，2026-12-05）。`77c3805` 修正契約整合測試複本。保留筆記交叉連結與任務依賴，實跑對照組與缺任務 ID 的用例通過。
 
 - 2026-12-05：依 14 天實測數據（Codex 329 次執行 237.7M tokens，三方合計估 265M～300M tokens，76.1% 為重複審查、41.8% 審於無待辦筆記）精簡獨立審查管線（詳見 [`docs/review-pipeline-postmortem.md`](docs/review-pipeline-postmortem.md)）：(1) 僅含有效待辦任務之筆記納管，無待辦／`archived` 免審；(2) 必審範圍改為 `REQUIRED_SCOPES = (facts, evidence, task_impact)` 單道收斂，取消強制雙道 Chrome 捲留言乒乓；(3) 區分 Blocking vs Minor（minor 記正文直接 pass），複審只核對前次清單與 diff；(4) 取消 `≥2` 處更正與下修 `full` 強制觸發 `audit`，抽查降為 1/10；(5) 超過 7 天改 warning 不鎖全庫 CI；(6) 重設 `reviews/legacy-baseline.json`（涵蓋 223 篇，`LEGACY_BASELINE_SHA256 = 8a4ebca7232f9dd4b8ec03251eeabb07ebaf0e3d1c90a37d79fbf631d8cb6f69`）止血 73 篇舊債，並停用本機自動補審排程；(7) `build_index.py` 將已完成／已關閉任務明細與全庫索引拆至 `docs/ARCHIVE_INDEX.md`，瘦身 `README.md` 與 `AGENTS.md`。
 - 2026-11-25：已修復 CodeQL alert #9（`py/incomplete-url-substring-sanitization`）；`validate_result()` 改用 `urlsplit(url).hostname`，只比對 `github.com` 或真正的子網域，避免查詢參數、路徑及偽造網域誤判。修復 commit：`c9d747cdf79d8e2ce39ae2fb41ddd6ffc6d9f447`。反例測試 `test_validate_result_ignores_github_text_outside_hostname` 在舊邏輯失敗，修後通過；合法網域與 metadata 驗證亦有測試。驗收：`python -m unittest discover -s tests`（951 項、跳過 4 項）及 `python tools/verify_inbox.py` 均 exit 0。測試暫存目錄限於工作樹，程序環境的 `GIT_CEILING_DIRECTORIES` 設為該暫存目錄，避免非 Git repo 案例找到上層工作樹。
