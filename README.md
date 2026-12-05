@@ -92,7 +92,7 @@
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
 | 2026-12-04 | 🔴 | [雷蒙三十《AI Agent 搬家教學：Claude Code 轉 Codex》評估：對照 agent-assets 四端 SSOT、Windows Symlink 陷阱與跨端 MCP 盤點缺口](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | `claude-code`, `codex`, `ssot` | 0 / 1 |
-| 2026-12-04 | 🔴 | ⏳ 待獨立審查｜[小眾軟體《Windows SSH 啟用後量子加密》查證與本機環境實測：Win32-OpenSSH Preview 邊界、PATH 優先序與 Git for Windows 10.6p1 對照](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | `windows-11`, `openssh`, `post-quantum-cryptography` | 0 / 1 |
+| 2026-12-04 | 🔴 | [小眾軟體《Windows SSH 啟用後量子加密》查證與本機環境實測：Win32-OpenSSH Preview 邊界、PATH 優先序與 Git for Windows 10.6p1 對照](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | `windows-11`, `openssh`, `post-quantum-cryptography` | 0 / 1 |
 | 2026-12-03 | 🔴 | [Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 | 2026-12-02 | 🔴 | [事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 | 2026-12-02 | 🔴 | [Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
