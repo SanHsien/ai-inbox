@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 314 項任務：🔴 未做 41／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 315 項任務：🔴 未做 42／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -87,6 +87,7 @@
 | `T-20261205-09` | 🔴 未做 | 低 | 驗證 `firecrawl-local` 在 Windows 11 的編譯／運行可行性、純離線不回退雲端設定與對照 `Scrapling` 分工，產出 `docs/firecrawl-local-windows-eval.md` | `C:\GitHub\ai-inbox\docs\firecrawl-local-windows-eval.md`（收錄於集群 3；**不直接寫入全域 `~/.claude.json`／Hermes 預設設定，對外測試僅抓少量公開靜態文件頁並設限速，避免被封本機 IP**） | [2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | 2026-12-05 |
 | `T-20261205-10` | 🔴 未做 | 低 | 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md` | `C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**） | [2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | 2026-12-05 |
 | `T-20261205-12` | 🔴 未做 | 低 | 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md` | `C:\GitHub\ai-inbox\docs\artex-cc-authorized-pentest-eval.md`（收錄於集群 3；**僅作唯讀原始碼審查與隔離規範設計，禁止對任何非本機／非自有授權目標執行測試，亦不得將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA**） | [2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | 2026-12-05 |
+| `T-20261205-13` | 🔴 未做 | 低 | 唯讀審查 `ninedter/llm-usage-tracker` 四家采集器（Claude / Codex / Grok / Antigravity）之憑證安全與 Windows 11 相容性，評估自架或借鏡 `collector.py` 架構至 `docs/llm-usage-tracker-windows-eval.md` | `C:\GitHub\ai-inbox\docs\llm-usage-tracker-windows-eval.md`（收錄於集群 1；**先做唯讀原始碼與安全檢查，不直接執行來路不明 Docker build 或安裝全域 IDE 擴充套件，亦不修改現有排程腳本**） | [2026-12-05-ninedter-llm-usage-tracker-v030-eval](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -98,7 +99,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 242 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 243 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -110,6 +111,7 @@
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界](./notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md) | `chatgpt-plugin`, `2d-animation`, `video-generation` | 0 / 0 |
 | 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
@@ -131,7 +133,6 @@
 | 2026-12-01 | 🔴 | [Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 | 2026-12-01 | ⚪ | [Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | [截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
-| 2026-12-01 | ⚪ | [Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -198,6 +199,7 @@
 - 跨Agent搬家評估：[雙棲搬家SSOT評估](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md)
 - 多Session工程治理：[多Session長任務治理](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md)
 - Agent架構節流規範：[Anthropic 8模式評估](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md)
+- 四家額度集中監控：[LLM Usage Tracker評估](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md)
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
 - 雲端託管Agent動態：[Muse Bot邀請碼評估](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md)
 - AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)
