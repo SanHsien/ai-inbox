@@ -37,6 +37,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md`](./2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)（回覆中 `@airo0215` 提及的 Blender 白模接影片生成路線）
   - [`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`](./2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md)（Google AI Pro 與 Antigravity 額度邊界）
+  - [`aiposthub：Google AI Pro 加入 Colab 算力（200 Compute Units / A100 80GB）`](https://www.threads.com/@aiposthub/post/DeWySs7kt2B)（2026-10-11 整理：Google AI Pro 訂閱戶部分已配發 Colab 進階運算單元，實測約 200 Compute Units，可嘗試申請 `A100 80GB`／`L4`／`T4`；但熱門時段 `A100` 仍常需排隊或退回 `L4`）
 
 ---
 
@@ -47,7 +48,9 @@ tags:
   - 回覆區討論重點：(a) 有人指出會導致 GPU 更難搶；(b) `cai.chengkai` 提議寫排隊工具、排到自動載入腳本；(c) `airo0215` 建議用無頭 + Blender 白模 + ComfyUI + Wan/Hunyuan 做成技能定稿（對應既有 `2026-11-27` 筆記）。
 - **官方現況查證（2026-12-05）**：
   - **2026 年已有官方 `google-colab-cli`**：從本機終端直接用 `colab` 申請 T4／A100 執行期並執行腳本（`colab exec`），根本不需開瀏覽器讓 AI 點網頁按鈕。
-  - **免費版風控紅線**：Colab FAQ 明列免費版若偵測到「繞過 Notebook UI 跑外部 Web UI（如獨立開隧道跑 ComfyUI Web）」、「自動刷重連」或「多帳號搶資源」，隨時可能被斷線甚至停權；且閒置或長跑會觸發隨機人機驗證（CAPTCHA）。
+  - **免費版 vs Google AI Pro 權益實況**：
+    - 依 `aiposthub`（2026-10-11）與社群實測（`jiang_yude_coach`、`aidec14`），**Google AI Pro 訂閱方案已整合 Colab 進階運算額度**（部分帳號實測配發約 **200 Compute Units／月**，T4 約耗 1.15 units/hr，可申請 `A100 80GB` 或退回 `L4`；且因為有正額度 Compute Units，可解除免費版不準跑外部 Web UI 等部分限制）。
+    - 相對地，Colab FAQ 明列免費版若偵測到「繞過 Notebook UI 跑外部 Web UI」、「自動刷重連」或「多帳號搶資源」，隨時可能被斷線甚至停權；且閒置或長跑會觸發隨機人機驗證（CAPTCHA）。即便擁有 Google AI Pro 額度，熱門時段 `A100` 仍可能因供不應求而被退回 `L4` 或需要排隊重試。
 
 ---
 
