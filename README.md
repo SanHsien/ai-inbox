@@ -97,11 +97,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 240 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 241 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[yangmicky《Antigravity 4 外掛 + 2 自製側欄 Panel》評估：MCP Apps (ext-apps)、Context Mode 省額度與跨 AI 派工對照](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | `antigravity`, `mcp-apps`, `context-mode` | 0 / 1 |
+| 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
@@ -130,7 +131,6 @@
 | 2026-12-01 | 🔴 | [截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
 | 2026-12-01 | ⚪ | [Facebook 評估：一股GoodJob 以 NT$60/月粉專訂閱變現 28 個 AI 小幫手——低摩擦安裝包、許願池留存與單位經濟邊界](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md) | `ai-monetization`, `subscription`, `churn-rate` | 0 / 0 |
 | 2026-12-01 | ⚪ | [Facebook 評估：Claude Taiwan 討論 Threads 關鍵字海巡自動回文——Meta 封號風險與人機協作半自動草稿邊界](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) | `threads`, `social-automation`, `anti-bot` | 0 / 0 |
-| 2026-12-01 | 🔴 | [Threads 評估：AI郵報介紹 Ratchet（itsthecsguy/ratchet）把 CLAUDE.md／AGENTS.md 規則轉為強制 Hooks——預設 fail-open、直讀指令繞過邊界與 Windows 編譯評估](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | `ratchet`, `agents-md`, `claude-md` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -198,6 +198,7 @@
 - 多Session工程治理：[多Session長任務治理](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md)
 - Agent架構節流規範：[Anthropic 8模式評估](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md)
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
+- 雲端託管Agent動態：[Muse Bot邀請碼評估](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md)
 - AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
