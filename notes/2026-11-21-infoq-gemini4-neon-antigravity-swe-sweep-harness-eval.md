@@ -6,8 +6,8 @@ source_platform: "infoq.cn"
 author: "Tina"
 analyzed_at: "2026-11-21"
 analyzed_by: "antigravity"
-written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-30"
+written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: full
 source_images: 6
 source_replies: 0
@@ -51,7 +51,7 @@ tags:
   - API 定價：輸入 $3 / 輸出 $15（每 1M tokens）；Carbon / Argon 首發優惠至 11/30 為 $2/$10，12/1 漲至 $4/$20。
 
 - **SWE-sweep Harness 配對比較（Google 自行計算）**：
-  - Google 以 mini-swe-agent 與各家官方 Agent Harness 分別測試三款模型。依 [Google 評測方法](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf)，數字是**子任務加權分數（subtask-weighted reward）**，不是「完整任務解決比例」；provider harness 分別是 Antigravity-CLI 1.5.9、Claude Code、Codex（Codex 與 Claude Code 版本未註明）。數字與 [Google 模型卡](https://deepmind.google/models/model-cards/gemini-4-neon/) 一致：
+  - Google 以 mini-swe-agent 視覺版和各家的 Agent Harness 分別測試三款模型。依 [Google 評測方法](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf#page=3)，表中為子任務加權分數，與 [Google 模型卡](https://deepmind.google/models/model-cards/gemini-4-neon/) 一致。各家的配置分別是 Antigravity-CLI 1.5.9、Claude Code 與 Codex，後兩者未標版本。
 
   ```text
   模型                mini-SWE   自家 Agent Harness   倍率   （子任務加權分數）
@@ -62,7 +62,7 @@ tags:
   ```
 
   - **Antigravity Harness 與 Gemini 經過聯合訓練**（[Antigravity 官方文件](https://antigravity.google/docs/overview?tab=ide) 寫明 harness 與 Gemini 模型 co-trained，但沒有量化效果），Neon 針對長程程式 Session 優化了不必要的檔案讀取並改善上下文管理。原文分兩段說明多代理能力：其一是 Antigravity 可讓多個子 Agent 在各自獨立的 Git worktree 中工作並驗證改動（原文此處未限定子代理由哪款模型擔任）；其二是 Neon 透過 Carbon 推出的 `/swarm` 功能可並行調度多個 Hydrogen 子 Agent，且 Google 未公布這套分工的單任務成本。Google 評測方法也註明 Antigravity-CLI 預設有可分派子代理掃描整個程式庫的工具，特別適合 SWE-sweep 這類找 bug 任務——也就是這組比較同時改變了框架與工具能力；原文亦在該段附註但書：「只公布 mini-SWE 和 Antigravity 兩套配置成績，各項優化貢獻多少、換到其他程式庫能否複現還有待驗證」。
-  - **GPT-6.2 Sol 接入 Codex 反而下降**（11.6% → 8.3%），為三組中唯一負向的 Harness 耦合效果。
+  - **GPT-6.2 Sol 兩套配置相差 3.3 個百分點**：mini-swe-agent 視覺版 11.6%，Codex 配置 8.3%。公開方法未隔離框架、工具與設定各自的影響。
   - **原文另列之其他基準數據**：Terminal-Bench 4.1 為 `65.2%`、FrontierCode 2.0 為 `46.2%`。
 
 - **知識工作與視覺推理進步**：
@@ -89,7 +89,7 @@ tags:
 
 ## 2. 對現有系統的啟發與架構映射
 
-- **Harness 選擇是選型盲區**：這組配置顯示，框架選擇可能大幅影響成績。Sol 在 mini-SWE 為 11.6%，接入 Codex 反而是 8.3%——**「榜單上的裸分」和「接入工具鏈後的分數」可以反向**。但這只是 Google 自行計算的一組比較，不能據此斷定框架影響一般而言大於模型差距。這是本機路由決策的警示。
+- **路由選擇宜比較完整配置**：Google 的 Sol 自測在 mini-swe-agent 視覺版為 11.6%，在 Codex 配置為 8.3%。兩端各有框架，數字適用於這組配置，對本機路由的影響仍待實測。
 - **AGY 聯合訓練的貢獻尚未量化**：官方確認聯合訓練存在，但公開比較同時改變了框架與工具（含子代理工具），沒有拆分聯合訓練效果的消融實驗，所以 39% 有多少來自聯合訓練仍未知。文章也指出「各項優化分別貢獻了多少，以及換到其他代碼倉庫後能否複現，還有待驗證」。在本機評估中不可將此 39% 直接類推至非 AGY 環境。
 - **與既有筆記交叉參照**：本篇（InfoQ 評析）轉述 Google 自行計算的評測與 Artificial Analysis 的評測；`2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md`（Woshipm 饼干哥哥文章筆記）整理社群文章與實測轉述（CursorBench、JAZII）。Google 的比較是廠商自行計算，沒有隔離其他變因，不宜稱為控制實驗。兩份合併後構成較完整的 Neon 能力剖面。
 

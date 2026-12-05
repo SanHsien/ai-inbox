@@ -6,8 +6,8 @@ source_platform: "appinn.com (小眾軟體)"
 author: "青小蛙"
 analyzed_at: "2026-12-04"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: full
 source_reviewed_at: "2026-12-04"
 source_images: 5
@@ -58,10 +58,10 @@ tags:
   2. **10.x 版本目前仍屬 Microsoft Preview（非生產正式版）**：透過 `gh api` 檢查 [`PowerShell/Win32-OpenSSH`](https://github.com/PowerShell/Win32-OpenSSH/releases) 與 `winget search Microsoft.OpenSSH`，`10.0.0.0p2-Preview`（`2025-10-27`）與 `10.4.0.0p1-Preview`（`2026-10-20`）之發行說明首行皆明確標示 **`This is a preview-release (non-production ready)`**，且 `winget` 目前僅提供 `Microsoft.OpenSSH.Preview`（`10.4.0.0`），尚未見 `10.x` 非 Preview 正式版。
   3. **AI 威脅說法缺依據、核心威脅為量子 SNDL**：文章順帶提及「AI 对算法的研究」帶來的加密威脅但未附技術證據；依 [OpenSSH 官方 PQ 說明](https://www.openssh.org/pq.html)，推動 PQC KEX 遷移的明確威脅模型是量子電腦的 **「Store/Harvest Now, Decrypt Later」**。
   4. **上游能力、雙邊協商與簽章金鑰邊界（OpenSSH `pq.html`）**：
-     - 上游 OpenSSH 自 **9.0（2022-04）** 預設提供 `sntrup761x25519-sha512`，**9.9** 新增 `mlkem768x25519-sha256` 並於 **10.0（2025-04）** 成為預設，**10.1** 起對未使用 PQC KEX 的連線預設印出 `WarnWeakCrypto` 警告（可用 `WarnWeakCrypto no-pq-kex` 選擇性關閉）。
+     - 上游 OpenSSH 9.0 預設採用 `sntrup761x25519-sha512@openssh.com`。9.9 新增無後綴名稱 `sntrup761x25519-sha512` 及 `mlkem768x25519-sha256`，後者在 10.0 成為預設。10.1 起對未採用混合式 KEX 的連線預設提示 `WarnWeakCrypto`。兩端須有共同啟用的完整演算法名稱。[OpenSSH 9.9 發布說明](https://www.openssh.org/txt/release-9.9) · [OpenSSH 後量子說明](https://www.openssh.org/pq.html)
      - OpenSSH 實作的皆為**混合式（hybrid）KEX**（例如 ML-KEM 搭配 ECDH/x25519），確保即使後量子演算法遭新密碼分析突破，安全性也不低於既有最佳傳統演算法。
-     - **兩項限制**：(a) 僅更換本機客戶端不夠，**遠端 SSH 伺服器亦須支援相同 PQC KEX** 才能成功協商；(b) 本次升級僅保護連線**金鑰交換機密性**，使用者驗證與主機認證之**數位簽章金鑰**（RSA / ECDSA / Ed25519）仍屬傳統演算法（對歷史錄製流量無 SNDL 解密風險，但未來仍須在實用量子電腦出現前輪替）。
-  5. **`PATH` 雙版本並存與備份規範（Microsoft 官方升級指南）**：系統內建 OpenSSH 位於 `C:\Windows\System32\OpenSSH`，GitHub MSI 版安裝於 `C:\Program Files\OpenSSH`（或 `OpenSSH-Win64`）並修改系統 `PATH`——是否命中新版取決於 `PATH` 排序，舊版 `System32\OpenSSH` 預設仍會並存（若改裝含 `Server` 元件須先備份 `C:\ProgramData\ssh`、`administrators_authorized_keys`、主機金鑰與 ACL，並注意連線暫斷風險）。
+     - **兩項限制**：(a) 遠端伺服器也須支援並啟用共同的混合式 KEX；(b) 金鑰交換與認證簽章各自協商，啟用混合式 KEX 不會改換原有 RSA、ECDSA 或 Ed25519 金鑰。上游 OpenSSH 10.4 引入實驗性混合簽章支援，10.6 啟用混合簽章，實際採用情況仍取決於部署版本、金鑰和設定。[OpenSSH 10.6 發布說明](https://www.openssh.org/txt/release-10.6)
+  5. **`PATH` 與多版本檢查**：Windows 內建與 MSI 版本可能並存。安裝前後應用 `where.exe ssh` 與 `ssh -V` 核對命中路徑及版本。這台主機尚未實測 Preview MSI 安裝後的 `PATH` 或內建版本保留狀態。若涉及 Server 元件，先備份 `C:\ProgramData\ssh`、管理員授權金鑰、主機金鑰和 ACL，並安排連線中斷的復原方式。[MSI 安裝指南](https://github.com/PowerShell/Win32-OpenSSH/wiki/Install-Win32-OpenSSH-Using-MSI)
 
 ---
 
@@ -72,18 +72,18 @@ tags:
 | 本機檢查項目 | 實際路徑與執行結果 | PQC KEX 支援與預設行為 |
 | :--- | :--- | :--- |
 | **系統 `PATH` 優先 `ssh`** | `where.exe ssh` -> `C:\Windows\System32\OpenSSH\ssh.exe` | 命中 Windows 內建客戶端 |
-| **系統內建 OpenSSH 版本** | `OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2`（`9.5.6.4`） | **`ssh -Q kex` 僅列 12 項傳統 KEX**（無 `sntrup`/`mlkem`）；`ssh -G github.com` 預設 `curve25519-sha256` |
-| **Git for Windows 內附 `ssh`** | `C:\Program Files\Git\usr\bin\ssh.exe` -> `OpenSSH_10.6p1, OpenSSL 3.5.9` | **已支援 4 項混合 PQC KEX**（含 `mlkem768x25519-sha256`、`sntrup761x25519-sha512`、`sntrup761x25519-sha512@openssh.com`、`mlkem768nistp256-sha256`）；`ssh -G github.com` 預設首位為 `mlkem768x25519-sha256` |
-| **本機 Git SSH 覆寫設定** | `git config --get core.sshCommand` 與 `$env:GIT_SSH` 皆為空值；`winget list --id Microsoft.OpenSSH` 未安裝 | Git `ssh://` 遠端預設沿用 Git 內附 `10.6p1`（註：本機 `ai-inbox` 等目前主採 `https://` 遠端）；PowerShell／Win32 工具直接呼叫 `ssh` 仍走 `9.5p2` |
+| **系統內建 OpenSSH 版本** | `OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2`（`9.5.6.4`） | `ssh -Q kex` 列出 12 個傳統 KEX 名稱；`ssh -G github.com` 的設定首選為 `curve25519-sha256` |
+| **Git for Windows 內附 `ssh`** | `C:\Program Files\Git\usr\bin\ssh.exe` → `OpenSSH_10.6p1, OpenSSL 3.5.9` | 3 種混合式 KEX 對應 4 個名稱：`mlkem768x25519-sha256`、`mlkem768nistp256-sha256`，以及同一 SNTRUP 實作的 `sntrup761x25519-sha512` 與 `sntrup761x25519-sha512@openssh.com`。`ssh -G github.com` 的設定首選為 `mlkem768x25519-sha256`。[OpenSSH 名稱對照](https://github.com/openssh/openssh-portable/blob/V_10_6_P1/kex-names.c#L65-L80) |
+| **本機 Git SSH 覆寫設定** | 當時 `core.sshCommand` 與 `GIT_SSH` 為空，另未記錄 `GIT_SSH_COMMAND` 或 Git 子程序的完整 SSH 路徑 | Git 是否使用內附版本取決於覆寫、安裝及有效路徑。當前 PowerShell 直接執行 `ssh` 的命中路徑已另行確認。[Git SSH 呼叫程式碼](https://github.com/git/git/blob/v2.56.0/connect.c#L1096-L1105) |
 
 ```text
-[本機 Windows 11 當前 SSH 呼叫分流（2026-12-04 實測）]
-  ├── Git CLI (ssh:// 遠端) ──────────▶ C:\Program Files\Git\usr\bin\ssh.exe (10.6p1) ──▶ 預設 PQC (mlkem768x25519-sha256)
-  └── PowerShell / 終端機 / Win32 工具 ─▶ C:\Windows\System32\OpenSSH\ssh.exe (9.5p2) ──▶ 僅傳統 KEX (curve25519-sha256)
+[本機 Windows 11 SSH 路徑與設定首選（2026-12-04）]
+  ├── 直接執行 Git 內附 ssh (10.6p1) ──▶ 設定首選 mlkem768x25519-sha256
+  └── PowerShell 執行 ssh (9.5p2) ─────▶ 設定首選 curve25519-sha256
 ```
 
 - **對本機工作流的實際影響**：
-  1. 若維護者使用 Git over SSH，本機 `Git for Windows` 的 `OpenSSH_10.6p1` 已開箱具備 PQC 支援（甚至比 `Win32-OpenSSH 10.4 Preview` 更新），無須立即引入 Preview MSI 只為了 Git。
+  1. Git 內附 `OpenSSH_10.6p1` 已支援混合式 KEX。若確認 Git 實際使用這支程式，無須只為 Git 安裝 Preview MSI。`ssh -G` 僅顯示配置，應用實際連線的 `kex: algorithm:` 訊息確認協商結果。[ssh 手冊](https://man.openbsd.org/ssh#G)
   2. 但若維護者使用 Windows Terminal / PowerShell 原生 `ssh`、`scp`、SSH Tunnel、VS Code Remote-SSH，或 `SanHsien/agent-relay` 跨機連線依賴系統 `PATH` 的 `ssh.exe`，當前仍落在沒有 PQC 的 `9.5p2`——須在「接受 Microsoft `10.4.0.0p1-Preview` 非生產標籤安裝 `ADDLOCAL=Client`」、「手動把特定工作改指 `Git\usr\bin\ssh.exe`」與「等待 Windows 內建 FOD 更新」三者間做明確風險取捨（不可未經維護者核准逕自替主機安裝 Preview MSI 或變動系統 `PATH`）。
 
 ---
@@ -93,7 +93,7 @@ tags:
 - [ ] **`T-20261204-01`**｜**[優先級：低]** 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**）
   - **執行步驟**：
-    1. 盤點本機 Windows 11 涉及 SSH 的工具路徑與實際命中的可執行檔（PowerShell `where.exe ssh`、`OpenSSH_for_Windows_9.5p2`、`Git\usr\bin\ssh.exe` `10.6p1`、VS Code / Agent SSH 設定與 `agent-relay` 呼叫路徑），彙整只讀診斷指令集（`ssh -V`、`ssh -Q kex`、`ssh -G <host> | Select-String kexalgorithms`、連線 `kex: algorithm:` 檢查）。
+    1. 盤點 SSH 呼叫路徑。分別記錄 `where.exe ssh`、`ssh -V`、Git 的 `GIT_SSH_COMMAND`／`core.sshCommand`／`GIT_SSH` 覆寫及實際啟動的 SSH 完整路徑。診斷表區分 `ssh -Q kex` 的支援清單、`ssh -G <host>` 的設定首選與實際連線的 `kex: algorithm:`。
     2. 建立三方案決策權衡表：(A) 維持系統 `9.5p2` 等待 Windows Update FOD、(B) 將需 PQC 的工具（如 Git／指定 host）指向既有 `Git for Windows` `10.6p1`（注意 OpenSSL vs LibreSSL 與 Windows 系統 `ssh-agent` named pipe 整合差異）、(C) 經維護者手動執行 `winget install "openssh preview" --override "ADDLOCAL=Client"`（明註 Microsoft `This is a preview-release (non-production ready)` 警告、與 `System32\OpenSSH` 並存時的 `PATH` 優先序及 MSI 回滾方式）。
     3. 依據 OpenSSH `pq.html` 與 Microsoft 升級指南補充關鍵密碼學邊界：混合式 KEX 防 SNDL 限制、遠端 `sshd` 須雙邊支援才生效、`10.1+` `WarnWeakCrypto` 行為、傳統簽章金鑰不在 KEX 保護範圍，以及若未來含 `Server` 升級時 `C:\ProgramData\ssh` 與主機金鑰 ACL 備份步驟。
     4. 產出 `docs/windows-ssh-pqc-assessment.md`（引用非 legacy 筆記時須使用反引號路徑），並通過 `python tools/verify_inbox.py`。

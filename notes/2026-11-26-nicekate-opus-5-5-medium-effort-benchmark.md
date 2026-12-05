@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-49c1-75c0-811e-11633ef77a2c"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-49c1-75c0-811e-11633ef77a2c; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: partial
 source_images: 0
 source_replies: 40
@@ -41,8 +41,8 @@ tags:
 ## 0. 原始資料盤點（6 段章節、20:24 逐字稿與 40 則留言）
 
 - **推論深度（Effort）與基準觀察（`00:00–01:44`）**：
-  - 作者引述 Opus 5.5 較 Opus 5 成本降約 40%。Anthropic 在一次 HAProxy 從 C 轉 Rust 的內部測試中，記錄 Opus 5.5 耗時 9.5 小時、Fable 5.1 耗時 12 小時。這組耗時僅適用於該測試。[Anthropic 官方公告](https://www.anthropic.com/claude-opus-5-5#coding)
-  - 作者同時指出思考過程較耗 token，且在 Terminal-Bench 與 FrontierCode 基準上出現**過高 effort 收益遞減甚至倒掛（FrontierCode 上 `High` 表現遜於 `Medium`）**，因此全片測試統一鎖定 **`Medium` 檔位**（測試載體為 Cursor IDE、Claude Desktop 與 Droid，見留言 #5）。
+  - Anthropic 在預設設定與典型工作負載下，估計 Opus 5.5 的執行成本較 Opus 5 低約 40%。API 輸入、輸出單價各低 20%，快取讀取單價低 60%。官方 HAProxy 從 C 轉 Rust 的單次內部測試，Opus 5.5 耗時 9.5 小時，Fable 5.1 耗時 12 小時。[Anthropic 官方公告](https://www.anthropic.com/claude-opus-5-5#coding)
+  - 作者選用 medium，在 Cursor IDE、Claude Desktop 與 Droid 測試（見留言 #5）。官方 FrontierCode v1.1 Main 中 medium 分數高於 high。Terminal-Bench 4.0 中 xhigh 與 max 的差距落在官方報告的測量誤差內，應按各基準分開解讀。[Anthropic 系統卡](https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=176)
 - **六項實測表現總覽（`01:44–20:24`）**：
   1. **《清明上河圖》可漫遊 3D 場景**：Cursor 內耗時 `1h 4m` 完成（留言 #3），碼頭、橋面、船棚、水波與街市質感完整、人物穿模明顯減少，僅局部輪子與少數物件仍有穿模。
   2. **魔尺工坊（Rubik's Snake）**：作者評為目前實測最強，順利完成五角星、八面體／雙球、咖啡杯、星盟球與鋼琴折疊動效，空間演算法與折疊動畫表現突出。

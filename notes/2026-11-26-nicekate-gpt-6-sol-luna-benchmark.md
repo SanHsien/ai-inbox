@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-4240-7210-a6ec-e67d59d0db43"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-4240-7210-a6ec-e67d59d0db43; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: partial
 source_images: 0
 source_replies: 22
@@ -41,7 +41,7 @@ tags:
 ## 0. 原始資料盤點（6 段章節、13:42 逐字稿與 22 則留言）
 
 - **定位與價格變化（`00:00–00:49`、`13:12–13:42`）**：
-  - 作者評測同日推出的 **`GPT-6 Sol`（`xhigh`）** 與 **`Luna`（`Max`）**；指出 `GPT-6 Sol` 相比 `5.6 Sol` 主打輸入與輸出**價格砍半**（讓 Codex 可用額度變多），但編程欺騙率等表現仍以 `Astra` 最低、整體能力明顯落後同日發布的 `Opus 5.5 Medium`。
+  - NiceKate 使用 GPT-6 Sol（xhigh）與 Luna（max）比較影片中的示範項目，並就其中部分項目偏好 Opus 5.5 medium。OpenAI 的「約半價」指 GPT-6 Sol API 相對 GPT-5.6 Sol 既有促銷價，Codex 訂閱額度另依產品規則。系統卡圖 64 的 Coding Deception 專項在 max 設定下記錄 Astra 0.51%、Sol 1.30%、Luna 2.81%，數字限於該測試情境。[OpenAI API 價格](https://openai.com/index/introducing-gpt-6-sol-and-luna/#gpt-6-api-pricing) · [系統卡圖 64](https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf#page=132)
 - **各項實測表現（`00:49–13:12`）**：
   1. **視覺與 3D 建模**：《清明上河圖》畫面簡陋且船上無人；機械蝴蝶與 OpenSCAD 手錶（左上角機械結構露出）尚可；抓娃娃機漏掉右側 Hello Kitty 元素；Blender 沙發弧度雖略勝 Opus 5.5，但 Hello Kitty 抱枕嚴重失真。
   2. **互動、遊戲與指南**：Godot 遊戲中兔子與烏鴉互動失效（不如 Astra）；IKEA 沙發床指南僅直接貼原 PDF 頁面、未生成 3D 安裝動畫；3D 魔尺（眼鏡蛇／小狗／火烈鳥）造型失準；快樂向前衝出現嚴重穿模與閃爍。

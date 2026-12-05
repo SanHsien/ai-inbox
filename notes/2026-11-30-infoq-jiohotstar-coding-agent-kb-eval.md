@@ -6,8 +6,8 @@ source_platform: "infoq.cn"
 author: "Leela Kumili（譯者：田橙）"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: full
 source_reviewed_at: "2026-11-30"
 source_images: 3
@@ -43,7 +43,7 @@ tags:
 ## 0. 原始資料盤點（正文、3 張編輯圖片、評論區與 GitHub 核對）
 
 - **實驗設計與受測對象**（JioHotstar 高級資深工程師 Abhishek Bansal 主持，以 **Claude Sonnet** 作為解題模型）：
-  - **六種受測方案**：檔案系統工具基線（File System Tools）、Sourcebot、Graphify、CocoIndex Code、Repowise，以及內部開發的 RAG 管線（圖表 2 另以 `KB + MCP` 標示其一組知識庫配置）。
+  - **六種受測方案**：檔案系統工具基線、Sourcebot、Graphify、CocoIndex Code、Repowise 與內部 RAG。各評測的參賽組合不同：CodeScaleBench 最後用共同題集比較時排除 Repowise；內部問答主要比較 Sourcebot MCP 和 GitHub MCP，並由語言模型評分。[JioHotstar 團隊原文](https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727)
   - **評測基準**：SWE-bench（含 SWE-bench Lite 與 SWE-bench Verified 部分子集）、`CodeScaleBench` 部分子集，以及針對 JioHotstar 自身程式碼庫建置的自訂問答測試框架。
   - **衡量指標**：任務準確率、Token 消耗、智能體互動輪數、工具呼叫軌跡（traces）與工具易用性。
   - **數據揭露邊界**：本篇 InfoQ 中文編譯稿正文未列出具體百分比或 Token 數值（僅提供質性結論與圖 2 的 12 題工具呼叫次數長條圖）；若需具體準確率與成本數據，須另行核對 JioHotstar 原文部落格。
@@ -61,11 +61,11 @@ tags:
   - **評論區**：`0` 則留言（頁面顯示「暫無評論」）。
 - **社群延伸質疑（文內引述之 LinkedIn 討論）**：
   - **Siddharth Vaithinathan**：指出僅對程式碼建索引仍不足，還應納入**架構決策依據（rationale）、約束條件、過往事故（incidents）與結果**，讓 Agent 在修改前能理解「為什麼這樣設計」。
-  - **Tarun Bhargava**：質疑資料子集與機率模型評測下，**同一配置多次執行（multi-run）的成本與準確率變異數**未在報導中揭露。
+  - **Tarun Bhargava**：詢問同一配置重跑時的成本與準確率數據。JioHotstar 公開文章未列出可重算這些變動幅度的逐次結果。[InfoQ 英文版](https://www.infoq.com/news/2026/11/jiohotstar-codingagent-retrieval/)
 - **文內 GitHub 倉庫即時核對（`2026-11-30` GitHub API）**：
   | 專案 | GitHub 倉庫 | 授權 | Stars | 最近更新 | 定位說明 |
   | :--- | :--- | :--- | :---: | :---: | :--- |
-  | **Sourcebot** | [`sourcebot-dev/sourcebot`](https://github.com/sourcebot-dev/sourcebot) | `MIT` | `4,043` | `2026-11-25` | 自架程式碼搜尋與符號索引工具（供人與 Agent 理解程式庫） |
+  | **Sourcebot** | [`sourcebot-dev/sourcebot`](https://github.com/sourcebot-dev/sourcebot) | 公開倉庫的 [LICENSE](https://github.com/sourcebot-dev/sourcebot/blob/main/LICENSE.md) 為 MIT。研究使用 v4 容器，v4 推出時符號導航屬企業功能，v6 起改為閉源開發。應按實際版本與功能查授權。 [v4 發布](https://www.sourcebot.dev/changelog/v4) · [v6 說明](https://www.sourcebot.dev/blog/sourcebot-is-now-closed-source) | `4,043` | `2026-11-25` | 自架程式碼搜尋與符號索引工具（供人與 Agent 理解程式庫） |
   | **Graphify** | [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) | `Apache-2.0` | `155,284` | `2026-11-28` | 本機確定性 AST 解析建立知識圖譜（支援 Claude Code / Codex / Gemini CLI Skill，無向量庫） |
   | **CocoIndex Code** | [`cocoindex-io/cocoindex-code`](https://github.com/cocoindex-io/cocoindex-code) | `Apache-2.0` | `3,002` | `2026-11-25` | 輕量嵌入式 AST 程式碼搜尋引擎 CLI |
   | **Repowise** | [`repowise-dev/repowise`](https://github.com/repowise-dev/repowise) | `AGPL-3.0` | `8,377` | `2026-11-30` | 程式碼健康度、文件生成、死碼偵測與架構決策 MCP |
@@ -85,17 +85,17 @@ tags:
 
 - **與本機基線的關係（採用假設，尚待實測）**：上述外部評測（Claude Sonnet 搭配 SWE-bench Lite 部分子集）顯示簡單或明確任務下，硬加知識庫／MCP 檢索層反而可能增加工具呼叫與 Token 開銷；據此提出本機日常開發維持 `rg`＋分段 `read_file` 基線的**採用假設**，實際本機成本與準確率優勢仍須經同模型、同任務對照實測後確認。
 - **補齊「決策與事故脈絡」缺口**：Siddharth Vaithinathan 提出的「程式碼索引無法捕捉決策理由與事故經驗」，直接呼應本機全域規範要求維護 `REVIEW.md`（修復回註）與 `DECISIONS.md` 的必要性——這類脈絡必須結構化沉澱在 Markdown 文件中，而非期待向量資料庫自動推論。
-- **授權與整合篩選**：`sourcebot-dev/sourcebot`（`MIT`）、`Graphify-Labs/graphify`（`Apache-2.0`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）授權友善；`repowise-dev/repowise` 採 `AGPL-3.0`（依 [官方 LICENSE 第 2、13 節](https://github.com/repowise-dev/repowise/blob/main/LICENSE) 規範執行權利與修改後透過網路互動時須公開對應原始碼之義務，並非一律禁止執行或商用）。為降低授權合規與網路互動對應碼管理成本，**本機採用政策**暫選擇僅將其列為獨立觀察／對照參考，不納入預設整合管線。
+- **授權與整合篩選**：Sourcebot 應先確認指定版本、映像及功能的授權。`Graphify-Labs/graphify`（`Apache-2.0`）與 `cocoindex-io/cocoindex-code`（`Apache-2.0`）可列入對照。`repowise-dev/repowise` 採 `AGPL-3.0`，依 [官方 LICENSE 第 2、13 節](https://github.com/repowise-dev/repowise/blob/main/LICENSE)，單純執行與修改版透過網路互動的義務有別。本機採用政策暫只把它列為對照參考。
 
 ---
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261130-02`**｜**[優先級：低]** 唯讀核對 JioHotstar 原文部落格數據並評估 `Sourcebot`（MIT）、`CocoIndex Code`（Apache-2.0）與 `Graphify`（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md`
+- [ ] **`T-20261130-02`**｜**[優先級：低]** 唯讀核對 JioHotstar 原文數據，評估 Sourcebot（依版本及功能核對授權）、CocoIndex Code（Apache-2.0）與 Graphify（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md`
   - **執行步驟**：
-    1. 唯讀檢閱 JioHotstar 原文部落格（`https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727`），補齊 InfoQ 中文編譯版未列出的各方案具體準確率、Token 消耗與多次執行變異數說明。
-    2. 唯讀檢閱 `sourcebot-dev/sourcebot`（`MIT`）、`cocoindex-io/cocoindex-code`（`Apache-2.0`）與 `Graphify-Labs/graphify`（`Apache-2.0`）官方 README 與工具原語，確認 Windows 11 原生執行條件與依賴；`repowise-dev/repowise`（`AGPL-3.0`）依本機採用政策暫僅列對照不納入整合（明註係本機政策選擇，區分單純執行、修改散布與網路互動對應碼義務）。
+    1. 從 [JioHotstar 原文](https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727) 擷取已公開的準確率與 Token 消耗，逐組註明題集和比較範圍。逐次數據或變異量未公開時，記錄缺口。
+    2. 唯讀檢閱 Sourcebot、CocoIndex Code 與 Graphify 的官方文件及工具原語，確認 Windows 11 原生執行條件與依賴。Sourcebot 按版本、映像及功能分列授權。Repowise 依本機採用政策僅列對照，區分單純執行、修改散布與網路互動的對應碼義務。
     3. 制定本機檢索分流準則：明確區分「檔案系統基線（`rg` + 讀檔）」、「結構化／符號索引（大型跨檔修改）」與「語意檢索（模糊需求）」的觸發條件，並納入 `DECISIONS.md` / `REVIEW.md` 作為架構決策與事故脈絡來源。
     4. 產出 `docs/coding-agent-retrieval-routing.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/coding-agent-retrieval-routing.md`，含原文補齊數據或缺失聲明、各倉庫授權與 Windows 11 相容性評估、檢索分流決策表，且 `python tools/verify_inbox.py` 驗證通過。
