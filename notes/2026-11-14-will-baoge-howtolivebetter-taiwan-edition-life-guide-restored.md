@@ -6,8 +6,8 @@ source_platform: "facebook"
 author: "Will 保哥（doggy8088）"
 analyzed_at: "2026-11-14"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 status: archived
 cluster: 3
 cluster_role: "人生指南Skill"
@@ -101,10 +101,12 @@ doggy8088/HowToLiveBetter (zh-tw)
    ▼
 人工校訂：SKILL.md「法律支持你」審限、急難電話、制度內容
    ▼
-zh-tw-locale workflow & book.yml：檢查急難電話、地域說明、部分制度殘句、skill 結構說明與引用／統計檢查（不建 EPUB、不發布、不用憑證）
+   ├── zh-tw-locale.yml：只檢查急難電話、地域與制度用語及 skill 結構
+   └── book.yml：檢查引用與統計並建置 EPUB、PDF、離線 HTML、Anki
+          └── 非 pull_request 事件以 GitHub token 發布到 epub-latest
 ```
 
-重點：**自動化僅涵蓋急難電話、地域說明、部分大陸制度殘句（如審限、跨省就醫、ICP、公積金）及結構／引用一致性檢查**，仍不等於逐條事實查核；法規、健保、勞保等實質內容是否正確仍須人工校訂，且譯者承認尚未逐條核完。
+**自動檢查的範圍**包含急難電話、地域說明、部分制度殘句（如審限、跨省就醫、ICP、公積金）及結構、引用與統計。法規、健保、勞保仍需人工逐條核對，譯者表示尚未全部核完。流程依固定版本的 [台灣化檢查](https://github.com/doggy8088/HowToLiveBetter/blob/5f9301639680acb6723131e2e071501c96c9986b/.github/workflows/zh-tw-locale.yml) 和 [電子書建置](https://github.com/doggy8088/HowToLiveBetter/blob/5f9301639680acb6723131e2e071501c96c9986b/.github/workflows/book.yml)。電子書流程宣告 `contents: write`，發布步驟使用 `github.token`。
 
 ### 上游寫作規則（CLAUDE.md 節錄，值得借鏡）
 

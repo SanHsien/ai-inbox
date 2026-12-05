@@ -96,7 +96,7 @@
 | 2026-12-03 | 🔴 | [Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 | 2026-12-02 | 🔴 | [事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 | 2026-12-02 | 🔴 | [Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
-| 2026-12-02 | ⚪ | ⏳ 待獨立審查｜[Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
+| 2026-12-02 | ⚪ | [Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
 | 2026-12-01 | 🔴 | [Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 | 2026-12-01 | ⚪ | [Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 | 2026-12-01 | 🔴 | [截圖評估：三段式對話輔助架構（Jev 判斷＋Gemini 2.5 Flash 回覆／OCR 兜底）與 Vercel AI Gateway Free Tier HTTP 400 限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md) | `jev`, `system-one`, `vercel-ai-gateway` | 0 / 1 |
@@ -266,7 +266,7 @@
 - UN統計MCP知識圖譜：[UN數據圖譜與MCP評析](./notes/2026-11-26-un-system-data-commons-google-mcp.md)
 - 學術語料庫工作流：[GeminiNotebook學術指南](./notes/2026-11-26-vista-researcher-tw-gemini-notebook-academic-guide.md)
 - 多平台IM框架：[AstrBot多平台IM框架評估](./notes/2026-11-27-aiposthub-astrbot-im-agent-framework-eval.md)
-- 地端無審查模型選型：[10款無審查地端模型實測](./notes/2026-11-27-darkschen-10-uncensored-local-llms-benchmark.md)
+- 地端無審查模型選型：[六種地端模型十組量化實測](./notes/2026-11-27-darkschen-10-uncensored-local-llms-benchmark.md)
 - Astra規則調優：[GPT-6 Astra規則優化指南](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md)
 - 四個外掛與安檢：[Claude四外掛與Skill安檢](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md)
 - 三層記憶檢索法：[三層遞進記憶檢索](./notes/2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron.md)

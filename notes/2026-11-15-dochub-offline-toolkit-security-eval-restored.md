@@ -6,8 +6,8 @@ source_platform: "Facebook 社團（Claude Taiwan）/ Web"
 author: "李適秋（home-999.com；禾久室內裝修設計有限公司贊助）"
 analyzed_at: "2026-11-15"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 status: archived
 cluster: 3
 cluster_role: "DocHUB閉源查證"
@@ -97,7 +97,8 @@ tags:
 | :--- | :--- | :--- |
 | **台灣繁中個資遮蔽** | [`danyuchn/pii-guard`](https://github.com/danyuchn/pii-guard) | **MIT 開源**，支援台灣身分證／統編／CKIP NER 與可逆補標 |
 | **PDF 合併／轉檔／OCR** | **Stirling-PDF** / **BentoPDF** | **Stirling-PDF** 採 open-core 模式，[根目錄 LICENSE](https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE) 明列多個目錄適用各自授權，選用前須按版本與功能核對授權；**BentoPDF** 若採瀏覽器 WASM 完全離線／隔離部署，須依 [官方離線說明](https://github.com/alam00000/bentopdf#-air-gapped--offline-deployment) 預先備妥 WASM、OCR worker、語言資料與文字層字型等資源，預設線上資源不會自動成為完整離線環境 |
-| **滾動長截圖與標註** | **ShareX** / **Flameshot** | 開源 Windows 截圖與自動化標準工具 |
+| **滾動長截圖與標註** | **ShareX** | 官方功能包含捲動擷取與標註。[ShareX](https://getsharex.com/) |
+| **一般截圖與標註** | **Flameshot** | 滾動長截圖仍見於功能需求討論，未確認已發布。[Flameshot #1130](https://github.com/flameshot-org/flameshot/issues/1130) |
 | **檔案差異比對** | **WinMerge** / **Meld** / **Code - OSS Diff** | 開源本機比對（註：`Code - OSS` 原始碼採 MIT；Microsoft Visual Studio Code 官方發行版另採產品授權） |
 
 ---
@@ -105,4 +106,4 @@ tags:
 ## 3. 評估結論與待辦事項決策
 
 - **是否納入開發／工作流待辦**：**不建議導入，暫不建立工程任務**（維持 `status: archived`）。
-  - **理由**：經查該工具實為閉源二進位執行檔（非貼文所稱開源專案），具備頻繁自動更新、註冊全域熱鍵、誘導關閉系統防護且接觸敏感辦公檔案（實際權限、網路實測行為與鍵盤實作未查證），所有子功能皆已有成熟、可審查授權與原始碼的開源替代方案，不具導入價值。
+  - **理由**：頁面提供的是閉源執行檔，具備自動更新、全域熱鍵，並要求略過系統防護，使用情境又涉及敏感辦公檔案。實際權限、網路行為與鍵盤實作未查證。第 2.2 節列出核心需求的開源候選方案，其餘子功能與候選方案成熟度尚未評估。基於上述風險，維持不導入的決定。

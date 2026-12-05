@@ -7,7 +7,7 @@ author: "Gonzalo Melo (@gonzalomelov)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen-tiered-high@14dc1114-84af-47d6-8b5d-66165d56f02a"
-revised_at: "2026-12-04"
+revised_at: "2026-12-05"
 source_review: full
 source_images: 1
 source_replies: 2
@@ -104,6 +104,6 @@ tags:
   - **狀態**：⚪ 不做（本機無 Home Assistant / Polycam 智慧家庭 3D 數位孿生實務需求，暫不擴寫規格）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\scan-to-threejs-spatial-agent-spec.md`（收錄於集群 2；僅擴充規格，不強制引入 Home Assistant 實機部署）
   - **執行步驟**：
-    1. 參照 `@gonzalomelov` 示範之裝置標籤（開關狀態、色溫/亮度、功耗 `W`、離線警告與人員位置）與點擊控制卡互動模式，定義 Three.js 裝置 Mesh 的 `userData` 綁定欄位（`entityId`、`domain`、`deviceClass`、`labelAnchor`）。
+    1. 參照 `@gonzalomelov` 示範的裝置標籤（開關狀態、色溫／亮度、功耗 `W`、離線警告）與點擊控制卡互動模式，定義 Three.js 裝置 Mesh 的 `userData` 綁定欄位（`entityId`、`domain`、`deviceClass`、`labelAnchor`）。畫面也有顯示人物名稱的標籤，人員定位與追蹤功能尚未查證。
     2. 規範「狀態只讀訂閱（State Sync）」與「點擊觸發控制回呼（Raycasting `onEntitySelect`）」的隔離邊界，明確標註本案原貼文無開源代碼、屬概念驗證參考。
   - **驗收標準（DoD）**：`docs/scan-to-threejs-spatial-agent-spec.md` 新增數位孿生裝置綁定與 Raycasting 互動契約章節，明註概念驗證邊界，且 `python tools/verify_inbox.py` 驗證通過。

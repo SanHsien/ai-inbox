@@ -6,8 +6,8 @@ source_platform: "threads"
 author: "Charlie Hills (@charliehills)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: partial
 source_reviewed_at: "2026-12-02"
 source_images: 1
@@ -34,7 +34,7 @@ tags:
 - **當前狀態**：`📦 已歸檔 (Archived)`
 - **相關交叉參照**：
   - [`notes/2026-11-21-ben-thompson-write-things-down-harness-memory.md`](./2026-11-21-ben-thompson-write-things-down-harness-memory.md)（Harness 結構化外部狀態與記憶哲學）
-  - [`notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md`](./2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)（Hooks 效能與繞過邊界評估）
+  - [`notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md`](./2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)（Hook 版本、Windows 相容性、Linter 規則與繞過邊界）
   - [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py)（依客觀驗收條件產生獨立 `verify_delivery.py` 驗收腳本）
 
 ---
@@ -68,4 +68,4 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-無新增獨立任務（歸檔備查；Hook 效能與獨立 DoD 驗證分別對應既有 `T-20261201-01` 與 [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py)）。
+無新增獨立任務。`T-20261201-01` 涵蓋 Hook 版本、Windows 相容性、Linter 規則與繞過矩陣，未涵蓋效能量測。本篇將 Hook 效能留作日後評估，暫不另立任務。獨立 DoD 驗證可參照 [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py)。

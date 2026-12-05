@@ -6,8 +6,8 @@ source_platform: "Facebook (Generative AI 技術交流中心)"
 author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
+revised_at: "2026-12-05"
 source_review: partial
 source_images: 1
 source_replies: 40
@@ -16,7 +16,7 @@ source_review_note: "貼文全文、1 張終端機基準測試圖與 13 串頂�
 status: archived
 cluster: 3
 cluster_role: "地端無審查模型選型"
-short_title: "10款無審查地端模型實測"
+short_title: "六種地端模型十組量化實測"
 tags:
   - local-llm
   - uncensored
