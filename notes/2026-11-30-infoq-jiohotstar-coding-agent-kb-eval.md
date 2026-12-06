@@ -7,7 +7,7 @@ author: "Leela Kumili（譯者：田橙）"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-12-05"
+revised_at: "2026-12-06"
 source_review: full
 source_reviewed_at: "2026-11-30"
 source_images: 3
@@ -36,7 +36,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-11-21-ben-thompson-write-things-down-harness-memory.md`](./2026-11-21-ben-thompson-write-things-down-harness-memory.md)（外部 Markdown 狀態管理與 Harness 設計）
   - [`notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`](./2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md)（按需載入與 Tool Retrieval 架構）
-  - [`notes/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md`](./2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md)（Coding Agent 與 Harness 工具搭配效應）
+  - [`notes/2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md`](./2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md)（Coding Agent 與 Harness 工具搭配效應）
 
 ---
 

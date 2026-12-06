@@ -13,7 +13,7 @@
   - `notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`（Gemini API Tool Retrieval 按需動態載入工具 Schema 與 `v1beta` Interactions API 限制）
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](../notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（`JustVugg/colibri` 三層式 MoE 推理引擎與零生成 `/v1/systemone` 決策端點）
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](../notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（四級模型分工中的快速決策層定位）
-  - [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](../notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)（二元與枚舉決策 API 的執行期觸發機制）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](../notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（二元與枚舉決策 API 的執行期觸發機制）
   - [`docs/model-burn-rate-routing-matrix.md`](./model-burn-rate-routing-matrix.md)（跨模型 Token 燃燒率與路由選型總表）
   - [`docs/gemini-tool-retrieval-and-mcp-spec.md`](./gemini-tool-retrieval-and-mcp-spec.md)（Gemini Tool Retrieval 與 MCP 按需載入整合規範）
 - **TypeSafe AI 官方文件（2026-11-23 核實）**：

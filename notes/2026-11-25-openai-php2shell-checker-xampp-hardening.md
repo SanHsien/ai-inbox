@@ -7,7 +7,7 @@ author: "OpenAI / Wiz / Calif（PHP2Shell 揭露）"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-06"
 source_review: partial
 source_images: 0
 source_replies: 0
@@ -90,5 +90,5 @@ XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議
   - **執行步驟**：
     1. 參考 `openai/php2shell-checker` 的非侵入式雙模態檢查（URL 標頭 `X-Powered-By` / `Server` 與本地執行期版本比對），在 `docs/production-smoke-security-checklist.md` 補充「隱藏 PHP 標頭（`expose_php = Off`）、減少 Apache 版本與模組資訊暴露（`ServerTokens Prod`，仍會送出 `Server: Apache`）與執行期 CVE 基準版本門檻檢核」條目。
     2. 明確區分 `OK` / `POTENTIALLY VULNERABLE` / `UNKNOWN` 三態判讀，避免隱藏標頭時誤判為安全。
-    3. （2026-12-06 併入原 `T-20261205-16`，見 `notes/2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval.md`）新增「後量子密碼（PQC）四層唯讀健檢」專節，涵蓋門口（Cloudflare 回源、`cloudflared`、AWS/GCP IaC 範本）、主機（OpenSSL `>=3.5`、OpenSSH `>=10.0`）、用戶端對外 API 握手（`X25519MLKEM768`）與憑證盤點（RSA/ECDSA），明列「先混合式金鑰交換、再身分憑證」檢查順序與外部實測防靜默降級規定，並互鏈 `T-20261204-01`。
+    3. （2026-12-06 併入原 `T-20261205-16`，見 `notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`）新增「後量子密碼（PQC）四層唯讀健檢」專節，涵蓋門口（Cloudflare 回源、`cloudflared`、AWS/GCP IaC 範本）、主機（OpenSSL `>=3.5`、OpenSSH `>=10.0`）、用戶端對外 API 握手（`X25519MLKEM768`）與憑證盤點（RSA/ECDSA），明列「先混合式金鑰交換、再身分憑證」檢查順序與外部實測防靜默降級規定，並互鏈 `T-20261204-01`。
   - **驗收標準（DoD）**：`docs/production-smoke-security-checklist.md` 完成上述兩項安全健檢增補（含版本標頭三態判讀與 PQC 四層唯讀紅線），維持原有結構完整且 `python tools/verify_inbox.py` 驗證通過。

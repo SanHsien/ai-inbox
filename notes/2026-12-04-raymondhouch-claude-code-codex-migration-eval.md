@@ -7,12 +7,12 @@ author: "侯智薰（雷蒙）"
 analyzed_at: "2026-12-04"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-06"
 source_review: full
-source_reviewed_at: "2026-12-04"
-source_images: 9
-source_replies: 1
-source_review_note: "2026-12-04 已完整讀取文章正文（published 2026-06-09T21:10:29+08:00）、全數 9 張文章圖片（封面圖 1 張＋內文圖表與截圖 8 張）、WordPress REST API 留言（1 則：#886 yu 詢問課程與 SSOT）、伴隨 YouTube 影片 oEmbed 資訊（d7qmp6gjpiU），並查證圖 5 付費倉庫 lifehacker-tw/claude-code-mini-course（HTTP 404 私人課程庫）、公開資源庫 Raymondhou0917/claude-code-resources（325 stars，含 starter-kit/04-mcp-essentials.md）與圖 4 引用之 vercel-labs/skills（skills/find-skills/SKILL.md）。"
+source_reviewed_at: "2026-12-06"
+source_images: 13
+source_replies: 32
+source_review_note: "2026-12-04 已完整讀取《Claude Code 轉 Codex》正文（2026-06-09）、9/9 張圖片、WP 留言（1 則）、d7qmp6gjpiU 影片資訊，並查證 lifehacker-tw/claude-code-mini-course（404 私人）、Raymondhou0917/claude-code-resources（325 stars）與 vercel-labs/skills。2026-12-06 併入同作者《Claude Code 零基礎入門（上＋下）》雙集 YouTube 實查（xo7dE80ktu4 2,108s / 775 行公式 zh-TW 字幕 ＋ 80kCvbsuniw 2,051s / 691 行官方 zh-TW 字幕，共 30 則留言），以及《雷蒙週報 #171（2026-01-19）》早期原型全文、4/4 張配圖與 1 則 WP 留言（post=36771）。"
 status: pending
 cluster: 1
 cluster_role: "跨Agent搬家評估"
@@ -61,6 +61,18 @@ tags:
   9. **圖 8（課程封面）**：《24 小時開始活用 Claude Code》迷你課行銷圖。
 - **留言實查（`1/1` 則 WordPress 留言）**：
   - WP REST API（`posts/38284`）僅有 1 則已核准留言（`#886`，`yu`，`2026-09-18`）：詢問哪一堂課有教 Claude 遷移到 Codex 與建立 SSOT（無技術勘誤或補充）。
+
+### 0.1 配套雙集教學影片合併盤點（`2026-04-08` 上＋下集，`2026-12-06` 併入）
+
+> [!NOTE] 資料來源：以下補充整理自上集 [`xo7dE80ktu4`](https://www.youtube.com/watch?v=xo7dE80ktu4)（`35:08`，`826,711` 觀看，官方 `zh-TW` 字幕 `775` 行）與下集 [`80kCvbsuniw`](https://www.youtube.com/watch?v=80kCvbsuniw)（`34:11`，`137,975` 觀看，官方 `zh-TW` 字幕 `691` 行）及雙集共 `30` 則置頂與熱門留言；影片操作畫面未逐幀觀看，僅依講者口述逐字稿整理並與 [`2026-11-15` 倉庫審查筆記](./2026-11-15-raymondhou-speak-human-tw-and-cc-resources-eval.md) 互證。
+
+- **上下集技術脈絡**：上集聚焦新手 Mac 配置（`Chat → Cowork → Code` 三階段、Google 廣告防釣魚、`Cmux` 終端機修 Shift+Enter／反白自動複製、`cc + No flicker` 別名、23 條防誤刪黑名單與四級權限切換、接上 `Firecrawl`/`Playwright` MCP）；下集示範 `/morning` 早報、`CLAUDE.md` 工具武器庫反寫（防 AI 忘記已授權之 Gmail/Notion/Figma/WordPress）、截圖複刻 `Statusline`（`>80%` `/compact`）、Figma→HTML 固定 CSS 版型生封面與雙公司切換報價單 HTML 工具，並以 Obsidian 視覺檢視本地檔案。
+- **留言實況與安全落差（`30` 則置頂／熱門抽樣）**：`@mrwenz99` 指出影片全示範 macOS＋`Cmux`，Windows 使用者面對 WSL／Node／VSCode 安裝障礙並未涵蓋；`@JingFeiYang` 明確警示新手若照影片示範在設定中直接切換 `Bypass permissions` 並授權 GA／Terminal 權限存在高度誤刪風險；下集置頂附錄之 `Zeabur` 部署文（[`zeabur-cloudflare-deploy-guide`](https://raymondhouch.com/lifehacker/digital-workflow/zeabur-cloudflare-deploy-guide/)，`2026-04-01`）已早於 `2026-10` 資安事件與 `2026-12-31` 停運時程（詳見 [`2026-10-23` Zeabur 資安筆記](./2026-10-23-zeabur-october-2026-security-incident.md)）。
+
+### 0.2 早期原型：《雷蒙週報 #171》三合一 IDE Symlink 實錄（`2026-01-19`，`2026-12-06` 併入）
+
+- **來源連結**：[`raymondhouch.com/newsletter/171/`](https://raymondhouch.com/newsletter/171/)（4 張配圖、WP `post=36771` 1 則留言 `Elik`，原 `2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval` 併入歸檔）。
+- **核心脈絡（Antigravity IDE `Raymond-Agent` 工作區實拍，`nl_2.webp`）**：早期即採用 `.agent/`、`.claude/`、`100_Todo/`、`200_Journal/Dayflow/`、`300_Notes/` 目錄與 Symbolic Link 同步 `CLAUDE.md`/`.agent/` 給 `Cursor`、`Claude Code`、`Antigravity`（當時即耗去整個下午排除 symlink 路徑權限問題，印證本機後續放棄 symlink 改走 `ssot_reference.py` 的正確性）；日常搭配「抓 FB / 寫日記」觸發詞＋人類把關 WP 發布＋防「為用 AI 硬造重型 `300_People/` CRM」反工具驅動偽需求自省（週報另列超過 `30,000` 訂閱／`>55%` 開信率自述及卡片盒筆記優惠推廣 `hi.sat.cool/qYOSR`，僅作備查）。
 
 ---
 

@@ -22,6 +22,8 @@ tags:
   - sonnet
   - fable
   - agent-advisor
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 ---
 
 # Claude Code 原生 `/advisor` 指令與伺服端 `advisor_20260301` 工具評估：Sonnet 主模型＋Opus/Fable 顧問機制與本地 `SanHsien/agent-advisor` 架構對比
@@ -31,7 +33,7 @@ tags:
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四級模型分工架構）
-  - [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](./2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)（Claude Code 四角色動態調用原則）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四角色動態調用原則）
   - [`notes/2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md`](./2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md)（Will 保哥 Opus + Haiku 動態工作流實測）
 
 ---

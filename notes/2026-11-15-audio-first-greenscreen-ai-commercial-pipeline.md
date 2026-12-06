@@ -20,6 +20,8 @@ tags:
   - ffmpeg
   - elevenlabs
   - remotion
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 ---
 
 # 免剪輯軟體 17 秒 AI 商業廣告管線：Audio-First 節奏表、綠幕角色解耦與 FFmpeg Chroma Key 合成評估
@@ -31,7 +33,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-10-18-awesome-opus5-5-videos-prompt-zoo.md`](./2026-10-18-awesome-opus5-5-videos-prompt-zoo.md)（Remotion / 程式化影片生成）
   - [`notes/2026-10-24-ai-influencer-ig-story-chatgpt-heygen-elevenlabs.md`](./2026-10-24-ai-influencer-ig-story-chatgpt-heygen-elevenlabs.md)（數位人與 ElevenLabs 配音工作流）
-  - [`notes/2026-11-13-hao0321-editkin-free-ai-video-editor-windows.md`](./2026-11-13-hao0321-editkin-free-ai-video-editor-windows.md)（Windows 本機 AI 剪輯工具）
+  - [`notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md`](./2026-11-30-hao0321-editkin-social-post-integration-eval.md)（Windows 本機 AI 剪輯工具）
 
 ---
 

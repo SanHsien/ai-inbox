@@ -1,49 +1,55 @@
 ---
 id: "2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval"
-title: "人人都是產品經理雙文合併評估（冲量AI／叶小钗）：Graph Engineering vs Agent Loop——五層工程棧、執行序非相依陷阱與何時該用 Graph"
+title: "Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）"
 source_url: "https://www.woshipm.com/ai/6435008.html"
-companion_url: "https://www.woshipm.com/share/6437574.html"
-source_platform: "woshipm.com (冲量AI ＋ 叶小钗)"
-author: "冲量AI / 叶小钗"
+source_urls:
+  - "https://www.woshipm.com/ai/6435008.html"
+  - "https://www.woshipm.com/share/6437574.html"
+  - "https://chtouch.com/loop-engineering-self-correcting-ai-guide/"
+source_platform: "woshipm.com (冲量AI／叶小钗) ＋ chtouch.com (關鍵應用)"
+author: "冲量AI / 叶小钗 / chtouch"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
 revised_at: "2026-12-06"
 source_review: full
 source_reviewed_at: "2026-12-06"
-source_images: 11
+source_images: 15
 source_replies: 2
-source_review_note: "2026-12-06 已完整讀取冲量AI《Graph Engineering 到底是什么？一口气讲清楚》（2026-07-25，5 張圖表＋1 則留言「蓝雨晴」）與叶小钗《Agent Loop与Graph Engineering：不是替代，是分工》（2026-07-30，6 張圖表含 PaperAgent 與学术圖譜示意＋1 則留言「科诺」），並視覺檢視全部 11 張非裝飾圖片。"
+source_review_note: "2026-12-06 已完整讀取三文並視覺檢視全部 15 張非裝飾配圖：(1) 冲量AI《Graph Engineering 到底是什么？》（2026-07-25，5 張圖表＋1 則留言「蓝雨晴」）；(2) 叶小钗《Agent Loop与Graph Engineering》（2026-07-30，6 張圖表＋1 則留言「科诺」）；(3) 關鍵應用 chtouch《Loop Engineering 自我修正 AI 迴圈》（2026-06-23，無留言區，4 張配圖含 ReAct 四步圖與 Google Colab 實作截圖，已由原獨立筆記整併入本篇）。"
 status: archived
 cluster: 1
 cluster_role: "Loop與Graph"
 short_title: "Loop與Graph工程分工"
 tags:
   - graph-engineering
+  - loop-engineering
   - agent-loop
   - context-rot
   - orchestration
   - dag
-  - knowledge-graph
-  - architecture
+  - loopmaxxing
 ---
 
-# 人人都是產品經理雙文合併評估（冲量AI／叶小钗）：Graph Engineering vs Agent Loop——五層工程棧、執行序非相依陷阱與何時該用 Graph
+# Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）
 
-- **來源連結（互補雙文合併評估）**：
+- **來源連結（三文合併歸檔，技術規格已併入 `T-20261206-04`）**：
+  - 關鍵應用 chtouch（`2026-06-23`，`0` 留言，`4` 圖）：[黃仁勳說的 Loop Engineering 是什麼？用範例帶你做出會自我修正的 AI 迴圈](https://chtouch.com/loop-engineering-self-correcting-ai-guide/)
   - 冲量AI（`2026-07-25`，`2,870` 瀏覽、`1` 則留言）：[Graph Engineering 到底是什么？一口气讲清楚。](https://www.woshipm.com/ai/6435008.html)
   - 叶小钗（`2026-07-30`，`1,262` 瀏覽、`1` 則留言）：[Agent Loop与Graph Engineering：不是替代，是分工](https://www.woshipm.com/share/6437574.html)
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261206-04`）
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務 `T-20261206-05` 已併入 [`T-20261206-04`](./2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)）
 - **相關交叉參照**：
-  - [`notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md`](./2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)（Anthropic Managed Agents 動態編排與 `run-workflow` 落地實作）
+  - [`notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md`](./2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)（`T-20261206-04`：Anthropic Managed Agents 動態編排與 `run-workflow` 落地實作）
+  - [`docs/agent-autoloop-event-sourcing-and-ttl-spec.md`](../docs/agent-autoloop-event-sourcing-and-ttl-spec.md)（本庫迴圈 TTL、停損與事件溯源規格）
   - [`notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md`](./2026-11-25-google-procedural-graphs-self-evolving-agents.md)（Google Procedural Graphs 研究）
 
 ---
 
-## 0. 原始資料盤點（雙文論點張力、11 張圖表與 2 則留言）
+## 0. 原始資料盤點（三文、15 張圖表與 2 則留言）
 
-- **圖片盤點（`5 + 6 = 11` 張皆已視覺檢視）**：
+- **圖片盤點（`5 + 6 + 4 = 15` 張皆已視覺檢視）**：
+  - **關鍵應用 chtouch（`4` 張）**：ReAct 四步循環示意圖（`感知 → 推理 → 行動 → 觀察`→ 測試失敗重試）與 3 張 Google Colab（`USE_MOCK_AI = True`，`max_iterations = 5`）自我修正 3 次迭代通過測試截圖。另轉述黃仁勳、Peter Steinberger 與 Boris Cherny 談 loops 觀點惟未附原始訪談連結，僅作敘事背景參考；明確點出 **`loopmaxxing`（目標模糊造成無意義空轉）**與**嚴禁未經隔離直接在主機 `exec()` 模型生成碼**兩條實務紅線。
   - **冲量AI（`5` 張）**：封面圖 1 張＋4 張原創圖解——(1) 《AI 工程的五層演進》（`Prompt` → `Context` → `Harness` → `Loop` → `Graph`）；(2) 《從單 Loop 到 Graph》（單 Agent 串行循環 vs 視訊／論文／新聞三路並行→綜合→核查→編輯→人工確認）；(3) 《Graph 裡其實有兩張圖》（控制 Graph 透過「決策軌跡」連接知識 Graph 實體與證據）；(4) 《什麼時候應該使用 Graph》（左側藍線 3 瓶頸：Context rot、需獨立複核、並行顯著提速；下方灰線：任務簡單、步驟強耦合、沒有評估標準則保持單 Loop，先證明單 Loop 為何失敗）。
   - **叶小钗（`6` 張）**：(1) 《什麼是 Agent Loop》（進入循環前 4 前提＋6 步環狀流程＋3 種結束方式）；(2) 《Agent Loop vs Graph Loop》（點出 **執行順序 ≠ 資料相依**：總結檔案與查北京天氣可並行）；(3) 引自學術綜述之《Graph Methodology / AI Agents for Graphs / Graphs for AI Agents》六象限圖；(4) 公眾號 `PaperAgent` 上下游血緣依賴圖（Anchor node / Upstream / Downstream）；(5) `PaperAgent` 線性 `A→B→C→D (4× time)` vs 拆掉無效箭頭後 `A/B/C 並行→D (merge)` 示意圖；(6) 原創「AI Agent Loop 與 Graph 關係對照總結」圖。
 - **留言實查（`2/2` 則，正好點出工程痛點與對作者反駁）**：

@@ -108,29 +108,23 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 274 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 253 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
-| 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（冲量AI／叶小钗）：Graph Engineering vs Agent Loop——五層工程棧、執行序非相依陷阱與何時該用 Graph](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `agent-loop`, `context-rot` | 0 / 0（+1 不做） |
+| 2026-12-06 | ⚪ | [Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `loop-engineering`, `agent-loop` | 0 / 0（+1 不做） |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 0 / 1 |
-| 2026-12-06 | ⚪ | [T客邦 n8n × LINE OA 四篇實作食譜合輯：RSS 推播、Google Drive 備份、Apify＋Gemini 美食代理與語音轉繁中（歸檔備查）](./notes/2026-12-06-techbang-n8n-line-oa-recipes-eval.md) | `n8n`, `line-messaging-api`, `gemini` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 0 / 1 |
-| 2026-12-06 | ⚪ | [雷蒙週報 #171《個人 AI 代理人開發實驗：三合一 IDE Symlink 與日常收集寫作迴圈》（含 4 張工作台截圖與讀者留言）歸檔備查](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md) | `personal-agent`, `obsidian`, `symlink` | 0 / 0 |
-| 2026-12-06 | ⚪ | [雷蒙三十《Claude Code 零基礎入門（上＋下）69 分鐘完整教學》（雙集官方字幕、留言實測回饋與既有資源庫整合對照）歸檔備查](./notes/2026-12-06-raymondhouch-claude-code-zero-to-one-yt-eval.md) | `claude-code`, `mcp`, `skills` | 0 / 0 |
 | 2026-12-06 | ⚪ | [電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
-| 2026-12-06 | ⚪ | [軟體玩家《Claude Marketplace 開張：2,000+ 連接器與外掛解析》歸檔備查（已由 2026-11-26 一手評析與實測覆蓋）](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md) | `claude-marketplace`, `mcp`, `connectors` | 0 / 0 |
-| 2026-12-06 | ⚪ | [n8n 中文社群教學生態地圖：Darks 學習站／Portaly、Akashio 現代魔法與 Darrell 2.x 實測避坑紀錄（歸檔備查）](./notes/2026-12-06-n8n-zh-community-resources-map-eval.md) | `n8n`, `community-resources`, `changelog` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[n8n 官方技術基準與 3.x 演進（v3.4/3.5 GitHub、TypeSafe AI Jev 節點、Git Promote 與 Google Custom OAuth2）](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | `n8n`, `changelog`, `oauth2` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[Mr. PM 下午先生雙文＋22 分鐘 YouTube 實作合併評估：MECE 框架百寶箱與 product-planning-skill（Double Diamond × CBT/ACT/EFT）](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | `mece`, `product-planning`, `double-diamond` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[電腦王阿達／GitHub 實查《Open Design（nexu-io/open-design）》：111K Stars 開源設計代理工作區、151 套 DESIGN.md 與 HyperFrames](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | `open-design`, `design-md`, `hyperframes` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[InfoQ／Anthropic《Claude Managed Agents 動態工作流》一手文件查證：程式化編排、completed 隱性失敗陷阱與本地 run-workflow 對照](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md) | `dynamic-workflows`, `managed-agents`, `multiagent-orchestration` | 0 / 1 |
-| 2026-12-06 | ⚪ | [林鼎淵×雷蒙三十《n8n 核心節點模式、SEO 關鍵字矩陣與客製群發實戰》（含 36 分鐘 YouTube 實作逐字稿與本機備份對照）歸檔備查](./notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md) | `n8n`, `loop-over-items`, `webhook` | 0 / 0 |
+| 2026-12-06 | ⚪ | [n8n 中文社群、核心節點實戰與 LINE OA 四食譜綜合歸檔（林鼎淵×雷蒙三十×Darks×Akashio×Darrell×T客邦）](./notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md) | `n8n`, `loop-over-items`, `webhook` | 0 / 0 |
 | 2026-12-06 | ⚪ | [林鼎淵《Git Worktree 實戰×Agent Skills 協作體系》（含 31 分鐘 YouTube 實作影片逐字稿與技能原始碼核對）](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md) | `git-worktree`, `agent-skills`, `pnpm` | 0 / 0（+1 不做） |
-| 2026-12-06 | ⚪ | [關鍵應用《Loop Engineering 自我修正 AI 迴圈》評估：ReAct 四步、loopmaxxing 與 exec 沙盒風險（歸檔備查，銜接 T-20261206-05）](./notes/2026-12-06-chtouch-loop-engineering-self-correcting-eval.md) | `loop-engineering`, `react`, `self-correcting-loop` | 0 / 0 |
 | 2026-12-06 | ⚪ | [陳辰鈺《Google AI Pro 200 Colab 單元一鍵部署 ComfyUI ZIT V7》實碼稽核：SSD／Drive 分層、`uv` 防護與無驗證 Cloudflare 隧道風險](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) | `google-colab`, `comfyui`, `google-ai-pro` | 0 / 0（+1 不做） |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[數位時代／Anthropic《兩週讓 claude.ai 快 3 倍》一手查證：確定性代理指標、只降不升 CI 門檻與 V8／Chrome 實戰坑點](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | `claude-code`, `performance`, `ci-ratchet` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[Anthropic OSS Scanner 開源免費漏洞掃描服務與一手文件查證：零人工分流、離線 Docker 沙盒與 threat_model.md 契約](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md) | `oss-scanner`, `anthropic`, `claude-mythos` | 0 / 1 |
@@ -141,7 +135,13 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[吳秉承《即時繁中字幕（live-subtitle-pc）》評估：SenseVoice、聯發科 Breeze-ASR-26 台語辨識、指定 App 音訊與授權邊界](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | `live-subtitle`, `sensevoice`, `taiwanese` | 0 / 1 |
-| 2026-12-05 | ⚪ | [SkillsLLM《ARTEX-CC 自主滲透測試 MCP（71 工具＋雙圖探索）》評估：Coverage Matrix 借鏡、AGPL-3.0 與授權自測隔離邊界](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | `mcp`, `security`, `pentest` | 0 / 0（+1 不做） |
+| 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[robonuggets《REA Video 逐鏡頭影片逆向工具（VIDEO.md）》評估：實拍/AI/程式鏡頭鑑識、Python 依賴與 Remotion 串接](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | `video-analysis`, `reverse-engineering`, `video-md` | 0 / 1 |
+| 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[nick_saraev《Reanimate 動畫逐幀逆向重建 Skill》評估：Frame-Diff 自驗證迴圈、Vision Token 耗損與 Windows 相容性核對](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | `animation`, `claude-code`, `skill` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -153,9 +153,9 @@
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](./notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](./notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](./notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](./notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
-- 模型路由與配額分流：[/model opusplan 與 /advisor 雙軌架構](./notes/2026-10-17-model-routing-opusplan-advisor.md)、[0x Alpha (GLM-5.3-Flash) 1M 模型](./notes/2026-10-21-0x-alpha-glm-5-3-flash-1m-context.md)、[Sol/Astra/Luna 燒額與快取觀察](./notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md)、[Claude Code四級模型分工架構](./notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)、[Magpie本地多Agent模型網關](./notes/2026-10-31-yetone-magpie-local-ai-gateway-smart-routing.md)、[Copilot Fusion 模型分派評估](./notes/2026-11-07-github-copilot-fusion-model-routing-cascade-critique.md)、[Claude原生/advisor指令評估](./notes/2026-11-08-claude-code-builtin-advisor-command-evaluation.md)、[colibri三層MoE推理與System One決策](./notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)
-- 跨 CLI 與階層派工：[Opus 規劃顧問 + 多 Agent 降維外包](./notes/2026-10-17-cross-cli-subagent-orchestration-space-bunny.md)、[Herdr 終端復用 + Magpie 統一網關](./notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md)、[ChatGPT-6.1 全景實測與工具鏈映射](./notes/2026-10-26-chatgpt-6-1-gpt-work-codex-skills-practitioner-guide.md)、[Going Li 四 Agent 派工與五路工具流](./notes/2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md)、[Claude Code四角色動態調用原則](./notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)、[保哥Opus+Haiku動態工作流實測](./notes/2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md)
-- A2A 通訊與協同工作區：[Crossroad A2A 跨機器寄信](./notes/2026-10-19-crossroad-a2a-agent-mail-relay.md)、[agent-relay Phase 4：工人擴充、跨機器回傳與驗收合併](./notes/2026-10-21-agent-relay-pipeline-phase4.md)、[feedback-desk 客戶工單與 AI 交接](./notes/2026-10-24-feedback-desk-client-ticket-ai-handoff.md)、[Block Buzz 協同工作區](./notes/2026-10-26-block-buzz-nostr-agent-workspace.md)、[Codync 開源 Agent 中繼](./notes/2026-10-26-codync-open-source-agent-relay-fallback.md)、[feedback-desk 開源 Agent 工單系統](./notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)、[OpenBot本地優先Agent工作台](./notes/2026-10-31-openbot-local-first-multi-agent-desktop-workspace.md)、[Agent-Autoloop事件溯源與掛起零消耗](./notes/2026-11-08-agent-autoloop-event-sourcing-zero-cost-suspend.md)
+- 模型路由與配額分流：[/model opusplan 與 /advisor 雙軌架構](./notes/2026-10-17-model-routing-opusplan-advisor.md)、[0x Alpha (GLM-5.3-Flash) 1M 模型](./notes/2026-10-21-0x-alpha-glm-5-3-flash-1m-context.md)、[Sol/Astra/Luna 燒額與快取觀察](./notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md)、[Claude Code四級模型分工架構](./notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)、[Copilot Fusion 模型分派評估](./notes/2026-11-07-github-copilot-fusion-model-routing-cascade-critique.md)、[Claude原生/advisor指令評估](./notes/2026-11-08-claude-code-builtin-advisor-command-evaluation.md)、[colibri三層MoE推理與System One決策](./notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)
+- 跨 CLI 與階層派工：[Opus 規劃顧問 + 多 Agent 降維外包](./notes/2026-10-17-cross-cli-subagent-orchestration-space-bunny.md)、[Herdr 終端復用 + Magpie 統一網關](./notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md)、[ChatGPT-6.1 全景實測與工具鏈映射](./notes/2026-10-26-chatgpt-6-1-gpt-work-codex-skills-practitioner-guide.md)、[Going Li 四 Agent 派工與五路工具流](./notes/2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md)、[保哥Opus+Haiku動態工作流實測](./notes/2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md)
+- A2A 通訊與協同工作區：[Crossroad A2A 跨機器寄信](./notes/2026-10-19-crossroad-a2a-agent-mail-relay.md)、[agent-relay Phase 4：工人擴充、跨機器回傳與驗收合併](./notes/2026-10-21-agent-relay-pipeline-phase4.md)、[Block Buzz 協同工作區](./notes/2026-10-26-block-buzz-nostr-agent-workspace.md)、[Codync 開源 Agent 中繼](./notes/2026-10-26-codync-open-source-agent-relay-fallback.md)、[feedback-desk 開源 Agent 工單系統](./notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)、[OpenBot本地優先Agent工作台](./notes/2026-10-31-openbot-local-first-multi-agent-desktop-workspace.md)、[Agent-Autoloop事件溯源與掛起零消耗](./notes/2026-11-08-agent-autoloop-event-sourcing-zero-cost-suspend.md)
 - 桌面操控與代理身分：[GitHub Apps S2S代理人身分認證](./notes/2026-10-31-github-apps-server-to-server-copilot-agent-workload-identity.md)、[Vercel Labs agent-desktop無障礙樹操作](./notes/2026-11-01-vercel-labs-agent-desktop-accessibility-tree-computer-use.md)
 - 工程紀律與設計審查：[pstack 方法論與 TDD 驗證](./notes/2026-10-18-pstack-spacex-engineer-ai-coding-workflow.md)、[AI 接案確定性與價值報價工程](./notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md)、[Karpathy 四大原則工程加固](./notes/2026-10-28-karpathy-claude-md-four-rules-engineering-hardening.md)、[Thorsten Ball 15 條 Agent 實戰哲學](./notes/2026-10-28-thorsten-ball-how-i-work-with-agents-2026.md)、[Google大象金魚模型EGM軟體設計審查](./notes/2026-11-02-google-elephant-goldfish-model-software-design-review.md)、[麥克風給Agent的8條防過度設計規約](./notes/2026-11-02-microphone-anti-overengineering-eight-agent-rules.md)、[Google Harness²雙層遞迴優化](./notes/2026-11-08-google-research-harness2-recursive-agent-harnessing.md)
 - 會話模式與節奏控制：[Claude-Work-Mode三態架構深挖](./notes/2026-11-08-dustin-gmat-danyuchn-claude-work-mode-session-modes.md)
@@ -182,7 +182,6 @@
 - GPT-6.2雙模型路由：[GPT-6.2雙模型與路由](./notes/2026-11-20-gpt-6-2-astra-sol-routing-eval.md)
 - Sol高性價比路由：[Sol基準與Token效率](./notes/2026-11-20-gpt-6-2-sol-frontiercode-token-efficiency-eval.md)
 - Harness記憶哲學：[寫下來Harness記憶](./notes/2026-11-21-ben-thompson-write-things-down-harness-memory.md)
-- Neon+AGY效應：[Neon接入AGY三倍](./notes/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md)
 - Claude記憶與提示：[Claude17招進階技巧](./notes/2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts.md)
 - 交件卡漸進放手：[CubeLV交件卡漸進放手](./notes/2026-11-24-cubelv-handoff-cards-progressive-autonomy.md)
 - 單代理四角色工作流：[李廠長4個AI員工工作流評析](./notes/2026-11-24-lichangzhang-4-ai-employees-workflow-patterns.md)
@@ -215,11 +214,8 @@
 - AGENTS極簡規約：[AGENTS.md瘦身與極簡範本](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md)
 - 審查收斂與風險分級：[ClaudeCode審查收斂架構](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md)
 - 效能代理門檻循環：[Anthropic 3倍效能衝刺](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md)
-- LoopEng對照歸檔：[Loop Engineering與loopmaxxing](./notes/2026-12-06-chtouch-loop-engineering-self-correcting-eval.md)
 - Worktree協作：[Git Worktree×Skills協作](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md)
 - 程式化工作流編排：[Anthropic動態工作流架構](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)
-- CC零基礎入門雙集：[雷蒙CC零基礎上下集](./notes/2026-12-06-raymondhouch-claude-code-zero-to-one-yt-eval.md)
-- 個人代理週報實驗：[雷蒙週報171個人代理實驗](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md)
 - Loop與Graph：[Loop與Graph工程分工](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
@@ -232,7 +228,6 @@
 - 提示詞工程與自媒體：[YouTube八大提示詞vsAgentSkill對照](./notes/2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills.md)
 - 垂直工作流技能包：[GitHub週榜五大ClaudeSkills](./notes/2026-11-09-goodjobai-five-trending-claude-skills.md)
 - AI工具整合：[Meta Astryx設計系統](./notes/2026-11-11-aiposthub-meta-astryx-open-source-design-system-agent-ready.md)
-- AI影片剪輯：[Editkin免費AI剪輯](./notes/2026-11-13-hao0321-editkin-free-ai-video-editor-windows.md)
 - 綠幕合成廣告管線：[Audio-First綠幕廣告管線](./notes/2026-11-15-audio-first-greenscreen-ai-commercial-pipeline.md)
 - 前端WebGPU修圖：[WebGPU修圖Prompt評估](./notes/2026-11-15-browser-webgpu-photo-video-editor-prompt-eval.md)
 - HiggsMCP覆盤：[HiggsfieldMCP影片覆盤](./notes/2026-11-15-higgsfield-mcp-opus55-video-review-report.md)
@@ -249,15 +244,12 @@
 - XAMPP架站安全：[PHP2Shell與XAMPP加固](./notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md)
 - MCP市集與審查：[Claude市集與MCP審查評析](./notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md)
 - Claude企業合規：[Claude中小企與合規評析](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md)
-- Image2.5實測：[GPT Image 2.5八大實測](./notes/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md)
-- Image2.5手繪編修：[AI實戰派Image2.5實測](./notes/2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows.md)
+- Image2.5實測：[GPT Image 2.5四家實測整併](./notes/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md)
 - Blender灰盒控片：[Claude+Blender控片教學](./notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)
 - 四框架動畫對比：[Claude四框架動畫對比](./notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)
 - 影音與設計規格：[video-use與DESIGN.md](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md)
-- 圖像五玩法：[Images2.5 五玩法實測](./notes/2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows.md)
 - AI 接案商業實測：[Claude+Higgsfield接案實測](./notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md)
 - 設計Skill與API：[Huashu與notebooklm](./notes/2026-11-29-huashu-design-and-notebooklm-py-eval.md)
-- 生圖實測與限制：[AJ實測Images2.5限制](./notes/2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits-restored.md)
 - 自動剪輯與發布：[Editkin整合發布](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md)
 - Threads海巡風險：[Threads海巡與封號風險](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md)
 - Agent原生簡報框架：[open-slide簡報框架](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md)
@@ -275,21 +267,19 @@
 - SaaS瀏覽器操作：[AI9app瀏覽器Skill評估](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md)
 - 開源AI漏洞掃描：[Anthropic OSS Scanner評估](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md)
 - 開源設計代理平台：[OpenDesign開源設計工作區](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md)
-- 市集二手導覽歸檔：[Claude市集二手解析歸檔](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md)
 - 音訊轉寫字幕流：[Podcast轉寫與AI字幕流](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
 - 外掛生態與設定治理：[Claude Code 官方插件目錄](./notes/2026-10-17-claude-plugins-official-directory.md)、[Claude Code Mods](./notes/2026-10-18-claude-code-mods-self-extending-runtime.md)、[Google Android 官方 Agent Skills](./notes/2026-10-19-android-official-skills-google-coding-agent.md)、[GitHub 必裝 Skill 實測](./notes/2026-10-26-github-trending-agent-skills-benchmark.md)、[TOML v1.1 規格與設定檔工程](./notes/2026-10-26-toml-v11-specification-and-config-engineering.md)
 - 逆向工程與軟體封裝：[CLI-Anything](./notes/2026-10-18-cli-anything-agent-native-computer-use.md)、[REA 逆向工程 MCP Server](./notes/2026-10-19-rea-reverse-engineer-anything-agent.md)、[WebToApp 網站轉 Android App](./notes/2026-10-23-web-to-app-android-packaging.md)、[IDA接AI逆向貼文評估](./notes/2026-11-06-fengxue-ida-pro-ai-mcp-reverse-engineering-concern.md)
-- 螢幕感知與瀏覽器代理：[desktop-sense 本機螢幕上下文](./notes/2026-10-18-desktop-sense-local-screen-context.md)、[clearcam開源智慧NVR與VLM摘要](./notes/2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md)、[Cloudflare Agents與Browser驗證閉環](./notes/2026-10-31-cloudflare-agents-sdk-browser-run-verification-loop.md)、[Frigate開源本地AI監視器NVR](./notes/2026-11-08-frigate-nvr-rtsp-openvino-local-ai-camera.md)、[Frigate實測踩雷與RCE漏洞防護](./notes/2026-11-08-takyhill-frigate-tapo-c200-openvino-pitfalls.md)
+- 螢幕感知與瀏覽器代理：[desktop-sense 本機螢幕上下文](./notes/2026-10-18-desktop-sense-local-screen-context.md)、[clearcam開源智慧NVR與VLM摘要](./notes/2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md)、[Cloudflare Agents與Browser驗證閉環](./notes/2026-10-31-cloudflare-agents-sdk-browser-run-verification-loop.md)、[Frigate開源本地AI監視器NVR](./notes/2026-11-08-frigate-nvr-rtsp-openvino-local-ai-camera.md)
 - 語音轉錄與生成式媒體：[AI 網紅限動：ChatGPT＋HeyGen＋ElevenLabs](./notes/2026-10-24-ai-influencer-ig-story-chatgpt-heygen-elevenlabs.md)、[NVIDIA Nemotron 3.5語音轉錄大模型](./notes/2026-10-31-nvidia-nemotron-3-5-transcribe-prompt-guided-asr.md)、[VoiceStudio本地語音克隆管線](./notes/2026-10-31-voicestudio-local-ai-voice-cloning-skill-pipeline.md)
-- 端點資安與雲端基建：[Strata 12GB 顯卡運行 125B 大模型](./notes/2026-10-21-strata-consumer-gpu-large-llm-inference.md)、[security-guidance 三層左移資安外掛](./notes/2026-10-23-claude-plugin-security-guidance.md)、[Zeabur 十月資安事件與憑證輪替](./notes/2026-10-23-zeabur-october-2026-security-incident.md)、[Grok OAuth 訂閱轉 API 鑑權破綻解構](./notes/2026-10-28-grok-oauth-subscription-proxy-api-bypass.md)、[Zeabur開源PaaS架構與資安反思](./notes/2026-10-31-zeabur-open-source-paas-architecture-analysis.md)、[Zeabur OSS開源與Installer自建](./notes/2026-10-31-zeabur-oss-installer-self-hosted-paas.md)、[Zero-Breach-Toolkit間諜軟體鑑識](./notes/2026-10-31-zero-breach-toolkit-mercenary-spyware-forensics.md)、[假Claude Code釣魚與Vertex AI盜刷鑑別診斷](./notes/2026-11-04-nicholas-lin-gcp-vertex-ai-amos-llmjacking.md)
+- 端點資安與雲端基建：[Strata 12GB 顯卡運行 125B 大模型](./notes/2026-10-21-strata-consumer-gpu-large-llm-inference.md)、[security-guidance 三層左移資安外掛](./notes/2026-10-23-claude-plugin-security-guidance.md)、[Zeabur 十月資安事件與憑證輪替](./notes/2026-10-23-zeabur-october-2026-security-incident.md)、[Grok OAuth 訂閱轉 API 鑑權破綻解構](./notes/2026-10-28-grok-oauth-subscription-proxy-api-bypass.md)、[Zeabur開源PaaS架構與資安反思](./notes/2026-10-31-zeabur-open-source-paas-architecture-analysis.md)、[Zero-Breach-Toolkit間諜軟體鑑識](./notes/2026-10-31-zero-breach-toolkit-mercenary-spyware-forensics.md)、[假Claude Code釣魚與Vertex AI盜刷鑑別診斷](./notes/2026-11-04-nicholas-lin-gcp-vertex-ai-amos-llmjacking.md)
 - 高槓桿思維與工作流：[AI 野心四維框架與深度四問](./notes/2026-10-24-felix-rieseberg-how-to-be-more-ambitious.md)、[Dan Koe數位匠人與經驗時代架構](./notes/2026-10-31-dan-koe-digital-artisan-body-of-work-framework.md)
 - 免費算力整合：[Muse指揮10免費工具](./notes/2026-11-13-soveryai9319-muse-free-ai-studio-10-tools.md)
 - 人生指南Skill：[台灣版人生指南](./notes/2026-11-14-will-baoge-howtolivebetter-taiwan-edition-life-guide-restored.md)
 - Dots權限規則評估：[ChatGPT Dots權限評估](./notes/2026-11-15-chatgpt-dots-custom-permissions-eval.md)
-- 專案配置推薦外掛：[claude-code-setup外掛](./notes/2026-11-15-claude-code-setup-official-plugin.md)
 - Opus5.5遷移與稽核：[Opus5.5稽核與遷移](./notes/2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md)
 - 資安稽核Harness：[Cloudflare資安稽核Skill](./notes/2026-11-15-cloudflare-security-audit-skill.md)
 - 台灣個資遮罩Mod：[PII-Guard個資遮罩Mod](./notes/2026-11-15-danyuchn-pii-guard-claude-mod-eval.md)
@@ -314,16 +304,14 @@
 - Jev六天開源生態：[Jev六天開源生態盤點](./notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md)
 - Gemini工具檢索：[Gemini工具按需檢索評估](./notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md)
 - 筆記短影音評析：[GeminiNotebook短影音實測](./notes/2026-11-24-cultiwise-gemini-notebook-shorts-video-eval.md)
-- Opus5.5影音實測：[零度Opus5.5實測評析](./notes/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats.md)
+- Opus5.5影音實測：[Opus5.5雙頻道實測評析](./notes/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats.md)
 - AQuA邊車品質稽核：[Google AQuA邊車稽核評析](./notes/2026-11-25-google-aqua-adk-recipes-ambient-quality-eval.md)
-- Opus5.5實測評析：[NiceKate Opus5.5實測](./notes/2026-11-26-nicekate-opus-5-5-medium-effort-benchmark.md)
 - UN統計MCP知識圖譜：[UN數據圖譜與MCP評析](./notes/2026-11-26-un-system-data-commons-google-mcp.md)
 - 學術語料庫工作流：[GeminiNotebook學術指南](./notes/2026-11-26-vista-researcher-tw-gemini-notebook-academic-guide.md)
 - 多平台IM框架：[AstrBot多平台IM框架評估](./notes/2026-11-27-aiposthub-astrbot-im-agent-framework-eval.md)
 - 地端無審查模型選型：[六種地端模型十組量化實測](./notes/2026-11-27-darkschen-10-uncensored-local-llms-benchmark.md)
 - Astra規則調優：[GPT-6 Astra規則優化指南](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md)
 - 四個外掛與安檢：[Claude四外掛與Skill安檢](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md)
-- 三層記憶檢索法：[三層遞進記憶檢索](./notes/2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron.md)
 - Pi課程體系拆解：[AI Agent自學網拆解](./notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md)
 - 本機記憶與瀏覽MCP：[MemPalace與瀏覽MCP](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md)
 - Agent 原生文件設計：[Claude 原生文件架構思考](./notes/2026-11-29-pochiang-chao-claude-agent-native-docs-slides-sheets.md)
@@ -331,17 +319,14 @@
 - Jev三段式路由：[Jev三段對話與Vercel限制](./notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md)
 - Skill裝前審查：[Skill裝前審查提示詞](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)
 - 9類Skill分類：[Anthropic9類Skill盤點](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md)
-- SSH後量子加密：[Windows SSH PQC評估](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)
+- PQC與SSH加密評估：[Windows SSH與四層PQC評估](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)
 - 瀏覽器除錯CLI：[ChromeDevToolsMCP評估](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md)
 - ColabGPU申請管線：[Colab GPU自動申請評估](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md)
-- 四層PQC加密健檢：[四層PQC健檢評估](./notes/2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval.md)
 - 網頁AI本地MCP橋接：[web-ai-local-mcp評估](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md)
 - 免Cookie讀X工具：[x-post-reader免Cookie讀X](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md)
-- 授權滲透MCP評估：[ARTEX-CC滲透MCP評估](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md)
 - 本機高速爬蟲引擎：[Firecrawl Local評估](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md)
 - Colab生圖工作流：[Colab Pro ComfyUI評估](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md)
 - n8n官方技術基準：[n8n官方3.x演進與OAuth](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)
-- n8n中文社群地圖：[n8n中文社群生態與避坑](./notes/2026-12-06-n8n-zh-community-resources-map-eval.md)
 - Agent協議與PAP：[Meta+Sierra PAP協議與協議棧](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md)
 - Jev上下文剪枝實作：[Jev快速剪枝工程實踐](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md)
 - 逆向護城河反思：[AI逆向與軟體護城河](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md)
@@ -361,10 +346,9 @@
 - 低價訂閱變現：[GoodJob低價訂閱評估](./notes/2026-12-01-goodjobai-claude-nt60-fb-subscription-eval-restored.md)
 - 黑箱資安驗收：[黑箱紅軍資安評估](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md)
 - 台灣個人跨國金流：[台灣個人MoR金流選型](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md)
-- 核心節點與入門流：[n8n核心節點與實戰教學](./notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md)
+- n8n中文生態總歸檔：[n8n中文生態與實戰歸檔](./notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md)
 - MECE產品企劃框架：[MECE×產品企劃Skill評估](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md)
 - ChatGPT團隊分工：[ChatGPT多員工團隊分工](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md)
-- T客邦LINE工作流：[T客邦n8n串接LINE四例](./notes/2026-12-06-techbang-n8n-line-oa-recipes-eval.md)
 - Agent產品PM轉型：[Agent時代PM三重轉變](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md)
 <!-- END GENERATED: clusters -->
 
@@ -483,8 +467,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 97 份）
-<details><summary>展開查看全部 97 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 96 份）
+<details><summary>展開查看全部 96 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -542,7 +526,6 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/fastmcp-scaffolding-eval.md`](./docs/fastmcp-scaffolding-eval.md) | PrefectHQ/fastmcp 本機 Python MCP Server 腳手架評估與安全邊界規範 |
 | [`docs/feedback-desk-architecture-and-handoff-spec.md`](./docs/feedback-desk-architecture-and-handoff-spec.md) | feedback-desk 架構解構與跨 Agent 工單交接規範 |
 | [`docs/feedback-desk-vs-agent-relay.md`](./docs/feedback-desk-vs-agent-relay.md) | feedback-desk 與 agent-relay 多 Agent 協作機制對照分析 |
-| [`docs/feedback-desk-windows-eval.md`](./docs/feedback-desk-windows-eval.md) | feedback-desk Windows 11 原生環境評估報告 |
 | [`docs/free-public-apis.md`](./docs/free-public-apis.md) | Public APIs 免金鑰與 CORS 支援精選手冊 |
 | [`docs/freelance-contract-scope-and-prerequisites-spec.md`](./docs/freelance-contract-scope-and-prerequisites-spec.md) | AI 接案防失控合約與時程前提規範指南 |
 | [`docs/gemini-tool-retrieval-and-mcp-spec.md`](./docs/gemini-tool-retrieval-and-mcp-spec.md) | Gemini API Tool Retrieval 與 MCP 工具按需延遲載入架構規範 |

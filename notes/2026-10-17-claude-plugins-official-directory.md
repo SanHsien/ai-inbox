@@ -8,6 +8,8 @@ github_repo: "https://github.com/anthropics/claude-plugins-official"
 official_registry: "claude-plugins-official"
 analyzed_at: 2026-10-17
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: done
 cluster: "3"
 cluster_role: "外掛生態與設定治理"
@@ -27,6 +29,7 @@ tags:
 # Anthropic 官方 Claude Code 插件生態目錄：解構標準化外掛、Skills 與 MCP 整合
 
 - **來源貼文**：[Threads 分享連結](https://www.threads.com/share/BAX6-awXHR/)（登載於 `@easyanythinghk`） ｜ `2026-10-19` 社群後續追蹤（貼文原話是「累積 4 萬顆星、單日 +1,552」，附圖寫 40,886；不是幾天內衝到）
+- **官方子外掛增補**：[`plugins/claude-code-setup`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup)（`2026-11-15` Richie Yang Facebook 貼文評估已於 `2026-12-06` 整併至此，見 1.4 節）
 - **官方 GitHub**：[`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official)
 - **分析日期**：`2026-10-17`（`2026-10-19` 補充最新社群追蹤）
 - **當前狀態**：`🟢 已完成 (Done)`
@@ -83,6 +86,13 @@ Claude Code Plugin 將一個完整能力封裝為獨立套件，通常包含：
 │  └─ Cloud / DevOps 插件 (GitHub / AWS / Azure 串接)    │
 └────────────────────────────────────────────────────────┘
 ```
+
+### 1.4 官方 `claude-code-setup` 自動化推薦外掛整併（原 `2026-11-15-claude-code-setup-official-plugin`）
+
+> 原獨立筆記 `2026-11-15-claude-code-setup-official-plugin`（Facebook [Richie Yang 貼文](https://www.facebook.com/groups/1224997379198346/permalink/1448040616894020/)，`1` 張說明圖、`0` 則留言，`source_review: full` 2026-11-17）已於 `2026-12-06` 整併至此，原檔案移除並登記於 `reviews/removed.json`。
+
+- **定位與原始碼（Isabella He / Anthropic `v1.0.0`）**：純唯讀 Markdown Skill（含 `.claude-plugin/plugin.json`、`README.md`、`skills/claude-automation-recommender/SKILL.md` 及 `references/` 下 `hooks-patterns.md`、`mcp-servers.md`、`plugins-reference.md`、`skills-reference.md`、`subagent-templates.md`），**無背景常駐程式、無 Command Hooks、無執行腳本**，Windows 11 原生環境完全相容。
+- **運作方式與適用性**：觸發詞 `"recommend automations for this project"` 唯讀掃描 `package.json`、`pyproject.toml`、`Cargo.toml`、`go.mod`、`pom.xml`、`.claude/`、`CLAUDE.md`，針對 MCP Servers／Skills／Hooks／Subagents／Plugins 五大類各推 1–2 項（單類別則 3–5 項）；當時 `2026-10-17` 盤點 `docs/claude-plugins-official-review.md` 時尚未收錄，適合接手陌生單一專案 repo 冷啟動體檢，本機核心庫已有 `agent-assets` 與 `agent-advisor-claude`，無需額外開發任務。
 
 ---
 

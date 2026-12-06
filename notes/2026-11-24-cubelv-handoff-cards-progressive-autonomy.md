@@ -6,8 +6,8 @@ source_platform: "email (CubeLV 官方使用教學 PDF)"
 author: "邱冠倫 (CubeLV 創辦人)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374b-bf2b-75d1-aa55-ac1d40017037; claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b; codex/gpt-6.2-sol@01a23d13-c5b6-7ac3-9add-597dcc4af9c6"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374b-bf2b-75d1-aa55-ac1d40017037; claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b; codex/gpt-6.2-sol@01a23d13-c5b6-7ac3-9add-597dcc4af9c6; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: full
 source_images: 6
 source_replies: 0
@@ -34,7 +34,7 @@ tags:
 - **當前狀態**：`🔴 待辦 (Pending)`
 - **相關交叉參照**：
   - [`notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md`](./2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)（`feedback-desk` 雙層工單與 AI 分類轉人工交接）
-  - [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](./2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)（主 Session 拍板與子代理里程碑檢查點）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（主 Session 拍板與子代理里程碑檢查點）
   - [`docs/system-one-decision-model-landscape.md`](../docs/system-one-decision-model-landscape.md)（確定性規則＋置信度灰區轉人工審批架構）
   - [`docs/deterministic-gtd-agent-harness-spec.md`](../docs/deterministic-gtd-agent-harness-spec.md)（確定性待辦狀態機與交接契約）
 

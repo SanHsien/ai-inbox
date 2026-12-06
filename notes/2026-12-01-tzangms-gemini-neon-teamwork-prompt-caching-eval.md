@@ -7,7 +7,7 @@ author: "海總理 (@tzangms)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-06"
 source_review: partial
 source_reviewed_at: "2026-12-01"
 source_images: 1
@@ -35,7 +35,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-11-19-atonny-shen-antigravity-swarm-tw-pack.md`](./2026-11-19-atonny-shen-antigravity-swarm-tw-pack.md)（`/swarm` vs `/teamwork` 分工體感與社群討論）
   - [`notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md`](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md)（Prompt Caching 效益與燒額速率基準）
-  - [`notes/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md`](./2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md)（Gemini 4 Neon 接入 Antigravity 評測）
+  - [`notes/2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md`](./2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md)（Gemini 4 Neon 接入 Antigravity 評測）
   - [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md)（多模型選型與 Prompt Caching 四層前綴排版）
 
 ---

@@ -22,6 +22,8 @@ tags:
   - requirement-decomposition
   - certainty-delivery
   - agents-md
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 ---
 
 # AI 接案的確定性交付工程：需求解壓縮、價值報價法、外部裁判 DoD 與 Session 工具鏈降維打擊
@@ -32,7 +34,7 @@ tags:
 - **分析主題**：AI 接案市場低價內捲剖析、需求解壓縮（為什麼不能對名詞報價）、三大報價法（薪水法/請人成本法/價值報價法）、Scope 防失控與前提時程、結不了案的 Bug vs 新需求界線、軟體公司真正賣的「確定性（Certainty）」
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
-  - [`notes/2026-10-24-feedback-desk-client-ticket-ai-handoff.md`](./2026-10-24-feedback-desk-client-ticket-ai-handoff.md)（客戶工單流轉與 AI 接案交接帳本）
+  - [`notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md`](./2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)（客戶工單流轉與 AI 接案交接帳本）
   - [`notes/2026-10-23-web-to-app-android-packaging.md`](./2026-10-23-web-to-app-android-packaging.md)（Web-to-App 接案流程與毛利評估）
   - [`notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md`](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md)（LLM 燃燒率與 Cache 成本壓制）
   - [`notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md`](./2026-10-18-multi-agent-factory-magpie-herdr-routing.md)（AGENTS.md 邊界與多代理協同工廠）
@@ -211,7 +213,7 @@ Debug 土撥鼠在本作中直擊了當前 AI 爆發期軟體外包與接案市�
 ## 5. 關聯筆記與相關任務（Related Notes & Tasks）
 
 - **客戶工單流轉與接案管理**：
-  - [Feedback Desk 客戶工單與 AI 接手](./2026-10-24-feedback-desk-client-ticket-ai-handoff.md) ｜ 關聯任務：`T-20261024-03`
+  - [Feedback Desk 客戶工單與 AI 接手](./2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md) ｜ 關聯任務：`T-20261024-03`
   - [Web-to-App 接案流程與毛利評估](./2026-10-23-web-to-app-android-packaging.md) ｜ 關聯任務：`T-20261023-03`
 - **成本壓制與燃燒率優化**：
   - [LLM 燃燒率與 Cache 路由觀察（單一來源）](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md) ｜ 關聯任務：`T-20261026-03`

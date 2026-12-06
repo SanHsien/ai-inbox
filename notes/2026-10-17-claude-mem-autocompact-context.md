@@ -6,12 +6,14 @@ source_platform: "GitHub"
 author: "thedotmack"
 analyzed_at: 2026-10-17
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: archived
 cluster: "1"
 cluster_role: "記憶繼承與共用大腦"
 short_title: "Claude-Mem 跨 Session 記憶"
 source_review: full
-source_reviewed_at: 2026-11-16
+source_reviewed_at: 2026-11-29
 source_images: 1
 source_replies: 6
 tags:
@@ -108,6 +110,16 @@ tags:
 3. **分層記憶檢索（Hierarchical Retrieval）**：
    - **Tier 1 (Timeline Overview)**：Session 開場或 Compact 後，僅注入最近數筆時間線索引（~500 tokens）。
    - **Tier 2 (On-demand MCP Query)**：當 Agent 遭遇特定錯誤或需要歷史決策時，主動調用 MCP 搜尋工具（README 現行為三步：`search` 取索引 → `timeline` 看前後脈絡 → 再取完整細節），按需提取深度細節。
+
+### 1.4 LINE 舊筆記與三層遞進檢索設計覆盤（2026-11-29 整併，2026-12-06 併入本篇）
+
+> 原獨立筆記 [`2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron`](./2026-10-17-claude-mem-autocompact-context.md)（來源：使用者 `2026-05-12` LINE 歷史筆記＋`2026-11-29` 官方檢核）已整併至此，原檔案移除並登記於 `reviews/removed.json`。
+
+- **官方倉庫現況核對（`2026-11-29`）**：`thedotmack/claude-mem` 成長至 `120,517` stars（`Apache-2.0`，跨 Claude Code / Codex / Gemini / Hermes / Copilot）；原貼文末提及之 `zycaskevin/Vault-for-LLM` 經 `gh repo view` 查證已無法解析（404／轉私）。
+- **「只學設計、不裝外掛」三項可遷移模式**：
+  1. **三層遞進檢索（`search` 索引 → `timeline` 時間線 → `get_observations` 完整觀察紀錄）**：依[官方搜尋文件](https://docs.claude-mem.ai/usage/search-tools)，每筆索引約 `50–100 tokens`、每筆完整觀察紀錄約 `500–1,000 tokens`；LINE 筆記轉述之 `800` / `35,000 → 920 tokens`（~38x）未見於官方節錄，列為未查證轉述。
+  2. **單一夜間 Cron 替代之構想（成本與效果待驗證）**：[官方 README](https://github.com/thedotmack/claude-mem#how-it-works) 由 hooks 交由本機 worker 與整理 agent 處理（未支持「5 個 hook 各自呼叫付費 API」的前提）；夜間排程掃描當日 session 提煉高價值決策對齊 `daily-debrief` / `mission-log` 思路，但效能待實測。
+  3. **語義分類與 `<private>` 標籤**：官方搜尋文件區分 observation types（含 `decision` 等）與 concept tags；`gotcha`、`trade-off`、`problem-solution` 為未查證轉述建議，`<private>` 未查核過濾實作前不作為全面隱私保證。三層檢索與夜間提煉已於現行 `agent-assets` 與 `ai-inbox` 索引架構落實，故維持「只學思路、不裝外掛」。
 
 ---
 

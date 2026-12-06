@@ -94,6 +94,96 @@
       "slug": "2026-12-02-eason13419-claude-remotion-animation-eval",
       "removed_at": "2026-12-03",
       "reason": "Remotion 入門輪播教學，已被 docs/code-as-video-creative-patterns.md 與 code-as-video-studio 覆蓋"
+    },
+    {
+      "slug": "2026-11-29-claude-mem-three-tier-retrieval-and-nightly-cron",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-17-claude-mem-autocompact-context.md"
+    },
+    {
+      "slug": "2026-11-01-claude-code-four-role-dispatch-runtime-rules",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md"
+    },
+    {
+      "slug": "2026-10-31-yetone-magpie-local-ai-gateway-smart-routing",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md"
+    },
+    {
+      "slug": "2026-10-24-feedback-desk-client-ticket-ai-handoff",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md"
+    },
+    {
+      "slug": "2026-10-31-zeabur-oss-installer-self-hosted-paas",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-31-zeabur-open-source-paas-architecture-analysis.md"
+    },
+    {
+      "slug": "2026-11-27-ai-practitioners-gpt-image-2-5-eight-workflows",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md"
+    },
+    {
+      "slug": "2026-11-29-dannie-tech-chatgpt-images-2-5-five-workflows",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md"
+    },
+    {
+      "slug": "2026-11-29-ohthataj-gpt-image-2-5-capabilities-and-limits-restored",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-26-lingtalkai-gpt-image-2-5-eight-scenarios-eval.md"
+    },
+    {
+      "slug": "2026-11-26-nicekate-opus-5-5-medium-effort-benchmark",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats.md"
+    },
+    {
+      "slug": "2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md"
+    },
+    {
+      "slug": "2026-11-08-takyhill-frigate-tapo-c200-openvino-pitfalls",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-08-frigate-nvr-rtsp-openvino-local-ai-camera.md"
+    },
+    {
+      "slug": "2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md"
+    },
+    {
+      "slug": "2026-11-15-claude-code-setup-official-plugin",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-10-17-claude-plugins-official-directory.md"
+    },
+    {
+      "slug": "2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md"
+    },
+    {
+      "slug": "2026-12-06-n8n-zh-community-resources-map-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md"
+    },
+    {
+      "slug": "2026-12-06-techbang-n8n-line-oa-recipes-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md"
+    },
+    {
+      "slug": "2026-11-13-hao0321-editkin-free-ai-video-editor-windows",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md"
+    },
+    {
+      "slug": "2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval",
+      "removed_at": "2026-12-06",
+      "reason": "同主題重複／系列整併至 notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md"
     }
   ]
 }

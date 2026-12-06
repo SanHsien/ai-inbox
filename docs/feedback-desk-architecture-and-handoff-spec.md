@@ -307,3 +307,13 @@ AI 名稱標示：token 建立時指定的名稱優先，其次 MCP 用戶端自
 - 作者專文（只確認技術棧與 de-ai-slop 連結）：https://aixwang.dev/blog/feedback-desk/
 - 展示站（只確認可連線）：https://feedback.aixwang.dev/
 - 作者 Facebook 貼文（未驗證內容）：https://www.facebook.com/share/p/1ACT6hqcPh/
+- 早期筆記與 Windows 原生評估實測（`T-20261024-03` 已整併至本文件第 9 節）
+
+---
+
+## 9. Windows 11 原生環境實測評估與 CLI 相依分析（T-20261024-03，自 `docs/feedback-desk-architecture-and-handoff-spec.md` 整併）
+
+- **背景與目標**：在 Windows 11 原生環境（非 WSL）暫存目錄（`$env:TEMP\fd-eval-test`）測試 `github:aixwangtw/feedback-desk` CLI（`node -v` → `v26.12.1`，符合 `engines: ">=20"`）與 `init`（不執行雲端 `deploy`），完成後立即清理暫存目錄。
+- **CLI 初始化實測輸出（Exit Code: 1）**：執行 `npx --yes --allow-git=all github:aixwangtw/feedback-desk init --name test-desk` 失敗；`package.json` 宣告 `"bin": {"feedback-desk": "dist/cli.js"}`、`"prepare": "node scripts/build.mjs"`，但 `.gitignore` 忽略 `dist/` 且尚未發布至 npm registry，安裝觸發 `prepare` 時因 `scripts/build.mjs:34` 呼叫 `execFileSync(join(root, 'node_modules', '.bin', 'tailwindcss'), ...)`，Windows 原生無法直接呼叫無副檔名 `.bin/tailwindcss` 而拋出 `ENOENT`（若強行改 `.cmd` 未設 `{ shell: true }` 則觸發 Node.js `CVE-2024-27980` 相關 `EINVAL`）。
+- **手動修補邊界與上游 Issue #1（2026-11-16 補充）**：若暫時調整 `scripts/build.mjs` 使用 `.cmd` 並加 `{ shell: true }`，可建置 `dist/cli.js` 並透過 `node dist/cli.js init --name test-desk` 產出 `wrangler.jsonc` 及 `.feedback-desk/{migrations,public,worker}`；但對照上游 [issue #1](https://github.com/aixwangtw/feedback-desk/issues/1)（Win11 + Node 26，`03f59f5`），`src/cli/runtime.ts` 的 `runProcess` 在 `win32` 以 `shell: true` 空白串接未跳脫參數，且 `writeHelper` 使用 POSIX 單引號包路徑，導致 `mcp install`、`bootstrap`、`account recover` 與 Codex `http_headers_helper` 在原生 Windows 仍失敗。
+- **結論**：在 upstream 未發布預建置 npm 套件或修復 `scripts/build.mjs` 與 `runtime.ts` 的 Windows 子程序呼叫前，原生 Windows 11 無法直接以官方 `npx` 指令完整使用 `feedback-desk`，建議走 WSL 或維持本機 `agent-relay` 路線。

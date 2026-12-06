@@ -7,7 +7,7 @@ author: "0t2 (@oo0t2)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-06"
 source_review: partial
 source_reviewed_at: "2026-12-02"
 source_images: 3
@@ -37,7 +37,7 @@ tags:
 - **相關交叉參照**：
   - [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md)（Antigravity 派工守則與禁止轉送代理政策）
   - [`docs/agy-fast-io-and-codebase-memory-audit.md`](../docs/agy-fast-io-and-codebase-memory-audit.md)（禁止經 API／OAuth 消耗 Antigravity 訂閱額度邊界）
-  - [`notes/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md`](./2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md)（Antigravity Harness 與 Varun Mohan 背景）
+  - [`notes/2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md`](./2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md)（Antigravity Harness 與 Varun Mohan 背景）
 
 ---
 

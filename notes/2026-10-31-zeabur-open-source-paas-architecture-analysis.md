@@ -6,6 +6,8 @@ source_platform: "Threads (@cab_late) / GitHub (zeabur-oss/zeabur)"
 author: "CabLate (AI 實戰分享, @cab_late) / Zeabur"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: archived
 cluster: "3"
 cluster_role: "端點資安與雲端基建"
@@ -28,7 +30,7 @@ tags:
 
 # Zeabur 開源 PaaS 平台架構解構：zbpack 零配置打包、Wonder Mesh 邊緣網格、AI DevOps 整合與多租戶資安硬化反思
 
-- **來源連結**：[Threads 原文分享 (@cab_late)](https://www.threads.com/share/BAW6t_9fzD/) ｜ [貼文永久網址](https://www.threads.com/@cab_late/post/DfELWgMHyAw) ｜ [GitHub (zeabur-oss/zeabur)](https://github.com/zeabur-oss/zeabur) ｜ [作者後續文章](https://cablate.com/articles/zeabur-open-source-read-with-ai/) ｜ [GitHub (zeabur/zbpack)](https://github.com/zeabur/zbpack) ｜ [Zeabur 官方文檔](https://zeabur.com/docs)
+- **來源連結**：[Threads 原文分享 (@cab_late)](https://www.threads.com/share/BAW6t_9fzD/) ｜ [貼文永久網址](https://www.threads.com/@cab_late/post/DfELWgMHyAw) ｜ [林沅霖 Threads 開源分享 (`2026-10-31` 整併)](https://www.threads.com/share/BAjeqlHOXc/) ｜ [Zeabur OSS 官方文檔 (oss.zeabur.com)](https://oss.zeabur.com/) ｜ [GitHub (zeabur-oss/zeabur)](https://github.com/zeabur-oss/zeabur) ｜ [作者後續文章](https://cablate.com/articles/zeabur-open-source-read-with-ai/) ｜ [GitHub (zeabur/zbpack)](https://github.com/zeabur/zbpack) ｜ [Zeabur 官方文檔](https://zeabur.com/docs)
 - **核心作者**：CabLate（AI 實戰分享，@cab_late 評論推薦）／ Zeabur 官方團隊
 - **分析主題**：解構雲原生 PaaS 部署平台 **Zeabur** 開源其自架版平台（`zeabur-oss/zeabur`，作者實際讀了 `zeabur`、`builder`、`zbpack`、`cli`、`catalog`、`identity` 六個 repo）引發的架構反思。跳脫社群單純圍繞資安事件的情緒化攻防，深入剖析其「zbpack 零 Dockerfile 智慧構建」、「Wonder Mesh（WireGuard 邊緣計算網格）」、「AI-Native DevOps（Claude Code Plugin / MCP / zbplan 自動修復）」與「多租戶隔離／構建沙盒資安硬化」等現代雲端部署平台的工程設計精髓，提煉為個人開發者或團隊自建 PaaS 與產品落地的架構參考。
 - **當前狀態**：`⚪ 已封存 (Archived)`
@@ -192,9 +194,42 @@ Zeabur 的核心架構亮點在於**「降低認知負載（Low Cognitive Load�
   - **驗收標準（DoD）**：產出 `templates/ai-native-paas-deployment-template.md`，具備標準 YAML frontmatter 與完整執行步驟；以 `Test-Path templates/ai-native-paas-deployment-template.md` 驗證存在。
   - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
----
+### 4.1 Zeabur 商業關站轉向開源與 Zeabur Installer 自建規範（原 `2026-10-31-zeabur-oss-installer-self-hosted-paas` 整併）
 
-## 5. 關聯筆記與相關任務（Related Notes & Tasks）
+> 原同日筆記 `2026-10-31-zeabur-oss-installer-self-hosted-paas`（Threads `BAjeqlHOXc` / `oss.zeabur.com`，3 則留言）已於 2026-12-06 整併至此並登記於 `reviews/removed.json`。
+
+- **關站與自架核實摘要**：商業雲端服務宣布 2026-12-01 停止新註冊、2026-12-31 前全面關閉，核心資產以 Apache-2.0 釋出為 `zeabur-oss/zeabur`（無內部 DB / 無專有 CRD 之純 K8s 原生投影架構，搭配 `Zeabur Identity` WebAuthn/Passkeys）。官方 OCI Helm chart 為 `oci://ghcr.io/zeabur-oss/charts/zeabur`（網傳 `oss.zeabur.com/install.sh` 與 `charts.zeabur.com` 經 `2026-11-16` 實查皆無效／404；另「4GB+ RAM / 5 分鐘」亦未獲 README 證實）；社群提醒關站後長期漏洞修補不確定，若有自架需求應先比較 Coolify。
+
+- [ ] **`T-20261031-19`**｜**[優先級：高]** 撰寫「Zeabur OSS 與 Installer 自建私有 PaaS 落地手冊：K3s 單機安裝、K8s 無狀態架構與資料備份遷移」收錄於 `docs/zeabur-oss-self-hosted-paas-guide.md`
+  - **狀態**：⚪ 不做（目前沒有自建 PaaS 的需求，工具也沒有真實叢集可驗；原專案文件比二手手冊可靠。兩篇 Zeabur 筆記內容重疊，一起關閉，筆記留作參考。）
+  - **目標範圍**：`docs/zeabur-oss-self-hosted-paas-guide.md`（規範文檔；不修改其他專案程式）
+  - **具體做法**：
+    1. 詳細整理 Zeabur 商業版關站時程（12/1 暫停、12/31 停運）與資料備份/金鑰輪替指南。
+    2. 深度剖析 Zeabur OSS 的「No Extra State（無資料庫、無專有 CRD）」架構設計原則。
+    3. 詳盡規範單台 Linux 伺服器使用 Zeabur Installer（K3s/RKE2）與既有 K8s 叢集 Helm 安裝步驟。
+    4. 制定 Passkeys（WebAuthn）身份認證配置與 Traefik 自動 TLS 憑證流程。
+  - **驗收標準（DoD）**：產出 `docs/zeabur-oss-self-hosted-paas-guide.md`，內含完整遷移時間軸、自建步驟、Helm 參數配置與安全加固指標；以 `Test-Path docs/zeabur-oss-self-hosted-paas-guide.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261031-20`**｜**[優先級：中]** 實作「Zeabur OSS Kubernetes 資源合規與無狀態架構驗證工具」於 `tools/audit_zeabur_oss_k8s_spec.py` 與單元測試
+  - **狀態**：⚪ 不做（目前沒有自建 PaaS 的需求，工具也沒有真實叢集可驗；原專案文件比二手手冊可靠。兩篇 Zeabur 筆記內容重疊，一起關閉，筆記留作參考。）
+  - **目標範圍**：`tools/audit_zeabur_oss_k8s_spec.py` 與 `tests/test_audit_zeabur_oss_k8s_spec.py`
+  - **具體做法**：
+    1. 實作靜態檢查 CLI 工具，讀取 Kubernetes Manifests（YAML/JSON）檔案。
+    2. 檢查是否符合純 K8s 原生物件映射規範（無非法 CRD 依賴、標籤規範、命名空間隔離、資源配額限制）。
+    3. 產出結構化 JSON/Markdown 審查報告並給予 `[PASS]/[FAIL]` 判定。
+    4. 撰寫單元測試覆蓋合法原生物件通過、非法 CRD 攔截、標籤缺失告警與語法異常防禦。
+  - **驗收標準（DoD）**：產出 `tools/audit_zeabur_oss_k8s_spec.py` 與單元測試，執行 `python -m unittest discover -s tests` 全綠通過。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261031-21`**｜**[優先級：低]** 產出標準化「Zeabur Installer 單機 K3s / Helm 一鍵部署腳本與 CLAUDE.md 運維範本」收錄於 `templates/zeabur-oss-installer-setup.md`
+  - **狀態**：⚪ 不做（目前沒有自建 PaaS 的需求，工具也沒有真實叢集可驗；原專案文件比二手手冊可靠。兩篇 Zeabur 筆記內容重疊，一起關閉，筆記留作參考。）
+  - **目標範圍**：`templates/zeabur-oss-installer-setup.md`
+  - **具體做法**：
+    1. 產出可直接供個人 VPS 一鍵安裝 Zeabur OSS 的 Shell 腳本範本與 Helm values.yaml。
+    2. 提供供 AI Coding Agent（Claude Code / Antigravity）直接執行的私有 PaaS 維運指令與自檢手冊。
+  - **驗收標準（DoD）**：產出 `templates/zeabur-oss-installer-setup.md`，具備標準 YAML frontmatter 與完整配置代碼；以 `Test-Path templates/zeabur-oss-installer-setup.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
 - **雲端資安與憑證治理**：
   - [Zeabur 遭黑客攻擊事件反思：本地 OAuth 憑證、專案隔離與微服務架構](./2026-10-23-zeabur-october-2026-security-incident.md) ｜ 關聯任務：`T-20261023-05`、`T-20261023-06`

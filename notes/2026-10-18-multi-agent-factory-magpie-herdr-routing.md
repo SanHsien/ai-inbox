@@ -6,6 +6,8 @@ source_platform: "Threads / GitHub"
 author: "Threads 社群實戰者 / yetone & herdrdev"
 analyzed_at: 2026-10-18
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: done # pending | in-progress | done | archived
 cluster: "1"
 cluster_role: "跨 CLI 與階層派工"
@@ -28,7 +30,10 @@ tags:
 
 - **來源連結**：[yetone/magpie (GitHub)](https://github.com/yetone/magpie) ｜ [herdrdev/herdr (GitHub)](https://github.com/herdrdev/herdr) ｜ [OrcaRouter](https://github.com/orcarouter)
 - **發布平台 / 作者**：`Threads 對話節錄` / `yetone & herdrdev 社群實戰者`
-- **分析日期**：`2026-10-18`
+- **相關交叉參照 / 整併來源**：
+  - [`yetone/magpie` Routing 與訂閱風險增補（2026-10-31 `@elderengineer` 貼文，2026-12-06 整併入本篇）](https://www.facebook.com/share/p/1DUcM7oeus/)
+  - `notes/2026-10-31-openbot-local-first-multi-agent-desktop-workspace.md`（OpenBot 本地優先工作台）
+- **分析日期**：`2026-10-18`（`2026-12-06` 整併 `yetone-magpie-local-ai-gateway-smart-routing`）
 - **當前狀態**：`🟢 已完成 (Done)`
 
 ---
@@ -185,6 +190,14 @@ tags:
 - **不適用 / 需調整的部分**：
   1. **避免過度依賴雲端 Google Drive 同步**：跨 Agent 代碼寫入若放在雲端同步資料夾易產生檔案鎖定（File Lock）與同步延遲衝突，代碼與 Git 專案仍應維持本地原生目錄（`C:\GitHub\<repo>`），雲端資料中心僅適合存放唯讀知識庫與共用 Prompt。
 
+### 2.4 `@elderengineer` Magpie 實測貼文與 Smart 路由／停權風險整併（原 2026-10-31 筆記整併）
+
+> 原筆記 `2026-10-31-yetone-magpie-local-ai-gateway-smart-routing`（[`facebook.com/share/p/1DUcM7oeus/`](https://www.facebook.com/share/p/1DUcM7oeus/)，附圖 1 張、`13` 則展開留言）已整併至此，原檔案移除並登記於 `reviews/removed.json`。
+
+- **貼文核心議題（訂閱憑證轉用 API）**：Grok 等訂閱制本身不附 API，因端點只檢查請求標頭，實作工具（如 Magpie）會讀取本機各 Agent（Claude、ChatGPT、Copilot、Gemini、Grok）的登入檔與系統鑰匙圈組標頭轉發 API；留言區已有開發者（`@Solarian Felaray`）回報提示詞過像 API 用法會遭停權，原貼文作者亦屬博弈判斷「賭廠商不太會擋」。
+- **Smart 路由與快取規則細節**：Routing Groups（如 `group/daily-coding` `Smart`、`group/cheap-and-fast` `In order`、`group/long-context` `Smart`）於 `Smart` 模式依三條規則排程：**到期優先**（即將重置額度優先）、**90% 高水位保護**（達 90% 保留至備援）、**冷卻退避**（限流節點排至最後）；另追蹤單輪 `Cache Read Token` 若為 `0` 即判定無快取紅利、下輪切換模型，並由本地閘道掛起非致命 429/503 重試實現「`4 requests, 2 rerouted, 0 errors your agent saw`」。
+- **額外採用風險與遙測**：README 載明每日上報 1 次使用統計（隨機 ID、版本、系統、使用的 Agent 與供應商／模型）；且訂閱轉用有停權與讀取其他 Agent 憑證風險，不應綁定主力訂閱帳號測試（「75%~90% 快取節省」「掛起 20 秒重試」未在 README 明文證實，屬推估值）。
+
 ### 2.3 實務心得增補：Grok Bot + Herdr + Coding CLI 前哨派工與 AGENTS.md 規範驅動起步
 
 - **Grok Bot 派工前哨站**：
@@ -226,6 +239,35 @@ tags:
   - **驗收標準（DoD）**：執行腳本能根據不同工單情境給出正確的路由決策與交接單結構，並通過 `python tools/verify_inbox.py` 與單元測試。
   - **完成日期**：2026-10-20
   - **實作紀錄 / 證據**：做在 [SanHsien/agent-relay](https://github.com/SanHsien/agent-relay)（不是本 repo 的 `tools/dispatch_advisor.py`）：`agent_relay/advisor.py`＋`relay advise`／`--card`，派工信 `--run auto`（SPEC 第 10 節，`7860df5`→`1bc117d`）。複雜度（詞邊界關鍵字、範圍、長度）× 本機額度（Claude 讀 agentdeck statusline 檔、Codex 跑 `codex-reset-checker --json`）→ runtime／模型／effort、備案或 deferred；失敗時斷線原地重跑、限流改派下一個 runtime（沿用 codex-auto-retry 的做法）；交接卡含 frontmatter 與派給誰／範圍／要做什麼／DoD／備案／額度。實測（`docs/evidence/2026-10-20-t16-advisor.md`）：真實額度 codex 5h 91% 被跳過，困難工單→claude/opus、註解工單→claude/haiku，`--run auto` 實際派工 log 為 `claude-haiku-5-5` 並 commit。單元測試 191 項通過（含 23 項路由情境與審查回歸），本 repo `verify_inbox.py` PASS；三輪獨立審查判定 ship。未涵蓋：Antigravity-Manager 帳號切換（帳號設定變更不自動做）、agy 額度無本機來源。
+
+- [ ] **`T-20261031-46`**｜**[優先級：高]** 撰寫「Magpie 本地 AI 模型網關技術手冊：多 Agent 統一代理、Routing Groups、配額到期優先調度與快取感知路由」收錄於 `docs/magpie-local-ai-gateway-spec.md`
+  - **狀態**：⚪ 不做（工作台與模型路由已由 agent-relay、opencodex 承擔，不打算換；針對未採用產品寫驗證器與設定範本沒有實際讀者。）
+  - **目標範圍**：`docs/magpie-local-ai-gateway-spec.md`（規範文檔；不修改其他專案程式）
+  - **具體做法**：
+    1. 詳盡剖析 Magpie 本地代理中樞架構、HTTP 反向代理轉發流程與客戶端配置標準。
+    2. 規範 Routing Groups 虛擬模型命名慣例與多模型分級策略（Daily Coding, Fast, Long Context）。
+    3. 完整定義 Smart 調度演算法三大準則：配額到期重置優先（Expiry-First）、90% 高水位保護、錯誤冷卻退避與快取感知粘滯。
+  - **驗收標準（DoD）**：產出 `docs/magpie-local-ai-gateway-spec.md`，具備標準 Markdown 結構與技術拓撲圖；以 `Test-Path docs/magpie-local-ai-gateway-spec.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261031-47`**｜**[優先級：中]** 實作「Magpie 智慧路由演算法模擬器與配額到期優先排程校驗器」於 `tools/verify_magpie_routing_scheduler.py` 與單元測試
+  - **狀態**：⚪ 不做（工作台與模型路由已由 agent-relay、opencodex 承擔，不打算換；針對未採用產品寫驗證器與設定範本沒有實際讀者。）
+  - **目標範圍**：`tools/verify_magpie_routing_scheduler.py` 與 `tests/test_verify_magpie_routing_scheduler.py`
+  - **具體做法**：
+    1. 實作純 Python 版 Magpie Smart 路由排程模擬器，輸入多組模型帳號的餘額、重置時間（TTL）、目前水位與健康狀態。
+    2. 驗證「即將到期者優先調度」、「大於等於 90% 水位保護延後」、「報錯供應商退避冷卻」等核心排程行為。
+    3. 實作單元測試覆蓋多種邊界情況（全數超載、Cache 未命中切換、單一故障轉移），產出結構化排程決策日誌。
+  - **驗收標準（DoD）**：產出 `tools/verify_magpie_routing_scheduler.py` 與對應測試；執行 `python -m unittest tests/test_verify_magpie_routing_scheduler.py` 全綠通過。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261031-48`**｜**[優先級：低]** 產出標準化「多 Agent 本地開發環境 Magpie 路由群組配置範本」收錄於 `templates/magpie-routing-groups-config.md`
+  - **狀態**：⚪ 不做（工作台與模型路由已由 agent-relay、opencodex 承擔，不打算換；針對未採用產品寫驗證器與設定範本沒有實際讀者。）
+  - **目標範圍**：`templates/magpie-routing-groups-config.md`
+  - **具體做法**：
+    1. 提供支援 Claude Code、Codex、Gemini CLI、Cursor、OpenCode 的標準 Magpie 配置文件範本（YAML/JSON）。
+    2. 內建模擬 DeepSeek、Kimi、GLM、OpenRouter 與 Anthropic 的多金鑰、多帳號混合路由群組示範。
+  - **驗收標準（DoD）**：產出 `templates/magpie-routing-groups-config.md`，具備標準格式範例；以 `Test-Path templates/magpie-routing-groups-config.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
 ---
 

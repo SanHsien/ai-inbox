@@ -6,8 +6,8 @@ source_platform: "Anthropic (claude.com / X @claudeai)"
 author: "Anthropic (@claudeai)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23639-27d1-7521-a23d-f3a025fbeadb"
-revised_at: "2026-12-02"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23639-27d1-7521-a23d-f3a025fbeadb; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: full
 source_images: 1
 source_replies: 251
@@ -32,6 +32,7 @@ tags:
 - **官方公告**：[`claude.com/blog/claude-marketplace`](https://claude.com/blog/claude-marketplace)（`2026-09-23` 發布，重導向至 `resources/articles/claude-marketplace`）
 - **市集與子頁**：[`claude.com/marketplace`](https://claude.com/marketplace) ｜ [`/agents-products`](https://claude.com/marketplace/agents-products) ｜ [客戶觀點（CodeRabbit / Power Digital / ThoughtSpot）](https://claude.com/blog/how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace)
 - **X 官方貼文**：[`x.com/claudeai/status/2102840851538080172`](https://x.com/claudeai/status/2102840851538080172)（`92 萬`瀏覽、`5,691` 讚、`272` 則回覆）
+- **二手中文導覽整併（`2026-12-06` 併入）**：[`pcrookie.com/claude-marketplace-connectors-plugins-guide-2026/`](https://pcrookie.com/claude-marketplace-connectors-plugins-guide-2026/)（軟體玩家阿正老師 `2026-09-29` 中文整理，原 `2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval` 含 3 張官網截圖與 1 則站內引用；該文所標三項「待確認」細節——目錄可見細數、個人訂閱排除於 Linked Billing 及 ZDR/HIPAA 限制、官方 MCP 審查五基準——皆已於本篇第 0.1–0.3 節查證覆蓋，原檔案整併移除）
 - **分析日期**：`2026-11-26`
 - **當前狀態**：`🔴 待辦 (Pending)`
 - **相關交叉參照**：

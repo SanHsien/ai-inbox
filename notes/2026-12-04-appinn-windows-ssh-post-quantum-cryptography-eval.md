@@ -1,22 +1,27 @@
 ---
 id: "2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval"
-title: "小眾軟體《Windows SSH 啟用後量子加密》查證與本機環境實測：Win32-OpenSSH Preview 邊界、PATH 優先序與 Git for Windows 10.6p1 對照"
+title: "後量子加密（PQC）遷移評估與本機實測：Windows OpenSSH 10.6p1／Preview、九大廠聯合聲明與四層加密健檢"
 source_url: "https://www.appinn.com/windows-ssh-post-quantum-cryptography/"
-source_platform: "appinn.com (小眾軟體)"
-author: "青小蛙"
+source_urls:
+  - "https://www.appinn.com/windows-ssh-post-quantum-cryptography/"
+  - "https://www.facebook.com/549213528/posts/10165778907773529/"
+  - "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  - "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+source_platform: "appinn.com (小眾軟體) ＋ Facebook (李卓軒) ＋ Anthropic/OpenAI 聯合聲明"
+author: "青小蛙 ＋ 李卓軒 (有駭客科技)"
 analyzed_at: "2026-12-04"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-12-05"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; hermes/gemini-4-hydrogen@20261205-pqcaudit"
+revised_at: "2026-12-06"
 source_review: full
-source_reviewed_at: "2026-12-04"
+source_reviewed_at: "2026-12-05"
 source_images: 5
-source_replies: 0
-source_review_note: "2026-12-04 已完整讀取 appinn.com 文章正文、5 張文章圖片（封面圖 1 張＋Windows Terminal 實測截圖 4 張；未計入頁尾微信二維碼與相關推薦縮圖）與關聯 Discourse 討論串 meta.appinn.net/t/topic/97697.json（posts_count=1，僅自動同步主貼，0 則外部留言）；並已查證 GitHub PowerShell/Win32-OpenSSH Releases、OpenSSH pq.html、Microsoft 官方升級指南與本機 Windows 11 實況。"
+source_replies: 5
+source_review_note: "2026-12-04 已完整讀取 appinn.com 正文、5 張實測截圖、Discourse 串（0 外部回覆）與本機 Win11 唯讀實測；2026-12-06 併入李卓軒 Facebook 貼文 posts/10165778907773529（5 則可見留言）及 Anthropic/OpenAI 2026-12-02 九大廠 PQC 聯合聲明查證。"
 status: pending
 cluster: 3
-cluster_role: "SSH後量子加密"
-short_title: "Windows SSH PQC評估"
+cluster_role: "PQC與SSH加密評估"
+short_title: "Windows SSH與四層PQC評估"
 tags:
   - windows-11
   - openssh
@@ -98,3 +103,24 @@ tags:
     3. 依據 OpenSSH `pq.html` 與 Microsoft 升級指南補充關鍵密碼學邊界：混合式 KEX 防 SNDL 限制、遠端 `sshd` 須雙邊支援才生效、`10.1+` `WarnWeakCrypto` 行為、傳統簽章金鑰不在 KEX 保護範圍，以及若未來含 `Server` 升級時 `C:\ProgramData\ssh` 與主機金鑰 ACL 備份步驟。
     4. 產出 `docs/windows-ssh-pqc-assessment.md`（引用非 legacy 筆記時須使用反引號路徑），並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：產出 `docs/windows-ssh-pqc-assessment.md`，包含本機路徑對照實測、三方案決策與風險表、不改機唯讀檢核步驟與 OpenSSH 官方 KEX／簽章邊界說明，且 `python tools/verify_inbox.py` 驗證通過。
+
+- [ ] **`T-20261205-16`**｜**[優先級：低]** 彙整四層 PQC（`X25519MLKEM768` / OpenSSL 3.5 / Cloudflare Tunnel 回源 / IaC 政策）唯讀健檢清單至 `docs/production-smoke-security-checklist.md`（銜接 `T-20261204-01`）
+  - **狀態**：⚪ 不做（已併入 `T-20261125-07` 統一更新 `docs/production-smoke-security-checklist.md`）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 3；**僅增補唯讀健檢清單與風險分級規範，嚴禁擅自升級本機或遠端主機之 OpenSSL/OpenSSH、變更雲端 LB 設定或輸出任何金鑰內容**）
+  - **具體做法**：
+    1. 在 `docs/production-smoke-security-checklist.md` 新增「後量子密碼（PQC）四層唯讀健檢」專節，涵蓋門口（Cloudflare 回源、`cloudflared`、AWS/GCP IaC 範本）、主機（OpenSSL `>=3.5`、OpenSSH `>=10.0`）、用戶端對外 API 握手（`X25519MLKEM768`）與憑證盤點（RSA/ECDSA）。
+    2. 明確列出檢查順序（「先處理混合式金鑰交換，再盤點身分憑證」）、靜默降級驗證方式（需從外部實測協商結果，不可只看畫面），並與 `T-20261204-01` 本機 SSH 評估互鏈。
+  - **驗收標準（DoD）**：`docs/production-smoke-security-checklist.md` 完成增補且維持原有結構完整，包含四層唯讀健檢項目與「只讀不改、禁印金鑰」安全紅線，且 `python tools/verify_inbox.py` 驗證通過。
+
+---
+
+## 3. 九大廠 PQC 聯合聲明與四層加密健檢整併（原 `2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval` 併入）
+
+> 原獨立筆記 `2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval`（李卓軒 FB [`posts/10165778907773529`](https://www.facebook.com/549213528/posts/10165778907773529/)，`5` 則留言，`2026-12-02` 聯署查證）已於 `2026-12-06` 整併至此。
+
+- **一手聲明查證**：`2026-12-02` [Anthropic](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)／[OpenAI](https://openai.com/index/joint-statement-post-quantum-cryptography/) 與 ONCD/NSA/CISA（[The Record 報導 EO 14412](https://therecord.media/CISA-ONCD-NSA-CRYPTOGRAPHY-WARNINGS-QUANTUM-RESISTANCE-GUIDANCE)）實際聯署為 **九家大廠**（Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle；原貼文漏列 Meta），定調 AI 數學求解進展與 Harvest Now, Decrypt Later 促發 `2030`（KEX）／`2031`（簽章）聯邦 PQC 遷移目標。
+- **四層加密健檢全景**（接軌 `T-20261204-01` 本機 SSH 與 [`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md)）：
+  1. **門口 CDN / LB / IaC**：Cloudflare 回源僅約 15% 啟用（優先走最新版 `cloudflared`）；GCP SSL policy 設 `post-quantum key exchange = ENABLED`；AWS ALB/NLB 檢查 CloudFormation / CDK / Terraform 範本避免退回 2016 舊政策。
+  2. **主機系統層**：OpenSSH `10.0+`、底層 OpenSSL `3.5 LTS`（Nginx/PHP/Python 追隨系統庫，不支援會靜默降級）。
+  3. **伺服器對外 API 用戶端握手**：檢核自家程式呼叫金流／外部 AI API 時 TLS `X25519MLKEM768` 協商。
+  4. **憑證與簽章層**：RSA/ECDSA 憑證及簽章盤點排在金鑰交換遷移之後進行。

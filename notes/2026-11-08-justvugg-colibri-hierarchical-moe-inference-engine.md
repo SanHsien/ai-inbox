@@ -35,7 +35,7 @@ tags:
 - **當前狀態**：`⚪ 已封存 (Archived)`（已完成架構深挖、CQR 速度吞吐量實證檢驗與本機 `msi-P50` 32GB RAM + RTX 3060 12GB 適配精算；因本機主力開發走雲端 Opus/Codex/Gemini 且本地超大 MoE 模型需 23GB–429GB 磁碟空間，不自動下載模型或衍生重複建置任務）
 - **相關交叉參照**：
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（四級模型分工中的 L4 JEV 快速決策層）
-  - [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](./2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)（JEV「只回答是／否、選哪個」的二元與枚舉決策 API）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（JEV「只回答是／否、選哪個」的二元與枚舉決策 API）
 
 ---
 
@@ -105,7 +105,7 @@ tags:
 深挖 [`JustVugg/colibri` 原始碼與繁中文件](https://github.com/JustVugg/colibri/blob/main/README.zh-TW.md) 後，發現該專案對 AI Agent 架構最具啟發的其實不是「硬跑 744B 模型」，而是以下四項工程設計：
 
 ### 2.1 `POST /v1/systemone`：零 Token 生成的確定性決策端點（直接相容 TypeSafe Jev API）
-- 在本庫先前分析的 [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](./2026-11-01-claude-code-four-role-dispatch-runtime-rules.md) 中，曾提及四級模型分工的第 4 層 **JEV（只回答是／否、選哪個的決策 API）**。
+- 在本庫先前分析的 [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md) 中，曾提及四級模型分工的第 4 層 **JEV（只回答是／否、選哪個的決策 API）**。
 - `colibri` 內建了完全相容 TypeSafe Jev API 的本地端點 **`POST /v1/systemone`**（僅需將 `TYPESAFE_BASE_URL=http://127.0.0.1:8000` 指向本機 `coli serve`）：
   - **零生成（Zero-Token Generation）**：只做 1 次 Forward Pass 讀取輸入狀態（`state`），直接讀取各允許選項的機率分布與信心值（`confidence` 0~1），**完全不跑自迴歸文字生成**，因此絕對不會跳出允許清單之外，且同一份文件問 4 個問題比生成答案快 **5.7 倍**。
   - **三種決策題型**：`choice`（多選一＋各選項機率＋信心度）、`noul`（二元是／否機率）、`score`（期望評分等級）。

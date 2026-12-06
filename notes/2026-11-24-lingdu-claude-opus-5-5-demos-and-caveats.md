@@ -1,22 +1,22 @@
 ---
 id: "2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats"
-title: "零度解說 YouTube 實測評析：《Opus 5.5 正式發布！實測做動畫、遊戲、寫代碼》——長程自主執行展示與「網頁版不耗配額」誤區勘誤"
+title: "Opus 5.5 雙頻道 YouTube 實測整併評析（零度解說 + NiceKate Medium 檔實測與誤區勘誤）"
 source_url: "https://youtu.be/sxny85UZr1A"
 source_platform: "youtube"
-author: "零度解说 (@lingdujieshuo)"
+author: "零度解说 (@lingdujieshuo) / NiceKate AI"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: partial
 source_images: 0
-source_replies: 122
-source_reviewed_at: "2026-11-24"
-source_review_note: "已完整解析影片資訊欄、全片 10:36 音訊 Whisper 逐字稿（364 段）及全部 122 則 YouTube 留言；未擷取影片畫面截圖，亦未下載外部部落格（freedidi.com）附件。"
+source_replies: 162
+source_reviewed_at: "2026-11-26"
+source_review_note: "已完整解析零度解說 10:36 Whisper 逐字稿（364 段）+ 122 則留言，以及 2026-12-06 整併之 NiceKate 20:24 Whisper 逐字稿（279 段）+ 40 則留言（均未擷取影片截圖）。"
 status: archived
 cluster: 3
 cluster_role: "Opus5.5影音實測"
-short_title: "零度Opus5.5實測評析"
+short_title: "Opus5.5雙頻道實測評析"
 tags:
   - claude-opus-5-5
   - code-as-video
@@ -27,7 +27,7 @@ tags:
 
 # 零度解說 YouTube 實測評析：《Opus 5.5 正式發布！實測做動畫、遊戲、寫代碼》——長程自主執行展示與「網頁版不耗配額」誤區勘誤
 
-- **來源影片**：[`youtu.be/sxny85UZr1A`](https://youtu.be/sxny85UZr1A)（頻道：`零度解说`，發布於 `2026-09-26`，片長 `10:36`，`108,914` 次觀看、`641` 讚、`122` 則留言）
+- **來源影片（2 部，2026-12-06 整併）**：[`youtu.be/sxny85UZr1A`](https://youtu.be/sxny85UZr1A)（零度解說，10:36，122 則留言）｜ [`youtu.be/1_empfjtb4Y`](https://youtu.be/1_empfjtb4Y)（NiceKate AI《Opus 5.5 只用 Medium》，20:24，40 則留言，原 `2026-11-26-nicekate-opus-5-5-medium-effort-benchmark`）
 - **分析日期**：`2026-11-24`
 - **當前狀態**：`⚪ 歸檔參考 (Archived — 不另開工單)`
 - **相關交叉參照**：
@@ -61,3 +61,12 @@ tags:
   - 影片展示了長時程自主編碼（單次運行 ~1 小時）與 3D WebGL / 程式化動畫（Code-as-Video）的個案成果；留言區另有使用者提出「`low` 日常執行／`medium` 總控」的個人使用建議（尚未在本環境實測驗證，依 [Anthropic 官方 Effort 指南](https://platform.claude.com/docs/en/build-with-claude/effort) 仍應依實際工作負載評測選擇，不將單一留言視為既有策略之驗證）。
   - 同時需留意三點限制：**網頁版同樣受限於訂閱配額上限**、**多位觀眾認為示範案例之提示詞門檻較高（提示詞複雜度對品質之量化影響尚未對照實測）**，以及**未附可復現基準來源的 1/10 成本宣稱不可直接採信**。
 - **不另開工單理由**：Opus 5.5 的官方定價、`/claude-api prompt-audit`、effort 預設值與 Code-as-Video 實作模式已分別完整收錄於 [`2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md`](./2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration.md) 與 [`docs/code-as-video-creative-patterns.md`](../docs/code-as-video-creative-patterns.md)，本片無新增待辦工程項目，故採歸檔備查。
+
+---
+
+## 2. NiceKate AI Medium 檔實測整併（原 `2026-11-26-nicekate-opus-5-5-medium-effort-benchmark` 併入）
+
+> 原獨立筆記（`2026-09-23` 發布，`20:24` Whisper 逐字稿 279 段 + `40` 則留言）已於 `2026-12-06` 整併至此並登記於 `reviews/removed.json`。
+
+- **Effort 與官方定價／系統卡核對**：[Anthropic 官方公告](https://www.anthropic.com/claude-opus-5-5#coding) 估計 Opus 5.5 預設設定成本較 Opus 5 低 ~40%（輸入／輸出單價降 20%、快取讀降 60%），HAProxy C→Rust 內部測試 Opus 5.5 耗時 `9.5h`（Fable 5.1 為 `12h`）；[Anthropic 系統卡](https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=176) 中 FrontierCode v1.1 Main 出現 `medium` 高於 `high` 的倒掛現象（Terminal-Bench 4.0 `xhigh` 與 `max` 差距在測量誤差內）。
+- **Medium 檔六項實測表現**：(1) 《清明上河圖》可漫遊 3D 場景（Cursor `1h 4m`，人物穿模大幅減少）；(2) 魔尺工坊（Rubik's Snake 空間折疊動畫）；(3) IKEA 沙發 PDF 原件零件圖擷取互動指南（優於 Fable 5.1）；(4) **3D 建模弱項**：OpenSCAD 機械錶指針孔位錯位、Blender 抓娃娃機與沙發參考圖輪廓弧度顯著不如 GPT-6 Astra；(5) 純 JS 短片（留言稱配音由 Opus 5.5 產出，未附生成證明列【未查證】）；(6) 500 字三線交織中文短寫作。留言 #34 亦回報 Opus 5 跑 3 天未完之任務切至 Opus 5.5 約 3 小時完成；因缺同任務多檔位嚴格對照，Medium 為最佳甜區仍列待驗證假說。

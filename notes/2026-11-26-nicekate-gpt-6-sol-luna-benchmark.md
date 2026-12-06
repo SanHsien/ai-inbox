@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-4240-7210-a6ec-e67d59d0db43; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-12-05"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d00-4240-7210-a6ec-e67d59d0db43; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: partial
 source_images: 0
 source_replies: 22
@@ -32,7 +32,7 @@ tags:
 - **分析日期**：`2026-09-23` 原片發布 ／ `2026-11-26` 收錄歸檔
 - **當前狀態**：`⚪ 歸檔參考 (Archived — 不另開工單)`
 - **相關交叉參照**：
-  - [`notes/2026-11-26-nicekate-opus-5-5-medium-effort-benchmark.md`](./2026-11-26-nicekate-opus-5-5-medium-effort-benchmark.md)（同日同作者對照測試：Opus 5.5 Medium）
+  - [`notes/2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats.md`](./2026-11-24-lingdu-claude-opus-5-5-demos-and-caveats.md)（同日同作者對照測試：Opus 5.5 Medium）
   - [`notes/2026-11-20-gpt-6-2-astra-sol-routing-eval.md`](./2026-11-20-gpt-6-2-astra-sol-routing-eval.md)（後續 GPT-6.2 Astra / Sol 雙模型路由評估）
   - [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md)（多模型選型與燃燒率速查表）
 

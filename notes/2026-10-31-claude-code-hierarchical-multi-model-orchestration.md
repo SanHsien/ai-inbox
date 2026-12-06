@@ -6,6 +6,8 @@ source_platform: "Threads (@0xalpha.ai)"
 author: "0xalpha.ai (@0xalpha.ai)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: archived
 cluster: "1"
 cluster_role: "模型路由與配額分流"
@@ -25,13 +27,13 @@ tags:
 
 # Claude Code 四級模型分工架構解構：Opus 主線規劃、Sonnet 執行實作、Fable 驗收打分與 JEV 快速決策的 Token 經濟學實踐
 
-- **來源連結**：[Threads 原文分享 (@0xalpha.ai)](https://www.threads.com/@0xalpha.ai/post/DeO8nihElfh)
+- **來源連結**：[Threads 原文分享 (@0xalpha.ai)](https://www.threads.com/@0xalpha.ai/post/DeO8nihElfh) ｜ [同作者執行期規則後續貼文 (`2026-11-01` 整併)](https://www.threads.com/@0xalpha.ai/post/DeQTEQwE7Gz)
 - **核心作者**：0xalpha.ai（@0xalpha.ai，AI 前沿工具與工程化架構探索者）
-- **分析主題**：解構在 Threads 上引發廣泛共鳴的 AI Coding Agent 配置範式——「這個 Claude Code 設定，終於不用再拿最強的模型去做雜事了。Opus 5.5 專心顧主線開發，Sonnet 負責執行，Fable 打分數看進度，JEV 則處理那些又快又固定的決策判斷。分工分清楚，強模型就該花在刀口上 🔪」。針對業界在落地自主編程 Agent 時普遍陷入的**「一竿子頂級模型到底（Monolithic Frontier LLM Trap）」**引發的 Token 暴增、速率限制（Rate Limit）快速枯竭與注意力失焦問題，深入剖析**四級職責解耦模型（Opus 頂層主線 + Sonnet 工程實作 + Fable 獨立裁判 + JEV 輕量決策）**的架構拓撲、邊界界定、通訊契約與在本地多 Agent 開發管線中的工程落地實踐。
+- **分析主題**：解構 `@0xalpha.ai` 雙則 Claude Code 四級模型分工（`Opus` 主線規劃 + `Sonnet` 規格驅動實作 + `Fable` 里程碑檢查點 + `JEV` 是／否／選哪個決策 API）與「強模型不要拿去做雜事」的 Token 經濟學及動態調用狀態機實戰（已整併原 `2026-11-01-claude-code-four-role-dispatch-runtime-rules` 筆記）。
 - **當前狀態**：`⚪ 已封存 (Archived)`
 - **相關交叉參照**：
   - [`2026-10-31-microsoft-tokeneconomizer-experience-driven-cost-control.md`](https://github.com/SanHsien/claude-context-audit/blob/main/notes/2026-10-31-microsoft-tokeneconomizer-experience-driven-cost-control.md)（微軟 TokenEconomizer 黑盒成本控制）
-  - [`notes/2026-10-31-yetone-magpie-local-ai-gateway-smart-routing.md`](./2026-10-31-yetone-magpie-local-ai-gateway-smart-routing.md)（Magpie 本地 AI 模型網關智慧路由）
+  - [`notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md`](./2026-10-18-multi-agent-factory-magpie-herdr-routing.md)（Magpie + Herdr 多 Agent 網關與智慧路由）
   - [`notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md`](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md)（LLM 燒錢率、Cache 命中率與智慧路由 Benchmark）
   - [`notes/2026-10-28-karpathy-claude-md-four-rules-engineering-hardening.md`](./2026-10-28-karpathy-claude-md-four-rules-engineering-hardening.md)（Karpathy 專案規範四大硬閘門）
   - [`notes/2026-10-17-cross-cli-subagent-orchestration-space-bunny.md`](./2026-10-17-cross-cli-subagent-orchestration-space-bunny.md)（跨 CLI 子代理編排與路由分發）
@@ -190,8 +192,41 @@ tags:
   - **驗收標準（DoD）**：產出 `templates/claude-code-multi-model-tiers.json`，具備標準格式範例；以 `Test-Path templates/claude-code-multi-model-tiers.json` 驗證存在。
   - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
----
+### 4.1 執行期動態調用四準則與合併任務（原 `2026-11-01-claude-code-four-role-dispatch-runtime-rules` 整併）
 
-## 5. 結論與演進路徑
+> 原後續筆記 `2026-11-01-claude-code-four-role-dispatch-runtime-rules`（來源：[`@0xalpha.ai/post/DeQTEQwE7Gz`](https://www.threads.com/@0xalpha.ai/post/DeQTEQwE7Gz)，2026-11-16 重審同為 `invalid_post` / `unavailable`）已整併至此，原檔案移除並登記於 `reviews/removed.json`。
+
+- **動態調用四準則原文摘要**：「Opus 主 session 規劃、拆工作、最後拍板；Sonnet 拿到明確規格就開工實作；Fable 關鍵時刻的檢查點，不是每步都叫；Jev 只回答『是／否、選哪個』的決策 API。核心觀念：強模型不要拿去做雜事。」（原筆記所述 `85% First-Pass`、`<200ms` 與「免疫幻覺」經 `2026-11-16` 重審標記無原文出處，不應當作實測基準。）
+- **本庫對應**：主代理拍板 + `advisor-flash-implementer` 規格驅動 + `advisor-pro-reviewer` 里程碑終審 + 確定性腳本閘門（`verify_inbox.py` / `task_cli.py`）。
+
+- [ ] **`T-20261101-01`**｜**[優先級：高]** 撰寫「Claude Code 與多 Agent 四角色動態派工與執行期調用手冊：主 Session 拍板、里程碑檢查點與二元決策 API 規範」收錄於 `docs/agent-role-dispatch-runtime-spec.md`
+  - **狀態**：⚪ 不做（多 Agent 分工主題已由 docs/multi-agent-parallel-dispatch-spec.md 與 agent-advisor 路由涵蓋，再寫一份只會重複；內容是另一篇文章的配置，沒有新的可驗證產出。）
+  - **目標範圍**：`docs/agent-role-dispatch-runtime-spec.md`（規範文檔；不修改其他專案程式）
+  - **具體做法**：
+    1. 深入定義四角色的執行期狀態機（Runtime State Machine）與狀態躍遷條件。
+    2. 制定「里程碑檢查點（Milestone Checkpoint）」的三大硬性觸發時機與豁免條件，防止過度審查引發延遲爆炸。
+    3. 規範 JEV 決策 API 的輸入輸出 Schema（限定 Boolean 與 Enum 嚴格結構化輸出）。
+  - **驗收標準（DoD）**：產出 `docs/agent-role-dispatch-runtime-spec.md`，具備標準 Markdown 結構與狀態機流程圖；以 `Test-Path docs/agent-role-dispatch-runtime-spec.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261101-02`**｜**[優先級：中]** 實作「四角色調用閘門控制器與二元/枚舉決策 API 輕量客戶端」於 `tools/verify_agent_dispatch_gate.py` 與單元測試
+  - **狀態**：⚪ 不做（多 Agent 分工主題已由 docs/multi-agent-parallel-dispatch-spec.md 與 agent-advisor 路由涵蓋，再寫一份只會重複；內容是另一篇文章的配置，沒有新的可驗證產出。）
+  - **目標範圍**：`tools/verify_agent_dispatch_gate.py` 與 `tests/test_verify_agent_dispatch_gate.py`
+  - **具體做法**：
+    1. 實作輕量閘門控制 CLI，評估傳入任務的規格完整度（是否允許 Sonnet 開工）。
+    2. 提供里程碑檢查點判定演算法（依據異動檔案數、關鍵字與測試狀態決定是否喚醒 Fable）。
+    3. 實作 JEV 決策結構化輸出模擬器（強制驗證只回傳 `{"decision": true|false}` 或指定枚舉）。
+    4. 撰寫單元測試覆蓋多種邊界條件並產出結構化排程決策報告。
+  - **驗收標準（DoD）**：產出 `tools/verify_agent_dispatch_gate.py` 與對應測試；執行 `python -m unittest tests/test_verify_agent_dispatch_gate.py` 全綠通過。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
+
+- [ ] **`T-20261101-03`**｜**[優先級：低]** 產出標準化「多 Agent 里程碑檢查點觸發條件與二元決策 Prompt 範本」收錄於 `templates/agent-dispatch-milestone-prompts.md`
+  - **狀態**：⚪ 不做（多 Agent 分工主題已由 docs/multi-agent-parallel-dispatch-spec.md 與 agent-advisor 路由涵蓋，再寫一份只會重複；內容是另一篇文章的配置，沒有新的可驗證產出。）
+  - **目標範圍**：`templates/agent-dispatch-milestone-prompts.md`
+  - **具體做法**：
+    1. 提供 Fable 里程碑驗收 Prompt 範本（強調只看 DoD 與爆破半徑，不做無謂細節挑剔）。
+    2. 提供 JEV 嚴格二元決策 Prompt 範本（強制約束只輸出 single token 或 JSON boolean）。
+  - **驗收標準（DoD）**：產出 `templates/agent-dispatch-milestone-prompts.md`，具備完整範例；以 `Test-Path templates/agent-dispatch-milestone-prompts.md` 驗證存在。
+  - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
 
 AI Coding Agent 的競賽已經從「單一模型的智商評測」轉向「多模型團隊的工程組織學」。0xalpha.ai 提出的四級分工架構清晰證明：**將最強的模型花在刀口上，把重複的體力活與固定的邊界判斷下放給性價比更高的模型與規則**，才是讓自主編程代理人走向規模化、工業化量產的必經之路。

@@ -7,6 +7,8 @@ author: "饼干哥哥"
 github_repo: "https://github.com/DeusData/codebase-memory-mcp"
 analyzed_at: "2026-11-20"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: full
 source_images: 22
 source_replies: 0
@@ -26,7 +28,7 @@ tags:
 
 # Woshipm 長文評估：Gemini 4 Neon 實測基準、Antigravity 12 項配置與第三方插件零信任審查
 
-- **來源文章**：[美国大豆包翻身了！12个提示词用满血Antigravity吊打Claude（人人都是產品經理）](https://www.woshipm.com/ai/6497136.html)
+- **來源文章**：[美国大豆包翻身了！12个提示词用满血Antigravity吊打Claude（人人都是產品經理）](https://www.woshipm.com/ai/6497136.html) ｜ [InfoQ：Neon 接入 Antigravity 後 SWE-sweep 三倍與 Harness 聯合訓練（2026-11-21 整併）](https://www.infoq.cn/article/tDxNggErsJNeb53ZkYeF)
 - **文中相關開源專案（經外部搜尋核實）**：
   - [`DeusData/codebase-memory-mcp`](https://github.com/DeusData/codebase-memory-mcp)（Tree-sitter AST + LSP 本地程式碼知識圖譜 MCP）
   - [`oil-oil/agy-fast-io`](https://github.com/oil-oil/agy-fast-io)（非官方 Antigravity 批量讀取規則插件）
@@ -110,3 +112,13 @@ tags:
 - **codebase-memory-mcp「Tree-sitter AST + LSP」**：tree-sitter 屬實；「LSP」是作者自寫的 C 型別解析，不啟動語言伺服器（該 repo `README.md:1108`）。「減少檢索 token」是作者自報數字（`README.md:477`），未獨立重現。決策：不跑上游安裝程式（它會一次改寫所有偵測到的 agent 設定並預設裝 hook），限縮條件下可試用。
 - **第 11 條的 Cloud Remote、Turbo**：repo 內沒有相關內容，屬 Antigravity 本身設定，未查證。
 - 兩者都沒有走 API／OAuth 使用 Antigravity 訂閱額度。
+
+---
+
+## 5. InfoQ Neon × Antigravity SWE-sweep 與知識工作基準整併（原 2026-11-21 筆記整併）
+
+> 原獨立筆記 `2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval`（InfoQ 2026-11-20，6 張圖、0 則留言，`source_review: full`）已於 2026-12-06 整併至此，原檔案移除並登記於 `reviews/removed.json`。其新增基準已併入 `T-20261120-03`（`docs/model-burn-rate-routing-matrix.md`）。
+
+- **Artificial Analysis 與效能對比**：Neon high 在 AA 智能指數 60 分（InfoQ 寫單任務成本 `$3.74` vs Carbon 標準 `$7.76`；AA 原文只載「同分且不到標準價一半」）、極高 `xhigh` 為 61 分（`$6.44`）；生成速度約 `110 tokens/s` vs Carbon 約 `57 tokens/s`（未標明推理檔位）；`Neon xhigh` vs `Carbon high` 每題輸出 token 多 ~15%，耗時從 ~36m 降至 ~21m（少四成）。
+- **SWE-sweep Harness 配對比較與消融提醒（Google 自測子任務加權）**：`Neon + AGY-CLI 1.5.9` (`12.8%` → `39.0%`, `3.0x`)、`Opus 5.5 + CC` (`3.6%` → `10.1%`, `2.8x`)、`GPT-6.2 Sol + Codex` (`11.6%` → `8.3%`, `0.7x`)。官方文件確認 harness 與 Gemini co-trained，但測試同時更換框架與子代理掃描工具、未做消融實驗，不可將 `39%` 直接外推至非 AGY 環境；Codex 與 mini-SWE 之間 `3.3` 百分點差距亦未隔離變因。
+- **知識工作與多模態**：`GDP.pdf` Neon high `33.4%`（`xhigh` `28.0%`、Carbon high `28.4%`）；`AA-Briefcase` Neon `xhigh` `1700 Elo`、呈現品質（Presentation Quality）分項 `1771 Elo`；`MKA` Neon Climb WSR `56%`（Carbon `54%`）。另文章載 Varun Mohan 一週年全模型額度重置公告與 Pro/Ultra 5 小時刷新／免費版每週刷新機制（屬 InfoQ 轉述，待核對一手來源）。

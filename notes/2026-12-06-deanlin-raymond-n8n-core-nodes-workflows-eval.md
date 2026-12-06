@@ -1,28 +1,36 @@
 ---
 id: "2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval"
-title: "林鼎淵×雷蒙三十《n8n 核心節點模式、SEO 關鍵字矩陣與客製群發實戰》（含 36 分鐘 YouTube 實作逐字稿與本機備份對照）歸檔備查"
+title: "n8n 中文社群、核心節點實戰與 LINE OA 四食譜綜合歸檔（林鼎淵×雷蒙三十×Darks×Akashio×Darrell×T客邦）"
 source_url: "https://medium.com/dean-lin/n8n-%E6%95%99%E5%AD%B8-%E6%8E%8C%E6%8F%A1%E9%87%8D%E8%A6%81%E7%AF%80%E9%BB%9E-node-%E4%BD%BF%E7%94%A8%E6%83%85%E5%A2%83-set-loop-over-items-if-code-http-request-wait-e8c804619b57"
 source_urls:
   - "https://medium.com/dean-lin/n8n-%E6%95%99%E5%AD%B8-%E5%9C%A8-google-sheet-%E8%87%AA%E5%8B%95%E5%BB%BA%E7%AB%8B-seo-%E9%97%9C%E9%8D%B5%E5%AD%97%E7%9F%A9%E9%99%A3-eeb1e6e2e2ba"
   - "https://medium.com/dean-lin/n8n-%E6%95%99%E5%AD%B8-%E6%8E%8C%E6%8F%A1%E9%87%8D%E8%A6%81%E7%AF%80%E9%BB%9E-node-%E4%BD%BF%E7%94%A8%E6%83%85%E5%A2%83-set-loop-over-items-if-code-http-request-wait-e8c804619b57"
   - "https://raymondhouch.com/lifehacker/digital-workflow/n8n-automated-custom-emails/"
   - "https://www.bnext.com.tw/article/83041/how-to-use-n8n-2025"
+  - "https://portaly.cc/darks"
+  - "https://darkschen.github.io/n8n-learning-site/"
+  - "https://n8n.akashio.com/article/welcome"
+  - "https://www.darrelltw.com/n8n-update-log/"
+  - "https://www.techbang.com/posts/125774-how-to-send-rss-to-line-with-n8n"
+  - "https://www.techbang.com/posts/127750-n8n-line-backup-gdrive#top"
+  - "https://www.techbang.com/posts/127839-apify-gemini-point-assistant"
+  - "https://www.techbang.com/posts/127784-n8n-auto-translate-line-voice"
 video_url: "https://www.youtube.com/watch?v=CgPEN3sewwA"
-source_platform: "Medium (@dean-lin) ＋ raymondhouch.com ＋ 數位時代 ＋ YouTube"
-author: "林鼎淵 (Dean Lin) ＋ 侯智薰 (雷蒙)"
+source_platform: "Medium ＋ raymondhouch.com ＋ 數位時代 ＋ GitHub Pages ＋ Darrell TW ＋ T客邦"
+author: "林鼎淵 (Dean Lin) ＋ 侯智薰 (雷蒙) ＋ 陳盟升 Darks ＋ Akashio ＋ Darrell ＋ chris"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
 revised_at: "2026-12-06"
 source_review: partial
 source_reviewed_at: "2026-12-06"
-source_images: 14
+source_images: 22
 source_replies: 0
-source_review_note: "2026-12-06 已完整讀取兩篇 Medium（2025-01-14）全文、雷蒙寄信文（2024-12-17）與數位時代長文（2025-04-23）全文；透過組合網格視覺檢視 14 張核心工作流／介面標註圖；以 WP REST API 確認雷蒙寄信文為 0 則留言（Medium 為技術專欄無展開對話，數位時代無留言區）；並以 yt-dlp 取得嵌入 36 分鐘實戰影片 CgPEN3sewwA 之官方 zh-TW 字幕（1,564 行）全文；同時比對本機 C:\\GitHub\\n8n 已匯入的對應工作流 JSON。"
+source_review_note: "2026-12-06 已完整讀取林鼎淵×雷蒙 4 篇＋1,564 行 YT 字幕（14 圖）、中文社群生態 4 站（Darks 學習站/Portaly、Akashio、Darrell 2.0.0–2.38.1 實測）、以及 T客邦 LINE OA 四篇全文與 8 張畫布圖（22 圖合計）；已同步整併同日兩篇純歸檔 n8n 筆記。"
 status: archived
 cluster: 4
-cluster_role: "核心節點與入門流"
-short_title: "n8n核心節點與實戰教學"
+cluster_role: "n8n中文生態總歸檔"
+short_title: "n8n中文生態與實戰歸檔"
 tags:
   - n8n
   - loop-over-items
@@ -68,3 +76,26 @@ tags:
 ## 2. 本機資產核對
 
 - `C:\GitHub\n8n\在-google-sheet-自動建立-seo-關鍵字矩陣-.json`（`21` 節點，含 `create_sheet`、`loop_key_words_1st`、`loop_key_words_2nd`、`query_key_words_1st/2nd`、`format_query_result`）已確認對應林鼎淵本篇公開工作流並封存於本機凍結備份庫，無須額外重抓或新增重複任務。
+
+---
+
+## 3. 中文社群生態地圖與 Darrell `2.x` 實測陷阱整併（原 `2026-12-06-n8n-zh-community-resources-map-eval` 併入）
+
+- **四大入口比較**：
+  - [`darkschen.github.io/n8n-learning-site/`](https://darkschen.github.io/n8n-learning-site/)（MIT 開源 [`DarksChen/n8n-learning-site`](https://github.com/DarksChen/n8n-learning-site)）＋ [`portaly.cc/darks`](https://portaly.cc/darks)：五大核心模板已轉免費下載，首頁明示 Zeabur `2026/12/31` 停運（改推 Hostinger VPS 搬遷指南）；對應本機 `每日將自架工作流程備份到-google-雲端硬碟，並啟用變更偵測功能-.json`。相關作者筆記見 [`2026-11-29-darkschen-ai-agent-school-curriculum-eval.md`](./2026-11-29-darkschen-ai-agent-school-curriculum-eval.md)。
+  - [`n8n.akashio.com/article/welcome`](https://n8n.akashio.com/article/welcome)：清醒定位「n8n 不是高併發工業製品」，不宜直面高併發 C 端；含私有部署與 SQLite 膨脹排查。
+  - [`darrelltw.com/n8n-update-log/`](https://www.darrelltw.com/n8n-update-log/)（`2.0.0–2.38.1` 實機預覽驗證；`3.x` 與升級檢核清單任務 `T-20261206-12` 獨立收錄於 [`2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`](./2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)）：
+    1. **`Webhook + Respond to Webhook`** 於 `<=2.37.0` 中途失敗仍回 `HTTP 200` 空包（`2.38.1` 改回 `HTTP 500`）。
+    2. **`Gmail Trigger` 單輪逾 `100` 封靜默漏信**（須同時升級節點版本 `>=1.4` 才啟用 `nextPageToken` 翻頁）。
+    3. **Expression 對唯讀 `$json` 陣列 `.sort()` / `.push()` 靜默失效**（`2.35–2.37.0`，`2.38.1` 改 copy-on-write）。
+    4. **外部 Task Runner 版本不同步**導致非標準 Error 被吞成 `Unknown error`；另含 `2.37.0` Anthropic Prompt Caching 與 `2.33.0` Google/MS 自訂 Scope 紀錄。
+
+---
+
+## 4. T客邦 n8n × LINE OA 四篇實作食譜整併（原 `2026-12-06-techbang-n8n-line-oa-recipes-eval` 併入）
+
+> 四篇（`125774` RSS 推播、`127750` LINE→GDrive 備份、`127839` Apify+Gemini 美食報告、`127784` LINE 語音轉繁中）完整盤點並比對 [`castlen3` 27 節點模板](./2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n.md) 與本機凍結備份（`定時傳送新聞、氣象到-line-.json` 32 節點、`line訊息api：推播訊息和回復-.json` 10 節點）。
+
+- **可參考之架構與防雷重點**：
+  1. 單一 `Webhook POST` 用多個 `Filter`（`image/video/file`、`text contains`、`type == "audio"`）＋ `allowedGroups` 白名單 `Code` 節點可演進為多合一 LINE OA；注意文章 `127750` 原稿第 8 行 `const defaultFolderId = 'folder;` 缺右側單引號（貼上會 `SyntaxError`）。
+  2. **`replyToken` 時效限制**：`127839` Apify 爬蟲耗時 2–3 分鐘遠超 `replyToken` 期限，長耗時流程應改走 `Gmail`／`/push`（或先 `/reply` 回應「查詢中」）；走 `/broadcast` 則會消耗官方帳號免費推播則數。因本機 `C:\GitHub\n8n` 實例已停用凍結，均併入歸檔不再開立任務。

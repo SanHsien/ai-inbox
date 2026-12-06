@@ -6,6 +6,8 @@ source_platform: "Threads (@roboa.ai) / YouTube / GitHub (blakeblackshear/frigat
 author: "Roboa.ai (@roboa.ai) / Blake Blackshear"
 analyzed_at: 2026-11-08
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: done
 cluster: "3"
 cluster_role: "螢幕感知與瀏覽器代理"
@@ -30,12 +32,11 @@ tags:
 
 > [!NOTE] 資料來源：以 `tools/video_transcript.py`（`yt-dlp` 下載音訊 + `faster-whisper` CUDA `float16` 轉寫）取得 Threads 46 秒短片與留言區 6 分鐘完整版 YouTube（`https://youtu.be/c0bBVL5cVsA`，375 秒）逐字稿；轉寫有誤聽（例如 `Frigate` 聽成 `Freegate`、`Tapo` 聽成 `Topo`、`RTSP` 聽成 `RTS Key`、`Claude` 聽成 `Cloud`）。初次分析時影片畫面未看；2026-11-16 已補看兩支影片的畫面（抽格）、YouTube 說明欄與留言，見第 0 節。
 
-- **來源連結**：[Threads 原文分享](https://www.threads.com/share/_9AFeXBZH) ｜ [貼文永久網址 (@roboa.ai)](https://www.threads.com/@roboa.ai/post/DfRx2oUk-Vv) ｜ [完整 6 分鐘 YouTube 影片](https://youtu.be/c0bBVL5cVsA) ｜ [GitHub (blakeblackshear/frigate)](https://github.com/blakeblackshear/frigate) ｜ [官方文件 (docs.frigate.video)](https://docs.frigate.video/)
-- **核心作者**：Roboa.ai（`@roboa.ai` 教學分享）／ Blake Blackshear（Frigate 專案作者）
-- **分析主題**：解構開源本地 AI 監視器 NVR 標竿專案 **Frigate**（`blakeblackshear/frigate`，37,313 Stars（快照日 2026-11-08）、v0.18.2），剖析如何以「支援 RTSP 的傳統網路攝影機 + 8GB RAM / Intel 第 6 代以上舊電腦 + Docker + AI 輔助排錯」零月費（不含舊電腦全天運轉的電費，見第 0 節留言）替代每月 \$10～\$20 美元的商用雲端 AI 攝影機訂閱（Google Nest Aware / Ring / Arlo），並與本庫已收錄之 [`clearcam`](./2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md) 進行工程架構對照。
+- **來源連結**：[Threads 原文分享 (@roboa.ai)](https://www.threads.com/share/_9AFeXBZH) ｜ [貼文永久網址 (@roboa.ai)](https://www.threads.com/@roboa.ai/post/DfRx2oUk-Vv) ｜ [完整 6 分鐘 YouTube 影片](https://youtu.be/c0bBVL5cVsA) ｜ [許哲維 (@takyhill) 實測與 RCE 漏洞拆解（2026-11-08 同日整併）](https://www.threads.com/share/BAX-zHTFS8) ｜ [方格子完整圖解](https://vocus.cc/article/6ae9f056fd8978000135818e) ｜ [GitHub (blakeblackshear/frigate)](https://github.com/blakeblackshear/frigate) ｜ [官方文件 (docs.frigate.video)](https://docs.frigate.video/)
+- **核心作者**：Roboa.ai（`@roboa.ai` 教學分享）／ 許哲維（`@takyhill` 實測拆解）／ Blake Blackshear（Frigate 專案作者）
+- **分析主題**：解構開源本地 AI 監視器 NVR 標竿專案 **Frigate**（`blakeblackshear/frigate`，37,313 Stars（快照日 2026-11-08）、v0.18.2），剖析如何以「支援 RTSP 的傳統網路攝影機 + 8GB RAM / Intel 第 6 代以上舊電腦 + Docker + AI 輔助排錯」零月費（不含舊電腦全天運轉的電費，見第 0 節留言）替代每月 \$10～\$20 美元的商用雲端 AI 攝影機訂閱（Google Nest Aware / Ring / Arlo），並整合許哲維 `v0.18.2` Docker/OpenVINO 張量踩雷、攝影機相容邊界及兩項 Critical Root RCE（`GHSA-93xj-hg88-ffg7`、`GHSA-qjjw-3v66-279f`）防護分析，與 [`clearcam`](./2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md) 進行架構對照。
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
-  - [`notes/2026-11-08-takyhill-frigate-tapo-c200-openvino-pitfalls.md`](./2026-11-08-takyhill-frigate-tapo-c200-openvino-pitfalls.md)（許哲維 Frigate 0.18.2 實測設定檔〔以測試影片驗證，Tapo C200 為建議機型〕、踩雷清單與 GHSA Root RCE 漏洞分析）
   - [`notes/2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md`](./2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl.md)（clearcam 開源智慧 NVR：tinygrad YOLOv9 + OC-SORT + Qwen3 VL 事件摘要）
   - [`notes/2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n.md`](./2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n.md)（Agent 引導非技術使用者部署開源專案與安全護欄）
   - [`docs/video-transcript-howto.md`](../docs/video-transcript-howto.md)（影片逐字稿 GPU 轉寫 SOP）
@@ -142,6 +143,20 @@ tags:
 | **推論框架與硬體後端** | OpenVINO (Intel iGPU)、Coral TPU、TensorRT、ROCm、RKNN、Apple Silicon | `tinygrad`（Metal / AMD / NVIDIA CUDA） | 舊款 Intel 內顯電腦（無獨顯）選 **Frigate (OpenVINO)**；Apple Silicon / 極簡單機選 **ClearCam** |
 | **串流協定相容性** | 原生內建 **`go2rtc`**（支援 RTSP、WebRTC、HomeKit、部分私有協議轉接） | 標準 RTSP 串流 + FFmpeg | 攝影機協議複雜或需低延遲 WebRTC 預覽選 **Frigate** |
 | **多模態語意與檢索** | CLIP 語意搜尋 + 多 Provider GenAI（描述、摘要、對話）+ Frigate+ 微調 | YOLOv9 + OC-SORT + Qwen3 VL 事件摘要 | 需「一句話跨時間軸搜圖」選 **Frigate**；需極簡開箱即用 VLM 摘要選 **ClearCam** |
+
+### 2.3 許哲維（`@takyhill`）`v0.18.2` 設定契約、實測踩雷與 Critical Root RCE 整併（原 2026-11-08 同日筆記整併）
+
+> 原獨立筆記 `2026-11-08-takyhill-frigate-tapo-c200-openvino-pitfalls`（Threads `12/12` + 方格子 `6/6` + `12` 張截圖，`source_review: full` 2026-11-18）已於 2026-12-06 整併至此，原檔案移除並登記於 `reviews/removed.json`。
+
+- **實測邊界更正**：實測環境為 8 核純 CPU Docker（`ghcr.io/blakeblackshear/frigate:0.18.2-cfa08c5`）+ 本機轉播格拉斯哥街景測試片（`rtsp://127.0.0.1:18554/street` 單串流兼負 `detect`/`record`，640x360 @ 5 fps，推論 `2.56 ms` / 偵測器 CPU `81.8%`），`Tapo C200`、雙串流寫法（`stream1`/`stream2`）、`required_zones` 與 `/dev/dri` GPU 加速均無實機截圖、屬依官方文件未實測建議；Tapo 電池款（C410/C420/C425/D230）深睡眠不支援常駐 RTSP，小米／米家需靠 `go2rtc` 轉接。
+- **三大設定踩雷契約**：
+  1. `docker-compose.yml` 必須設 `shm_size: "512mb"`（預設 64MB 會 `Bus error`）及 `tmpfs: /tmp/cache`，僅映射 `:8971`（TLS+登入）與 `:8554`，**嚴禁暴露內部無鑑權 `:5000` 埠**。
+  2. `config/config.yml` 啟用 OpenVINO（`/openvino-model/ssdlite_mobilenet_v2.xml`）必須顯式宣告 `model:`（`width: 300`、`height: 300`、`input_tensor: nhwc`、`input_pixel_format: bgr`），否則套用預設 `320x320` 報 `buffer is too small`。
+  3. **Background Calibration 死鎖**：若測試影片從頭到尾人車持續移動，無法完成背景校準導致偵測數維持 `0`，需含短暫靜態片段。
+- **`v0.18.2` Critical / Medium 安全漏洞查核（GitHub Security Advisories）**：
+  - `GHSA-93xj-hg88-ffg7`（Critical, `<0.18.2`）：Direct WebSocket Paths Root RCE（PR `#24658` 修補，禁開 5000 埠）。
+  - `GHSA-qjjw-3v66-279f`（Critical, `<0.18.2`）：`go2rtc` 複合 source scheme 繞過 `exec:` 過濾（需 admin 認證）之 Root RCE。
+  - `GHSA-3cxh-fj2f-h497`（Medium, `<0.18.2`）：Nginx `/auth` raw path vs normalized path 鑑權繞過（PR `#24662` 修補）。結論：務必使用 `v0.18.2+` 並限內網部署。
 
 ---
 

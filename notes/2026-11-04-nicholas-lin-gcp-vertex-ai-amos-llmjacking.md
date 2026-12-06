@@ -24,6 +24,8 @@ tags:
   - cloud-security
   - claude-code-phishing
   - zero-trust
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 ---
 
 # Nicholas Lin 醫師 GCP Vertex AI 盜用案深度鑑別診斷：假 Claude Code 釣魚、AMOS 竊密木馬、Cookie 劫持與 LLMJacking 雲端算力變現攻擊鏈
@@ -38,7 +40,7 @@ tags:
   - [Huntress Threat Report: AMOS Stealer Targeting macOS Developers via AI Lures](https://www.huntress.com/blog/amos-stealer-chatgpt-grok-ai-trust)
 - **相關交叉參照**：
   - [`notes/2026-11-02-microphone-anti-overengineering-eight-agent-rules.md`](./2026-11-02-microphone-anti-overengineering-eight-agent-rules.md)（麥克風 8 條規約：雙向門自主推進 vs 單向門高危資安審批）
-  - [`notes/2026-11-01-claude-code-four-role-dispatch-runtime-rules.md`](./2026-11-01-claude-code-four-role-dispatch-runtime-rules.md)（Claude Code 四角色派工與執行時期規範）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四角色派工與執行時期規範）
   - [`notes/2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md`](./2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md)（四 Agent 平行派工與憑證隔離硬閘門）
 
 ---

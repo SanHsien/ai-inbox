@@ -6,8 +6,8 @@ source_platform: "Web (AI Agent 自學網) / 社群轉貼"
 author: "陳盟升 Darks (人生攻略研究所 lifecheatslab.com)"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -31,7 +31,7 @@ short_title: "AI Agent自學網拆解"
 - **發布平台 / 作者**：`Web` / `陳盟升 Darks`（搭配使用者提供之推廣短文）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`📦 已歸檔 (Archived)`
-- **相關交叉參照**：[`notes/2026-12-06-n8n-zh-community-resources-map-eval.md`](./2026-12-06-n8n-zh-community-resources-map-eval.md)（同作者 Darks 之 `portaly.cc/darks` 與 MIT 開源 `n8n-learning-site` 前代資源與 Zeabur 停運搬遷指南整理）
+- **相關交叉參照**：[`notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md`](./2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md)（同作者 Darks 之 `portaly.cc/darks` 與 MIT 開源 `n8n-learning-site` 前代資源與 Zeabur 停運搬遷指南整理）
 
 ---
 

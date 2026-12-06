@@ -46,7 +46,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md`](./2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md)（已將官方 **TypeSafe AI (Jev) 節點** 整合補入 `T-20261122-05`）
   - [`notes/2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n.md`](./2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n.md) 與 [`docs/agent-driven-onboarding-and-security-spec.md`](../docs/agent-driven-onboarding-and-security-spec.md)（自架防呆與憑證邊界）
-  - [`notes/2026-12-06-n8n-zh-community-resources-map-eval.md`](./2026-12-06-n8n-zh-community-resources-map-eval.md)（Darrell `2.38.1` 前實測坑點對照）
+  - [`notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md`](./2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md)（Darrell `2.38.1` 前實測坑點對照）
 
 ---
 

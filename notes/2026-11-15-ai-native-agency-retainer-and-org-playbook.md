@@ -20,6 +20,8 @@ tags:
   - multi-agent-org
   - sop-assetization
   - recurring-revenue
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 ---
 
 # AI-Native 一人接案公司：從賣工時轉向「建置＋月費維運」與多角色可重複服務系統
@@ -31,7 +33,7 @@ tags:
 - **相關交叉參照**：
   - [`notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md`](./2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md)（需求解壓縮、價值報價法與外部裁判 DoD）
   - [`notes/2026-10-17-hansun-fullstack-agent-deployment-manual.md`](./2026-10-17-hansun-fullstack-agent-deployment-manual.md)（全端建站規格與上線 QA 稽核）
-  - [`notes/2026-10-24-feedback-desk-client-ticket-ai-handoff.md`](./2026-10-24-feedback-desk-client-ticket-ai-handoff.md)（客戶工單流轉與 AI 維運交接）
+  - [`notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md`](./2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)（客戶工單流轉與 AI 維運交接）
 
 ---
 

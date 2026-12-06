@@ -6,8 +6,8 @@ source_platform: "facebook.com (Will 保哥的技術交流中心)"
 author: "Will 保哥 (黃保翕)"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-pro@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; antigravity/gemini-4-hydrogen-tiered-high@5c652a45-969e-40af-a73b-4f897dc7957d"
-revised_at: "2026-12-01"
+written_by: "antigravity/gemini-pro@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a2125a-4d1e-73b1-86ee-52ace903a7f4; antigravity/gemini-4-hydrogen-tiered-high@5c652a45-969e-40af-a73b-4f897dc7957d; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 source_review: full
 source_images: 1
 source_replies: 0
@@ -36,7 +36,7 @@ tags:
 - **當前狀態**：`🔴 待辦 (Pending)`
 - **相關交叉參照**：
   - [`notes/2026-11-21-aiposthub-fastmcp-python-mcp-framework-eval.md`](./2026-11-21-aiposthub-fastmcp-python-mcp-framework-eval.md)（FastMCP 框架與 MCP 工具鏈治理）
-  - [`notes/2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md`](./2026-11-21-infoq-gemini4-neon-antigravity-swe-sweep-harness-eval.md)（Gemini 4 Neon 與 Antigravity SWE-Sweep Harness）
+  - [`notes/2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md`](./2026-11-20-antigravity-gemini4-neon-12-prompts-eval.md)（Gemini 4 Neon 與 Antigravity SWE-Sweep Harness）
   - [`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`](./2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md)（Google AI Studio 與 Antigravity 生態）
   - [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md)（跨模型與 Token 消耗路由矩陣）
 

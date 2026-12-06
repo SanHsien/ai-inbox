@@ -6,6 +6,8 @@ source_platform: "Facebook (OpenClaw /Hermes Agent中文社群) / GitHub"
 author: "王士麟 (Alex Wang, @aixwangtw)"
 analyzed_at: 2026-10-28
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
+revised_at: "2026-12-06"
 status: done
 cluster: "1"
 cluster_role: "A2A 通訊與協同工作區"
@@ -26,9 +28,9 @@ tags:
 
 # 開源 AI Agent 工單與跨代理交接系統 feedback-desk：Cloudflare Workers 無伺服器架構、MCP 整合與客戶協同實踐
 
-- **來源連結**：[Facebook 社團分享 (OpenClaw /Hermes Agent中文社群)](https://www.facebook.com/share/p/1ACT6hqcPh/) ｜ [作者專文 (aixwang.dev)](https://aixwang.dev/blog/feedback-desk/) ｜ [官方 GitHub Repo (aixwangtw/feedback-desk)](https://github.com/aixwangtw/feedback-desk) ｜ [展示站 (feedback.aixwang.dev)](https://feedback.aixwang.dev/)
+- **來源連結**：[Facebook 社團分享 (OpenClaw /Hermes Agent中文社群)](https://www.facebook.com/share/p/1ACT6hqcPh/) ｜ [Facebook 早期版本 (Claude Taiwan 10-20)](https://www.facebook.com/groups/1224997379198346/posts/1423750565989692/) ｜ [作者專文 (aixwang.dev)](https://aixwang.dev/blog/feedback-desk/) ｜ [官方 GitHub Repo (aixwangtw/feedback-desk)](https://github.com/aixwangtw/feedback-desk) ｜ [展示站 (feedback.aixwang.dev)](https://feedback.aixwang.dev/)
 - **核心作者**：王士麟（Alex Wang，全端獨立開發者，專注於 Vibe Coding、Cloudflare Serverless 與 AI Agent 協同架構）
-- **分析主題**：給多 Agent（Claude Code、Codex、Hermes Agent、OpenClaw）與非技術客戶協同的開源工單交接中樞、Cloudflare Workers + D1 + R2 零伺服器極簡架構、Streamable HTTP MCP 介面、狀態流轉硬閘門（AI 只推到待審核）、防撞單認領（Claim）與交接紀錄（Handoff Notes）、去模型黑話（De-AI-Slop）調整說明規範
+- **分析主題**：給多 Agent（Claude Code、Codex、Hermes Agent、OpenClaw）與非技術客戶協同的開源工單交接中樞、Cloudflare Workers + D1 + R2 零伺服器極簡架構、Streamable HTTP MCP 介面、狀態流轉硬閘門（11-07 版為「等工程師／等客戶／已完成」且由客戶按「通過」結案；10-20 舊版為手動下拉狀態）、防撞單認領（Claim）與交接紀錄（Handoff Notes）、去模型黑話（De-AI-Slop）調整說明規範，以及 Windows 11 原生環境 CLI 限制實測（已整併原 `2026-10-24-feedback-desk-client-ticket-ai-handoff` 筆記）
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-28-thorsten-ball-how-i-work-with-agents-2026.md`](./2026-10-28-thorsten-ball-how-i-work-with-agents-2026.md)（Thorsten Ball 15 條 Agent 實戰哲學：無可辯駁證據與排程喚醒）
@@ -189,6 +191,30 @@ tags:
   - **驗收標準（DoD）**：產出 `templates/feedback-desk-agent-prompt.md`，具備完整中文說明與多 Agent 整合範例；以 `Test-Path templates/feedback-desk-agent-prompt.md` 驗證存在。
   - **完成日期**：2026-11-02
   - **實作紀錄 / 證據**：templates/feedback-desk-agent-prompt.md：可直接貼的 Agent 提示、給客戶的調整說明格式、交接與釋放範本、各 Agent 接法（依上游 README）；範例由測試實際跑驗證器，正例通過、反例失敗。Antigravity 段不含 agy -p 或轉送。
+
+- [x] **`T-20261024-03`**｜**[優先級：中]** 在 Windows 11 原生環境評估 feedback-desk 的 CLI 與 MCP 可行性（不含正式部署，除非維護者同意）
+  - **完成日期**：2026-10-25
+  - **目標範圍**：`docs/feedback-desk-architecture-and-handoff-spec.md`（原 `docs/feedback-desk-architecture-and-handoff-spec.md` 已整併至該規範第 9 節）；僅在暫存資料夾執行，不碰其他 repo
+  - **具體做法**：
+    1. 以 `node -v` 確認 Node 20+，再於暫存資料夾執行 `npx --allow-git=all github:aixwangtw/feedback-desk init --name <測試名>`，記錄是否在原生 Windows 成功與錯誤訊息。
+    2. 先詢問維護者是否同意建立 Cloudflare 帳號資源；同意才執行 `deploy` 與後續步驟，否則停在 `init`。
+    3. 若有部署：驗證 `mcp install` 後 Claude Code 的 `/mcp` 顯示已連線，並確認 token 沒有出現在設定檔與對話。
+  - **驗收標準（DoD）**：產出 `docs/feedback-desk-architecture-and-handoff-spec.md` 第 9 節，含 `node -v`、`init` 的實際輸出（或錯誤）、是否需要 WSL 的結論一行；若有部署再加 `/mcp` 連線輸出。以 `Select-String -Pattern '結論'` 驗證存在，並確認文件不含任何 token。
+  - **實作紀錄 / 證據**：已於暫存目錄 `$env:TEMP\fd-eval-test` 執行 `node -v`（`v26.12.1`）與 `npx --yes --allow-git=all github:aixwangtw/feedback-desk init --name test-desk`。確認 package.json 未發布 npm registry 且 git 忽略 `dist/`，套件安裝觸發 `prepare` 腳本時因 Windows 無法直接呼叫無副檔名之 `.bin/tailwindcss` 導致 `ENOENT` / `EINVAL`。原評估文件 `docs/feedback-desk-architecture-and-handoff-spec.md` 於 2026-12-06 整併收錄於 `docs/feedback-desk-architecture-and-handoff-spec.md` 第 9 節，並補充上游 `issue #1` 原生 Windows `mcp install`／`bootstrap` 限制；已依規清理暫存資料夾。
+
+- [x] **`T-20261024-04`**｜**[優先級：低]** 對照 feedback-desk 的認領／交接機制與本地 `agent-relay`，列出可借鏡與不採納項
+  - **完成日期**：2026-10-25
+  - **目標範圍**：`docs/feedback-desk-vs-agent-relay.md`（只讀比對，不改 `agent-relay`）
+  - **具體做法**：
+    1. 比對欄位：狀態機、認領、交接紀錄、動作署名（帳號＋AI 工具）、人工確認閘門、客戶可見範圍。
+    2. 每項標註「已有／缺少／不需要」與理由。
+  - **驗收標準（DoD）**：產出 `docs/feedback-desk-vs-agent-relay.md`，含至少 6 列對照表，每列含判斷與理由；以 `Select-String -Pattern '^\| '` 計數表格列至少 8（含表頭與分隔列）。
+  - **實作紀錄 / 證據**：完成 feedback-desk 與 agent-relay 多維度機制對照，產出 `docs/feedback-desk-vs-agent-relay.md`。涵蓋狀態機、認領、交接紀錄、動作署名（帳號＋AI 工具）、人工確認閘門、客戶可見範圍、通訊傳輸架構與機密邊界等 8 項維度對照表，逐項標記已有／缺少／不需要及具體理由，表格列數經驗證達 10 列（>= 8）。
+
+### 0.1 2026-10-24 初版筆記與 2026-11-16 介紹文改版差異整併
+- 原筆記 `2026-10-24-feedback-desk-client-ticket-ai-handoff`（來源：2026-10-20 Facebook 社團 Claude Taiwan ＋ Threads `@alex_wang.ai` ＋ 2026-11-07 更新版作者介紹文共 10 張圖及 GitHub issue #1–#2、PR #3）已於 2026-12-06 整併至此並登記移出。
+- 版本演進：10 月中舊版為「待處理／待審核／已完成」下拉切換；11-07 介紹文現行版改為「等工程師／等客戶／已完成」並導入團隊可視的**待審留言**草稿、客戶按「通過」結案、單則留言最多 5 檔（圖片 10 MB／影片 50 MB）及 Docker 自託管 PR #3（未合併）。
+- 早期筆記另有來自 `agent-relay` Phase 4 與 Zeabur 事件後選用 Cloudflare 免費版背景之交叉參照。
 
 ---
 

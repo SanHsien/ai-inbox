@@ -2,17 +2,21 @@
 id: "2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval"
 title: "Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強"
 source_url: "https://ai-coding.wiselychen.com/uncensored-ai-red-team-black-box-vibe-coding/"
-source_platform: "ai-coding.wiselychen.com"
-author: "Wisely Chen"
+source_urls:
+  - "https://ai-coding.wiselychen.com/uncensored-ai-red-team-black-box-vibe-coding/"
+  - "https://skillsllm.com/skill/artex-cc"
+  - "https://github.com/sresarehumantoo/ARTEX-CC"
+source_platform: "ai-coding.wiselychen.com ＋ SkillsLLM / GitHub"
+author: "Wisely Chen / sresarehumantoo"
 analyzed_at: "2026-12-04"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-06"
 source_review: full
-source_reviewed_at: "2026-12-04"
+source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
-source_review_note: "2026-12-04 已完整讀取文章正文與 FAQ Schema、視覺判讀唯一文章圖片 uncensored-ai-red-team-cover.png（CLI 攻擊時間線與 131k 上下文截圖），確認 Jekyll 靜態頁面未設留言區（0 則留言）；並核對作者公開 GitHub（thegiive）及本庫既有 Qwen3.8-27B 權重清點與全端資安規格。"
+source_review_note: "2026-12-04 已完整讀取 Wisely Chen 文章正文、FAQ Schema、唯一配圖 uncensored-ai-red-team-cover.png（0 則留言），並核對作者 GitHub（thegiive）與 Qwen3.8-27B 清點。2026-12-06 併入原 2026-12-05 SkillsLLM ARTEX-CC 評估筆記（完整讀取 skillsllm.com/skill/artex-cc 全文、0 則評論，並直連 GitHub API 核對 sresarehumantoo/ARTEX-CC：448 stars、184 forks、AGPL-3.0-only）。"
 status: pending
 cluster: 4
 cluster_role: "黑箱資安驗收"
@@ -104,5 +108,13 @@ tags:
     1. 針對白箱掃描（`tools/audit_fullstack_security.py`）覆蓋不到的五項部署後盲區，設計可複現的防禦驗收檢查步驟：(a) HTTP 回應標頭與 CORS／詳細錯誤堆疊暴露（對接 `T-20261125-07`）；(b) 未授權端點與 UI 門檻繞過檢查（確認年齡／分級／角色鎖在伺服器端強制執行，而非僅靠前端隱藏）；(c) 寄信／OTP／通知端點濫發防禦（連續觸發下驗證 Rate Limit 與 Turnstile 阻擋生效）；(d) 跨頁面輸入與寄信渲染之 Stored XSS 輸出編碼檢查；(e) Test Mode 金流與多步驟業務邏輯邊界檢查（金額／數量異常與跨帳號 IDOR）。
     2. 制定授權與 OpSec 硬性護欄：開測前紀錄目標範圍與測試帳號、寫入／Test Mode 金流動作採人工逐步確認、要求留存 HTTP 請求與時間戳證據防止 LLM 時間線幻覺，以及明確規範異常日誌僅限本機保存或由本機推論模型整理。
     3. 於 `docs/blackbox-defense-verification-spec.md` 建立「白箱 Repo 稽核（`audit_fullstack_security.py`）vs 部署後授權黑箱驗收」分工對照表，確保不與 `docs/production-smoke-security-checklist.md` 現有條款重複。
-    4. （2026-12-06 併入原 `T-20261205-12`，見 `notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md`）唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`（網域／IP 白名單）、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` / `record_coverage` 設計，萃取「Docker 網路隔離＋白名單出站閘＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
+    4. （2026-12-06 併入原 `T-20261205-12`）唯讀審查 [`sresarehumantoo/ARTEX-CC`](https://github.com/sresarehumantoo/ARTEX-CC)（`448` stars、`AGPL-3.0-only`、`71` 個 MCP 工具、PostgreSQL 持久化 `Exploration Graph`＋`Coverage Matrix`／`record_coverage`、`127.0.0.1:8788` `Recording Proxy`＋`egress governor`、`localhost:9400` Web UI，禁止掛入全域 `~/.claude.json` 與安裝系統級 Proxy CA；亦不採信第三方 `SkillsLLM` `PASSED` 掃描標籤）之 `egress governor`（網域／IP 白名單）、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` 設計，萃取「Docker 網路隔離＋白名單出站閘＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
   - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄、白箱黑箱分工表、`ARTEX-CC` `egress governor`／`AGPL-3.0` 審查結論與端點覆蓋矩陣範本（含 Docker 隔離自測紅線與禁含任何未授權目標攻擊 payload），且 `python tools/verify_inbox.py` 驗證通過。
+
+- [ ] **`T-20261205-12`**｜**[優先級：低]** 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md`
+  - **狀態**：⚪ 不做（已併入 `T-20261204-03` 統一產出 `docs/blackbox-defense-verification-spec.md`）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\artex-cc-authorized-pentest-eval.md`（收錄於集群 3；**僅作唯讀原始碼審查與隔離規範設計，禁止對任何非本機／非自有授權目標執行測試，亦不得將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA**）
+  - **具體做法**：
+    1. 唯讀檢視 `sresarehumantoo/ARTEX-CC` 原始碼中的 `egress governor`（如何限制掃描目標網域／IP）、憑證加密與 `Coverage Matrix` / `record_coverage` 資料結構。
+    2. 對照 `docs/production-smoke-security-checklist.md`，評估未來針對自有開發專案進行上線前授權自測時，如何用 Docker 網路隔離＋目標白名單限制風險，並將可借鏡的「端點覆蓋矩陣＋證據綁定回報」格式整理至 `docs/artex-cc-authorized-pentest-eval.md`。
+  - **驗收標準（DoD）**：`docs/artex-cc-authorized-pentest-eval.md` 建立完成，內含 `egress governor` 與 `AGPL-3.0` 審查結論、Docker 隔離自測紅線與覆蓋矩陣範本，且 `python tools/verify_inbox.py` 驗證通過。
