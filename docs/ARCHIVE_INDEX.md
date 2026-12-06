@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 248 篇，最新在前）
+## 1. 全庫分析筆記索引（共 249 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -21,6 +21,7 @@
 | 2026-12-05 | 🔴 | [mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](../notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界](../notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md) | `chatgpt-plugin`, `2d-animation`, `video-generation` | 0 / 0 |
 | 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](../notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
+| 2026-12-05 | 🔴 | [李卓軒《九大廠 + NSA/CISA PQC 聯合聲明與四層加密健檢》評估：從 SSH 擴展至邊緣回源、IaC、OpenSSL 3.5 與用戶端握手](../notes/2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval.md) | `post-quantum-cryptography`, `security`, `tls` | 0 / 1 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](../notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | ⚪ | [Kruk2/jasna《GPU 影片馬賽克修復與畫質增強工具》評估：AGPL-3.0、贊助商模型授權與歸檔決議](../notes/2026-12-05-kruk2-jasna-video-mosaic-restoration-eval.md) | `video-restoration`, `gpu`, `agpl` | 0 / 0 |
 | 2026-12-05 | 🔴 | [k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](../notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
