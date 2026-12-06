@@ -100,7 +100,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 245 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 246 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -122,6 +122,7 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
+| 2026-12-05 | ⚪ | [cz88422《368 個動態元素免費展示牆（一鍵複製 AI 動效描述）》評估：Prompt 詞彙速查參考與歸檔決議](./notes/2026-12-05-cz88422-368-motion-prompt-wall-eval.md) | `animation`, `motion-design`, `prompt-engineering` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang《#帶AI跑長任務 1（desk / skill-multi-session-engineering）》評估：寫審分離 3 輪停損、防互敲 Token 節流與人類決策收斂](./notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | `multi-agent`, `claude-code`, `codex` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
@@ -133,7 +134,6 @@
 | 2026-12-02 | 🔴 | [事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 | 2026-12-02 | 🔴 | [Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
 | 2026-12-02 | ⚪ | [Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
-| 2026-12-01 | 🔴 | [Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -245,6 +245,7 @@
 - Threads海巡風險：[Threads海巡與封號風險](./notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md)
 - Agent原生簡報框架：[open-slide簡報框架](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md)
 - Agent3D建模引擎：[Forma純Rust3D評估](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md)
+- 動效描述詞彙速查：[368動態元素展示牆](./notes/2026-12-05-cz88422-368-motion-prompt-wall-eval.md)
 - 零樣本語音合成參考：[IndexTTS語音合成評估](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md)
 - 長片轉短片工具棧核實：[長片轉短片8工具核實](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md)
 - GPT動畫外掛參考：[CapyFrame影片外掛評估](./notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md)
