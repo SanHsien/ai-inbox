@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 315 項任務：🔴 未做 42／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 316 項任務：🔴 未做 43／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -88,6 +88,7 @@
 | `T-20261205-10` | 🔴 未做 | 低 | 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md` | `C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**） | [2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | 2026-12-05 |
 | `T-20261205-12` | 🔴 未做 | 低 | 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md` | `C:\GitHub\ai-inbox\docs\artex-cc-authorized-pentest-eval.md`（收錄於集群 3；**僅作唯讀原始碼審查與隔離規範設計，禁止對任何非本機／非自有授權目標執行測試，亦不得將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA**） | [2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | 2026-12-05 |
 | `T-20261205-13` | 🔴 未做 | 低 | 唯讀審查 `ninedter/llm-usage-tracker` 四家采集器（Claude / Codex / Grok / Antigravity）之憑證安全與 Windows 11 相容性，評估自架或借鏡 `collector.py` 架構至 `docs/llm-usage-tracker-windows-eval.md` | `C:\GitHub\ai-inbox\docs\llm-usage-tracker-windows-eval.md`（收錄於集群 1；**先做唯讀原始碼與安全檢查，不直接執行來路不明 Docker build 或安裝全域 IDE 擴充套件，亦不修改現有排程腳本**） | [2026-12-05-ninedter-llm-usage-tracker-v030-eval](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | 2026-12-05 |
+| `T-20261205-14` | 🔴 未做 | 低 | 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md` | `C:\GitHub\ai-inbox\docs\reanimate-motion-skill-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接執行 `npx skills add -g` 寫入全域 skills，亦嚴禁複製商用受版權保護之完整產品動畫**） | [2026-12-05-nick-saraev-reanimate-motion-skill-eval](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -99,7 +100,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 244 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 245 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -113,6 +114,7 @@
 | 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[nick_saraev《Reanimate 動畫逐幀逆向重建 Skill》評估：Frame-Diff 自驗證迴圈、Vision Token 耗損與 Windows 相容性核對](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | `animation`, `claude-code`, `skill` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[mr_evildoer_《web-ai-local-mcp 網頁版 AI 操作本地檔案》評估：Antigravity 與網頁版 Gemini 額度互補、Streamable HTTP 橋接架構與 Windows 安全邊界](./notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) | `mcp`, `streamable-http`, `gemini-web` | 0 / 1 |
 | 2026-12-05 | ⚪ | [momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界](./notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md) | `chatgpt-plugin`, `2d-animation`, `video-generation` | 0 / 0 |
 | 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
@@ -132,7 +134,6 @@
 | 2026-12-02 | 🔴 | [Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
 | 2026-12-02 | ⚪ | [Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
 | 2026-12-01 | 🔴 | [Facebook 評估：海總理以 Gemini Neon + /teamwork 優化 Prompt Caching——前綴命中率指標與 /teamwork 高耗額分級提醒](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | `gemini-4-neon`, `teamwork`, `swarm` | 0 / 1 |
-| 2026-12-01 | ⚪ | [Facebook 評估：Kangtin You 整理 AI Skill 裝前唯讀審查提示詞——Snyk ToxicSkills 13.4% 嚴重風險數據核實與本機確定性安檢對照](./notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md) | `skill-vetting`, `security`, `snyk` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -247,6 +248,7 @@
 - 零樣本語音合成參考：[IndexTTS語音合成評估](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md)
 - 長片轉短片工具棧核實：[長片轉短片8工具核實](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md)
 - GPT動畫外掛參考：[CapyFrame影片外掛評估](./notes/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval.md)
+- 動效逐幀逆向Skill：[Reanimate動效Skill評估](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md)
 - 生成式UI語言：[OpenUI生成式UI評估](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md)
 - 商業UI模板導流：[Oversight UI資源評估](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md)
 - SaaS瀏覽器操作：[AI9app瀏覽器Skill評估](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md)
