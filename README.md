@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 329 項任務：🔴 未做 56／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 330 項任務：🔴 未做 57／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -102,6 +102,7 @@
 | `T-20261206-07` | 🔴 未做 | 低 | 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md` | `C:\GitHub\ai-inbox\docs\agent-protocol-stack-comparison.md`（收錄於集群 3；僅產出唯讀協議比較與架構選型文件，不實作任何商務金流串接） | [2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | 2026-12-06 |
 | `T-20261206-09` | 🔴 未做 | 低 | 唯讀對照 `deancourse/git-worktree-demo` 之 `.agent/skills`（`git-worktree-design`／`git-smart-commit`／`git-pr-description`）與 `exec-worktree-spec.md`，補入多 Worktree SPEC、Commit 分群與 Review 友善 PR 契約至 `docs/multi-agent-parallel-dispatch-spec.md` | `C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`（收錄於集群 1；僅透過 GitHub API／唯讀文字整理架構對照，不直接覆寫本機 `~/.gemini/config/skills/using-git-worktrees/` 或 Antigravity 全域工作流） | [2026-12-06-deanlin-git-worktree-agent-skills-collab-eval](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md) | 2026-12-06 |
 | `T-20261206-10` | 🔴 未做 | 低 | 萃取 MECE 分類工具箱與 Double Diamond 四階段產品企劃方法論（任務切分 Persona、Barrett 情緒粒度、CBT/ACT/EFT 三軌解法與可量化 Validation 假設），補入 `docs/ai-agency-delivery-playbook.md` | `C:\GitHub\ai-inbox\docs\ai-agency-delivery-playbook.md`（收錄於集群 4；因上游倉庫無 `LICENSE`，嚴禁直接複製 `product-planning-skill/SKILL.md` 原文或大量模板段落，須改寫為原創方法論檢核清單並標明來源出處） | [2026-12-06-mrpm-mece-and-product-planning-skill-eval](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | 2026-12-06 |
+| `T-20261206-11` | 🔴 未做 | 低 | 將「音訊優先降 Token」、「兩階段疑惑專有名詞先對齊」提示法與剪映文稿匹配錯位／隱私對比補入 `docs/video-transcript-howto.md` | `C:\GitHub\ai-inbox\docs\video-transcript-howto.md`（收錄於集群 2；僅增補流程實務技巧與比較註記，不更動 `tools/video_transcript.py` 程式邏輯） | [2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | 2026-12-06 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -113,7 +114,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 267 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 269 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -122,6 +123,8 @@
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[人人都是產品經理雙文合併評估（冲量AI／叶小钗）：Graph Engineering vs Agent Loop——五層工程棧、執行序非相依陷阱與何時該用 Graph](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `agent-loop`, `context-rot` | 0 / 1 |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 0 / 1 |
+| 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 0 / 1 |
+| 2026-12-06 | ⚪ | [雷蒙週報 #171《個人 AI 代理人開發實驗：三合一 IDE Symlink 與日常收集寫作迴圈》（含 4 張工作台截圖與讀者留言）歸檔備查](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md) | `personal-agent`, `obsidian`, `symlink` | 0 / 0 |
 | 2026-12-06 | ⚪ | [電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | ⚪ | [軟體玩家《Claude Marketplace 開張：2,000+ 連接器與外掛解析》歸檔備查（已由 2026-11-26 一手評析與實測覆蓋）](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md) | `claude-marketplace`, `mcp`, `connectors` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[Mr. PM 下午先生雙文＋22 分鐘 YouTube 實作合併評估：MECE 框架百寶箱與 product-planning-skill（Double Diamond × CBT/ACT/EFT）](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | `mece`, `product-planning`, `double-diamond` | 0 / 1 |
@@ -145,8 +148,6 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[robonuggets《REA Video 逐鏡頭影片逆向工具（VIDEO.md）》評估：實拍/AI/程式鏡頭鑑識、Python 依賴與 Remotion 串接](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | `video-analysis`, `reverse-engineering`, `video-md` | 0 / 1 |
 | 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[nick_saraev《Reanimate 動畫逐幀逆向重建 Skill》評估：Frame-Diff 自驗證迴圈、Vision Token 耗損與 Windows 相容性核對](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | `animation`, `claude-code`, `skill` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -223,6 +224,7 @@
 - LoopEng對照歸檔：[Loop Engineering與loopmaxxing](./notes/2026-12-06-chtouch-loop-engineering-self-correcting-eval.md)
 - Worktree協作：[Git Worktree×Skills協作](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md)
 - 程式化工作流編排：[Anthropic動態工作流架構](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)
+- 個人代理週報實驗：[雷蒙週報171個人代理實驗](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md)
 - Loop與Graph：[Loop與Graph工程分工](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
@@ -279,6 +281,7 @@
 - 開源AI漏洞掃描：[Anthropic OSS Scanner評估](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md)
 - 開源設計代理平台：[OpenDesign開源設計工作區](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md)
 - 市集二手導覽歸檔：[Claude市集二手解析歸檔](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md)
+- 音訊轉寫字幕流：[Podcast轉寫與AI字幕流](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
