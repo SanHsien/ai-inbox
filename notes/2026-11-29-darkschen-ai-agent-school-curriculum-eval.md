@@ -31,6 +31,7 @@ short_title: "AI Agent自學網拆解"
 - **發布平台 / 作者**：`Web` / `陳盟升 Darks`（搭配使用者提供之推廣短文）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`📦 已歸檔 (Archived)`
+- **相關交叉參照**：[`notes/2026-12-06-n8n-zh-community-resources-map-eval.md`](./2026-12-06-n8n-zh-community-resources-map-eval.md)（同作者 Darks 之 `portaly.cc/darks` 與 MIT 開源 `n8n-learning-site` 前代資源與 Zeabur 停運搬遷指南整理）
 
 ---
 
