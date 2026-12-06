@@ -108,7 +108,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 273 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 274 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -120,6 +120,7 @@
 | 2026-12-06 | ⚪ | [T客邦 n8n × LINE OA 四篇實作食譜合輯：RSS 推播、Google Drive 備份、Apify＋Gemini 美食代理與語音轉繁中（歸檔備查）](./notes/2026-12-06-techbang-n8n-line-oa-recipes-eval.md) | `n8n`, `line-messaging-api`, `gemini` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 0 / 1 |
 | 2026-12-06 | ⚪ | [雷蒙週報 #171《個人 AI 代理人開發實驗：三合一 IDE Symlink 與日常收集寫作迴圈》（含 4 張工作台截圖與讀者留言）歸檔備查](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md) | `personal-agent`, `obsidian`, `symlink` | 0 / 0 |
+| 2026-12-06 | ⚪ | [雷蒙三十《Claude Code 零基礎入門（上＋下）69 分鐘完整教學》（雙集官方字幕、留言實測回饋與既有資源庫整合對照）歸檔備查](./notes/2026-12-06-raymondhouch-claude-code-zero-to-one-yt-eval.md) | `claude-code`, `mcp`, `skills` | 0 / 0 |
 | 2026-12-06 | ⚪ | [電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | ⚪ | [軟體玩家《Claude Marketplace 開張：2,000+ 連接器與外掛解析》歸檔備查（已由 2026-11-26 一手評析與實測覆蓋）](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md) | `claude-marketplace`, `mcp`, `connectors` | 0 / 0 |
 | 2026-12-06 | ⚪ | [n8n 中文社群教學生態地圖：Darks 學習站／Portaly、Akashio 現代魔法與 Darrell 2.x 實測避坑紀錄（歸檔備查）](./notes/2026-12-06-n8n-zh-community-resources-map-eval.md) | `n8n`, `community-resources`, `changelog` | 0 / 0 |
@@ -141,7 +142,6 @@
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[吳秉承《即時繁中字幕（live-subtitle-pc）》評估：SenseVoice、聯發科 Breeze-ASR-26 台語辨識、指定 App 音訊與授權邊界](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | `live-subtitle`, `sensevoice`, `taiwanese` | 0 / 1 |
 | 2026-12-05 | ⚪ | [SkillsLLM《ARTEX-CC 自主滲透測試 MCP（71 工具＋雙圖探索）》評估：Coverage Matrix 借鏡、AGPL-3.0 與授權自測隔離邊界](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | `mcp`, `security`, `pentest` | 0 / 0（+1 不做） |
-| 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -218,6 +218,7 @@
 - LoopEng對照歸檔：[Loop Engineering與loopmaxxing](./notes/2026-12-06-chtouch-loop-engineering-self-correcting-eval.md)
 - Worktree協作：[Git Worktree×Skills協作](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md)
 - 程式化工作流編排：[Anthropic動態工作流架構](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)
+- CC零基礎入門雙集：[雷蒙CC零基礎上下集](./notes/2026-12-06-raymondhouch-claude-code-zero-to-one-yt-eval.md)
 - 個人代理週報實驗：[雷蒙週報171個人代理實驗](./notes/2026-12-06-raymondhouch-newsletter-171-agent-experiment-eval.md)
 - Loop與Graph：[Loop與Graph工程分工](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md)
 
