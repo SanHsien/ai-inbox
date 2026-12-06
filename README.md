@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 324 項任務：🔴 未做 51／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 326 項任務：🔴 未做 53／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -97,6 +97,8 @@
 | `T-20261206-01` | 🔴 未做 | 低 | 補充 Colab 遠端 Web UI 隧道安全與 SSD／Drive 分層規範至 `docs/google-colab-cli-gpu-workflow.md`（銜接 `T-20261205-07`） | `C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；與 `T-20261205-07` 同檔案分工，先確認或併同 `T-20261205-07` 完成；**禁止於規範中推薦在掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**） | [2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) | 2026-12-06 |
 | `T-20261206-02` | 🔴 未做 | 低 | 撰寫確定性代理指標與只降不升 CI 效能門檻規格 `docs/ai-performance-ratchet-spec.md` | `C:\GitHub\ai-inbox\docs\ai-performance-ratchet-spec.md`（收錄於集群 1；僅產出通用效能方法論與本機可重現檢核規格，無須更動業務專案程式碼） | [2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | 2026-12-06 |
 | `T-20261206-05` | 🔴 未做 | 低 | 建立《Agent Loop vs Graph 編排架構選型與 Edge 契約規範》`docs/loop-vs-graph-decision-guide.md`（銜接 `T-20261206-04`） | `C:\GitHub\ai-inbox\docs\loop-vs-graph-decision-guide.md`（收錄於集群 1；與 `T-20261206-04` 程式化編排規格互補，偏重架構選型門檻與邊界契約） | [2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | 2026-12-06 |
+| `T-20261206-06` | 🔴 未做 | 低 | 萃取 Anthropic OSS Scanner 之離線 `Dockerfile` 沙盒隔離、`.oss-scanner/threat_model.md` 威脅邊界契約與依賴過濾規範，產出 `docs/oss-scanner-threat-model-and-sandbox-patterns.md` | `C:\GitHub\ai-inbox\docs\oss-scanner-threat-model-and-sandbox-patterns.md`（收錄於集群 2；僅沉澱防禦性架構規格與 `threat_model.md` 範本設計，不報名外部服務亦不將本機私有專案提交至外部掃描器） | [2026-12-06-anthropic-oss-scanner-newmobilelife-eval](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md) | 2026-12-06 |
+| `T-20261206-07` | 🔴 未做 | 低 | 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md` | `C:\GitHub\ai-inbox\docs\agent-protocol-stack-comparison.md`（收錄於集群 3；僅產出唯讀協議比較與架構選型文件，不實作任何商務金流串接） | [2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | 2026-12-06 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -108,17 +110,22 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 257 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 262 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
+| 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[人人都是產品經理雙文合併評估（冲量AI／叶小钗）：Graph Engineering vs Agent Loop——五層工程棧、執行序非相依陷阱與何時該用 Graph](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `agent-loop`, `context-rot` | 0 / 1 |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
+| 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 0 / 1 |
+| 2026-12-06 | ⚪ | [軟體玩家《Claude Marketplace 開張：2,000+ 連接器與外掛解析》歸檔備查（已由 2026-11-26 一手評析與實測覆蓋）](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md) | `claude-marketplace`, `mcp`, `connectors` | 0 / 0 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[InfoQ／Anthropic《Claude Managed Agents 動態工作流》一手文件查證：程式化編排、completed 隱性失敗陷阱與本地 run-workflow 對照](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md) | `dynamic-workflows`, `managed-agents`, `multiagent-orchestration` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[陳辰鈺《Google AI Pro 200 Colab 單元一鍵部署 ComfyUI ZIT V7》實碼稽核：SSD／Drive 分層、`uv` 防護與無驗證 Cloudflare 隧道風險](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) | `google-colab`, `comfyui`, `google-ai-pro` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[數位時代／Anthropic《兩週讓 claude.ai 快 3 倍》一手查證：確定性代理指標、只降不升 CI 門檻與 V8／Chrome 實戰坑點](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | `claude-code`, `performance`, `ci-ratchet` | 0 / 1 |
+| 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[Anthropic OSS Scanner 開源免費漏洞掃描服務與一手文件查證：零人工分流、離線 Docker 沙盒與 threat_model.md 契約](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md) | `oss-scanner`, `anthropic`, `claude-mythos` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[InfoQ／人人都是產品經理《Claude Code 團隊程式碼審查自動化》雙源與 Anthropic 原文查證：7 層防線、3 輪收斂機制與基線隔離對照](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md) | `code-review`, `verification`, `review-pipeline` | 0 / 1 |
+| 2026-12-06 | ⚪ | [X 與電腦王阿達雙源合併評估：Marcos Hernanz 60B-Token 極簡 AGENTS.md 與 OpenAI《GPT-6 Astra 規則瘦身》中文解析（歸檔備查，銜接 T-20261128-01／04）](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md) | `agents-md`, `skills`, `gpt-6-astra` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[yangmicky《Antigravity 4 外掛 + 2 自製側欄 Panel》評估：MCP Apps (ext-apps)、Context Mode 省額度與跨 AI 派工對照](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | `antigravity`, `mcp-apps`, `context-mode` | 0 / 1 |
 | 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
@@ -137,11 +144,6 @@
 | 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](./notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[李卓軒《九大廠 + NSA/CISA PQC 聯合聲明與四層加密健檢》評估：從 SSH 擴展至邊緣回源、IaC、OpenSSL 3.5 與用戶端握手](./notes/2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval.md) | `post-quantum-cryptography`, `security`, `tls` | 0 / 1 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](./notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
-| 2026-12-05 | ⚪ | [Kruk2/jasna《GPU 影片馬賽克修復與畫質增強工具》評估：AGPL-3.0、贊助商模型授權與歸檔決議](./notes/2026-12-05-kruk2-jasna-video-mosaic-restoration-eval.md) | `video-restoration`, `gpu`, `agpl` | 0 / 0 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
-| 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](./notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
-| 2026-12-05 | ⚪ | [cz88422《368 個動態元素免費展示牆（一鍵複製 AI 動效描述）》評估：Prompt 詞彙速查參考與歸檔決議](./notes/2026-12-05-cz88422-368-motion-prompt-wall-eval.md) | `animation`, `motion-design`, `prompt-engineering` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -212,6 +214,7 @@
 - 多Agent架構分類參考：[AI OS九類Agent評估](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md)
 - 雲端託管Agent動態：[Muse Bot邀請碼評估](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md)
 - AGY外掛與側欄UI：[AGY外掛與側欄評估](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md)
+- AGENTS極簡規約：[AGENTS.md瘦身與極簡範本](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md)
 - 審查收斂與風險分級：[ClaudeCode審查收斂架構](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md)
 - 效能代理門檻循環：[Anthropic 3倍效能衝刺](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md)
 - 程式化工作流編排：[Anthropic動態工作流架構](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)
@@ -268,6 +271,8 @@
 - 逐鏡頭影片拆解：[REA Video拆片評估](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md)
 - 本機即時繁中台語字幕：[即時繁中台語字幕評估](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md)
 - SaaS瀏覽器操作：[AI9app瀏覽器Skill評估](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md)
+- 開源AI漏洞掃描：[Anthropic OSS Scanner評估](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md)
+- 市集二手導覽歸檔：[Claude市集二手解析歸檔](./notes/2026-12-06-pcrookie-claude-marketplace-secondary-guide-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
@@ -331,6 +336,8 @@
 - 授權滲透MCP評估：[ARTEX-CC滲透MCP評估](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md)
 - 本機高速爬蟲引擎：[Firecrawl Local評估](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md)
 - Colab生圖工作流：[Colab Pro ComfyUI評估](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md)
+- Agent協議與PAP：[Meta+Sierra PAP協議與協議棧](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md)
+- Jev上下文剪枝實作：[Jev快速剪枝工程實踐](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md)
 - 逆向護城河反思：[AI逆向與軟體護城河](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
