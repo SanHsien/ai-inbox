@@ -87,10 +87,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-07`**｜**[優先級：中]** 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、遠端執行（`colab exec`）與零 Token 有界重試腳本，產出 `docs/google-colab-cli-gpu-workflow.md`
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，並明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界**）
+- [ ] **`T-20261205-07`**｜**[優先級：中]** 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、有界重試與 Web UI 安全／SSD-Drive 分層規範，產出 `docs/google-colab-cli-gpu-workflow.md`（承接原 `T-20261206-01` 合併範圍）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界，且禁止推薦於掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**）
   - **具體做法**：
     1. 查證 `googlecolab/google-colab-cli` 最新安裝方式、OAuth 登入流程與支援的 GPU/TPU 旗標（如 `--gpu T4`／`A100`），在 Windows 11 實測連線與執行一段簡易 CUDA/PyTorch 驗證腳本（`colab exec`）並取回輸出（`colab download`）。
     2. 設計一支純本地、**零 LLM token 消耗**的輕量包裝腳本設計：採有上限次數與指數退避（例如最多 N 次、每次間隔數分鐘）呼叫 `colab` 申請執行期，成功即透過通知提醒維護者接手，遇 CAPTCHA 或帳號限制立即停止並回報。
     3. 將實測結果、免費版禁用項目（Web UI 隧道／無人看管刷機等風險）與「何時改用 Colab 內建 `agy` vs 本機 `colab exec`」整理進 `docs/google-colab-cli-gpu-workflow.md`。
-  - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 建立完成，內含 Windows 11 下 `google-colab-cli` 實測指令與 GPU 驗證輸出、有界重試與通知機制說明、以及 Colab ToS 合規邊界表，且 `python tools/verify_inbox.py` 驗證通過。
+    4. （2026-12-06 併入原 `T-20261206-01`，見 `notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`）補入「遠端執行／推論環境建置規範」：`Colab SSD (/content/) + Drive ln -s 冷資料分層`、`uv pip install --system` 配合 `grep -vE "^(torch|torchvision|torchaudio)"` 保護預載 PyTorch、`Colab Secrets + Token mask`，Web UI 優先採受 Google 帳號保護的 Colab `proxyPort` 取代無驗證 `trycloudflare.com`，並規定釘選 `custom_nodes` commit hash、模型 SHA-256 校驗與開跑前 RAM 降階（L4→標準 `12.7 GB` T4）檢查點。
+  - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 建立完成，內含 Windows 11 下 `google-colab-cli` 實測指令與 GPU 驗證輸出、有界重試與通知機制、SSD／Drive 分層與 PyTorch `uv` 防護、無驗證 Web UI 隧道禁用邊界、開跑前 RAM 降階檢核以及 Colab ToS 合規邊界表，且 `python tools/verify_inbox.py` 驗證通過。

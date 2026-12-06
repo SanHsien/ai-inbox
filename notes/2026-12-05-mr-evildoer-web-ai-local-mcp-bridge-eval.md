@@ -7,7 +7,7 @@ author: "mr_evildoer_ (729-chazi)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-webaimcp"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "網頁AI本地MCP橋接"
 short_title: "web-ai-local-mcp評估"
@@ -33,7 +33,7 @@ tags:
   - GitHub 倉庫：[`729-chazi/web-ai-local-mcp`](https://github.com/729-chazi/web-ai-local-mcp)（`14` stars、`1` fork、`MIT` 授權、建立與最近推送於 `2026-12-05`）
   - 依賴：`mcp>=2.3.0`（Python 3.10+、`Starlette`、`cloudflared`）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261122-03`）
 - **相關交叉參照**：
   - [`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`](./2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md)（`T-20261122-03`：Google AI Pro 跨產品額度池與溢出點數邊界）
   - [`notes/2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md`](./2026-10-28-feedback-desk-ai-agent-client-ticketing-handoff.md)（Streamable HTTP MCP 橋接架構對照）
@@ -102,6 +102,7 @@ cloudflared 臨時隧道 (https://xxxx.trycloudflare.com/mcp/<32字元金鑰>)
 ## 3. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261205-02`**｜**[優先級：低]** 評估「網頁版 AI（Gemini/ChatGPT）透過 Streamable HTTP MCP 接棒本地工作區」的 Windows 最小安全邊界與唯讀/沙盒設計，整合入 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（銜接 `T-20261122-03`）
+  - **狀態**：⚪ 不做（已併入 `T-20261122-03` 統一更新 `docs/google-ai-pro-ecosystem-and-credit-routing.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**）
   - **具體做法**：
     1. 在撰寫或更新 `docs/google-ai-pro-ecosystem-and-credit-routing.md` 時，補充「Antigravity 耗盡後的網頁版 Gemini 額度接棒方案」專節，比較三種安全性分級：(a) 純對話貼上脈絡、(b) 唯讀限定單一專案目錄的 Streamable HTTP MCP（禁用 `run_command` 與全域 skills 掃描）、(c) 完整讀寫＋執行命令橋接（標示高風險與必須置於隔離 VM/Sandbox 的前提）。

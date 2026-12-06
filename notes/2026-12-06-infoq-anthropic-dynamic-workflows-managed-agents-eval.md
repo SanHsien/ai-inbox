@@ -96,10 +96,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-04`**｜**[優先級：中]** 對照 Anthropic Dynamic Workflows 與本機 `run-workflow` 實務，建立程式化工作流可靠性與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\dynamic-workflow-orchestration-spec.md`（收錄於集群 1；僅產出跨代理／`run-workflow` 編排規格，不改動 Antigravity 內建 builtin skill 原檔）
+- [ ] **`T-20261206-04`**｜**[優先級：中]** 對照 Anthropic Dynamic Workflows 與 Loop/Graph 選型實務，建立程式化工作流可靠性、Edge 契約與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`（承接原 `T-20261206-05` 合併範圍）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\dynamic-workflow-orchestration-spec.md`（收錄於集群 1；僅產出跨代理／`run-workflow` 編排選型與執行規格，不改動 Antigravity 內建 builtin skill 原檔）
   - **具體做法**：
-    1. 建立「對話式 Subagent vs 程式化 Workflow vs 單代理 Advisor」三軌選型表，明列各自上限、上下文隔離、續聊能力與成本放大係數（附 Anthropic 工作坊 `88% vs 52%` 召回與 `~5–6.5x` 費用實測邊界）。
+    1. 建立「單 Loop vs Graph 編排（含 Context Rot／真獨立驗證／無相依並行三大瓶頸決策樹，要求切換 Graph 前須留單 Loop 失敗證據）」與「對話式 Subagent vs 程式化 Workflow vs 單代理 Advisor」選型表，明列各自上限、上下文隔離與成本放大係數（`88% vs 52%` 召回、`~5–6.5x` 費用實測邊界）。
     2. 針對程式化編排建立五大防呆契約：(a) 禁止只看終態 `completed`，強制聚合階段回傳結構化覆蓋帳本 `{expected, succeeded, failed, skipped, unresolved}`；(b) 並行寫檔強制 `workspace="share"|"branch"`（解決共享沙箱覆蓋衝突）；(c) 外部寫入工具重試冪等性（idempotency key）；(d) 明確代理數上限、分層模型預設（fan-out 用輕量模型）與高成本啟動前核准條件；(e) `Dreaming` 式經驗摘要草稿須經人工或獨立審查才合入正式知識庫，禁止無 eval 自我改寫編排邏輯。
-    3. 附上對接本機 `run-workflow`（`phase` / `parallel` / `pipeline` / `schema`）與 `agent-relay` 派工驗收流程之標準樣板。
-  - **驗收標準（DoD）**：`docs/dynamic-workflow-orchestration-spec.md` 建立完成，涵蓋選型決策矩陣、五大防呆契約（含覆蓋帳本 JSON 範例與共享沙箱隔離條款）及本機實務樣板，且 `python tools/verify_inbox.py` 驗證通過。
+    3. （2026-12-06 併入原 `T-20261206-05`，見 `notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md`）納入 **Edge 契約與雙圖追蹤樣板**：明確區分「Agent Node vs 確定性程式碼 Node vs 人類審批 Node」、檢查執行序與真實資料依賴圖防止假線性等待、定義 `{required_fields, owner, validation_gate, fallback_target, checkpoint_key}` 邊契約欄位，並設定故障注入、證據追溯、局部重跑與淨 ROI 檢核標準。
+    4. 附上對接本機 `run-workflow`（`phase` / `parallel` / `pipeline` / `schema`）與 `agent-relay` 派工驗收流程之標準樣板。
+  - **驗收標準（DoD）**：`docs/dynamic-workflow-orchestration-spec.md` 建立完成，涵蓋 Loop/Graph 決策樹與選型矩陣、五大防呆契約（含覆蓋帳本 JSON 範例與共享沙箱隔離條款）、Node 分派原則與 Edge 契約範本（含四項反膨脹驗收基準）及本機實務樣板，且 `python tools/verify_inbox.py` 驗證通過。

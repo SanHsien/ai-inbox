@@ -81,10 +81,11 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261202-02`**｜**[優先級：中]** 查證 Antigravity 官方服務條款第 6 條最新原文與 Varun Mohan `2026-12-01` 公告，更新 `docs/multi-agent-parallel-dispatch-spec.md` 以區分「官方紅線（禁 OAuth 抽離／raw proxy）」與「合法放行（`agy -p`／跨 harness 呼叫）」
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`
+- [ ] **`T-20261202-02`**｜**[優先級：中]** 查證 Antigravity 官方服務條款第 6 條並整合多 Worktree SPEC／Commit／PR 審查契約更新 `docs/multi-agent-parallel-dispatch-spec.md`（承接原 `T-20261206-09` 合併範圍）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`（僅透過 GitHub API／唯讀文字整理 `deancourse/git-worktree-demo` 架構對照，不直接覆寫本機 `~/.gemini/config/skills/using-git-worktrees/` 或 Antigravity 全域工作流）
   - **執行步驟**：
     1. 直接讀取 Antigravity 官方最新 Terms of Service 網頁第 6 條原文與 Varun Mohan `2026-12-01` X 公告（`https://x.com/_mohansolo/status/2127598572006744189`），確認條款生效狀態、ACP／`agy -p` 允許清單與申訴／僅限 Antigravity 停權範圍聲明。
     2. 更新 `docs/multi-agent-parallel-dispatch-spec.md`（並檢視 `docs/agent-dispatch.md` 是否有過時條款引用）：明確將「禁止 OAuth 抽離／raw model proxy／共用額度」列為官方 ToS 紅線，將「未修改 runtime 下之 `agy -p` 與跨 harness 呼叫」標為官方允許範圍，而將「Desktop 可見對話優先」維持標註為維護者可見性設計偏好。
-    3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
-  - **驗收標準（DoD）**：更新 `docs/multi-agent-parallel-dispatch-spec.md`，附官方條款查證日期與網址，清楚區分 ToS 紅線、合法呼叫介面與本機派工偏好，且 `python tools/verify_inbox.py` 驗證通過。
+    3. （2026-12-06 併入原 `T-20261206-09`，見 `notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md`）唯讀對照 `deancourse/git-worktree-demo`（`.agent/skills` 與 `exec-worktree-spec.md`），將「單分支單任務 `git-worktree-spec.md` + `pnpm` 省碟連結 + 本地合併解衝突再推（禁 GitHub 網頁盲改）」、「8 層優先級分組 Conventional Commit」與「純功能描述＋每模組附測試與截圖之 PR 審查範本」增補進多代理工作區隔離與交付章節（並區分互動確認與背景自動化邊界）。
+    4. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
+  - **驗收標準（DoD）**：更新 `docs/multi-agent-parallel-dispatch-spec.md`，附官方條款查證日期與網址（清楚區分 ToS 紅線、合法呼叫介面與本機派工偏好），並完整納入多 Worktree SPEC／`pnpm` 省碟／本地解衝突與 Review 友善 PR 交付規範，且 `python tools/verify_inbox.py` 驗證通過。

@@ -7,7 +7,7 @@ author: "李卓軒 (有駭客科技)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-pqcaudit"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "四層PQC加密健檢"
 short_title: "四層PQC健檢評估"
@@ -35,7 +35,7 @@ tags:
     - [OpenAI: Joint statement on transition to post-quantum cryptography](https://openai.com/index/joint-statement-post-quantum-cryptography/)
     - [The Record: ONCD/NSA/CISA 聯合警告與 EO 14412 時程報導](https://therecord.media/CISA-ONCD-NSA-CRYPTOGRAPHY-WARNINGS-QUANTUM-RESISTANCE-GUIDANCE)
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261125-07`）
 - **相關交叉參照**：
   - [`notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`](./2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)（Windows 11 本機 OpenSSH PQC 與 `T-20261204-01` 評估）
   - [`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md)（上線前安全檢查表）
@@ -71,6 +71,7 @@ tags:
 ## 2. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261205-16`**｜**[優先級：低]** 彙整四層 PQC（`X25519MLKEM768` / OpenSSL 3.5 / Cloudflare Tunnel 回源 / IaC 政策）唯讀健檢清單至 `docs/production-smoke-security-checklist.md`（銜接 `T-20261204-01`）
+  - **狀態**：⚪ 不做（已併入 `T-20261125-07` 統一更新 `docs/production-smoke-security-checklist.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 3；**僅增補唯讀健檢清單與風險分級規範，嚴禁擅自升級本機或遠端主機之 OpenSSL/OpenSSH、變更雲端 LB 設定或輸出任何金鑰內容**）
   - **具體做法**：
     1. 在 `docs/production-smoke-security-checklist.md` 新增「後量子密碼（PQC）四層唯讀健檢」專節，涵蓋門口（Cloudflare 回源、`cloudflared`、AWS/GCP IaC 範本）、主機（OpenSSL `>=3.5`、OpenSSH `>=10.0`）、用戶端對外 API 握手（`X25519MLKEM768`）與憑證盤點（RSA/ECDSA）。

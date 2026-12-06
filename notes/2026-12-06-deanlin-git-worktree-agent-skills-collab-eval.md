@@ -15,7 +15,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 64
 source_replies: 2
 source_review_note: "2026-12-06 已透過瀏覽器完整讀取 Medium 原文全文（2026-02-24，377 Claps、1 則讀者留言 楊高竹＋1 則作者回覆，並確認 64 張實作截圖位置與說明），並以 yt-dlp --compat-options no-certifi 下載嵌入 YouTube 影片 1VuLTQidbPM（1,902 秒、23,925 次觀看）音訊再經 tools/video_transcript.py（RTX 3060 CUDA）轉寫 793 行逐字稿全文；同時直接讀取 GitHub deancourse/git-worktree-demo 之 .agent/skills（3 個技能）與 .agent/workflows/exec-worktree-spec.md。"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "Worktree協作"
 short_title: "Git Worktree×Skills協作"
@@ -38,7 +38,7 @@ tags:
   - 嵌入主示範影片：[`https://www.youtube.com/watch?v=1VuLTQidbPM`](https://www.youtube.com/watch?v=1VuLTQidbPM)（頻道：`工程師下班有約`，`31:42`，另文中推薦前導影片 [`xe00zJEtuMo`](https://youtu.be/xe00zJEtuMo) Agent Skills 與 [`5DEV_K0JauQ`](https://youtu.be/5DEV_K0JauQ) Node/Git）
   - 示範倉庫：[`deancourse/git-worktree-demo`](https://github.com/deancourse/git-worktree-demo)（反面範例 PR #1：`18` 檔案近千行變動塞入單一 commit）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261202-02`）
 - **相關交叉參照**：
   - [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md)（本庫多代理並行派工與工作區隔離規格）
   - 本機既有技能：`~/.gemini/config/skills/using-git-worktrees/SKILL.md`
@@ -74,6 +74,7 @@ tags:
 ## 2. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261206-09`**｜**[優先級：低]** 唯讀對照 `deancourse/git-worktree-demo` 之 `.agent/skills`（`git-worktree-design`／`git-smart-commit`／`git-pr-description`）與 `exec-worktree-spec.md`，補入多 Worktree SPEC、Commit 分群與 Review 友善 PR 契約至 `docs/multi-agent-parallel-dispatch-spec.md`
+  - **狀態**：⚪ 不做（已併入 `T-20261202-02` 統一更新 `docs/multi-agent-parallel-dispatch-spec.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`（收錄於集群 1；僅透過 GitHub API／唯讀文字整理架構對照，不直接覆寫本機 `~/.gemini/config/skills/using-git-worktrees/` 或 Antigravity 全域工作流）
   - **具體做法**：
     1. 彙整「單分支單任務 Spec (`git-worktree-spec.md`)＋`pnpm` 省碟連結＋本地合併解衝突再推（禁 GitHub 網頁盲改）」作法進多代理工作區隔離章節。

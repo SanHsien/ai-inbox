@@ -14,7 +14,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 11
 source_replies: 2
 source_review_note: "2026-12-06 已完整讀取冲量AI《Graph Engineering 到底是什么？一口气讲清楚》（2026-07-25，5 張圖表＋1 則留言「蓝雨晴」）與叶小钗《Agent Loop与Graph Engineering：不是替代，是分工》（2026-07-30，6 張圖表含 PaperAgent 與学术圖譜示意＋1 則留言「科诺」），並視覺檢視全部 11 張非裝飾圖片。"
-status: pending
+status: archived
 cluster: 1
 cluster_role: "Loop與Graph"
 short_title: "Loop與Graph工程分工"
@@ -34,7 +34,7 @@ tags:
   - 冲量AI（`2026-07-25`，`2,870` 瀏覽、`1` 則留言）：[Graph Engineering 到底是什么？一口气讲清楚。](https://www.woshipm.com/ai/6435008.html)
   - 叶小钗（`2026-07-30`，`1,262` 瀏覽、`1` 則留言）：[Agent Loop与Graph Engineering：不是替代，是分工](https://www.woshipm.com/share/6437574.html)
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261206-04`）
 - **相關交叉參照**：
   - [`notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md`](./2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)（Anthropic Managed Agents 動態編排與 `run-workflow` 落地實作）
   - [`notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md`](./2026-11-25-google-procedural-graphs-self-evolving-agents.md)（Google Procedural Graphs 研究）
@@ -87,6 +87,7 @@ tags:
 ## 3. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261206-05`**｜**[優先級：低]** 建立《Agent Loop vs Graph 編排架構選型與 Edge 契約規範》`docs/loop-vs-graph-decision-guide.md`（銜接 `T-20261206-04`）
+  - **狀態**：⚪ 不做（已併入 `T-20261206-04` 統一產出 `docs/dynamic-workflow-orchestration-spec.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\loop-vs-graph-decision-guide.md`（收錄於集群 1；與 `T-20261206-04` 程式化編排規格互補，偏重架構選型門檻與邊界契約）
   - **具體做法**：
     1. 整理「單 Loop 保留條件 vs 升級 Graph 三大瓶頸觸發點（Context Rot／真獨立驗證需求／無相依並行提速）」決策樹，要求凡改用多節點 Graph 須先記錄單 Loop 失敗證據。

@@ -14,7 +14,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 3
 source_replies: 19
 source_review_note: "2026-12-06 已透過瀏覽器讀取完整貼文正文（原分享連結 https://www.facebook.com/share/p/1ExTMr1CLv/ ；538 互動、26 則留言、233 次分享）、視覺判讀全部 3/3 張附圖、B1 留言連結（GitHub 與 Colab），並透過所有留言／由新到舊雙視圖擷取 12/15 串頂層討論與 7 則回覆（共 19 則）；其餘 3 串中段留言與 Ian Wong 的 1 則回覆因未登入狀態觸發登入彈窗（LOGIN_REQUIRED）未展開。另已唯讀檢閱 ChadChenYu/ComfyUI-ZIT-V7-Colab 完整程式碼。"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "Colab生圖工作流"
 short_title: "Colab Pro ComfyUI評估"
@@ -35,7 +35,7 @@ tags:
   - GitHub：[`ChadChenYu/ComfyUI-ZIT-V7-Colab`](https://github.com/ChadChenYu/ComfyUI-ZIT-V7-Colab)（MIT、`43` Stars、`10` Forks，最後更新 `2026-12-03`）
   - 含 `ComfyUI_ZIT_V7_Colab.ipynb`（`18` cells、程式格實計 `223` 行）、`SimpleMoodyRealMixWorkFlow.json`、`Moody Zimage Workflow - V4.json`
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261205-07`）
 - **相關交叉參照**：
   - [`notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md`](./2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md)（`T-20261205-07`：官方 `google-colab-cli` GPU 申請與 ToS 合規邊界）
   - [`notes/2026-11-15-minimax-h3-lora-colab-skill-eval.md`](./2026-11-15-minimax-h3-lora-colab-skill-eval.md)（Colab CLI 驅動遠端 GPU 與 Drive 同步）
@@ -102,6 +102,7 @@ tags:
 ## 3. 拆解待辦事項（Action Items）
 
 - [ ] **`T-20261206-01`**｜**[優先級：低]** 補充 Colab 遠端 Web UI 隧道安全與 SSD／Drive 分層規範至 `docs/google-colab-cli-gpu-workflow.md`（銜接 `T-20261205-07`）
+  - **狀態**：⚪ 不做（已併入 `T-20261205-07` 統一撰寫 `docs/google-colab-cli-gpu-workflow.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；與 `T-20261205-07` 同檔案分工，先確認或併同 `T-20261205-07` 完成；**禁止於規範中推薦在掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**）
   - **具體做法**：
     1. 在 `docs/google-colab-cli-gpu-workflow.md` 補入「遠端執行／推論環境建置規範」小節，整合本案經實碼驗證的三項工程模式：`Colab SSD (/content/) + Drive ln -s 冷資料分層`、`uv pip install --system` 配合 `grep -vE "^(torch|torchvision|torchaudio)"` 保護預載 PyTorch、以及 `Colab Secrets + 輸出 Token mask` 機制。

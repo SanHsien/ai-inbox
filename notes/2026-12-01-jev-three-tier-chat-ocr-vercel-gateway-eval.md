@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-01"
 source_images: 1
 source_replies: 0
 source_review_note: "使用者於對話直接上傳 1 張 App 設定頁長截圖（無來源網頁 URL 或公開倉庫連結，已完整判讀圖內所有欄位與測試結果）。"
-status: pending
+status: archived
 cluster: 3
 cluster_role: "Jev三段式路由"
 short_title: "Jev三段對話與Vercel限制"
@@ -30,7 +30,7 @@ tags:
 
 - **來源**：使用者直接提供 1 張設定頁長截圖（無外部來源網址或公開倉庫連結）
 - **分析日期**：`2026-12-01`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`⚪ 已封存 (Archived)`（衍生任務已併入 `T-20261122-05`）
 - **相關交叉參照**：
   - [`notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md`](./2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md)（Jev 生態、System One 原語與路由模式）
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](./2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（Jev API `/v1/systemone` 相容本機零成本端點 Colibri）
@@ -87,6 +87,7 @@ tags:
 ## 2. 行動清單（Action Items）
 
 - [ ] **`T-20261201-03`**｜**[優先級：低]** 將三段式對話輔助建議架構（無障礙抽出／必要時 OCR 兜底 → Jev 門檻判斷 → 回覆生成）與 Vercel AI Gateway Free Tier `HTTP 400` 截圖診斷補入 `docs/system-one-decision-model-landscape.md`
+  - **狀態**：⚪ 不做（已併入 `T-20261122-05` 統一更新 `docs/system-one-decision-model-landscape.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md`
   - **執行步驟**：
     1. 在 `docs/system-one-decision-model-landscape.md` 補充截圖呈現之三段式對話輔助建議架構：**`無障礙文字抽出（不可讀時 OCR 兜底）→ Jev 門檻判斷 → 回覆生成`**（明註 App 實際執行路由與本機 SQLite 定時清除／不存圖行為尚待原始碼或執行紀錄核對），並記錄會話白名單與手動分析開關之隱私與耗額設計意圖。

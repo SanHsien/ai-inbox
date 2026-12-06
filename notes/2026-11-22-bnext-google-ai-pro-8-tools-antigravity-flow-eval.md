@@ -123,11 +123,12 @@ tags:
 
 ## 5. 行動清單（Action Items）
 
-- [ ] **`T-20261122-03`**｜**[優先級：低]** 將 Google AI Pro 跨產品 AI 點數制度（Flow 點數、Antigravity 基本配額與溢出點數開關）與 8 大工具能力邊界梳理至 `docs/google-ai-pro-ecosystem-and-credit-routing.md`
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3）
+- [ ] **`T-20261122-03`**｜**[優先級：低]** 將 Google AI Pro 跨產品 AI 點數制度、8 大工具能力邊界與網頁版 Gemini MCP 接棒安全分級整合至 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（承接原 `T-20261205-02` 合併範圍）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**）
   - **執行步驟**：
     1. 記錄 8 大工具定位（聊天、搜尋、文件、筆記、影音、程式代理、API、雲端運算）。
     2. 分開寫 Google Flow credits（50 點/日、Pro 另加 1,000 點/月，只能用在 Flow）與購買的 AI credits（Gemini、Flow、Antigravity 共用），以及 Antigravity 超額開關的位置（`Settings > Models`）。
     3. 寫 Antigravity 權限設定規則：區分新版四種權限預設（各能存取什麼、哪些情況禁用 Turbo、明確權限規則與沙盒授權）與舊版／企業設定體系（`Non-Workspace Access` 保持關閉），以及先計畫再實作。
     4. 同步修正既有產出第 1 節 AI Studio 列與第 2.1 節第 4 點：API 獨立計費，依模型與功能按 token、圖片或其他單位計價；每百萬 token 僅限適用項目。報導操作案例、圖片解析與提示詞保留為二手轉述／待測，操作難度星等標明取自報導評分（非官方評級），治理建議標明為作者分析。
-  - **驗收標準（DoD）**：產出 `docs/google-ai-pro-ecosystem-and-credit-routing.md`，兩種點數分開說明並附官方網址，權限規則對應官方權限預設，既有第 1 節與第 2.1 節的 API 計費描述限定適用模型與功能、附官方價格頁，報導案例與作者分析分級清楚，且 `python tools/verify_inbox.py` 驗證通過。
+    5. （2026-12-06 併入原 `T-20261205-02`，見 `notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md`）補充「Antigravity 耗盡後的網頁版 Gemini 額度接棒方案」安全性分級對照表（純貼上脈絡／唯讀單目錄 MCP／高風險全權限 VM 隔離），摘錄 `web-ai-local-mcp` 之 `cloudflared --protocol http2`、`job_id` 輪詢、`/activity` 本機限定 Diff 審計模式與 Windows 移植硬防線（禁 `run_command` 預設允許、禁掃描跨盤與全域 skills）。
+  - **驗收標準（DoD）**：產出 `docs/google-ai-pro-ecosystem-and-credit-routing.md`，兩種點數分開說明並附官方網址，權限規則對應官方權限預設，既有第 1 節與第 2.1 節的 API 計費描述限定適用模型與功能、附官方價格頁，報導案例與作者分析分級清楚，涵蓋網頁版 Gemini MCP 接棒安全分級與 Windows 硬防線（不鼓勵主力機開無防護 `run_command`），且 `python tools/verify_inbox.py` 驗證通過。

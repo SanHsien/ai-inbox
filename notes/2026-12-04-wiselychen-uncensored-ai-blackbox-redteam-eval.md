@@ -98,10 +98,11 @@ tags:
 
 ## 4. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261204-03`**｜**[優先級：中]** 補充全端部署後「授權黑箱防禦驗證」檢核規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`）
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本，且實測結果與架構圖禁止外傳外部雲端模型**）
+- [ ] **`T-20261204-03`**｜**[優先級：中]** 補充全端部署後「授權黑箱防禦驗證」與自有環境隔離覆蓋矩陣規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`，承接原 `T-20261205-12` 合併範圍）
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本、嚴禁將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA，且實測結果與架構圖禁止外傳外部雲端模型**）
   - **具體做法**：
     1. 針對白箱掃描（`tools/audit_fullstack_security.py`）覆蓋不到的五項部署後盲區，設計可複現的防禦驗收檢查步驟：(a) HTTP 回應標頭與 CORS／詳細錯誤堆疊暴露（對接 `T-20261125-07`）；(b) 未授權端點與 UI 門檻繞過檢查（確認年齡／分級／角色鎖在伺服器端強制執行，而非僅靠前端隱藏）；(c) 寄信／OTP／通知端點濫發防禦（連續觸發下驗證 Rate Limit 與 Turnstile 阻擋生效）；(d) 跨頁面輸入與寄信渲染之 Stored XSS 輸出編碼檢查；(e) Test Mode 金流與多步驟業務邏輯邊界檢查（金額／數量異常與跨帳號 IDOR）。
     2. 制定授權與 OpSec 硬性護欄：開測前紀錄目標範圍與測試帳號、寫入／Test Mode 金流動作採人工逐步確認、要求留存 HTTP 請求與時間戳證據防止 LLM 時間線幻覺，以及明確規範異常日誌僅限本機保存或由本機推論模型整理。
     3. 於 `docs/blackbox-defense-verification-spec.md` 建立「白箱 Repo 稽核（`audit_fullstack_security.py`）vs 部署後授權黑箱驗收」分工對照表，確保不與 `docs/production-smoke-security-checklist.md` 現有條款重複。
-  - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄與白箱黑箱分工表，不含任何針對未授權第三方目標之攻擊指令或 payload，且 `python tools/verify_inbox.py` 驗證通過。
+    4. （2026-12-06 併入原 `T-20261205-12`，見 `notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md`）唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`（網域／IP 白名單）、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` / `record_coverage` 設計，萃取「Docker 網路隔離＋白名單出站閘＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
+  - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄、白箱黑箱分工表、`ARTEX-CC` `egress governor`／`AGPL-3.0` 審查結論與端點覆蓋矩陣範本（含 Docker 隔離自測紅線與禁含任何未授權目標攻擊 payload），且 `python tools/verify_inbox.py` 驗證通過。
