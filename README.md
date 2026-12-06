@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 316 項任務：🔴 未做 43／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 317 項任務：🔴 未做 44／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -89,6 +89,7 @@
 | `T-20261205-12` | 🔴 未做 | 低 | 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md` | `C:\GitHub\ai-inbox\docs\artex-cc-authorized-pentest-eval.md`（收錄於集群 3；**僅作唯讀原始碼審查與隔離規範設計，禁止對任何非本機／非自有授權目標執行測試，亦不得將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA**） | [2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | 2026-12-05 |
 | `T-20261205-13` | 🔴 未做 | 低 | 唯讀審查 `ninedter/llm-usage-tracker` 四家采集器（Claude / Codex / Grok / Antigravity）之憑證安全與 Windows 11 相容性，評估自架或借鏡 `collector.py` 架構至 `docs/llm-usage-tracker-windows-eval.md` | `C:\GitHub\ai-inbox\docs\llm-usage-tracker-windows-eval.md`（收錄於集群 1；**先做唯讀原始碼與安全檢查，不直接執行來路不明 Docker build 或安裝全域 IDE 擴充套件，亦不修改現有排程腳本**） | [2026-12-05-ninedter-llm-usage-tracker-v030-eval](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | 2026-12-05 |
 | `T-20261205-14` | 🔴 未做 | 低 | 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md` | `C:\GitHub\ai-inbox\docs\reanimate-motion-skill-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接執行 `npx skills add -g` 寫入全域 skills，亦嚴禁複製商用受版權保護之完整產品動畫**） | [2026-12-05-nick-saraev-reanimate-motion-skill-eval](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | 2026-12-05 |
+| `T-20261205-15` | 🔴 未做 | 低 | 對 `JuneYaooo/rea-video` 執行靜態安全掃描並於隔離 venv 實測一支短片的 `VIDEO.md` 拆片流程，評估與 `code-as-video-studio` 整合邊界至 `docs/rea-video-windows-eval.md` | `C:\GitHub\ai-inbox\docs\rea-video-windows-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可於獨立 venv 試跑，不直接安裝進全域 Claude／Codex 外掛，亦須注意首次下載 ONNX 模型約 216–411 MB 之磁碟與來源安全性**） | [2026-12-05-robonuggets-rea-video-shot-forensics-eval](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -100,7 +101,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 246 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 247 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -111,6 +112,7 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[SkillsLLM《ARTEX-CC 自主滲透測試 MCP（71 工具＋雙圖探索）》評估：Coverage Matrix 借鏡、AGPL-3.0 與授權自測隔離邊界](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | `mcp`, `security`, `pentest` | 0 / 1 |
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[robonuggets《REA Video 逐鏡頭影片逆向工具（VIDEO.md）》評估：實拍/AI/程式鏡頭鑑識、Python 依賴與 Remotion 串接](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | `video-analysis`, `reverse-engineering`, `video-md` | 0 / 1 |
 | 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
@@ -133,7 +135,6 @@
 | 2026-12-03 | 🔴 | [Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 | 2026-12-02 | 🔴 | [事件與開源實作評估：Pietro Schirano「DoNotSabotage」爭議與 claude-research-guard（MIT）跨模型監控與靜默退化偵測](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | `donotsabotage`, `claude-research-guard`, `multi-model` | 0 / 1 |
 | 2026-12-02 | 🔴 | [Threads 評估：Antigravity 2026-12-01 更新服務條款第 6 條——允許 agy -p 無頭模式與跨 Harness 呼叫，仍禁 OAuth 抽離與原始模型代理](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | `antigravity`, `agy`, `tos` | 0 / 1 |
-| 2026-12-02 | ⚪ | [Threads 評估：Charlie Hills 的 18 元件 Claude Code Harness——100+ Hooks 延遲風險與第 19 元件「依規格獨立驗證器」](./notes/2026-12-02-charliehills-claude-code-18-part-harness-eval.md) | `claude-code`, `agent-harness`, `hooks` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -252,6 +253,7 @@
 - 動效逐幀逆向Skill：[Reanimate動效Skill評估](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md)
 - 生成式UI語言：[OpenUI生成式UI評估](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md)
 - 商業UI模板導流：[Oversight UI資源評估](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md)
+- 逐鏡頭影片拆解：[REA Video拆片評估](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md)
 - SaaS瀏覽器操作：[AI9app瀏覽器Skill評估](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
