@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 318 項任務：🔴 未做 45／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
+> 共 319 項任務：🔴 未做 46／🟡 進行中 0／🟢 已做 181／⚪ 不做 92
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -91,6 +91,7 @@
 | `T-20261205-14` | 🔴 未做 | 低 | 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md` | `C:\GitHub\ai-inbox\docs\reanimate-motion-skill-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接執行 `npx skills add -g` 寫入全域 skills，亦嚴禁複製商用受版權保護之完整產品動畫**） | [2026-12-05-nick-saraev-reanimate-motion-skill-eval](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | 2026-12-05 |
 | `T-20261205-15` | 🔴 未做 | 低 | 對 `JuneYaooo/rea-video` 執行靜態安全掃描並於隔離 venv 實測一支短片的 `VIDEO.md` 拆片流程，評估與 `code-as-video-studio` 整合邊界至 `docs/rea-video-windows-eval.md` | `C:\GitHub\ai-inbox\docs\rea-video-windows-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可於獨立 venv 試跑，不直接安裝進全域 Claude／Codex 外掛，亦須注意首次下載 ONNX 模型約 216–411 MB 之磁碟與來源安全性**） | [2026-12-05-robonuggets-rea-video-shot-forensics-eval](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | 2026-12-05 |
 | `T-20261205-16` | 🔴 未做 | 低 | 彙整四層 PQC（`X25519MLKEM768` / OpenSSL 3.5 / Cloudflare Tunnel 回源 / IaC 政策）唯讀健檢清單至 `docs/production-smoke-security-checklist.md`（銜接 `T-20261204-01`） | `C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 3；**僅增補唯讀健檢清單與風險分級規範，嚴禁擅自升級本機或遠端主機之 OpenSSL/OpenSSH、變更雲端 LB 設定或輸出任何金鑰內容**） | [2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval](./notes/2026-12-05-lee-cho-hsuan-4-layer-pqc-audit-eval.md) | 2026-12-05 |
+| `T-20261205-17` | 🔴 未做 | 低 | 唯讀審查 `steve19860004/live-subtitle-pc` 之指定 App 音訊擷取（`native/`）、`Breeze-ASR-26` 台語管線與 `GPL-3.0`／`CC-BY-NC` 授權邊界，記錄至 `docs/live-subtitle-pc-eval.md` | `C:\GitHub\ai-inbox\docs\live-subtitle-pc-eval.md`（收錄於集群 2；**先執行靜態安全檢視，不直接下載執行未簽章之 Release `.exe`，亦不將 `NLLB-200 (CC-BY-NC 4.0)` 用於商業產品流程**） | [2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | 2026-12-05 |
 
 ### 🟢 已做（181 項）與 ⚪ 不做（92 項）歷史紀錄
 
@@ -102,7 +103,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 249 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 250 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -110,6 +111,7 @@
 | 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
+| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[吳秉承《即時繁中字幕（live-subtitle-pc）》評估：SenseVoice、聯發科 Breeze-ASR-26 台語辨識、指定 App 音訊與授權邊界](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | `live-subtitle`, `sensevoice`, `taiwanese` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[SkillsLLM《ARTEX-CC 自主滲透測試 MCP（71 工具＋雙圖探索）》評估：Coverage Matrix 借鏡、AGPL-3.0 與授權自測隔離邊界](./notes/2026-12-05-skillsllm-artex-cc-autonomous-pentest-mcp-eval.md) | `mcp`, `security`, `pentest` | 0 / 1 |
 | 2026-12-05 | ⚪ | [sdrmsung《AI OS 四階段九大類 Agents 與 Antigravity 拓撲儀表板》評估：對照本機四層治理與現有系統覆蓋率](./notes/2026-12-05-sdrmsung-ai-os-4-stage-9-agents-eval.md) | `multi-agent`, `antigravity`, `agent-architecture` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
@@ -135,7 +137,6 @@
 | 2026-12-04 | 🔴 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1 |
 | 2026-12-04 | 🔴 | [雷蒙三十《AI Agent 搬家教學：Claude Code 轉 Codex》評估：對照 agent-assets 四端 SSOT、Windows Symlink 陷阱與跨端 MCP 盤點缺口](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | `claude-code`, `codex`, `ssot` | 0 / 1 |
 | 2026-12-04 | 🔴 | [小眾軟體《Windows SSH 啟用後量子加密》查證與本機環境實測：Win32-OpenSSH Preview 邊界、PATH 優先序與 Git for Windows 10.6p1 對照](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | `windows-11`, `openssh`, `post-quantum-cryptography` | 0 / 1 |
-| 2026-12-03 | 🔴 | [Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -256,6 +257,7 @@
 - 生成式UI語言：[OpenUI生成式UI評估](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md)
 - 商業UI模板導流：[Oversight UI資源評估](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md)
 - 逐鏡頭影片拆解：[REA Video拆片評估](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md)
+- 本機即時繁中台語字幕：[即時繁中台語字幕評估](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md)
 - SaaS瀏覽器操作：[AI9app瀏覽器Skill評估](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
