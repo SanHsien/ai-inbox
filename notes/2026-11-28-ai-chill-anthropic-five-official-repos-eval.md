@@ -20,7 +20,7 @@ tags:
   - claude-cowork
   - settings-json
   - threads
-status: pending
+status: done
 cluster: 1
 cluster_role: "官方設定與技能包"
 short_title: "Anthropic五大開源倉庫"
@@ -79,11 +79,11 @@ short_title: "Anthropic五大開源倉庫"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261128-03`**｜**[優先級：低]** 唯讀檢閱 `anthropics/claude-code-playground` 與 `anthropics/launch-your-agent`，整理可借鏡之 Hook／權限邊界與 DoD 評分工作流至 `docs/claude-code-playground-and-cma-review.md`
+- [x] **`T-20261128-03`**｜**[優先級：低]** 唯讀檢閱 `anthropics/claude-code-playground` 與 `anthropics/launch-your-agent`，整理可借鏡之 Hook／權限邊界與 DoD 評分工作流至 `docs/claude-code-playground-and-cma-review.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-code-playground-and-cma-review.md`（收錄於集群 1；僅透過 GitHub API／唯讀讀取檢閱，嚴禁直接安裝執行其 hooks 或複製 `settings.json` `allow` 清單）
   - **具體做法**：
     1. 檢閱 `anthropics/claude-code-playground` 內部的 `CLAUDE.md`、hooks 與 `settings.json` 範例，記錄可借鏡模式與必須排除的高風險自動放行設定（納入「先 `ask` 後收斂 `allow`」原則）。
     2. 檢閱 `anthropics/launch-your-agent` 的核心 `SKILL.md` 結構，萃取「訪談定界 → v0 交付 → 依 DoD 評分迭代 → 排程」設計模式並註明其高 Token 成本限制。
   - **驗收標準（DoD）**：產出 `docs/claude-code-playground-and-cma-review.md`，明確列出檢閱過之檔案路徑與風險邊界，且執行 `python tools/verify_inbox.py` 驗證通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/claude-code-playground-and-cma-review.md（含 claude-code-playground 569c5283 與 launch-your-agent d5d0ffbc 唯讀檢閱、ask-first 權限收斂與 DoD 評分工作流）；verify_inbox.py 通過

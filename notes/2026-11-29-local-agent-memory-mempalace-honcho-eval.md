@@ -19,7 +19,7 @@ tags:
   - honcho
   - browser-mcp
   - security
-status: pending
+status: done
 cluster: 3
 cluster_role: "本機記憶與瀏覽MCP"
 short_title: "MemPalace與瀏覽MCP"
@@ -30,7 +30,7 @@ short_title: "MemPalace與瀏覽MCP"
 - **來源連結**：[`MemPalace/mempalace`](https://github.com/MemPalace/mempalace)（原 `milla-jovovich/mempalace`）｜ [`plastic-labs/honcho`](https://github.com/plastic-labs/honcho) ｜ [`notoriouslab/browser-mcp-lite`](https://github.com/notoriouslab/browser-mcp-lite) ｜ [Judy AI Lab 三層記憶架構](https://judyailab.com/posts/ai-team-memory-system-architecture/)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（整理 `2026-04-03`、`04-09`、`04-19` 相關條目）
 - **分析日期**：`2026-11-29`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -77,11 +77,11 @@ short_title: "MemPalace與瀏覽MCP"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261129-04`**｜**[優先級：低]** 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md`
+- [x] **`T-20261129-04`**｜**[優先級：低]** 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `MemPalace/mempalace` 指定版本／commit 的原始碼與基準測試腳本（先確認 AAAK 壓縮適用版本與實際檢索機制），釐清是否值得借鏡至 `agent-assets` / `ai-inbox` 索引層。
     2. 唯讀檢視 `notoriouslab/browser-mcp-lite` 的 Chrome MV3 `manifest.json` 權限、腳本執行能力與 Token 驗證實作，評估其與 `agent-safety-checks` 零信任原則的相容邊界。
   - **驗收標準（DoD）**：產出 `docs/mempalace-and-browser-mcp-lite-eval.md`，附上實際原始碼檢閱結論與明確「採納／不採納」建議（明註採納建議僅依靜態檢閱，不代表執行期權限隔離、資料流或安全性已驗證），且 `python tools/verify_inbox.py` 通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/mempalace-and-browser-mcp-lite-eval.md（含 MemPalace f7f28547 與 browser-mcp-lite 2ba22cce manifest.json 實查及靜態不採納建議）；verify_inbox.py 通過

@@ -19,7 +19,7 @@ tags:
   - ecc
   - agents-md
   - multi-agent
-status: pending
+status: done
 cluster: 1
 cluster_role: "精簡輸出與生態系"
 short_title: "caveman與ECC生態系"
@@ -30,7 +30,7 @@ short_title: "caveman與ECC生態系"
 - **來源連結**：[`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) ｜ [`notoriouslab/bu-ketao`](https://github.com/notoriouslab/bu-ketao) ｜ [`affaan-m/ECC`](https://github.com/affaan-m/ECC) ｜ [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) ｜ [`agentsmd/agents.md`](https://github.com/agentsmd/agents.md) ｜ [`Kohaku-Lab/KohakuTerrarium`](https://github.com/Kohaku-Lab/KohakuTerrarium) ｜ [`TheTom/turboquant_plus`](https://github.com/TheTom/turboquant_plus) ｜ [`Toolsai/auto-skill`](https://github.com/Toolsai/auto-skill)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（整理 `2026-02-20`、`03-07`、`04-01`、`04-03`、`04-06`、`04-19` 條目）
 - **分析日期**：`2026-11-29`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -70,11 +70,11 @@ short_title: "caveman與ECC生態系"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261129-05`**｜**[優先級：低]** 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md`
+- [x] **`T-20261129-05`**｜**[優先級：低]** 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `JuliusBrussee/caveman` 指定版本／commit 的原始碼，確認工具輸出保存／還原機制（保存期限、還原介面、失效條件），並分開評估 Skill、CLI、Proxy、Auto、Cloud 的資料流與外傳行為，以及 Windows 11 原生與 WSL 支援差異。
     2. 唯讀檢視 `affaan-m/ECC` 指定版本的 MCP 按需載入（補官方段落，區分經驗建議與硬性限制、伺服器數／工具數／上下文成本）與 `instincts` 設計，以及 Windows 原生環境限制，對照現有 `token-optimizer` Skill 列出可採納項目。
   - **驗收標準（DoD）**：產出 `docs/caveman-and-ecc-token-eval.md`，附上檢閱版本與檔案清單、各模式資料流安全評估、Windows 原生 vs WSL 支援紀錄與具體整合建議，並執行 `python tools/verify_inbox.py` 驗證倉庫契約（註：`verify_inbox.py` 僅驗證倉庫契約，不證明無外傳或還原正確）。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/caveman-and-ecc-token-eval.md（含 caveman c1b12c17 與 ECC 4adeee67 唯讀檢閱、資料流分級、Windows 支援與整合建議）；verify_inbox.py 通過

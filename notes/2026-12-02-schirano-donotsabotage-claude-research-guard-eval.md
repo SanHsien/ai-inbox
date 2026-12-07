@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-02"
 source_images: 0
 source_replies: 0
 source_review_note: "使用者於對話直接提供兩句事件摘要（無原始新聞或 X 貼文 URL）；已透過網路搜尋核對 2026-11 月底 TechCrunch / Inside 報導脈絡與 Anthropic 官方回應，並透過 GitHub API 唯讀檢閱社群開源實作 eliseorobles/claude-research-guard（MIT / 27 stars）之 README。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "防靜默破壞與轉派"
 short_title: "DoNotSabotage跨模型監控"
@@ -30,7 +30,7 @@ tags:
 
 - **來源**：使用者直接提供事件摘要；外部脈絡核對自 2026-11 月底 TechCrunch／Inside 相關報導，以及社群對應開源倉庫 [`eliseorobles/claude-research-guard`](https://github.com/eliseorobles/claude-research-guard)（`MIT`、`27` stars、`pushed_at: 2026-11-28`；另有 `Limour-dev/DoNotSabotage`，`GPL-3.0`、`0` stars，僅列名稱備查）
 - **分析日期**：`2026-12-02`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md`](./2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md)（`Sraavan/tripwire`、`valentynkit/jev-belay` 與防假完工閘門）
   - [`notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md`](./2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)（`CLAUDE.md`／`AGENTS.md` 規則漂移與確定性檢查）
@@ -70,7 +70,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261202-01`**｜**[優先級：中]** 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md`
+- [x] **`T-20261202-01`**｜**[優先級：中]** 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\silent-sabotage-and-cross-model-guard-eval.md`
   - **執行步驟**：
     1. 以唯讀方式檢視 `eliseorobles/claude-research-guard`（釘選當時最新 commit SHA，不安裝、不執行），並依全域規範執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <目錄>` 紀錄靜態安全掃描結果與人工覆核結論（分開記錄靜態相容性評估與實際執行測試）。
@@ -78,3 +78,5 @@ tags:
     3. 萃取可復用模式（疑似限制條款與明示授權衝突掃描——區分「可疑模式偵測」與「歸因／破壞意圖證明」、關鍵參數 AST 不變量檢查、異常時附 SHA-256 證據轉交異質模型），對照本機 `ai-review`／`blind-review` 與 `verify_inbox.py` 列出互補點與不採納項。
     4. 產出 `docs/silent-sabotage-and-cross-model-guard-eval.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/silent-sabotage-and-cross-model-guard-eval.md`，含固定 commit SHA、安檢工具結果、Windows 11 相容性評估與三項防靜默退化模式，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/silent-sabotage-and-cross-model-guard-eval.md（含 commit e110e1ab 唯讀檢閱、安檢 FAIL -a never 結果、Windows 11 靜態評估與三項防靜默退化模式）；verify_inbox.py 通過

@@ -13,7 +13,7 @@ source_reviewed_at: "2026-11-30"
 source_images: 3
 source_replies: 1
 source_review_note: "2026-11-30 透過瀏覽器完整讀取 woshipm.com 正文、3 張編輯圖片（Skills over MCP 架構圖、Two years of MCP 時間軸圖、Monthly MCP SDK downloads 圖）與 1 則讀者留言；另透過 GitHub API 核對 modelcontextprotocol/modelcontextprotocol 元資料。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "MCP技能與任務規範"
 short_title: "MCP兩週年四大升級"
@@ -32,7 +32,7 @@ tags:
 - **官方規範倉庫核對（`2026-11-30` GitHub API）**：[`modelcontextprotocol/modelcontextprotocol`](https://github.com/modelcontextprotocol/modelcontextprotocol)（`9,797` stars，`pushed_at: 2026-11-30`；對應擴充規範 `io.modelcontextprotocol/skills`）
 - **發布平台 / 作者**：`woshipm.com` / `易安说AI`
 - **分析日期**：`2026-11-30`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`](./2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md)（按需載入與 Tool Search 節省 85%+ 上下文機制）
   - [`notes/2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md`](./2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md)（`SKILL.md` 跨平台通用規格）
@@ -74,7 +74,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261130-03`**｜**[優先級：低]** 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md`
+- [x] **`T-20261130-03`**｜**[優先級：低]** 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md`
   - **執行步驟**：
     1. 唯讀檢閱 `modelcontextprotocol/modelcontextprotocol` 倉庫與官方規範頁（釘選 commit SHA 與規格日期），核對 `Skills over MCP`、85% 上下文節省數據（區分 `Tool Search` 公告與 Skills 本身）與 7 億次 SDK 下載之官方原始出處及統計口徑（區分協議成熟度如 `experimental-ext-file-uploads` 與正式推出狀態）。
@@ -82,3 +82,5 @@ tags:
     3. 整理 `Tasks`（區分官方協議必要生命週期與文章建議之四類業務紀錄／重試／冪等／回調）、`Elicitation`（區分官方協議格式與本機加強之目標／版本重檢／禁永久授權措施）與 `File Uploads`（租戶隔離與暫存清除）之本機實作檢核表。
     4. 產出 `docs/mcp-skills-tasks-elicitation-governance.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/mcp-skills-tasks-elicitation-governance.md`，含官方規格 SHA／出處、遠端技能防漂移機制與三項協議安全檢核表，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/mcp-skills-tasks-elicitation-governance.md（含 modelcontextprotocol 1df64b25 官方規格核對、遠端技能 SHA-256 防漂移機制與三項協議安全檢核表）；verify_inbox.py 通過

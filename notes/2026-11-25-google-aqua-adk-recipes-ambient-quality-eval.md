@@ -13,7 +13,7 @@ source_images: 2
 source_replies: 0
 source_reviewed_at: "2026-11-25"
 source_review_note: "已透過內建瀏覽器完整閱讀 InfoQ 中文全文（含 2 張配圖、4 個行內程式碼標記，留言區確認 0 則），並透過 gh api 唯讀檢閱 google/adk-recipes（README、AGENTS.md、.agents/skills/ 及 core/python/ambient-quality-agent 原始碼結構與 README）。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "AQuA邊車品質稽核"
 short_title: "Google AQuA邊車稽核評析"
@@ -72,13 +72,15 @@ tags:
 
 ## 2. 拆解出的待辦任務 (Action Items)
 
-- [ ] **`T-20261125-01`**｜**[優先級：中]** 萃取 Google AQuA（`ambient-quality-agent`）之「唯讀邊車架構、五階段聚類核驗與 `NEW/RECURRING/RESOLVED(14d)` 狀態機」撰寫為離線品質稽核參考規格 `docs/ambient-quality-agent-sidecar-spec.md`
+- [x] **`T-20261125-01`**｜**[優先級：中]** 萃取 Google AQuA（`ambient-quality-agent`）之「唯讀邊車架構、五階段聚類核驗與 `NEW/RECURRING/RESOLVED(14d)` 狀態機」撰寫為離線品質稽核參考規格 `docs/ambient-quality-agent-sidecar-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ambient-quality-agent-sidecar-spec.md`（收錄於集群 3）
   - **執行步驟**：
     1. 整理 AQuA 的邊車邊界（`not in the request path, never writes back`）、五階段流水線（採樣 → `goal.md`＋確定性指標審查 → 聚類 → 最多 3 份全紀錄核驗 → 問題追蹤狀態機）與溯源契約（區分自身程式碼問題引用部署快照路徑與行號，以及外部依賴／交接／檢索問題歸因至追蹤步驟而不提程式碼差異）。
     2. 對照本庫 `review_pipeline.py` 與 `docs/external-judge-audit.md`，界定哪些機制適用於本機多 Agent 日誌事後診斷（如候選發現後二次全文核驗、禁止自報置信分數）。
     3. （2026-11-29 併入原 `T-20261125-02`）透過 `gh api` 唯讀檢閱 `google/adk-recipes` 的 `.agents/skills/`（`github-pr-review`、`generate-python-runnability-test`、`repo-oracle`）與 `core/python/long-horizon-harness`、`safety-plugins`，將可採納與不採納項目一併收錄為附錄（嚴禁未經安全檢驗直接安裝）。
   - **驗收標準（DoD）**：產出 `docs/ambient-quality-agent-sidecar-spec.md`，明確標註重放實驗與採樣限制，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/ambient-quality-agent-sidecar-spec.md（含 AQuA 五階段與狀態機、重放／採樣限制、google/adk-recipes commit 14e4d8e 唯讀附錄）；verify_inbox.py 通過
 
 - [ ] **`T-20261125-02`**｜**[優先級：低]** 唯讀檢閱 `google/adk-recipes` 的 `.agents/skills/`（`github-pr-review`、`generate-python-runnability-test`、`repo-oracle`）與 `core/python/long-horizon-harness`、`safety-plugins`，評估可復用設計模式
   - **狀態**：⚪ 不做（已併入 T-20261125-01 統一收錄於 docs/ambient-quality-agent-sidecar-spec.md）

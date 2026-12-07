@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 331 項任務：🔴 未做 51／🟡 進行中 0／🟢 已做 181／⚪ 不做 99
+> 共 331 項任務：🔴 未做 36／🟡 進行中 0／🟢 已做 196／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -49,13 +49,8 @@
 | `T-20261125-06` | 🔴 未做 | 高 | 建立 Windows XAMPP 架站安全加固與 PHP2Shell（`CVE-2026-109618` / `109619`）應變檢核表 `docs/xampp-php2shell-hardening-checklist.md` | `C:\GitHub\ai-inbox\docs\xampp-php2shell-hardening-checklist.md`（收錄於集群 2） | [2026-11-25-openai-php2shell-checker-xampp-hardening](./notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md) | 2026-11-25 |
 | `T-20261122-04` | 🔴 未做 | 中 | 評估 Gemini API Tool Retrieval（`v1beta` Interactions API、伺服器端 `defer_loading`／客戶端 `execution: "client"` 雙模式、計費與隱式快取邊界）在多工具 Agent 之整合規範，並納入 `docs/gemini-tool-retrieval-and-mcp-spec.md` | `C:\GitHub\ai-inbox\docs\gemini-tool-retrieval-and-mcp-spec.md`（收錄於集群 3） | [2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval](./notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md) | 2026-11-22 |
 | `T-20261122-05` | 🔴 未做 | 中 | 將 Jev by TypeSafe AI 生態中與 Agent 安全閘門（`anpicasso/hermes-jev-approvals`、`valentynkit/jev-belay`、`noplan-inc/limpet`、`AshutoshVJTI/progressgate`、`Sraavan/tripwire`）與模型路由（`0xNatoshi/jev-codex-router`、`gargpratyush/jev-router`）相關的專案架構與數據限制，對照 Google Decisions API / Colibri 整理至 `docs/system-one-decision-model-landscape.md` | `C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md`（收錄於集群 3） | [2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog](./notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md) | 2026-11-22 |
-| `T-20261125-01` | 🔴 未做 | 中 | 萃取 Google AQuA（`ambient-quality-agent`）之「唯讀邊車架構、五階段聚類核驗與 `NEW/RECURRING/RESOLVED(14d)` 狀態機」撰寫為離線品質稽核參考規格 `docs/ambient-quality-agent-sidecar-spec.md` | `C:\GitHub\ai-inbox\docs\ambient-quality-agent-sidecar-spec.md`（收錄於集群 3） | [2026-11-25-google-aqua-adk-recipes-ambient-quality-eval](./notes/2026-11-25-google-aqua-adk-recipes-ambient-quality-eval.md) | 2026-11-25 |
 | `T-20261125-07` | 🔴 未做 | 中 | 將「運行期版本／標頭暴露檢查（`php2shell-checker`）」與「四層 PQC 唯讀健檢清單」一併納入 `docs/production-smoke-security-checklist.md`（承接原 `T-20261205-16` 合併範圍） | `C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 2；**PQC 檢查僅限唯讀健檢清單與風險分級規範，嚴禁擅自升級本機或遠端主機之 OpenSSL/OpenSSH、變更雲端 LB 設定或輸出任何金鑰內容**） | [2026-11-25-openai-php2shell-checker-xampp-hardening](./notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md) | 2026-11-25 |
 | `T-20261126-02` | 🔴 未做 | 中 | 萃取 Anthropic 官方 MCP Connectors 安全審查標準（讀寫分離、`readOnlyHint`/`destructiveHint`、Prompt Injection 禁令）與 Linked Billing 合規斷點，補入 `docs/claude-code-domain-skill-packs-and-mcp-audit.md` | `C:\GitHub\ai-inbox\docs\claude-code-domain-skill-packs-and-mcp-audit.md`（收錄於集群 2） | [2026-11-26-anthropic-claude-marketplace-mcp-review-eval](./notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md) | 2026-11-26 |
-| `T-20261129-01` | 🔴 未做 | 中 | 唯讀檢閱 `scottpuppylu/cld-DIRECTOR-WORKER` 與 `agy-DIRECTOR-WORKER` 之單行程 `PostToolUse` 分派器與安全設定，整理可採納項目至 `docs/director-work-hooks-eval.md` | `C:\GitHub\ai-inbox\docs\director-work-hooks-eval.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
-| `T-20261129-03` | 🔴 未做 | 中 | 唯讀檢閱 `browser-use/video-use`（MIT）、`VoltAgent/awesome-design-md`（MIT）與 `alchaincyf/huashu-design`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md`／品牌資產協議範本並產出 `docs/video-use-and-design-md-eval.md`（承接原 `T-20261129-06` 合併範圍） | `C:\GitHub\ai-inbox\docs\video-use-and-design-md-eval.md` | [2026-11-29-agent-video-edit-and-design-md-eval](./notes/2026-11-29-agent-video-edit-and-design-md-eval.md) | 2026-11-29 |
-| `T-20261201-01` | 🔴 未做 | 中 | 唯讀檢閱 `itsthecsguy/ratchet`（`v0.1.2`，MIT）原始碼與 `docs/GUIDE.md`，評估靜態規則 Linter（`W102`–`W108`）、`fail_closed: true` 與 Windows 11 原生編譯可行性，產出 `docs/ratchet-rule-linter-and-hook-eval.md` | `C:\GitHub\ai-inbox\docs\ratchet-rule-linter-and-hook-eval.md` | [2026-12-01-aiposthub-ratchet-agents-md-hooks-eval](./notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) | 2026-12-01 |
-| `T-20261202-01` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md` | `C:\GitHub\ai-inbox\docs\silent-sabotage-and-cross-model-guard-eval.md` | [2026-12-02-schirano-donotsabotage-claude-research-guard-eval](./notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) | 2026-12-02 |
 | `T-20261202-02` | 🔴 未做 | 中 | 查證 Antigravity 官方服務條款第 6 條並整合多 Worktree SPEC／Commit／PR 審查契約更新 `docs/multi-agent-parallel-dispatch-spec.md`（承接原 `T-20261206-09` 合併範圍） | `C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`（僅透過 GitHub API／唯讀文字整理 `deancourse/git-worktree-demo` 架構對照，不直接覆寫本機 `~/.gemini/config/skills/using-git-worktrees/` 或 Antigravity 全域工作流） | [2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval](./notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) | 2026-12-02 |
 | `T-20261204-03` | 🔴 未做 | 中 | 補充全端部署後「授權黑箱防禦驗證」與自有環境隔離覆蓋矩陣規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`，承接原 `T-20261205-12` 合併範圍） | `C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本、嚴禁將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA，且實測結果與架構圖禁止外傳外部雲端模型**） | [2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval](./notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | 2026-12-04 |
 | `T-20261205-07` | 🔴 未做 | 中 | 實測 Google 官方 `googlecolab/google-colab-cli` 於 Windows 11 申請 Colab GPU、有界重試與 Web UI 安全／SSD-Drive 分層規範，產出 `docs/google-colab-cli-gpu-workflow.md`（承接原 `T-20261206-01` 合併範圍） | `C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**嚴禁使用多帳號繞過限制或無上限暴力輪詢，明確區分免費版與 Colab Pro／Compute Units 之 ToS 合規邊界，且禁止推薦於掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**） | [2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval](./notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | 2026-12-05 |
@@ -64,19 +59,9 @@
 | `T-20261206-04` | 🔴 未做 | 中 | 對照 Anthropic Dynamic Workflows 與 Loop/Graph 選型實務，建立程式化工作流可靠性、Edge 契約與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`（承接原 `T-20261206-05` 合併範圍） | `C:\GitHub\ai-inbox\docs\dynamic-workflow-orchestration-spec.md`（收錄於集群 1；僅產出跨代理／`run-workflow` 編排選型與執行規格，不改動 Antigravity 內建 builtin skill 原檔） | [2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md) | 2026-12-06 |
 | `T-20261206-08` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\open-design-readonly-eval.md`（收錄於集群 2；僅以 `-c core.hooksPath=NUL -c core.symlinks=false` 唯讀 clone 至隔離沙盒目錄檢閱並執行 `verify_agent_skill_pack_safety.py --pack`，**嚴禁執行 `curl\|sh`、`pnpm dev`、桌面安裝檔或 `od mcp install`**） | [2026-12-06-kocpc-open-design-claude-design-oss-eval](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | 2026-12-06 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度、8 大工具能力邊界與網頁版 Gemini MCP 接棒安全分級整合至 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（承接原 `T-20261205-02` 合併範圍） | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
-| `T-20261125-04` | 🔴 未做 | 低 | 將 Google `Procedural Graphs`（`arXiv:2609.09153`）之「`(procedure, relation, procedure)` 2-hop 局部導引、Validation Gating 與 Rejection Memory」模式補入 `docs/harness2-recursive-agent-harnessing-spec.md` | `C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1） | [2026-11-25-google-procedural-graphs-self-evolving-agents](./notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md) | 2026-11-25 |
-| `T-20261126-01` | 🔴 未做 | 低 | 將 Anthropic Trust Center 揭露之 `CVE-2026-22561`（Windows 安裝程式 DLL 劫持）與商業方案資料保留／BAA 排除邊界補入 `docs/claude-security-guidance-windows-setup.md` | `C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md`（收錄於集群 2） | [2026-11-26-anthropic-small-business-cowork-trust-center](./notes/2026-11-26-anthropic-small-business-cowork-trust-center.md) | 2026-11-26 |
-| `T-20261128-01` | 🔴 未做 | 低 | 將 OpenAI《Rethinking skills and prompts for GPT-6 Astra》之觸發詞精簡、漸進揭露、情境式 `AGENTS.md` 原則，與跨平台 `SKILL.md` 首句定錨／防跳步語法一併納入 `docs/cross-platform-skill-spec.md`（已併入 `T-20261122-01`） | `C:\GitHub\ai-inbox\docs\cross-platform-skill-spec.md`（收錄於集群 3） | [2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra](./notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md) | 2026-11-28 |
-| `T-20261128-03` | 🔴 未做 | 低 | 唯讀檢閱 `anthropics/claude-code-playground` 與 `anthropics/launch-your-agent`，整理可借鏡之 Hook／權限邊界與 DoD 評分工作流至 `docs/claude-code-playground-and-cma-review.md` | `C:\GitHub\ai-inbox\docs\claude-code-playground-and-cma-review.md`（收錄於集群 1；僅透過 GitHub API／唯讀讀取檢閱，嚴禁直接安裝執行其 hooks 或複製 `settings.json` `allow` 清單） | [2026-11-28-ai-chill-anthropic-five-official-repos-eval](./notes/2026-11-28-ai-chill-anthropic-five-official-repos-eval.md) | 2026-11-28 |
-| `T-20261128-04` | 🔴 未做 | 低 | 批次增補 `docs/agent-memory-and-prompting-best-practices.md`：唯讀檢閱 `DietrichGebert/ponytail`（MIT，v5.3.3）並彙整記憶策略、單代理五要素、PR 意圖漂移、`papercuts.md` 與前置 DoD 模式（已併入 `T-20261122-02`、`T-20261124-03`、`T-20261126-04`、`T-20261126-05`、`T-20261128-02`） | `C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1；僅透過 GitHub API 唯讀檢閱規則與實作，不執行 `npm`／安裝腳本） | [2026-11-28-shuhao-chang-four-claude-plugins-skillspector](./notes/2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) | 2026-11-28 |
-| `T-20261129-02` | 🔴 未做 | 低 | 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill | `~/.gemini/config/skills/agent-handoff/SKILL.md` | [2026-11-29-casper-lu-director-work-claude-hooks-eval](./notes/2026-11-29-casper-lu-director-work-claude-hooks-eval.md) | 2026-11-29 |
-| `T-20261129-04` | 🔴 未做 | 低 | 唯讀檢閱 `MemPalace/mempalace`（MIT）AAAK 壓縮機制與 `notoriouslab/browser-mcp-lite`（MIT）權限邊界，產出 `docs/mempalace-and-browser-mcp-lite-eval.md` | `C:\GitHub\ai-inbox\docs\mempalace-and-browser-mcp-lite-eval.md` | [2026-11-29-local-agent-memory-mempalace-honcho-eval](./notes/2026-11-29-local-agent-memory-mempalace-honcho-eval.md) | 2026-11-29 |
-| `T-20261129-05` | 🔴 未做 | 低 | 唯讀檢閱 `JuliusBrussee/caveman`（Apache-2.0）工具輸出壓縮實作與 `affaan-m/ECC`（MIT）MCP 上下文治理設計，產出 `docs/caveman-and-ecc-token-eval.md` | `C:\GitHub\ai-inbox\docs\caveman-and-ecc-token-eval.md` | [2026-11-29-agent-output-compression-and-ecc-ecosystem-eval](./notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md) | 2026-11-29 |
 | `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
 | `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文數據，評估 Sourcebot（依版本及功能核對授權）、CocoIndex Code（Apache-2.0）與 Graphify（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
-| `T-20261130-03` | 🔴 未做 | 低 | 唯讀核對 `modelcontextprotocol/modelcontextprotocol` 官方規範之 `io.modelcontextprotocol/skills`、`Tasks`、`Elicitation` 與 `File Uploads` 一手文件，制定本機遠端技能防漂移與審批治理準則至 `docs/mcp-skills-tasks-elicitation-governance.md` | `C:\GitHub\ai-inbox\docs\mcp-skills-tasks-elicitation-governance.md` | [2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval](./notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md) | 2026-11-30 |
 | `T-20261201-02` | 🔴 未做 | 低 | 將 Prompt Caching 四項前綴／斷點觀測候選指標與單一 agent / `/swarm` / `/teamwork` 官方用途及高耗額提醒補入 `docs/model-burn-rate-routing-matrix.md` | `C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md` | [2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | 2026-12-01 |
-| `T-20261203-01` | 🔴 未做 | 低 | 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md` | `C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md` | [2026-12-03-yangmicky-anthropic-9-skill-categories-eval](./notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | 2026-12-03 |
 | `T-20261204-01` | 🔴 未做 | 低 | 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案） | `C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**） | [2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | 2026-12-04 |
 | `T-20261204-02` | 🔴 未做 | 低 | 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md` | `C:\GitHub\ai-inbox\docs\cross-agent-mcp-parity-spec.md`（收錄於集群 1；對照 `C:\GitHub\agent-assets\docs\DECISIONS.md`，**嚴禁讀取、印出或寫入任何 API Key、Token、Header 憑證內容，且不得未經核准同步安裝或啟用新 MCP**） | [2026-12-04-raymondhouch-claude-code-codex-migration-eval](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | 2026-12-04 |
 | `T-20261205-01` | 🔴 未做 | 低 | 在隔離測試目錄實測 `open-slide`（`@open-slide/cli`）於 Windows 11 的中文簡報製作與 HTML／PDF／PPTX 匯出品質，產出 `docs/open-slide-windows-export-eval.md` | `C:\GitHub\ai-inbox\docs\open-slide-windows-export-eval.md`（收錄於集群 2；測試工作區僅限暫存隔離目錄，**不全域安裝 `open-slide` skills 至本機設定目錄，亦不把測試專案提交進本 repo**） | [2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | 2026-12-05 |
@@ -98,7 +83,7 @@
 | `T-20261206-11` | 🔴 未做 | 低 | 將「音訊優先降 Token」、「兩階段疑惑專有名詞先對齊」提示法與剪映文稿匹配錯位／隱私對比補入 `docs/video-transcript-howto.md` | `C:\GitHub\ai-inbox\docs\video-transcript-howto.md`（收錄於集群 2；僅增補流程實務技巧與比較註記，不更動 `tools/video_transcript.py` 程式邏輯） | [2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | 2026-12-06 |
 | `T-20261206-12` | 🔴 未做 | 低 | 撰寫自架 n8n `2.x → 3.4+` 升級避坑與 Google Custom OAuth2 恢復檢核表 `docs/n8n-selfhosted-upgrade-and-oauth-checklist.md` | `C:\GitHub\ai-inbox\docs\n8n-selfhosted-upgrade-and-oauth-checklist.md`（收錄於集群 3；**僅撰寫離線工程備忘與檢核規格，依 `C:\GitHub\n8n\ROADMAP.md` 維護者未指示恢復前，嚴禁重啟實例、修改 `C:\GitHub\n8n\*.json` 或存取任何實際憑證／Token**） | [2026-12-06-n8n-official-docs-3x-jev-oauth-eval](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | 2026-12-06 |
 
-### 🟢 已做（181 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（196 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -467,8 +452,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 96 份）
-<details><summary>展開查看全部 96 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 105 份）
+<details><summary>展開查看全部 105 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -490,6 +475,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/ai-persona-compliance-checklist.md`](./docs/ai-persona-compliance-checklist.md) | AI 生成人物與聲音使用合規檢查清單（AI Persona Compliance Checklist） |
 | [`docs/ai-shared-memory-engineering-spec.md`](./docs/ai-shared-memory-engineering-spec.md) | 多 Agent 團隊共用記憶系統工程規範 |
 | [`docs/always-on-relay-gap-check.md`](./docs/always-on-relay-gap-check.md) | agent-relay 對照常駐 Agent 五原語的缺口盤點 |
+| [`docs/ambient-quality-agent-sidecar-spec.md`](./docs/ambient-quality-agent-sidecar-spec.md) | Ambient Quality Agent (AQuA) 唯讀邊車品質稽核參考規格 |
 | [`docs/android-cli-plugin-windows-validation.md`](./docs/android-cli-plugin-windows-validation.md) | Android CLI Plugin 在 Windows 11 之安裝安全評估與整合驗證報告 |
 | [`docs/android-official-skills-anti-hallucination.md`](./docs/android-official-skills-anti-hallucination.md) | Google Android 官方 Skills 深度盤點與現代 Android 開發防幻覺手冊 |
 | [`docs/anti-ai-slop-frontend.md`](./docs/anti-ai-slop-frontend.md) | 反 AI 罐頭設計前端工程規範 (Anti-AI-Slop Frontend Guidelines) |
@@ -498,12 +484,14 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/blast-radius-code-review-guide.md`](./docs/blast-radius-code-review-guide.md) | 爆破半徑審查（Blast Radius Review）與核心 5 檔案門檻指南 |
 | [`docs/buzz-nas-deployment-and-heartbeat-spec.md`](./docs/buzz-nas-deployment-and-heartbeat-spec.md) | Buzz 私有化 NAS 常駐部署、預算路由與額度心跳協議規格 |
 | [`docs/buzz-nostr-agent-architecture.md`](./docs/buzz-nostr-agent-architecture.md) | Block Buzz 架構解析與 Nostr + ACP/MCP 代理人協同設計指引 |
+| [`docs/caveman-and-ecc-token-eval.md`](./docs/caveman-and-ecc-token-eval.md) | `JuliusBrussee/caveman` 工具輸出壓縮與 `affaan-m/ECC` MCP 上下文治理唯讀評估 |
 | [`docs/ccc-mcp-architecture-review.md`](./docs/ccc-mcp-architecture-review.md) | ccc-mcp 架構唯讀檢閱：與 agent-relay、claim-guard 的對照 |
 | [`docs/claude-advisor-cost-check.md`](./docs/claude-advisor-cost-check.md) | Claude Code 原生顧問（`/advisor`）計費與快取行為查證 |
 | [`docs/claude-artifact-slides-export-test.md`](./docs/claude-artifact-slides-export-test.md) | Claude Artifact「Slides」簡報匯出實測 |
 | [`docs/claude-bughunter-security-audit.md`](./docs/claude-bughunter-security-audit.md) | Claude-BugHunter 零信任安全審查：不安裝，只借鏡兩段純文字清單 |
 | [`docs/claude-code-domain-skill-packs-and-mcp-audit.md`](./docs/claude-code-domain-skill-packs-and-mcp-audit.md) | Claude Code 垂直領域 Skill 與 MCP 生態系盤點及安全採納規範 |
 | [`docs/claude-code-mods-windows-validation.md`](./docs/claude-code-mods-windows-validation.md) | Claude Code Mods 自體改造機制 Windows 11 本機二進位深度查驗與替代方案驗證報告 |
+| [`docs/claude-code-playground-and-cma-review.md`](./docs/claude-code-playground-and-cma-review.md) | `anthropics/claude-code-playground` 與 `anthropics/launch-your-agent` 唯讀檢閱報告 |
 | [`docs/claude-idle-compaction-setup.md`](./docs/claude-idle-compaction-setup.md) | Claude Code 閒置壓縮（Idle Compaction）Windows 11 本地配置與實測指南 |
 | [`docs/claude-plugins-official-review.md`](./docs/claude-plugins-official-review.md) | Anthropic 官方 Claude Code 外掛清單深度檢閱與工作流適配報告 |
 | [`docs/claude-prompt-and-api-readonly-audit.md`](./docs/claude-prompt-and-api-readonly-audit.md) | Claude 提示檔與 API 相容性唯讀稽核 |
@@ -517,6 +505,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/correction-queue-evaluation.md`](./docs/correction-queue-evaluation.md) | 評估：在共用 SSOT 倉庫引進「糾正審查佇列」（correction-queue.jsonl） |
 | [`docs/cross-platform-skill-spec.md`](./docs/cross-platform-skill-spec.md) | SKILL.md 跨平台相容性檢查清單與提示詞定錨規範 |
 | [`docs/deterministic-gtd-agent-harness-spec.md`](./docs/deterministic-gtd-agent-harness-spec.md) | 以 Markdown 為外部硬碟之確定性 GTD Agent Harness 與沙盒邊界規範 |
+| [`docs/director-work-hooks-eval.md`](./docs/director-work-hooks-eval.md) | DIRECTOR-WORK（`cld-DIRECTOR-WORKER` / `agy-DIRECTOR-WORKER`）單行程 Hook 分派器、安全設定與交接開卷檢核評析 |
 | [`docs/ego-lite-security-eval.md`](./docs/ego-lite-security-eval.md) | Ego Lite（citrolabs/ego-lite）唯讀安全審查：不安裝，只借鏡交接與清除範圍兩個設計 |
 | [`docs/elephant-goldfish-model-spec.md`](./docs/elephant-goldfish-model-spec.md) | 大象-金魚模型（EGM）規格手冊：長上下文起草、零上下文審查與 CUJ 驅動設計流程 |
 | [`docs/evidence/2026-10-26-buzz-windows-build.md`](./docs/evidence/2026-10-26-buzz-windows-build.md) | Buzz 在 Windows 11 的編譯檢查與 Job Object 驗證 |
@@ -538,6 +527,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/llmjacking-cloud-defense-spec.md`](./docs/llmjacking-cloud-defense-spec.md) | 雲端算力竊盜防禦：LLMJacking、AMOS 與延遲式自動停用 |
 | [`docs/lobehub-acceptance-eval.md`](./docs/lobehub-acceptance-eval.md) | lobehub/acceptance 唯讀檢閱：驗收回合格式與本機 verification-protocol 的借鏡點 |
 | [`docs/local-svg-logo-options-review.md`](./docs/local-svg-logo-options-review.md) | 本機 SVG Logo 方案唯讀比較 |
+| [`docs/mcp-skills-tasks-elicitation-governance.md`](./docs/mcp-skills-tasks-elicitation-governance.md) | MCP 擴充協議（`Skills`、`Tasks`、`Elicitation`、`File Uploads`）遠端技能防漂移與審批治理準則 |
+| [`docs/mempalace-and-browser-mcp-lite-eval.md`](./docs/mempalace-and-browser-mcp-lite-eval.md) | `MemPalace/mempalace` 與 `notoriouslab/browser-mcp-lite` 唯讀原始碼與權限邊界評估 |
 | [`docs/model-burn-rate-routing-matrix.md`](./docs/model-burn-rate-routing-matrix.md) | 長程並行開發：模型選型與配額消耗速查表（Sol 6.1／Terra 6.1／Astra 6／Luna 6） |
 | [`docs/multi-agent-parallel-dispatch-spec.md`](./docs/multi-agent-parallel-dispatch-spec.md) | 四 Agent 平行派工協議與人類審核門檻規範 |
 | [`docs/nvidia-nemotron-transcribe-pipeline-spec.md`](./docs/nvidia-nemotron-transcribe-pipeline-spec.md) | NVIDIA Nemotron 3.5 Transcribe 語音辨識模型技術規格與 Windows 本機語音輸入適用性評估 |
@@ -548,6 +539,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/production-smoke-security-checklist.md`](./docs/production-smoke-security-checklist.md) | 全端網站上線前 QA 與資安稽核檢核表 (Production Smoke & Security Checklist) |
 | [`docs/pstack-agent-playbooks.md`](./docs/pstack-agent-playbooks.md) | pstack 技能庫與 Playbooks：官方結構與跨 Agent CLI 使用說明 |
 | [`docs/pstack-governance-integration.md`](./docs/pstack-governance-integration.md) | pstack 工程防線與 agent-governance-toolkit 運行期政策檢查整合實踐 |
+| [`docs/ratchet-rule-linter-and-hook-eval.md`](./docs/ratchet-rule-linter-and-hook-eval.md) | Ratchet（`itsthecsguy/ratchet`）靜態規則 Linter、Fail-Closed 邊界與 Windows 11 相容性評估 |
 | [`docs/rea-sandbox-evaluation-evidence.md`](./docs/rea-sandbox-evaluation-evidence.md) | REA（Reverse Engineer Anything）沙盒環境實測報告 |
 | [`docs/reverse-engineering-pipeline-spec.md`](./docs/reverse-engineering-pipeline-spec.md) | REA + CLI-Anything 逆向分析與功能重造流水線規格 (Reverse Engineering Pipeline Spec) |
 | [`docs/review-pipeline-plan.md`](./docs/review-pipeline-plan.md) | 新筆記獨立審查管線：規劃 |
@@ -555,12 +547,14 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/saas-subscription-and-api-defense-spec.md`](./docs/saas-subscription-and-api-defense-spec.md) | SaaS 訂閱與 API 鑑權防繞過架構設計規範 |
 | [`docs/scan-to-threejs-spatial-agent-spec.md`](./docs/scan-to-threejs-spatial-agent-spec.md) | 空間運算 Agent 規範：LiDAR 測量、Three.js 程式化建模與相機內參比對閉環 |
 | [`docs/scrapling-windows-eval.md`](./docs/scrapling-windows-eval.md) | Scrapling 在 Windows 11 的沙盒實測 |
+| [`docs/silent-sabotage-and-cross-model-guard-eval.md`](./docs/silent-sabotage-and-cross-model-guard-eval.md) | 防靜默退化與跨模型覆核評估：`eliseorobles/claude-research-guard`（MIT）唯讀檢閱與安檢報告 |
 | [`docs/source-review-sop.md`](./docs/source-review-sop.md) | 筆記原始資料重審 SOP |
 | [`docs/speak-human-tw-assessment.md`](./docs/speak-human-tw-assessment.md) | speak-human-tw 唯讀評估 |
 | [`docs/system-one-decision-model-landscape.md`](./docs/system-one-decision-model-landscape.md) | System One 決策模型全景與 Agent 守門／路由架構手冊 |
 | [`docs/target-story-generative-ui-spec.md`](./docs/target-story-generative-ui-spec.md) | 靶心人故事編輯器 Generative UI 互動規格 (Target Story Generative UI Spec) |
 | [`docs/toml-config-engineering-spec.md`](./docs/toml-config-engineering-spec.md) | TOML v1.0 vs v1.1 規格差異與 AI Agent 設定檔工程指引 |
 | [`docs/video-transcript-howto.md`](./docs/video-transcript-howto.md) | 影片逐字稿 SOP：字幕取不到時，用 yt-dlp 抓音訊 + Whisper 本機 GPU 轉寫 |
+| [`docs/video-use-and-design-md-eval.md`](./docs/video-use-and-design-md-eval.md) | `browser-use/video-use`、`VoltAgent/awesome-design-md` 與 `alchaincyf/huashu-design` 唯讀評析與合規 `DESIGN.md` 範本 |
 | [`docs/visual-agent-artifacts-engineering-spec.md`](./docs/visual-agent-artifacts-engineering-spec.md) | AI Agent 視覺化工件輸出規範與 Token 節流工程指引 |
 | [`docs/web-to-app-evaluation.md`](./docs/web-to-app-evaluation.md) | WebToApp（網站轉 Android App）技術評估與本機環境驗證報告 |
 | [`docs/web-to-app-freelance-workflow.md`](./docs/web-to-app-freelance-workflow.md) | 網站轉 Android App 接案標準作業流程與風險防範規格 |

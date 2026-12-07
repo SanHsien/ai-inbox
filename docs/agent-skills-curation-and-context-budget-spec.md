@@ -317,3 +317,55 @@ Awesome 清單      不適用（不是技能）     不會                      
 | 記錄結論 | 有 | 無 |
 
 結論：`skill-vetting` 在「這一個安不安全」做得比貼文完整；貼文的方法補的是前段（先定義需求、找多個候選比較）與 repo 健康度（維護狀況、issue）。本文只列出缺口，**沒有修改 `skill-vetting` 技能本身**；要補進去需另開任務。
+
+---
+
+## 13. Anthropic 九類職責參考、觸發式描述與 `Gotchas`／目錄衛生治理（2026-12-07，`T-20261203-01`）
+
+> **來源筆記**：`notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md`
+> **官方來源核對日期**：`2026-12-07`
+> - Anthropic 原文（Thariq Shihipar）：[`https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills`](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills)
+> - Claude Code Skill 官方文件：[`https://code.claude.com/docs/en/skills`](https://code.claude.com/docs/en/skills)
+> - OpenAI Codex Skill 官方文件：[`https://developers.openai.com/codex/skills`](https://developers.openai.com/codex/skills)
+> - Agent Skills 開放標準：[`https://agentskills.io/`](https://agentskills.io/)
+
+### 13.1 九類 Skill 職責參考表與混雜拆分準則
+
+Anthropic 團隊整理內部數百個 Skill 後歸納出以下 9 類常見職責。**性質標註**：Anthropic 原文將九類定位為內部經驗框架（明言分類並非窮盡或定論），**並非官方強制規範**；以下「單一主要職責優先、混雜即評估拆分」屬於**本 repo 自訂策展政策**，用以降低觸發模糊與注意力競爭。
+
+| 編號 | 英文原文分類 | 中文職責說明 | 官方代表範例 | 治理重點 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | Library & API Reference | 內部／特定函式庫、CLI、SDK 正確用法與避坑指南 | `billing-lib`、`internal-platform-cli`、`frontend-design` | 聚焦模型常誤用的細節，不重述公開常識 |
+| **2** | **Product Verification** | 以 Playwright / tmux 等外部工具實測驗證產出是否真正運作 | `signup-flow-driver`、`checkout-verifier`、`tmux-cli-driver` | **官方指稱對產出品質幫助最明顯**，值得投入工程時間打磨 |
+| **3** | Data Fetching & Analysis | 銜接內部資料與監控堆疊（憑證庫、儀表板 ID、查詢模式） | `funnel-query`、`grafana` | 嚴格隔離憑證，不硬編碼金鑰 |
+| **4** | Business Process & Team Automation | 封裝重複性團隊例行流程並留存紀錄 | `standup-post`、`weekly-recap` | 保留歷史紀錄以利前後對比變化 |
+| **5** | Code Scaffolding & Templates | 依專案標準生成樣板碼與結構變更 | `new-migration`、`create-app` | 樣板置於 `assets/` 或 `templates/`（Level 3） |
+| **6** | Code Quality & Review | 強制風格準則、架構約束或對抗式審查邏輯 | `adversarial-review`、`code-style` | 與靜態 linter 互補，避免與全域規則互撞 |
+| **7** | CI/CD & Deployment Management | 管理發布管線、PR 追蹤與服務部署 | `babysit-pr`、`deploy-<service>` | 明確界定可自動重試 vs 須人工核准之邊界 |
+| **8** | Runbooks (Incident Response) | 依異常症狀進行多工具排查並輸出結構化診斷報告 | `<service>-debugging`、`oncall-runner` | 預設唯讀排查，修復動作另設審批 |
+| **9** | Infrastructure Operations | 孤兒資源清理、成本調查與基礎設施例行維護 | `<resource>-orphans`、`cost-investigation` | **破壞性動作必須附帶明確護欄與人工確認** |
+
+**混雜拆分準則（本 repo 自訂策展政策）**：
+- 新增或盤點 Skill 時，先對照上表標定唯一主要職責；若單一 Skill 同時橫跨兩類以上職責（例如同時包辦「樣板生成」與「線上部署」）且出現誤觸發或指令膨脹，應拆分為獨立 Skill 或將輔助能力外移為腳本／子代理。
+
+### 13.2 觸發式 `description` 正反例（強化第 6 節）
+
+Claude Code（`.claude/skills`）與 Codex（`.agents/skills`）皆於啟動時僅載入 `name` 與 `description` 索引；長描述易遭截斷，且摘要型寫法不易命中口語指令。撰寫時須將**核心觸發動詞與使用者實際說法前置**：
+
+| 類型 | 寫法範例 | 判定與理由 |
+| :--- | :--- | :--- |
+| **反例（功能摘要型）** | `一個用於監控 PR 狀態與協助處理 CI 的完整工具。` / `Helps with legal work or reviewing files.` | 缺少明確「何時觸發」條件與口語關鍵字，既佔常駐 Token 又容易誤觸發或漏觸發 |
+| **正例（觸發條件型）** | `監控 PR 至合併並追蹤 CI 失敗。當使用者說「babysit PR」、「盯 PR 到合併」或要求持續跟進 PR 檢查時觸發。` | 首句點明動作，緊接具體口語觸發詞與情境，便於模型隱式路由 |
+| **正例（含邊界排除）** | `Review and redline vendor agreements using fallback clauses. Use when checking a legal contract; do not use for general prose editing.` | 同時界定正負觸發邊界，降低跨 Skill 衝突 |
+
+### 13.3 實戰 `Gotchas` 增補準則
+
+Anthropic 原文指出 **`Gotchas`（踩坑紀錄）是 Skill 中訊噪比最高的區段**：
+1. **只記真實踩過的坑**：禁止憑空撰寫 AI 本來就會的一般程式常識；每當 Agent 在實戰中因環境怪癖、靜默失敗或隱性邊界卡關一次（例如 Windows 路徑／編碼陷阱、瀏覽器不可開啟日常 Profile），才補入一條具體 `Gotcha`。
+2. **漸進累積而非一次寫滿**：初期以精簡指令與目標約束上線，透過持續追加真實 `Gotchas` 將 Skill 演化為機構記憶；若某條 `Gotcha` 因底層工具修復而失效，須同步移除。
+
+### 13.4 Skill 目錄衛生與舊備份清理條款（本 repo 自訂策展政策）
+
+Skill 是完整能力目錄（`SKILL.md` + `references/` + `scripts/` + `assets/`），非單一 Markdown 檔。長期迭代易在目錄內堆積舊備份、過期草稿或未被引用的死檔，增加打包體積與誤讀風險：
+- **定期盤點清理**：每次修改 Skill 或季度盤點時，檢查技能資料夾內是否存在未受 `SKILL.md` 引用的舊備份（如 `*.bak`、歷史版本副本、過時輸出檔），一律移至外部封存或刪除。
+- **重疊分工核對**：同領域存在兩個以上 Skill 時（如多套瀏覽器或審查技能），必須在各自的 `description` 明寫分工與排除邊界，無法區分者即合併或停用。

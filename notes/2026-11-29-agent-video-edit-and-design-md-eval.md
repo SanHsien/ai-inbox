@@ -19,7 +19,7 @@ tags:
   - voxcpm2
   - ai-video
   - generative-ui
-status: pending
+status: done
 cluster: 2
 cluster_role: "影音與設計規格"
 short_title: "video-use與DESIGN.md"
@@ -30,7 +30,7 @@ short_title: "video-use與DESIGN.md"
 - **來源連結**：[`browser-use/video-use`](https://github.com/browser-use/video-use) ｜ [`chenisan/13SoulMU`](https://github.com/chenisan/13SoulMU) ｜ [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) ｜ [`getdesign.md`](https://getdesign.md/) ｜ [VoxCPM2 介紹（wingzero.tw）](https://tools.wingzero.tw/article/sn/3876)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（轉貼整理 `2026-04-10`、`04-17`、`05-01`、`05-23` 條目）
 - **分析日期**：`2026-11-29`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -74,11 +74,11 @@ short_title: "video-use與DESIGN.md"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261129-03`**｜**[優先級：中]** 唯讀檢閱 `browser-use/video-use`（MIT）、`VoltAgent/awesome-design-md`（MIT）與 `alchaincyf/huashu-design`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md`／品牌資產協議範本並產出 `docs/video-use-and-design-md-eval.md`（承接原 `T-20261129-06` 合併範圍）
+- [x] **`T-20261129-03`**｜**[優先級：中]** 唯讀檢閱 `browser-use/video-use`（MIT）、`VoltAgent/awesome-design-md`（MIT）與 `alchaincyf/huashu-design`（MIT），評估導入 `code-as-video-studio` 與 `DESIGN.md`／品牌資產協議範本並產出 `docs/video-use-and-design-md-eval.md`（承接原 `T-20261129-06` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\video-use-and-design-md-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `browser-use/video-use` 指定 commit 的核心剪輯工具鏈（ffmpeg / Remotion / 字幕 / 去冗詞架構）、預設 **ElevenLabs Scribe 轉寫依賴（API 需求、音訊資料外傳與費用）**、本機轉寫替代可行性及 Windows 11 相容性。
     2. 唯讀抽查 `VoltAgent/awesome-design-md` 的 `DESIGN.md` 結構，並承接原 `T-20261129-06` 唯讀檢閱 `alchaincyf/huashu-design` 指定版本之 `SKILL.md`、腳本／匯出依賴與 Brand Asset Protocol，**必做** `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <暫存只讀目錄>` 靜態掃描（不執行安裝腳本），且明確分開記錄倉庫 MIT 授權與第三方品牌字型／商標／圖片素材使用條款。
   - **驗收標準（DoD）**：產出 `docs/video-use-and-design-md-eval.md`，完整包含檢閱版本與檔案清單、`video-use` 外部轉寫依賴／資料流／成本與 Windows 11 評估、`huashu-design` 必做安全掃描結果（含工具、範圍、未掃描項目與人工檢閱限制）、倉庫授權 vs 第三方品牌素材權利邊界及自製合規 `DESIGN.md` 範本結構，且 `python tools/verify_inbox.py` 通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/video-use-and-design-md-eval.md（含 video-use/awesome-design-md/huashu-design 固定 SHA 檢閱、ElevenLabs 轉寫與成本分析、huashu-design verify_agent_skill_pack_safety.py EXIT=2 安檢結果、MIT vs 第三方品牌素材權利邊界與自製合規 DESIGN.md 範本）；verify_inbox.py 通過

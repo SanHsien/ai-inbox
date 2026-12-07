@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-26"
 source_review_note: "已透過內建瀏覽器完整檢視 trust.anthropic.com（Overview、Resources、Subprocessors、FAQ、Updates 五大分頁、12×9 合規矩陣與 22 家子處理商），並以 search_web 查證 Claude for Small Business（43 工作流、27 整合與 Cowork Approval Mode）；未申請下載需授權存取之 SOC 2 / Cowork v5 完整 PDF。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "Claude企業合規"
 short_title: "Claude中小企與合規評析"
@@ -73,9 +73,11 @@ tags:
 
 ## 2. 拆解出的待辦任務 (Action Items)
 
-- [ ] **`T-20261126-01`**｜**[優先級：低]** 將 Anthropic Trust Center 揭露之 `CVE-2026-22561`（Windows 安裝程式 DLL 劫持）與商業方案資料保留／BAA 排除邊界補入 `docs/claude-security-guidance-windows-setup.md`
+- [x] **`T-20261126-01`**｜**[優先級：低]** 將 Anthropic Trust Center 揭露之 `CVE-2026-22561`（Windows 安裝程式 DLL 劫持）與商業方案資料保留／BAA 排除邊界補入 `docs/claude-security-guidance-windows-setup.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md`（收錄於集群 2）
   - **執行步驟**：
     1. 在 `docs/claude-security-guidance-windows-setup.md` 新增 Windows Claude 安裝程式防劫持檢核（參考 `CVE-2026-22561`，僅使用官方最新安裝包與乾淨執行目錄）。
     2. 補充商業資料邊界表，分列聊天與標準 API 的保留起算點和例外，以及各部署方式的 BAA 資格。涵蓋第一方與符合條件的 Microsoft Foundry API、Enterprise 本機 Claude Code／Cowork 的 HIPAA 設定與 ZDR 條件，以及不在涵蓋範圍的方案、Beta 和第三方連接器資料流。
   - **驗收標準（DoD）**：`docs/claude-security-guidance-windows-setup.md` 完成上述安全與合規邊界補充，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：更新 docs/claude-security-guidance-windows-setup.md 第 6 節補入 CVE-2026-22561 防劫持檢核與商業方案保留／BAA 邊界表；verify_inbox.py 通過

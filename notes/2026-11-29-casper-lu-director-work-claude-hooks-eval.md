@@ -19,7 +19,7 @@ tags:
   - director-work
   - security
   - handoff
-status: pending
+status: done
 cluster: 1
 cluster_role: "Hook防呆與交接"
 short_title: "DIRECTOR-WORK防呆"
@@ -32,7 +32,7 @@ short_title: "DIRECTOR-WORK防呆"
 - **平台衍生版本**：[`cld-DIRECTOR-WORKER`](https://github.com/scottpuppylu/cld-DIRECTOR-WORKER)（`3.0.0-cld.1`）、[`cdx-DIRECTOR-WORKER`](https://github.com/scottpuppylu/cdx-DIRECTOR-WORKER)（`3.0.0-cdx.11`）、[`agy-DIRECTOR-WORKER`](https://github.com/scottpuppylu/agy-DIRECTOR-WORKER)（`3.0.0-agy.7`）、[`dsh-DIRECTOR-WORKER`](https://github.com/scottpuppylu/dsh-DIRECTOR-WORKER)（`3.0.0-ds.8`）
 - **發布平台 / 作者**：`Facebook (Claude Taiwan)` / `Casper Lu`
 - **分析日期**：`2026-11-29`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -90,20 +90,20 @@ short_title: "DIRECTOR-WORK防呆"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261129-01`**｜**[優先級：中]** 唯讀檢閱 `scottpuppylu/cld-DIRECTOR-WORKER` 與 `agy-DIRECTOR-WORKER` 之單行程 `PostToolUse` 分派器與安全設定，整理可採納項目至 `docs/director-work-hooks-eval.md`
+- [x] **`T-20261129-01`**｜**[優先級：中]** 唯讀檢閱 `scottpuppylu/cld-DIRECTOR-WORKER` 與 `agy-DIRECTOR-WORKER` 之單行程 `PostToolUse` 分派器與安全設定，整理可採納項目至 `docs/director-work-hooks-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\director-work-hooks-eval.md`
   - **具體做法**：
     1. 唯讀檢視 `cld-DIRECTOR-WORKER`（`adapters/claude/post_tool_hook.py`、`spec_gate_hook.py`）與 `agy-DIRECTOR-WORKER`（`adapters/antigravity/agy_hook_bridge.py`、`hooks.antigravity.json`、`agy_guard.py`），必要時執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <暫存只讀目錄>` 掃描（不執行其安裝腳本）。
     2. 分列 Claude 與 Antigravity 平台能力與工具包實作限制（Claude 平台支援 `updatedToolOutput`，但 `cld-DIRECTOR-WORKER` 之 `masked_output()` 僅處理 `Bash` `stdout`/`stderr`，且檔頭明列 PowerShell 未驗證、其他工具略過；Antigravity 不支援 `updatedToolOutput`，改採執行前阻擋憑證讀取與稽核紀錄遮罩），評估「單行程 `PostToolUse` 分派器」、「`PreToolUse` + `onFailure: block`」、「`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1`」與「`permissions.deny` + `.git/info/exclude`」與本機現有 Hook 之差異及待驗證項目。
   - **驗收標準（DoD）**：產出 `docs/director-work-hooks-eval.md`，完整記錄檢閱檔案路徑、安全掃描結果與具體採納建議，且 `python tools/verify_inbox.py` 通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/director-work-hooks-eval.md（含 cld/agy-DIRECTOR-WORKER 固定 SHA 唯讀檢閱、verify_agent_skill_pack_safety.py 掃描與平台限制對照）；verify_inbox.py 通過
 
-- [ ] **`T-20261129-02`**｜**[優先級：低]** 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill
+- [x] **`T-20261129-02`**｜**[優先級：低]** 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill
   - **目標範圍**：`~/.gemini/config/skills/agent-handoff/SKILL.md`
   - **具體做法**：
     1. 唯讀參考 `scottpuppylu/DIRECTOR-WORK` 之 `docs/06_resume_lossless.md` 與 `templates/DIRECTOR_HANDOFF.md`。
     2. 評估在 `agent-handoff/SKILL.md` 兩階段彙整流程加入「交接檔核心區位元組上限」與「3–5 題開卷檢核題（本機擬議調整：明定題數、通過門檻、標準答案與測驗結果分存路徑，接手方須達標才准開工）」的可行性，決定採納設計或調整方式。
   - **驗收標準（DoD）**：產出 `docs/director-work-hooks-eval.md`（無論採納與否皆以此檔為共同驗收產物，記錄採納決定、`~/.gemini/config/skills/agent-handoff/SKILL.md` 變更證據或不採納理由、題數／通過門檻／答案與結果分存位置，以及一次模擬交接問答實測結果），且 `python tools/verify_inbox.py` 通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：於 docs/director-work-hooks-eval.md 第 4 節完成 Open-book Quiz 與狀態檔 8 KiB 上限評估、題數/門檻/分存規格、未直改目錄外 Skill 之理由及 4/4 模擬實測；verify_inbox.py 通過

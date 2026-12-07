@@ -21,7 +21,7 @@ tags:
   - lemo-opuscar
   - skill-security
   - threads
-status: pending
+status: done
 cluster: 3
 cluster_role: "四個外掛與安檢"
 short_title: "Claude四外掛與Skill安檢"
@@ -78,14 +78,14 @@ short_title: "Claude四外掛與Skill安檢"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261128-04`**｜**[優先級：低]** 批次增補 `docs/agent-memory-and-prompting-best-practices.md`：唯讀檢閱 `DietrichGebert/ponytail`（MIT，v5.3.3）並彙整記憶策略、單代理五要素、PR 意圖漂移、`papercuts.md` 與前置 DoD 模式（已併入 `T-20261122-02`、`T-20261124-03`、`T-20261126-04`、`T-20261126-05`、`T-20261128-02`）
+- [x] **`T-20261128-04`**｜**[優先級：低]** 批次增補 `docs/agent-memory-and-prompting-best-practices.md`：唯讀檢閱 `DietrichGebert/ponytail`（MIT，v5.3.3）並彙整記憶策略、單代理五要素、PR 意圖漂移、`papercuts.md` 與前置 DoD 模式（已併入 `T-20261122-02`、`T-20261124-03`、`T-20261126-04`、`T-20261126-05`、`T-20261128-02`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-memory-and-prompting-best-practices.md`（收錄於集群 1；僅透過 GitHub API 唯讀檢閱規則與實作，不執行 `npm`／安裝腳本）
   - **具體做法**：
     1. 唯讀檢閱 `DietrichGebert/ponytail`（v5.3.3）主要提示詞／規則檔與安全邊界，補齊「少寫程式六步決策序＋高風險邏輯附測試」設計。
     2. 同批併入已收斂之五項提示詞與記憶模式：記憶存策略不存易過時狀態與編輯原提問（原 `T-20261122-02`）、單代理五要素／開工前追問閘門／禁摘要 5 欄表（原 `T-20261124-03`）、無術語時序敘事 PR 意圖漂移提示詞（原 `T-20261126-04`）、`papercuts.md` 跨會話小問題日誌（原 `T-20261126-05`），以及前置定義完成標準與安全本地測試預授權（原 `T-20261128-02`）。
   - **驗收標準（DoD）**：`docs/agent-memory-and-prompting-best-practices.md` 完成上述 6 項主題增補且附 `ponytail` 來源檔案檢閱紀錄，`python tools/verify_inbox.py` 驗證通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：更新 docs/agent-memory-and-prompting-best-practices.md 第 4 節完成 ponytail ebd8654c 唯讀檢閱與 6 項主題批次增補（承接 T-20261122-02/1124-03/1126-04/1126-05/1128-02）；verify_inbox.py 通過
 
 - [ ] **`T-20261128-05`**｜**[優先級：低]** 唯讀檢閱 `lemomo-ai/lemo-opuscar`（先核對授權條款），萃取無影片模型之電影風格編排原則補入 `docs/code-as-video-creative-patterns.md`
   - **狀態**：⚪ 不做（既有 docs/code-as-video-creative-patterns.md 與 code-as-video-studio 已覆蓋程式化動畫管線，不需再堆疊單一電影風格外掛）

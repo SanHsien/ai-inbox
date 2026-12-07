@@ -1,13 +1,13 @@
 # SKILL.md 跨平台相容性檢查清單與提示詞定錨規範
 
-> 本文件收錄於 `docs/cross-platform-skill-spec.md`，為任務 `T-20261122-01` 之產出成果。
-> 核心目的：整理 Google Gemini Skills、Anthropic Claude、OpenAI ChatGPT / Codex 與 Google Antigravity 對 `SKILL.md`（Agent Skills 標準）的檔案上傳、腳本執行、網路存取與環境相容性限制；並針對「技能已掛載但跳過流程第一步」的現象，提供可重現的對照測試設計與明確標記為「待測」的提示詞定錨寫法。
+> 本文件收錄於 `docs/cross-platform-skill-spec.md`，為任務 `T-20261122-01` 與 `T-20261128-01` 之產出成果。
+> 核心目的：整理 Google Gemini Skills、Anthropic Claude、OpenAI ChatGPT / Codex 與 Google Antigravity 對 `SKILL.md`（Agent Skills 標準）的檔案上傳、腳本執行、網路存取與環境相容性限制；涵蓋「技能已掛載但跳過流程第一步」的對照測試與提示詞定錨寫法，以及高自主模型（GPT-6 Astra）之短精準觸發詞、漸進揭露與情境式 `AGENTS.md` 調優規範。
 
 ---
 
 ## 0. 來源筆記與官方依據
 
-- **來源筆記**：`notes/2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md`
+- **來源筆記**：`notes/2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md`、`notes/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra.md`
 - **來源與延伸範圍（2026-11-25 更正）**：[數位時代原文](https://www.bnext.com.tw/article/93097/gemini-skills-setup-guide)只列 Gemini、Claude、ChatGPT；本文件加入 Antigravity 與 Codex 是本 repo 自行延伸的評估範圍，不代表原文背書或已實測相容。
 - **交叉參照**：
   - [`notes/2026-10-19-android-official-skills-google-coding-agent.md`](../notes/2026-10-19-android-official-skills-google-coding-agent.md)（Google 官方 Agent Skills 目錄架構）
@@ -86,3 +86,28 @@ compatibility: "Requires local Python 3.11+ runtime and filesystem read/write ac
 | **首步遵循率（Step-1 Compliance Rate）** | 模型首輪回覆嚴格停留在 Step 1（如先提出深度反問或先輸出計畫等待確認），**未擅自跳步輸出最終產物**之比例 | $N \ge 10$ 次測試中，首步遵循率 $\ge 90\%$ |
 
 > **現行規範結論**：在完成上述 $N \ge 10$ 對照實測前，「句首寫出技能名稱」與「句末補第一步要求」在文件與實務中均定位為**【待測可選技巧】**；若要在 `SKILL.md` 內部防範跳步，工程上更可靠的做法是在 `SKILL.md` 的 Step 1 明確寫入硬性停頓條件（例如：`STOP HERE: 在使用者回答上述問題前，禁止產生後續章節`）。
+
+---
+
+## 4. 高自主模型（GPT-6 Astra）之觸發精簡、漸進揭露與情境式 `AGENTS.md` 規範（`T-20261128-01`）
+
+> **官方依據**：[OpenAI Developers《Rethinking skills and prompts for GPT-6 Astra》](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra?site_locale=en)（2026-09-11，作者 Eric Provencher）
+
+針對高對齊、高自主模型（如 `GPT-6 Astra`），為舊模型編寫的冗長防呆、無條件必讀清單與死板行程表會造成上下文膨脹、過早停下反問或在多餘測試上空轉。整合至跨平台 Skill 規格時，須採行以下四項準則與跨模型安全折衷：
+
+### 4.1 四項精簡與路由準則
+1. **精準且簡短的 `description`（防截斷與防互撞）**：
+   - 載入多個 Skills 時 Codex 會截斷過長描述；`description` 應精簡交代用途與明確觸發條件（範例：`"Use when adding or changing a migration, or reviewing its rollout."`），避免過寬觸發詞拉入無關指示。
+2. **根 `SKILL.md` 作為極簡路由器（Progressive Disclosure）**：
+   - 多工作流技能的根 `SKILL.md` 只保留高層路由與決策樹，將細節參考與腳本外移至同層子目錄（`references/`、`scripts/`），按需載入，不於啟動或首次觸發時全量灌入。
+3. **情境式 `AGENTS.md` 文件引用（Contextual Reference）**：
+   - 移除「每次修改前必讀整疊架構文件」的要求；改為按修改範圍對應載入（例如修改服務邊界才讀 `architecture.md`、修改資料庫才讀 `database.md`、準備部署才讀 `deployment.md`），並定期清理過時鷹架。
+4. **預授權已知安全本地閉環＋事前定義完成標準（Define Completion Upfront）**：
+   - 移除泛用「記得跑測試」催促語，改於 `AGENTS.md` 明確預授權無生產副作用的本地驗證迴圈（如使用可拋棄 fixture 跑本地測試、修錯後直接重跑）。
+   - 於任務提示詞開頭寫明完成標準（含執行驗證、檢視結果與修正失敗），防止高自主模型於初版實作後過早停下等待審查。
+
+### 4.2 多模型混用之安全折衷政策（本庫規範，非跨模型實測結論）
+- **保留跨模型硬閘門**：在同時混用高自主模型（Astra）與輕量或舊世代模型（Sol、Luna、Flash）的環境中，**不得單為迎合高自主模型而刪除不可逆操作（部署、外發、刪檔、權限變更）之硬閘門**，亦不可任意移除高風險多步驟流程的 `STOP HERE` 防跳步檢查。
+- **分層撰寫策略**：
+  - **可縮減**：重複常識、冗長背景說明、泛用測試催促語、無條件全讀清單（改為情境式按需載入）。
+  - **必保留**：不可逆操作前的人工確認閘門、明確的完成標準（DoD）與必要前置步驟之硬性停頓語法。

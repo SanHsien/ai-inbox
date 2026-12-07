@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-25"
 source_review_note: "已核對使用者提供摘要並透過 search_web 查證原論文 arXiv:2609.09153（作者群、三元組圖譜架構、2-hop 局部導引與 EnterpriseArena 81.8% 環境資訊工具呼叫降幅）及社群重實作 vikm2o/proceduralgraph；未下載全文 PDF 或執行第三方程式碼。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "程序圖譜自我演化"
 short_title: "Google程序圖譜PG評析"
@@ -67,9 +67,11 @@ tags:
 
 ## 2. 拆解出的待辦任務 (Action Items)
 
-- [ ] **`T-20261125-04`**｜**[優先級：低]** 將 Google `Procedural Graphs`（`arXiv:2609.09153`）之「`(procedure, relation, procedure)` 2-hop 局部導引、Validation Gating 與 Rejection Memory」模式補入 `docs/harness2-recursive-agent-harnessing-spec.md`
+- [x] **`T-20261125-04`**｜**[優先級：低]** 將 Google `Procedural Graphs`（`arXiv:2609.09153`）之「`(procedure, relation, procedure)` 2-hop 局部導引、Validation Gating 與 Rejection Memory」模式補入 `docs/harness2-recursive-agent-harnessing-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\harness2-recursive-agent-harnessing-spec.md`（收錄於集群 1）
   - **執行步驟**：
     1. 在 `docs/harness2-recursive-agent-harnessing-spec.md` 新增「與 Procedural Graphs (`arXiv:2609.09153`) 的有驗證集對照模式」小節。
     2. 整理三項核心機制（經導引模型將 2-hop 局部子圖轉為提示——限縮為相較全圖生成式導引之對照，本地規則庫效益待實測；離線 Validation Gating 防回歸，通過結構檢查才跑保留驗證集，分數提升或持平才接受；Rejection Memory 防重複失敗修訂）與單步導引額外 Token 成本權衡，並註明不採用無驗證的盲目自我改寫。
   - **驗收標準（DoD）**：`docs/harness2-recursive-agent-harnessing-spec.md` 完成上述對照節補充，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：更新 docs/harness2-recursive-agent-harnessing-spec.md 第 6 節補入 Procedural Graphs 2-hop 局部導引、Validation Gating 與 Rejection Memory 對照；verify_inbox.py 通過

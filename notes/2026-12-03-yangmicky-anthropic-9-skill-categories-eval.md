@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-03"
 source_images: 9
 source_replies: 6
 source_review_note: "2026-12-03 透過未登入瀏覽器讀取完整貼文正文、媒體檢視器全部 9/9 張輪播圖卡與 6/7 則可見回覆（含作者首則附官方連結回覆）；剩餘 1 則未登入不顯示。文內所引 Anthropic 原文（claude.com/blog/lessons-from-building-claude-code-how-we-use-skills）待任務階段直接開啟核對。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "9類Skill分類"
 short_title: "Anthropic9類Skill盤點"
@@ -36,7 +36,7 @@ tags:
   - Agent Skills 開放標準：`https://agentskills.io/`
 - **發布平台 / 作者**：`threads` / `Micky Yang (@yangmicky)`
 - **分析日期**：`2026-12-03`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)（Skill 策展、上下文預算與重疊檢查規範）
   - [`notes/2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md`](./2026-11-22-bnext-gemini-skills-setup-and-prompt-anchoring-eval.md)（`SKILL.md` 跨平台通用規格與 `agentskills.io`）
@@ -75,10 +75,12 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261203-01`**｜**[優先級：低]** 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md`
+- [x] **`T-20261203-01`**｜**[優先級：低]** 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md`
   - **執行步驟**：
     1. 唯讀開啟 `https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills`、`https://code.claude.com/docs/en/skills` 與 `https://developers.openai.com/codex/skills`，核對九大分類英文原文、Product Verification（第 2 類）官方建議與 `Gotchas` 範例。
     2. 在 `docs/agent-skills-curation-and-context-budget-spec.md` 新增或補充對應章節：九類職責參考表（明標係 Anthropic 內部經驗框架而非強制分類；若本庫採單一主要職責原則，明標為本 repo 自訂策展政策，責任混雜／觸發混淆時評估拆分）、觸發式 `description` 正反例、實戰 `Gotchas` 增補規則，以及定期檢查 Skill 資料夾是否夾帶舊備份／死檔的衛生條款。
     3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：更新 `docs/agent-skills-curation-and-context-budget-spec.md`，附官方原文查證日期與網址，包含九類職責參考與自訂政策標註、觸發式描述準則與 `Gotchas`／目錄清理規範，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：更新 docs/agent-skills-curation-and-context-budget-spec.md 第 13 節補入 Anthropic 九類職責參考與自訂政策標註、觸發式描述正反例、Gotchas 與目錄衛生條款；verify_inbox.py 通過

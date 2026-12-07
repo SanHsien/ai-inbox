@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-01"
 source_images: 1
 source_replies: 5
 source_review_note: "2026-12-01 透過未登入瀏覽器讀取完整貼文（含 share/_1jootk5O 跳轉後 canonical 頁）、連結預覽縮圖 1 張與全部 5/5 則可見回覆（含作者 2 則續串與 3 則網友技術反駁／評論）。另透過 GitHub API 唯讀核對 itsthecsguy/ratchet（v0.1.2 / 286 stars / MIT）之 README.md、CHANGELOG.md 與 SECURITY.md。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "規則轉Hook護欄"
 short_title: "Ratchet規則轉Hook"
@@ -33,7 +33,7 @@ tags:
 - **官方 GitHub 核對（`2026-12-01`）**：[`itsthecsguy/ratchet`](https://github.com/itsthecsguy/ratchet)（`MIT` / `286` stars / 建倉日期 `2026-11-28` / 最新版 `v0.1.2` / `17` commits / Rust）
 - **發布平台 / 作者**：`threads` / `@aiposthub (AI郵報)`
 - **分析日期**：`2026-12-01`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-15-danyuchn-pii-guard-claude-mod-eval.md`](./2026-11-15-danyuchn-pii-guard-claude-mod-eval.md)（本機 Fail-Closed 護欄與 Hook 跳過分支邊界）
   - [`notes/2026-10-18-claude-code-mods-self-extending-runtime.md`](./2026-10-18-claude-code-mods-self-extending-runtime.md)（Claude Code `sec-default` fail-closed 保護傘）
@@ -77,7 +77,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261201-01`**｜**[優先級：中]** 唯讀檢閱 `itsthecsguy/ratchet`（`v0.1.2`，MIT）原始碼與 `docs/GUIDE.md`，評估靜態規則 Linter（`W102`–`W108`）、`fail_closed: true` 與 Windows 11 原生編譯可行性，產出 `docs/ratchet-rule-linter-and-hook-eval.md`
+- [x] **`T-20261201-01`**｜**[優先級：中]** 唯讀檢閱 `itsthecsguy/ratchet`（`v0.1.2`，MIT）原始碼與 `docs/GUIDE.md`，評估靜態規則 Linter（`W102`–`W108`）、`fail_closed: true` 與 Windows 11 原生編譯可行性，產出 `docs/ratchet-rule-linter-and-hook-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ratchet-rule-linter-and-hook-eval.md`
   - **執行步驟**：
     1. 唯讀檢閱 `itsthecsguy/ratchet`（釘選 `v0.1.2` 或當時最新 commit SHA）之 `docs/GUIDE.md`、`crates/ratchet-shell` 與 `crates/ratchet-hook`，確認 `CHANGELOG.md` 與 `GUIDE.md` 對 `check: {command}` 等規格是否一致，以及是否支援 Windows 11 原生 `cargo build` 與路徑處理。
@@ -85,3 +85,5 @@ tags:
     3. 依「繞過方式就是規格」列出 `fail_closed: true` + `on_opaque: deny` 下的放行／阻擋測試矩陣（含引號、先 `cd`、萬用字元、`xargs`、`python -c` 等反例），明確界定其與 OS 沙盒／確定性 Hook 的職責邊界。
     4. 產出 `docs/ratchet-rule-linter-and-hook-eval.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/ratchet-rule-linter-and-hook-eval.md`，含固定 commit SHA、Windows 11 相容性結論、Linter 規則評估與繞過矩陣分析，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：產出 docs/ratchet-rule-linter-and-hook-eval.md（含 commit 023d97f6 唯讀檢閱、W102-W108/E005-E006 評估、Windows 11 結論與繞過矩陣）；verify_inbox.py 通過

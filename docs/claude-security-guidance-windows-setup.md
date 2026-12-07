@@ -432,3 +432,33 @@ session 回報提交後收到命令注入（HIGH）的審查結果，建議改�
 
 1. **零真實憑證暴露**：本文件與所有相關測試代碼嚴禁出現任何真實 API Key、Token 或私鑰。
 2. **私人稱謂遮蔽**：本報告全數採用「維護者」統稱，路徑範例均進行隱私去標識化處理。
+
+---
+
+## 6. Windows Claude 安裝程式防劫持檢核與商業合規邊界（`T-20261126-01`）
+
+> **來源筆記**：`notes/2026-11-26-anthropic-small-business-cowork-trust-center.md`
+> **官方依據**：[Anthropic Trust Center (`trust.anthropic.com`)](https://trust.anthropic.com/)、[商業資料保留政策](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)、[BAA 資格表](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)、[本機功能發布說明](https://claude.com/changelog/hipaa-claude-code-cowork-local)
+
+### 6.1 Windows 安裝程式 DLL 搜尋順序劫持防範（`CVE-2026-22561`）
+
+Anthropic Trust Center 安全公告揭露 **`CVE-2026-22561`**：**Claude for Windows 安裝程式（版本低於 `1.1.3363`）存在 DLL 搜尋順序劫持（DLL Search Order Hijacking）漏洞**。在 Windows 11 原生環境部署或更新 Claude Desktop 時，必須執行下列檢核：
+
+1. **僅下載官方最新安裝包**：確認 Claude for Windows 安裝程式版本 **$\ge 1.1.3363$**，禁止執行舊版離線備份或非官方鏡像安裝檔。
+2. **在乾淨目錄執行安裝**：勿直接在長期累積大量第三方下載檔與不明 `.dll` 的 `%USERPROFILE%\Downloads` 目錄雙擊舊版安裝程式；建議先移至獨立空暫存目錄，或優先使用官方簽章驗證之最新版安裝程式。
+3. **對外動作保留人工核准（HITL）**：若同時使用 Claude Cowork 連接外部營運／金流工具（如 Stripe、Square、Xero），應維持其預設審核模式（Approval Mode）對外發送與付款的人工確認閘門，避免因放寬核准頻率而產生未授權外部副作用。
+
+### 6.2 商業方案資料保留起算點與 HIPAA／BAA 適用邊界
+
+導入敏感或受監管資料前，須逐項核對方案類型、資料保留起算點與 BAA 涵蓋範圍（以下整理自官方政策，實際期限仍受個別合約、依法保留與政策執行例外約束）：
+
+| 產品／部署方式 | 預設模型訓練政策 | 資料保留與刪除起算點 | HIPAA / BAA 資格與限制 |
+| :--- | :--- | :--- | :--- |
+| **商業聊天（Enterprise Chat / Claude for Work）** | 預設不訓練（Enterprise 可關閉回饋） | 通常自**使用者刪除起算**，於 **30 天內**從後端移除（受服務、合約、依法保留與政策例外影響） | **Enterprise Chat** 符合 BAA 資格；**Team** 不在 BAA 涵蓋範圍內 |
+| **第一方標準 Claude API** | 預設不訓練 | 輸入與輸出通常在**收到或產生後 30 天內**刪除（受合約、ZDR 與法定例外影響） | 符合 BAA 資格（需簽署對應商業合約） |
+| **Microsoft Foundry Claude API** | 依對應商業條款 | 依對應雲端商業條款 | **符合資格之部署**可納入 BAA |
+| **本機 Claude Code / 本機 Cowork（Enterprise）** | 預設不訓練 | 依 Enterprise 商業政策 | 符合資格之 Enterprise 組織完成 HIPAA 設定後，**於未啟用 ZDR（零資料保留）時可納入** |
+| **Free / Pro / Max / Team 方案** | 依個人／Team 方案隱私條款 | 依對應方案政策 | **排除（不提供 BAA）** |
+| **Beta 功能與第三方連接器資料流** | 依各功能與第三方條款 | 依第三方服務各自保留政策 | **排除（按官方排除條款處理，不屬 Anthropic BAA 涵蓋範圍）** |
+
+> **安全與加密基線**：依 Trust Center 揭露，靜態加密採 **AES-256 GCM**、傳輸採 **TLS 1.2+**，推論環境採**多租戶邏輯隔離**（不提供單租戶實體硬體隔離）；除 SOC 2 Type II 與 ISO 27001:2022 外，另具 ISO/IEC 42001:2023 認證（官方註明與自願性 RSP 分屬不同機制）。

@@ -20,7 +20,7 @@ tags:
   - prompt-engineering
   - codex
   - progressive-disclosure
-status: pending
+status: done
 cluster: 3
 cluster_role: "Astra規則調優"
 short_title: "GPT-6 Astra規則優化指南"
@@ -92,12 +92,12 @@ short_title: "GPT-6 Astra規則優化指南"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261128-01`**｜**[優先級：低]** 將 OpenAI《Rethinking skills and prompts for GPT-6 Astra》之觸發詞精簡、漸進揭露、情境式 `AGENTS.md` 原則，與跨平台 `SKILL.md` 首句定錨／防跳步語法一併納入 `docs/cross-platform-skill-spec.md`（已併入 `T-20261122-01`）
+- [x] **`T-20261128-01`**｜**[優先級：低]** 將 OpenAI《Rethinking skills and prompts for GPT-6 Astra》之觸發詞精簡、漸進揭露、情境式 `AGENTS.md` 原則，與跨平台 `SKILL.md` 首句定錨／防跳步語法一併納入 `docs/cross-platform-skill-spec.md`（已併入 `T-20261122-01`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\cross-platform-skill-spec.md`（收錄於集群 3）
   - **具體做法**：於文件補充：(1) 高自主模型（GPT-6 Astra）之短精準 `description`、根 `SKILL.md` 路由＋漸進揭露、情境式文件引用與多模型共用安全折衷規範；(2) 併入原 `T-20261122-01` 之 Gemini / Claude / Antigravity `SKILL.md` 相容性檢查清單、「首句技能名稱定錨」與「前置步驟防跳步防呆語法」。
   - **驗收標準（DoD）**：`docs/cross-platform-skill-spec.md` 完成上述兩項增補，且執行 `python tools/verify_inbox.py` 驗證通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-07
+  - **實作紀錄 / 證據**：更新 docs/cross-platform-skill-spec.md 第 4 節補入 GPT-6 Astra 觸發精簡、漸進揭露、情境式 AGENTS.md 與多模型安全折衷規範（承接 T-20261122-01）；verify_inbox.py 通過
 
 - [ ] **`T-20261128-02`**｜**[優先級：低]** 將「前置定義完成標準（防過早暫停）」與「已知安全本地測試閉環預授權」提示詞模式補入 `docs/agent-memory-and-prompting-best-practices.md`
   - **狀態**：⚪ 不做（已併入 T-20261128-04 統一批次增補 docs/agent-memory-and-prompting-best-practices.md）
