@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-07",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c22397b288bf11444da2f948271d691af36410e1dd576ce2c2b5a15aabe1fada",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval/2026-12-07-01-review-claude.md"
+  }
+ ]
+}

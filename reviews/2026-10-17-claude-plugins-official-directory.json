@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-17-claude-plugins-official-directory",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-07",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1fb2560df9d7dabae85f4417aad1b19b41b5bd5f1dc43df1f05dc307649455ff",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-17-claude-plugins-official-directory/2026-12-07-01-review-claude.md"
+  }
+ ]
+}
