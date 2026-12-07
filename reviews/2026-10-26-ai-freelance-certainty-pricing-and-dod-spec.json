@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-ai-freelance-certainty-pricing-and-dod-spec",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-07",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "62206998546f7ce3cd6a763cc876efcda134f0045f354817d59407f38b3771bb",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec/2026-12-07-01-review-claude.md"
+  }
+ ]
+}
