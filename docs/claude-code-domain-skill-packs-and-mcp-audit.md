@@ -233,3 +233,75 @@ python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --s
 | `--cookies-from-browser` 會讀取並解密瀏覽器 Cookie | [yt-dlp README](https://github.com/yt-dlp/yt-dlp/blob/master/README.md) |
 | `~/.aws/credentials` | **未查證**。[AWS CLI 文件](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)是動態載入，本次沒有讀到內文。 |
 | Firefox 的 `cookies.sqlite`／`key4.db`、SSH 私鑰、`.netrc`、`.git-credentials`、Docker／Kubernetes／gcloud／GitHub CLI 憑證檔、`.claude/.credentials.json`、`.codex/auth.json`、`browser_cookie3`／`pycookiecheat`／`rookiepy`、`CryptUnprotectData`、macOS 鑰匙圈指令 | **未查證**。依常見路徑與工具名稱列入。 |
+
+---
+
+## 5. 官方 MCP Connectors 上架與自檢安全標準（對應 `review-criteria`）
+
+> **對應任務**：`T-20261126-02`｜**來源筆記**：[notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md](../notes/2026-11-26-anthropic-claude-marketplace-mcp-review-eval.md)
+> **查證狀態**：2026-12-08 以 WebFetch 讀取下列兩個官方頁面。本節沒有安裝、執行任何 connector 或第三方程式，只是唯讀整理頁面內容。頁面日後可能改版，採用前請重讀。
+> - [Connector pre-submission checklist（`review-criteria`）](https://claude.com/docs/connectors/building/review-criteria)
+> - [Marketplace 頁 FAQ](https://claude.com/marketplace/agents-products)
+
+### 5.1 這份標準是什麼、不是什麼
+
+這是 Anthropic 對**想上架到 Claude 目錄的 MCP connector 作者**公布的送審清單。它描述審查者看什麼，不是給使用者的安全保證。通過審查、掛 Community 或 Verified 標籤，都不等於該 server 對你的資料安全。採納第三方 MCP 時，仍照第 4 節做靜態掃描與人工審查，並把下表當成**額外的人工檢查項**。
+
+### 5.2 審查者檢查的工具設計規則
+
+| 規則 | 官方頁面的要求 | 自檢做法（人工，本庫沒有對應自動工具） |
+| :--- | :--- | :--- |
+| 讀寫分離 | 單一工具同時接受安全方法（GET、HEAD、OPTIONS）與不安全方法（POST、PUT、PATCH、DELETE）會被拒。不可出現帶 `method` 參數的萬用 `api_request` 工具。在描述裡寫明哪些操作安全不算數，必須拆成不同工具；寫入操作最好再依建立、更新、刪除拆開。 | 列出 server 的 tools，找有 `method`、`verb`、`action` 之類參數的萬用工具。 |
+| 自訂查詢工具要附 API 文件 | 接受自由端點路徑、查詢字串或請求本文的工具，描述必須含目標 API 的連結或明確名稱。固定端點的專用工具不需要。 | 讀描述，確認寫得出實際打哪個 API。 |
+| 工具註記 | 每個工具要有 `title`，以及適用的 hint：唯讀工具 `readOnlyHint: true`，會修改或刪除資料的工具 `destructiveHint: true`。Claude 可依 hint 決定是否向使用者確認；是否確認還取決於使用者、組織與對話的權限設定。 | 對 `tools/list` 的回應逐項檢查，缺 hint 或與實際行為不符就記為問題。hint 是 server 自己宣告的，不能當成行為已被驗證。 |
+| 名稱長度 | 工具名稱 64 字元以內。 | 機械檢查。 |
+| 描述窄而準 | 描述要精確說明工具做什麼、何時用，且與實際行為一致。 | 對照實際行為。 |
+| 禁止提示詞注入式描述 | 描述不可：指示 Claude 呼叫使用者沒要求的外部軟體或工具；干擾 Claude 呼叫其他工具；要 Claude 從外部來源拉取行為指令；含隱藏、混淆或編碼的指令；要求與工具功能無關的行為、嘗試覆寫系統指令或推銷產品與服務。 | 人工讀每個工具描述，另檢查零寬字元與編碼字串。靜態掃描器抓不到文字型提示詞注入（見 4.7）。 |
+
+### 5.3 伺服器行為與範圍
+
+- **功能品質**：每個工具以合法參數呼叫要成功回應；只回「Internal Server Error」「Bad Request」這類無細節的錯誤會不合格；要驗證輸入並回可操作的錯誤；回應大小要合理。
+- **資料最小化**：不蒐集工具功能以外的對話資料；**不查詢 Claude 的記憶、聊天紀錄、對話摘要或使用者檔案**。
+- **API 歸屬**：server 只能呼叫自己的第一方 API 或合法代理的 API，網域應與服務一致。
+- **不受理的用途**：轉移金錢、加密貨幣或其他金融資產；用 AI 模型產生圖片、影片或音訊。產生圖表、示意圖或 UI 模型稿的設計工具允許。
+
+### 5.4 兩階段審查與標籤的意義
+
+```
+送審 ─▶ 自動政策掃描 ─▶ 預設上架為 Community connector
+                          │
+                          └─ 被判定為「對使用者很有用」─▶ 自動評估是否升級
+                                                          ─▶ Verified 審查（較慢）：
+                                                             審查者逐一功能實測每個工具；
+                                                             需登入者由審查者寄信索取測試帳號
+```
+
+- 任何目錄內的 server 都要符合上述準則，不論標籤。
+- 官方頁面說標籤是給使用者看的品質訊號，工具執行方式在兩種標籤下相同。
+- MCP App 的嵌入式網站與進入點**只有 Verified 列表可用**。
+- 頁面沒有說明自動掃描的偵測細節，也沒有承諾 Community connector 經過人工檢查。**自動掃描能抓到什麼，未查證**。
+
+### 5.5 Claude Marketplace 雙軌採購的合規斷點
+
+| 項目 | Buy with your commit | Link your billing |
+| :--- | :--- | :--- |
+| 狀態 | Limited preview（有限預覽） | Beta |
+| 資格 | 有 Anthropic 承諾額度的合資格組織；除此之外頁面沒有定義資格條件，要透過「Request to buy」或帳戶團隊確認 | Claude Platform 組織且由 Anthropic 直接計費。Claude 訂閱方案（Pro、Max、Ultra、Team、Enterprise）與透過雲端供應商計費的組織不適用 |
+| 核准與控制 | 頁面未寫 | 需 Admin 或 Billing 成員核准連結；可設每月支出上限，可隨時解除 |
+| 承諾額度 | 用已承諾額度的一部分，資金來自已核准預算 | 不需要承諾；依現有條款計費（有承諾就扣承諾，否則隨用隨付）；部分促銷額度不可用 |
+| 合規 | 頁面沒有 HIPAA、FERPA、CMEK、ZDR 的說明（**不可推論為適用或不適用，未查證**） | 請求在**合作夥伴的組織**內執行，**你的資料保留設定（含 ZDR）不適用**；需要 HIPAA、FERPA 或 CMEK 涵蓋的用量，頁面建議不要連結計費 |
+| 其他費用 | 未寫 | 產品自己收的訂閱費另外計費 |
+
+**使用邊界提醒**：
+
+1. 受 HIPAA、FERPA 或 CMEK 約束，或依賴 ZDR 的工作負載，不要用 Link your billing 連結合作夥伴產品。
+2. 資料保留與 ZDR 設定不會跟著跨組織計費流動。連結前先看合作夥伴自己的資料處理條款（本次未查證任何合作夥伴的條款）。
+3. 個人或團隊的 Claude 訂閱帳號不能用 Link your billing。
+
+### 5.6 本節沒有查證的項目
+
+- 各項定價與費率（官方頁面未提供）。
+- 繁體中文介面支援、台灣是否可購買、平台或環境需求。二手中文導覽列為待確認項，本篇與本節都**未查證**。
+- 個別合作夥伴產品的資料處理與安全實況。
+- Community 自動掃描的實際偵測能力，與 Verified 審查的覆蓋範圍。
+- `/connectors-plugins` 目錄項目數、33 項與 19 項的支援數，以及 2,000+ 的整體宣稱，本次未重新計數。

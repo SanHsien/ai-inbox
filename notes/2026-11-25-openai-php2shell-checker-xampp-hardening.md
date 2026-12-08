@@ -13,7 +13,7 @@ source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-11-25"
 source_review_note: "已透過 gh api 唯讀檢閱 openai/php2shell-checker（metadata、檔案樹、README.md 與 phpcheck.js），並以 search_web 查證 PHP2Shell（CVE-2026-109618 / CVE-2026-109619）、mrmad.com.tw 報導摘要與 Windows XAMPP 安全加固規範；未以瀏覽器開啟 mrmad.com.tw 與 socradar.io 原頁面，亦未執行本地掃描。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "XAMPP架站安全"
 short_title: "PHP2Shell與XAMPP加固"
@@ -78,17 +78,21 @@ XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議
 
 ## 2. 拆解出的待辦任務 (Action Items)
 
-- [ ] **`T-20261125-06`**｜**[優先級：高]** 建立 Windows XAMPP 架站安全加固與 PHP2Shell（`CVE-2026-109618` / `109619`）應變檢核表 `docs/xampp-php2shell-hardening-checklist.md`
+- [x] **`T-20261125-06`**｜**[優先級：高]** 建立 Windows XAMPP 架站安全加固與 PHP2Shell（`CVE-2026-109618` / `109619`）應變檢核表 `docs/xampp-php2shell-hardening-checklist.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\xampp-php2shell-hardening-checklist.md`（收錄於集群 2）
   - **執行步驟**：
     1. 整理「先診斷（`php -v` / `php2shell-checker`）→ 暫時止血（`php.ini` 設 `session.upload_progress.enabled = 0` 與 `memory_limit = -1` 之 DoS 權衡＋`post_max_size`/`LimitRequestBody` 限制）→ 根本修補（升級 XAMPP 或依 Apache `LoadModule`、位元架構與 VC runtime 條件替換 Thread Safe PHP 8.2.35+ / 8.3.36+ / 8.4.27+ / 8.5.12+ 並逐機實測版本）」標準作業流程。
     2. 納入 Windows XAMPP 生產加固五項清單：MariaDB（`root` 強密碼、刪匿名與 `test`、`bind-address = 127.0.0.1`）、移除或 IP 鎖定 `phpMyAdmin`、Apache（關 `Indexes` 與設 `ServerTokens Prod` 減少版本資訊暴露；與 PHP `expose_php = Off` 隱藏 `X-Powered-By` 分開檢查）、Windows 服務低權限帳號與 `C:\xampp` ACL 最小權限（分開防護）並停用 FileZilla/Mercury、防火牆封鎖 `3306` 與前置 HTTPS／WAF。
   - **驗收標準（DoD）**：產出 `docs/xampp-php2shell-hardening-checklist.md`，指令與 `php.ini` / `httpd.conf` / `my.ini` 區段清晰可直接對照檢查，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/xampp-php2shell-hardening-checklist.md 已修三缺口(LimitRequestBody 註解獨立行；2.3 改 httpd -M/-S 與本機限定 phpinfo；方案B 核對位元架構與 VC runtime)；verify_inbox exit 0；未在實機 XAMPP 實測，僅書面規格
 
-- [ ] **`T-20261125-07`**｜**[優先級：中]** 將「運行期版本／標頭暴露檢查（`php2shell-checker`）」與「四層 PQC 唯讀健檢清單」一併納入 `docs/production-smoke-security-checklist.md`（承接原 `T-20261205-16` 合併範圍）
+- [x] **`T-20261125-07`**｜**[優先級：中]** 將「運行期版本／標頭暴露檢查（`php2shell-checker`）」與「四層 PQC 唯讀健檢清單」一併納入 `docs/production-smoke-security-checklist.md`（承接原 `T-20261205-16` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\production-smoke-security-checklist.md`（收錄於集群 2；**PQC 檢查僅限唯讀健檢清單與風險分級規範，嚴禁擅自升級本機或遠端主機之 OpenSSL/OpenSSH、變更雲端 LB 設定或輸出任何金鑰內容**）
   - **執行步驟**：
     1. 參考 `openai/php2shell-checker` 的非侵入式雙模態檢查（URL 標頭 `X-Powered-By` / `Server` 與本地執行期版本比對），在 `docs/production-smoke-security-checklist.md` 補充「隱藏 PHP 標頭（`expose_php = Off`）、減少 Apache 版本與模組資訊暴露（`ServerTokens Prod`，仍會送出 `Server: Apache`）與執行期 CVE 基準版本門檻檢核」條目。
     2. 明確區分 `OK` / `POTENTIALLY VULNERABLE` / `UNKNOWN` 三態判讀，避免隱藏標頭時誤判為安全。
     3. （2026-12-06 併入原 `T-20261205-16`，見 `notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`）新增「後量子密碼（PQC）四層唯讀健檢」專節，涵蓋門口（Cloudflare 回源、`cloudflared`、AWS/GCP IaC 範本）、主機（OpenSSL `>=3.5`、OpenSSH `>=10.0`）、用戶端對外 API 握手（`X25519MLKEM768`）與憑證盤點（RSA/ECDSA），明列「先混合式金鑰交換、再身分憑證」檢查順序與外部實測防靜默降級規定，並互鏈 `T-20261204-01`。
   - **驗收標準（DoD）**：`docs/production-smoke-security-checklist.md` 完成上述兩項安全健檢增補（含版本標頭三態判讀與 PQC 四層唯讀紅線），維持原有結構完整且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/production-smoke-security-checklist.md 新增第7節(PHP版本/標頭三態)與第8節(PQC四層唯讀健檢,OpenSSH 10.0/OpenSSL 3.5 門檻附一手出處)；verify_inbox exit 0；未安裝或執行 php2shell-checker，僅唯讀檢閱

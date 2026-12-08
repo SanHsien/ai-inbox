@@ -116,7 +116,8 @@
 
   ```apache
   # C:\xampp\apache\conf\httpd.conf（全域或 <VirtualHost> 內）
-  LimitRequestBody 10485760     # 10 MB，依網站實際上傳需求調整
+  # 10 MB，依網站實際上傳需求調整（Apache 不接受指令後面接同行註解，註解必須獨立一行）
+  LimitRequestBody 10485760
   ```
 
 - [ ] 在變更紀錄寫下開啟時間，升級完成後**立即**把 `memory_limit` 改回有限值（例如 `256M`）。
@@ -130,13 +131,30 @@
   ```
 
   輸出 `Syntax OK` 才重啟（XAMPP Control Panel 或 `Restart-Service Apache2.4`，服務名以 `Get-Service *apache*` 為準）。
-- [ ] 確認設定真的生效（以 Apache 載入的 `php.ini` 為準）：
+- [ ] **確認 Apache 實際載入的 PHP 模組**（`httpd.exe` 回報的是 Apache 端的事實）：
 
   ```powershell
-  C:\xampp\php\php.exe -c C:\xampp\php\php.ini -r "echo ini_get('session.upload_progress.enabled'), ' ', ini_get('memory_limit'), PHP_EOL;"
+  C:\xampp\apache\bin\httpd.exe -M | Select-String php
+  C:\xampp\apache\bin\httpd.exe -S
   ```
 
-  預期第一個值為空字串或 `0`。
+  `-M` 應列出 `php_module`（或 `php7_module`／`php8_module`，依 PHP 版本而異）；`-S` 列出虛擬主機與設定檔來源。
+
+- [ ] **確認網站工作程序的有效設定**：CLI 的 `php.exe` 與 Apache 模組可能讀不同的 `php.ini`，所以 `php.exe -c ... -r` 的輸出**不能**當作 Apache 生效的證據（`php2shell-checker` 的 [`phpcheck-server` 技能說明](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)也要求檢查實際服務網站的 PHP，而非預設 CLI PHP）。改用 Apache 端的 `phpinfo()`，並遵守下列限制：
+
+  ```php
+  <?php // C:\xampp\htdocs\_phpinfo_tmp.php，驗證完立刻刪除
+  if ($_SERVER['REMOTE_ADDR'] !== '127.0.0.1' && $_SERVER['REMOTE_ADDR'] !== '::1') { http_response_code(404); exit; }
+  phpinfo();
+  ```
+
+  ```powershell
+  curl.exe -s http://localhost/_phpinfo_tmp.php | Select-String 'Loaded Configuration File|Server API|PHP Version|session.upload_progress.enabled|memory_limit|post_max_size'
+  Remove-Item C:\xampp\htdocs\_phpinfo_tmp.php
+  ```
+
+  預期 `Server API` 為 `Apache 2.0 Handler`，`Loaded Configuration File` 是你改的那一份，`session.upload_progress.enabled` 的 Local Value 為 `Off`／`0`。`phpinfo()` 會洩漏路徑與設定，只能從本機請求、驗證後立即刪檔，輸出不要貼到公開議題。
+- [ ] 這一步只證明「設定檔已被 Apache 載入」，不證明已修補；已修補與否以第 3 節的版本確認，且須確認 Apache 已重啟。
 
 ---
 
@@ -144,7 +162,7 @@
 
 - [ ] **方案 A：升級 XAMPP**——新版 XAMPP 內建的 PHP 已達第 1.1 節門檻時才有意義；先看發行說明的 PHP 版本號。升級前備份 `htdocs`、資料庫（`mysqldump`）與三個設定檔。
 - [ ] **方案 B：就地替換 PHP**（XAMPP 尚未跟進時）：
-  1. 從 PHP Windows 官方下載與現有架構相同的 **Thread Safe (TS) x64 Zip**（XAMPP 的 Apache 模組需要 TS 版）。
+  1. 先核對現況再下載：用 `httpd.exe -V`（看 `Architecture`、Apache 版本與編譯器）與 `php.exe -i | Select-String 'Architecture|Compiler|Thread Safety'` 確認現有**位元架構（x86 或 x64）**與 **Visual C runtime 世代（`vc15`／`vs16`／`vs17` 等）**。從 [windows.php.net](https://windows.php.net/download/) 下載**位元架構相同**、**VC 世代與 Apache 版本相容**的 **Thread Safe (TS) Zip**（Apache 模組需要 TS 版；條件見 PHP 官方[Windows 安裝條件](https://www.php.net/manual/en/install.windows.manual.php)與 [Apache 指引](https://www.php.net/manual/en/install.windows.apache2.php)）。主機若缺對應的 Visual C++ Redistributable，需先安裝，否則 PHP 載入失敗。
   2. 停止 Apache，把 `C:\xampp\php` 改名備份（例如 `php.old`），解壓新版到 `C:\xampp\php`。
   3. 由新版的 `php.ini-production` 複製成 `php.ini`，再把舊 `php.ini` 中網站需要的 extension 與路徑設定逐項搬過來（不要整份覆蓋舊檔）。
   4. 確認 `httpd-xampp.conf` 的 `LoadModule php_module` 檔名與新版 DLL 一致。
@@ -290,7 +308,7 @@
 | Apache 設定語法 | `C:\xampp\apache\bin\httpd.exe -t` | `Syntax OK` |
 | 標頭暴露 | `curl.exe -sI http://localhost/` | 無 `X-Powered-By`，`Server: Apache` |
 | DB 監聽 | `netstat -ano \| findstr :3306` | 只有 `127.0.0.1:3306` |
-| 臨時止血是否已撤 | `php.exe -r "echo ini_get('memory_limit');"` | 不是 `-1` |
+| 臨時止血是否已撤 | 依 2.3 節的本機限定 `phpinfo()` 查 `memory_limit`（CLI 輸出不算） | Local Value 不是 `-1` |
 | 多餘服務 | `Get-Service` 篩 FileZilla／Mercury | `Stopped` 且 `Disabled` |
 | 網站功能 | 人工走過登入、上傳、表單 | 功能正常 |
 

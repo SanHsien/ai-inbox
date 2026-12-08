@@ -13,7 +13,7 @@ source_images: 1
 source_replies: 0
 source_reviewed_at: "2026-11-25"
 source_review_note: "full 與 1 張連結預覽卡、0 則留言依 2026-11-30 Chrome audit 報告（2026-11-30-10-audit-claude.md）維持，本次未重新開啟 Facebook 原貼文；本次於 2026-12-01 直接重讀官方 Tool Retrieval 文件（https://aistudio.google.com/docs/tool-retrieval）並依審查報告修正預覽狀態歸類、伺服器端／客戶端檢索模式區分與第 3 節第 2 點敘述。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "Gemini工具檢索"
 short_title: "Gemini工具按需檢索評估"
@@ -113,10 +113,12 @@ User Query ──► [ System Prompt + client-side tool_search（無 defer_loadi
 
 ## 4. 行動清單（Action Items）
 
-- [ ] **`T-20261122-04`**｜**[優先級：中]** 評估 Gemini API Tool Retrieval（`v1beta` Interactions API、伺服器端 `defer_loading`／客戶端 `execution: "client"` 雙模式、計費與隱式快取邊界）在多工具 Agent 之整合規範，並納入 `docs/gemini-tool-retrieval-and-mcp-spec.md`
+- [x] **`T-20261122-04`**｜**[優先級：中]** 評估 Gemini API Tool Retrieval（`v1beta` Interactions API、伺服器端 `defer_loading`／客戶端 `execution: "client"` 雙模式、計費與隱式快取邊界）在多工具 Agent 之整合規範，並納入 `docs/gemini-tool-retrieval-and-mcp-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\gemini-tool-retrieval-and-mcp-spec.md`（收錄於集群 3）
   - **執行步驟**：
     1. 梳理傳統靜態全量傳遞 Schema 與 Gemini API Tool Retrieval（區分預設伺服器端檢索 `defer_loading: true` + `tool_search` 與客戶端檢索 `execution: "client"`，以及同一請求不可混用兩模式、`defer_loading` 僅限伺服器端等限制）的架構差異，明列預覽版 `v1beta` Interactions API 限制（`generateContent` 不支援）與官方支援的 6 款模型型號清單。
     2. 根據官方計費與快取文件，完整說明伺服器端搜尋的 `total_tool_use_tokens` 額外模型呼叫成本（含靜態載入反而更便宜的反轉條件）、客戶端檢索的額外往返成本，以及 Interactions API 僅支援隱式快取（需查核 `usage.total_cached_tokens`）的邊界。
     3. 整合遠端 MCP Server 按需延遲載入（僅適用伺服器端檢索）與冷熱工具分層架構，產出規格文件。
   - **驗收標準（DoD）**：產出 `docs/gemini-tool-retrieval-and-mcp-spec.md`，完整涵蓋 `v1beta` Interactions API 限制、伺服器端／客戶端雙檢索模式差異與互斥限制、官方 6 款支援型號、伺服器端 `total_tool_use_tokens` 計費損益邊界與隱式快取規範，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/gemini-tool-retrieval-and-mcp-spec.md；對照官方 tool-retrieval 文件 2026-12-08 唯讀檢閱；未實測（無 API 呼叫）

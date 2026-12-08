@@ -100,3 +100,78 @@
 [`check_wrangler_config`](../tools/audit_fullstack_security.py) 以 Python 3.11+ 標準庫 `tomllib` / `json` 解析目標目錄下遞迴找到的所有 `wrangler.toml` / `wrangler.json` / `wrangler.jsonc`（略過 `node_modules` 與 `.git`；目錄走訪失敗視為未完成稽核）；JSONC 會先移除字串外註解及尾端逗號。遍歷 `vars`、`env.*.vars` 及其巢狀值：鍵名含 TOKEN、KEY、SECRET、PASSWORD、CREDENTIAL（不分大小寫、子字串）者，或依底線／連字號／駝峰切開後有單字等於或結尾為 PASS、PASSWD、PWD、AUTH，或等於 AUTHORIZATION、DSN、CERT、CERTIFICATE、PRIVATE、PASSPHRASE、PASSCODE 者（`DB_PASS`、`dbPass`、`BASIC_AUTH`；`AUTHOR_NAME`、`COMPASS_URL` 不算），所有值型別都報錯（包含空值或佔位符），只報鍵名、不輸出值；所有字串值另掃描 `scheme://user:pass@host` 內嵌帳密與工具列出的金鑰樣式（Stripe `sk_live_`／`rk_live_`／`whsec_`、GitHub `ghp_`／`github_pat_`、`sk-`、`sk-ant-`、`xox[abp]-`、`ya29.`、AWS `AKIA`、PEM 私鑰、Supabase `sbp_`）。`.dev.vars` 與 `.dev.vars.<env>`（`.dev.vars.example` 除外，檔名不分大小寫）不可被 git 提交：工具逐目錄呼叫 `git check-ignore -v -n --no-index`，以 git 的實際判定為準（錨定規則、每一層 `.gitignore`、`!` 否定規則、整個目錄被忽略、內層獨立 repo 都由 git 自己算），探針是 `.dev.vars`、`.dev.vars.production` 加實際存在的檔名。三種情況會報：沒有規則忽略；只被 `.git/info/exclude` 或個人全域忽略檔忽略（規則不跟著 repo 走）；檔案已被 git 追蹤（`git ls-files`，`.gitignore` 對已追蹤檔無效）。目標不在 git 工作樹內、找不到 git 或 git 執行失敗時回報「無法確認，未完成稽核」（exit 1），不默認安全。不執行環境變數替換、不驗證完整 Wrangler schema，也不查雲端權限、D1/KV/R2 或配額。[工具原始碼](../tools/audit_fullstack_security.py)、[回歸測試](../tests/test_audit_fullstack_security.py)、[tomllib](https://docs.python.org/3/library/tomllib.html)。
 
 `python tools/audit_fullstack_security.py --target <目錄>`：exit 0 表示本機規則未命中；exit 1 表示規則命中、路徑無效或設定為空／無法解析／受檢 schema 錯誤；exit 2 是命令列用法錯誤。未使用 Wrangler 的專案不強制提供 Wrangler 檔案；空白專案仍因缺 `.gitignore` 而失敗。這些是本工具契約，不是 Cloudflare 的安全認證。[CLI 實作](../tools/audit_fullstack_security.py)。
+
+---
+
+## 7. PHP 運行期版本與標頭暴露檢查（PHP2Shell 基準）
+
+> 來源筆記：`notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md`（任務 `T-20261125-07`）。以下是**唯讀、非侵入**檢查：只讀回應標頭與本機版本，不送任何攻擊封包。Windows XAMPP 的逐項加固與止血步驟另見 [`xampp-php2shell-hardening-checklist.md`](./xampp-php2shell-hardening-checklist.md)。
+
+- [ ] **版本門檻基準**（`CVE-2026-109618`／`CVE-2026-109619`，依 [PHP 2026-10-21 安全公告](https://www.php.net/archive/2026.php#2026-10-21-5)，來源筆記整理、`source_review: partial`；升級前再到 php.net 確認最新版）：`8.2.35+`、`8.3.36+`、`8.4.27+`、`8.5.12+`。`5.4`–`8.1` 已過主線支援，無官方修補，須升級分支。
+- [ ] **隱藏 PHP 標頭**：`php.ini` 設 `expose_php = Off`，使回應不帶 `X-Powered-By: PHP/x.y.z`。改完以 `curl -sI https://<你的網站>/` 確認標頭消失。
+- [ ] **減少 Apache 版本與模組資訊暴露**：`ServerTokens Prod`、`ServerSignature Off`。注意 `ServerTokens Prod` 只縮短版本資訊，回應仍會送出 `Server: Apache`，不是完全隱藏。
+- [ ] **運行期版本核對（兩種模式）**：[`openai/php2shell-checker`](https://github.com/openai/php2shell-checker)（Apache-2.0）提供 `phpcheck-url`（讀 `X-Powered-By`／`Server` 標頭、不跟隨轉址）與 `phpcheck-server`（本機檢查實際服務網站的 PHP）。使用前先唯讀檢閱其 README 與原始碼；不要用 `curl | bash`／`iwr | iex` 一行安裝。**本檢核表不要求、也未代為執行該工具**。
+- [ ] **三態判讀**（依該工具原始碼行為，來源筆記 2026-11-29 更正）：
+
+  | 結果 | exit code | 意義 | 行動 |
+  | --- | --- | --- | --- |
+  | `OK` | 0 | 只代表**標頭宣告**的上游版本達門檻，未驗證實際載入的二進位檔 | 仍以本機版本核對為準 |
+  | `POTENTIALLY VULNERABLE` | 1 | 標頭解析出的版本低於門檻；URL 模式**不辨識**發行版 backport 修補 | 改用 `phpcheck-server`／套件版本與廠商公告確認，未修補就升級 |
+  | `UNKNOWN` | 3 | 標頭被隱藏或解析不出版本 | **不等於安全**；改查本機服務實際使用的 PHP |
+
+  `expose_php = Off` 與 `ServerTokens Prod` 會讓結果變成 `UNKNOWN`，這是預期的：隱藏標頭降低被掃描辨識的機會，但不能取代修補。
+- [ ] **以服務端為準**：本機 CLI 的 `php -v` 可能與 Apache／PHP-FPM 實際載入的 PHP 不同。要查「網站實際跑哪一版」，用 Web 伺服器端的資訊（如 `httpd -M`、本機限定的臨時 `phpinfo()`、套件管理員中的 Web 模組套件），驗證完刪除臨時頁面。[`phpcheck-server` 說明](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)同樣要求檢查實際服務網站的 PHP，並確認升級後工作程序已重啟。
+
+---
+
+## 8. 後量子密碼（PQC）四層唯讀健檢
+
+> 來源筆記：`notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`（併入原 `T-20261205-16`）；本機 SSH 三方案評估見該筆記的 `T-20261204-01`（產出 `docs/windows-ssh-pqc-assessment.md`）。
+
+> [!CAUTION]
+> **紅線：只讀不改。** 本節只做版本、設定與握手結果的查看。不得升級本機或遠端主機的 OpenSSL／OpenSSH、不得變更雲端 LB／CDN 設定、不得輸出或貼出任何金鑰、私鑰或憑證私有內容。需要變更時另開變更單並由維護者授權。
+
+**版本門檻（一手來源）**
+
+- **OpenSSH `>= 10.0`**：依 [OpenSSH 10.0 發行說明](https://www.openssh.org/txt/release-10.0)，ssh(1) 預設改用混合式後量子金鑰協商 `mlkem768x25519-sha256`。
+- **OpenSSL `>= 3.5`**：依 [OpenSSL 3.5 NEWS](https://github.com/openssl/openssl/blob/openssl-3.5/NEWS.md)，3.5.0 新增 ML-KEM、ML-DSA、SLH-DSA，TLS 預設 keyshare 同時送 `X25519MLKEM768` 與 `X25519`。
+- 門檻只代表「函式庫／程式有能力」；實際是否協商成功仍要看握手結果與對端支援。
+
+**檢查順序：先混合式金鑰交換（KEX），再身分憑證**
+
+```text
+第 1 層 門口（CDN／LB／隧道／IaC）
+   │  客戶端 → 邊緣 → 回源，各段是否支援混合式 KEX
+   ▼
+第 2 層 主機系統（OpenSSH ≥ 10.0、OpenSSL ≥ 3.5）
+   │  Web 伺服器、PHP、Python 等是否沿用系統函式庫
+   ▼
+第 3 層 對外 API 用戶端握手（X25519MLKEM768）
+   │  自家程式呼叫金流／外部 API 的 TLS 協商結果
+   ▼
+第 4 層 憑證盤點（RSA／ECDSA 身分簽章）
+      KEX 升級不會換掉憑證與簽章金鑰；列清單與到期日，只盤點不更換
+```
+
+- [ ] **第 1 層：門口**。盤點 Cloudflare 或其他 CDN 的客戶端到邊緣、邊緣到回源兩段設定；使用 `cloudflared` 的記下版本；檢視 AWS／GCP 的 IaC 範本（CloudFormation、CDK、Terraform）所選的 TLS／SSL 政策是否寫死舊版。各供應商目前的選項名稱與預設值**未查證**，以其官方文件為準；本節只要求「唯讀盤點範本與現況並記錄」。
+- [ ] **第 2 層：主機**。
+
+  ```powershell
+  ssh -V
+  openssl version
+  ssh -Q kex
+  ```
+
+  `ssh -Q kex` 列的是**支援清單**，不是實際協商結果；`ssh -G <host>` 看設定首選。Windows 上內建 `ssh.exe` 與 Git for Windows 內附版本可能並存，用 `where.exe ssh` 確認命中的是哪一支。Nginx、PHP、Python 等通常追隨系統函式庫，函式庫不支援時會靜默退回傳統演算法。
+- [ ] **第 3 層：對外 API 握手**。對自家程式實際會連的 API 端點查看協商結果（例如以支援的 `openssl s_client` 或用戶端除錯輸出看協商群組，是否為 `X25519MLKEM768`）。只讀連線資訊，不要把金鑰或會話內容貼出。
+- [ ] **第 4 層：憑證盤點**。列出網站與內部服務使用的憑證金鑰類型（RSA／ECDSA）、到期日與簽發者；僅記錄中繼資料，**不匯出、不顯示私鑰**。混合式 KEX 不會改變這些金鑰的類型。
+- [ ] **防靜默降級**：畫面或設定顯示「已啟用」不算數，必須**從外部實測協商結果**，確認實際用到的是混合式演算法，而不是退回 `curve25519-sha256`、`X25519` 等傳統演算法。對端若不支援，連線仍會成功，只是沒有 PQC 保護。
+- [ ] **風險分級**：
+
+  | 等級 | 條件 | 行動 |
+  | --- | --- | --- |
+  | 高 | 長期機密資料（可被「現在收集、未來解密」）走不支援混合式 KEX 的路徑 | 排入升級計畫，先處理 KEX |
+  | 中 | 版本達標但實測退回傳統演算法 | 查對端與中介（LB／代理）支援 |
+  | 低 | 短效資料、版本與實測皆達標 | 定期複查 |
+
+- [ ] **互鏈**：Windows 本機 SSH 三方案評估見 `T-20261204-01`（`notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md` 第 2 節）。

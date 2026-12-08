@@ -12,11 +12,14 @@
   - [`notes/2026-11-20-gemini-decision-1-decisions-api-eval.md`](../notes/2026-11-20-gemini-decision-1-decisions-api-eval.md)（Google Gemini Decision 1 與 Decisions API 評析、ECE 校準誤差與官方限制）
   - `notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`（Gemini API Tool Retrieval 按需動態載入工具 Schema 與 `v1beta` Interactions API 限制）
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](../notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（`JustVugg/colibri` 三層式 MoE 推理引擎與零生成 `/v1/systemone` 決策端點）
-  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](../notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（四級模型分工中的快速決策層定位）
-  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](../notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（二元與枚舉決策 API 的執行期觸發機制）
+  - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](../notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（四級模型分工中的快速決策層定位，以及二元與枚舉決策 API 的執行期觸發機制）
+  - [`notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`](../notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)（n8n `TypeSafe AI` 節點，見第 6 節）
+  - [`notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md`](../notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md)（三段式對話輔助與 Vercel 閘道截圖診斷，見第 7 節）
+  - [`notes/2026-11-24-cubelv-handoff-cards-progressive-autonomy.md`](../notes/2026-11-24-cubelv-handoff-cards-progressive-autonomy.md)（CubeLV 交件卡三級漸進放手，見第 8 節）
   - [`docs/model-burn-rate-routing-matrix.md`](./model-burn-rate-routing-matrix.md)（跨模型 Token 燃燒率與路由選型總表）
   - [`docs/gemini-tool-retrieval-and-mcp-spec.md`](./gemini-tool-retrieval-and-mcp-spec.md)（Gemini Tool Retrieval 與 MCP 按需載入整合規範）
 - **TypeSafe AI 官方文件（2026-11-23 核實）**：
+  - [n8n 更新日誌 (`https://docs.n8n.io/changelog`)](https://docs.n8n.io/changelog)、[n8n TypeSafe AI 整合頁](https://n8n.io/integrations/typesafe-ai/)（2026-12-08 唯讀核對，見第 6 節）
   - [TypeSafe AI Changelog (`https://docs.typesafe.ai/changelog`)](https://docs.typesafe.ai/changelog)
   - [Models 與計費說明 (`https://docs.typesafe.ai/models`)](https://docs.typesafe.ai/models)
   - [Choice 原語與回應格式 (`https://docs.typesafe.ai/primitives/choice`)](https://docs.typesafe.ai/primitives/choice)
@@ -90,6 +93,19 @@
 
 ---
 
+### 3.3 上下文剪枝、入口過濾、MCP 委派與「確定性裁決＋Jev 建議」（2026-11-25/26/28/30 補充，均為專案自述、未獨立重測）
+
+| 專案 `owner/repo` 與出處 | 機制 | 方法論限制與本專案取用方式 |
+| :--- | :--- | :--- |
+| [`tamaratran/fast-jev-compaction`](https://github.com/tamaratran/fast-jev-compaction#limitations)（核對 [`src/compact.ts`](https://github.com/tamaratran/fast-jev-compaction/blob/main/src/compact.ts#L127-L132)） | 以 Jev `noul` 做**事後選擇性剪枝**取代 LLM 改寫式摘要：保留首則與最近 `preserveRecentMessages`（預設 6）則；其餘每組 `tool_use`／`tool_result` 問 `keepCall`、`keepResult` 兩題（門檻 `0.5`） | 使用者與助手文字不改寫，但**不是整體無損**：`keepResult>=0.5` 保留全文；`keepCall>=0.5` 而 `keepResult<0.5` 時，結果長度不超過 `headChars + 120`（`headChars` 預設 `300`、可調，預設即 `<= 420` 字元）原樣保留，超過才截短至前 `300` 字元並加截斷註記；兩者皆低則整對刪除。模型誤判時仍會流失或截斷後續所需輸出 |
+| [`GhalebDweikat/winnow`](https://github.com/GhalebDweikat/winnow) | `Read`／`Bash`／`Grep` 結果進入上下文**之前**先由 System One 篩選（事前入口過濾） | 與 `fast-jev-compaction` 的事後剪枝互補，構成雙層防膨脹；可與本庫 `idleCompaction` 及 `cc-session-reader` 策略對照評估，無第三方基準 |
+| Marcel Pociot X 資訊流過濾外掛（[貼文](https://x.com/marcelpociot/status/2100520134481735729)） | 以自然語言規則逐則過濾 X 貼文 | 作者自述平均約 `380 ms`／則；未唯一確認公開 repo，屬二手轉述 |
+| [`blakestone-x/jev-mcp`](https://github.com/blakestone-x/jev-mcp)、[`itsmostafa/typesafe-mcp`](https://github.com/itsmostafa/typesafe-mcp)、[`jkudish/jev-mcp`](https://github.com/jkudish/jev-mcp)、[`sharziki/semdecide`](https://github.com/sharziki/semdecide) | 把 System One 判斷包成 MCP 工具或 Unix／CI 管線 CLI | 「在指引檔明訂何時委派給 Jev」僅是**本專案防禦性使用建議**，並非上游專案共同證實的規律（`itsmostafa/typesafe-mcp` README 自述其工具不需額外提示）；星數僅表關注度 |
+| [`qkal/Canny`](https://github.com/qkal/Canny)、[`thruwire/foreman`](https://github.com/thruwire/foreman)、[`devagrawal09/jev-review`](https://github.com/devagrawal09/jev-review) | Canny：比對工具輸出、Diff 與測試結果防假完工，原則為 `Deterministic hooks decide, TypeSafe's Jev advises`（append-only ledger）；foreman：監工（完成／測試足夠／死迴圈）；jev-review：Git diff 風險排序 | 僅 Canny 明文把裁決權留給確定性 Hook；其餘專案無量化數據 |
+| [`ellipsis-dev/blink`](https://github.com/ellipsis-dev/blink)、[`jexp/neo4jev`](https://github.com/jexp/neo4jev) | 逐層資料夾相關性導航、Neo4j 圖譜鄰邊分類 | 僅核實存在，無標準化基準 |
+
+---
+
 ## 4. 規格與部署建議分離：繁體中文環境與 System One 工程準則
 
 為避免將「早期歷史版本說明」或「單一配置測試結果」誤寫為已確認的現行官方硬約束，本節嚴格區分**【已確認官方規格／待測狀態】**與**【本專案防禦性部署建議】**：
@@ -112,6 +128,9 @@
    - 無論使用 Jev（Top-1 ECE `0.0494`）或 Gemini Decision 1（Top-1 ECE `0.0250`），都應依各自任務與輸出格式設定門檻。建議先以本地標註樣本量測校準曲線，設定高信心放行門檻、低信心拒絕門檻，並將**中間低把握度灰區（如 [`kyotofin/tax-doc-classifier`](https://github.com/kyotofin/tax-doc-classifier) 中約 5% 的低信心樣本）強制降級至使用者確認或高階 System Two 模型複審**。
 3. **工具選擇（When2Call）與百級工具檢索的職責分離**：
    - `Gemini Decision 1` 在 `When2Call` 基準為 `79.9%`（落後 `TypeSafe Jev 1.14` 的 `82.0%`）。在 Gemini `v1beta` Interactions API 環境下，低頻龐大工具集的按需 Schema 載入應交給平台原生 **Tool Retrieval（`tool_search` + `defer_loading: true`）**（詳見 [`docs/gemini-tool-retrieval-and-mcp-spec.md`](./gemini-tool-retrieval-and-mcp-spec.md)），而將 Decision 1 / Jev 用於「模型檔位路由」與「執行期狀態檢核」。
+
+4. **確定性裁決，System One 只作顧問**：
+   - 比照 [`qkal/Canny`](https://github.com/qkal/Canny) 的原則，放行與否由確定性 Hook 與退出碼決定，Jev／Decision 1 的機率輸出僅作建議或灰區分流依據；本庫不讓機率模型單獨放行高風險閘門。`limpet` 未驗證規則 AUROC `0.50` 與 `jev-codex-router` 的舊政策模擬，皆說明未經本地量測的機率或模擬數字不能當作放行依據。
 
 ---
 
@@ -148,3 +167,47 @@
 | **1. 工具執行前風險與指令審核閘（`PreToolUse` & Command Approval Gate）** | [`anpicasso/hermes-jev-approvals`](https://github.com/anpicasso/hermes-jev-approvals)、[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire#readme)、[`y0usaf/pi-jev`](https://github.com/y0usaf/pi-jev)、[`leepokai/jev-guard`](https://github.com/leepokai/jev-guard)、[`lgy1027/jevshield`](https://github.com/lgy1027/jevshield) | 原語：工具呼叫前（`PreToolUse`）批次多題 `Noul`（如 `tripwire` 以 7 道是非題檢查破壞性操作、憑證存取、外部傳輸與範圍越界）<br>輸入：待執行之 Tool Call / CLI 字串、工作目錄、目標路徑 | 1. **先過機械靜態防線**：若觸及專案目錄外讀寫、金鑰變數、破沙盒旗標，直接攔截（`deny`）。<br>2. **次過拆解訊號分類**：僅當所有安全子訊號皆高信心通過時回傳 `allow` 免打擾放行；存在不確定風險回傳 `ask` 交由客戶端審批；高危直接 `deny`。 |
 | **2. 防提早收工閘（Anti-Premature-Exit Belay Gate）** | [`valentynkit/jev-belay`](https://github.com/valentynkit/jev-belay)、[`noplan-inc/limpet`](https://github.com/noplan-inc/limpet#thresholds)（僅設計／影子模式參考） | 原語：停止事件（Stop Hook）拆解子題 `Noul`（`has_executed_test_command`、`test_exit_code_is_zero`、`output_matches_dod_claim`）<br>輸入：Agent 擬輸出的結案宣告 + 最近 N 輪 Tool Call 執行紀錄與 stdout 摘要 | 對齊全域規範「回報完成之前，要真的執行過檢查並貼出它的輸出」：<br>- 若只看結案文字極易被騙（`jev-belay` 實測僅看結案文字 AUROC 僅 0.777，結合對話紀錄達 0.976）；`limpet` 上游 `#thresholds` 公布作者自測之未驗證完工規則 AUROC 僅 0.50、含模型標註雜訊且維持影子模式，尚不可作為可靠完工證據閘。未見實際驗證腳本之退出碼 0 與 stdout 時，直接拒絕結案並要求補跑驗證。 |
 | **3. 原地打轉與上下文修剪閘（Progress & Pruning Gate）** | [`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)、[`kunchenguid/compact-adviser`](https://github.com/kunchenguid/compact-adviser)、[`tamaratran/jev-pruner`](https://github.com/tamaratran/jev-pruner) | 原語：`Choice`（`making_progress` / `repeating_same_error` / `oscillating_edits` / `needs_context_compaction`）<br>輸入：最近 N 輪錯誤訊息摘要、Git diff 統計與 Context 長度指標 | - 判定為 `repeating_same_error` 或 `oscillating_edits` 時，暫停自動重試並切換至強模型覆核或向使用者報告卡點。<br>- 判定為 `needs_context_compaction` 時，提醒執行 `/compact` 或修剪冗長終端輸出。 |
+
+---
+
+## 6. 主流編排平台整合案例：n8n `TypeSafe AI` 節點（2026-12-08 唯讀核對）
+
+- **事實（一手）**：[n8n 更新日誌](https://docs.n8n.io/changelog)於 `2026-09-30` 記載標題為「TypeSafe AI node for smarter workflow routing with Jev」的條目，說明可用 Jev 從非結構化資料做決策；自架與 n8n Cloud 使用者以自備 TypeSafe AI API 金鑰使用，Cloud 的 Starter／Pro 與新試用另可經 Gateway credits 使用。
+- **節點性質（以整合頁為準）**：[n8n 整合頁](https://n8n.io/integrations/typesafe-ai/)寫明該節點由 TypeSafe AI 建置與維護、經 n8n 驗證，屬**驗證過的社群（夥伴）節點，不是 n8n 官方內建節點**，須從節點面板搜尋並認明驗證徽章後安裝。更新日誌本身未標明此分類，故本文件不稱之為「官方內建」。
+- **操作範圍**：整合頁列出 `Evaluate`（對目前狀態回答 System One 問題）與 `Route`（依問題結果送往對應輸出）；頁面**未**列出 `Priority`、`Review`、`Confidence` 操作，筆記所述「Priority／Routing／Review／Confidence Gating」屬用法描述，不是節點操作名稱，須上線前以實際節點確認。
+- **架構定位**：等於工作流內的 AI 版 `If` / `Switch`。依第 4.2 節，信心門檻之後仍須有確定性下游：高信心走自動分支，灰區分支接人工核准或 System Two 複審。本 repo 未安裝、未執行該節點，以上僅為文件與網頁唯讀核對。
+
+---
+
+## 7. 三段式對話輔助建議架構與 Vercel 閘道限制（來源：使用者提供之 1 張設定頁截圖，未開 App 原始碼）
+
+```text
+[訊息進入]
+   ├── 無障礙元件可讀 ──▶ 純文字結構化 (from-me / from-other) ──┐
+   └── 無障礙元件不可讀 ─▶ OCR 兜底（先過 screen_privacy.py） ──┼─▶ Jev 門檻判斷：要不要分析
+                                                                │
+                                                                ▼
+                                                    回覆生成（System Two 模型 + 近 N 條本機歷史）
+```
+
+- **架構屬建議設計**：截圖顯示設定頁分為判斷、回覆、視覺（OCR）三組接口，並有會話白名單、自動分析開關、本機聊天歷史等選項。**該 App 的實際執行路由、本機 SQLite 定時清除與「截圖不存檔」行為均只是設定頁宣稱，未核對原始碼或執行紀錄**。
+- **Vercel Free Tier 限制（截圖轉述）**：判斷接口指向 `https://ai-gateway.vercel.sh/typesafe`（模型 `typesafe-ai/jev`）時，測試回報 `HTTP 400`，訊息為免費層級用戶無權使用該模型；同畫面的回覆與視覺接口（`google/gemini-2.5-flash`）測試成功。這是截圖轉述，未獨立重現，也無證據證明三組測試共用同一把金鑰。**不可假設經第三方閘道的 Jev 呼叫必為免費**，UI 上「判斷免費」的說法在此情境不成立。
+- **成本備選（須分開計價）**：(a) 保留 Vercel 並購買 Gateway credits；(b) TypeSafe 直連（依輸入 token 計費，見[官方模型文件](https://docs.typesafe.ai/models)）；(c) OpenRouter（另有其計費與試用條件）；(d) 本機 `JustVugg/colibri` 的 `/v1/systemone`，無 API 費用但耗本機算力，繁中準確率與 ECE 均未實測。
+- **隱私護欄（本機 Windows 實作必做）**：任何本機截圖或 OCR 送往雲端視覺模型之前，須先經 `SanHsien/agent-safety-checks` 的 `tools/screen_privacy.py` 檢驗，`blocked`／`nocap` 不截、`drop_image` 就刪，避免密碼管理器或敏感視窗外送。
+
+---
+
+## 8. 人機協作審批閘門參考：CubeLV 交件卡三級漸進放手（來源為創辦人教學信件截圖，底層實作未查證）
+
+```text
+AI 員工到達決策點 ─▶ 交件卡 ─▶ 依「卡種」的交件設定
+                              ├─ 交給我核准 ─▶ 全部進待批閱
+                              ├─ 看條件     ─▶ 欄位+比法+值（如 星等 >= 4）
+                              │               ├─ 符合 ─▶ 直接做
+                              │               └─ 不符 ─▶ 進待批閱
+                              └─ 直接做     ─▶ 自動放行並喚醒下游 Agent
+```
+
+- **可借鏡設計**：(1) 授權政策掛在**業務卡種**而非單次操作，可逆地逐步放手；(2) 待批閱按「部門 × 卡種」兩層分類；(3) 放行時可「附指示」，把一行補充直接寫入下游上下文；(4) 放寬規則時掃描既有佇列，顯示「N 張符合」並可一鍵追認存量。
+- **與本文件的銜接**：「看條件」層若欄位由已驗證的 schema 固定，可**設計為不新增模型推論的確定性比對**；只有條件不足的灰區才交給 System One 信心值或人工，與第 4.2 節的確定性優先、灰區降級一致。這是本專案的設計推論：CubeLV 未公開執行路徑、延遲、成本或故障率，不能由介面推斷其實作。
+- **對照本庫**：`tools/task_cli.py` 與 `agent-relay` 已有開卡、認領、結案骨架；缺少「附指示」放行與依卡種分級的條件式自動放行規則，可作為日後 `agent-relay` 派工閘門的設計參考。

@@ -11,7 +11,7 @@ revised_at: "2026-12-06"
 source_review: unavailable
 source_reviewed_at: "2026-11-22"
 source_review_note: "使用者於對話直接提供完整正文與留言區專案分類清單全文（無原始貼文 URL，無法於網頁重開原貼文核對圖片與留言計數）"
-status: pending
+status: done
 cluster: 3
 cluster_role: "Jev六天開源生態"
 short_title: "Jev六天開源生態盤點"
@@ -181,7 +181,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 
 ## 5. 行動清單（Action Items）
 
-- [ ] **`T-20261122-05`**｜**[優先級：中]** 將 Jev by TypeSafe AI 生態中與 Agent 安全閘門（`anpicasso/hermes-jev-approvals`、`valentynkit/jev-belay`、`noplan-inc/limpet`、`AshutoshVJTI/progressgate`、`Sraavan/tripwire`）與模型路由（`0xNatoshi/jev-codex-router`、`gargpratyush/jev-router`）相關的專案架構與數據限制，對照 Google Decisions API / Colibri 整理至 `docs/system-one-decision-model-landscape.md`
+- [x] **`T-20261122-05`**｜**[優先級：中]** 將 Jev by TypeSafe AI 生態中與 Agent 安全閘門（`anpicasso/hermes-jev-approvals`、`valentynkit/jev-belay`、`noplan-inc/limpet`、`AshutoshVJTI/progressgate`、`Sraavan/tripwire`）與模型路由（`0xNatoshi/jev-codex-router`、`gargpratyush/jev-router`）相關的專案架構與數據限制，對照 Google Decisions API / Colibri 整理至 `docs/system-one-decision-model-landscape.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\system-one-decision-model-landscape.md`（收錄於集群 3）
   - **執行步驟**：
     1. 彙整 Jev 生態代表性專案（附確切 `owner/repo` 網址與 2026-09-21 快照日期），區分 2026-09 純文字快照與 2026-10-14 新增實驗性圖片／`Box` 原語之現行規格，釐清僅對 Input Token 收費／Output Token 免費（且回應 `usage.output_tokens` 非零），並註明每道 `Choice` 題目最多 255 個選項（同一請求可含多道題目）與 `kyotofin/tax-doc-classifier` 兩階段分層請求（第一層 230 類加 `not_in_this_list`，5 組母表因頁面母表名稱較明確而觸發第二層拆分 35 附表）架構。
@@ -196,3 +196,5 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
     10. （2026-12-06 併入）收錄 n8n 官方於 `2026-09-30` 推出的 [`TypeSafe AI (Jev)` 信心門檻路由節點](https://docs.n8n.io/changelog)（見 [`notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`](./2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)），作為主流確定性編排平台內建 System One 分流器（AI 版 `If`/`Switch` ＋人工接手門檻）之正式整合案例。
     11. （2026-12-06 併入原 `T-20261201-03`，見 `notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md`）補充「無障礙文字抽出（不可讀時 OCR 兜底）→ Jev 門檻判斷 → 回覆生成」三段式對話輔助建議架構（明註 App 實作與本機 SQLite 行為尚待原始碼核對），並記錄 `https://ai-gateway.vercel.sh/typesafe` Free Tier `HTTP 400` 診斷、不可將外部閘道判斷預設為免費（分開標註 Vercel credits / TypeSafe 直連 / OpenRouter / 本機 `Colibri` 成本），以及本機 OCR 送雲前須過 `screen_privacy.py` 檢查之護欄。
   - **驗收標準（DoD）**：產出 `docs/system-one-decision-model-landscape.md`，含 Jev（區分 9 月快照與 10 月圖片/`Box` 更新、僅對輸入收費／輸出免費且區分 `usage.output_tokens` 非零欄位）/ Decision 1 / Colibri 三方對照表、各專案 `owner/repo` 出處與實驗限制（釣魚信 5 訊號經 A 組訓練邏輯迴歸於保留集達 95.0% 與正則 91.8% 對照、指令審核修正後 156 筆 9.8×/4.2×、`Tripwire` 為 `PreToolUse` 風險閘、`jev-belay` 100 筆自測 AUROC 0.976、搜尋排序模型標註偏差、路由舊政策模擬聲明），並納入 n8n `TypeSafe AI` 官方節點、三段式對話 OCR/Vercel 限制與 `screen_privacy.py` 護欄，既有第 2 節與第 3.1 節亦須按上述延遲單位與證據分級修正、附來源與核對日期，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/system-one-decision-model-landscape.md 增補 3.3 剪枝/入口過濾/MCP/Canny、第4.2第4項、第6節 n8n TypeSafe AI 驗證夥伴節點（docs.n8n.io/changelog 與 n8n.io/integrations/typesafe-ai 唯讀核對）、第7節三段式對話+Vercel HTTP400+screen_privacy.py、第8節 CubeLV；筆記第2/3.1節延遲與語音修正已就位；未實測：全部第三方 repo 與 n8n 節點僅唯讀檢閱，未安裝執行

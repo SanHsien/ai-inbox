@@ -13,7 +13,7 @@ source_images: 1
 source_replies: 251
 source_reviewed_at: "2026-12-02"
 source_review_note: "貼文計數 271 則，平台顯示 251 則（Relevant＋Recent 兩種排序合併）已全部讀完，差 20 則登入後也不顯示；回覆依 2026-12-02 獨立審查報告補讀"
-status: pending
+status: done
 cluster: 2
 cluster_role: "MCP市集與審查"
 short_title: "Claude市集與MCP審查評析"
@@ -78,9 +78,11 @@ tags:
 
 ## 2. 拆解出的待辦任務 (Action Items)
 
-- [ ] **`T-20261126-02`**｜**[優先級：中]** 萃取 Anthropic 官方 MCP Connectors 安全審查標準（讀寫分離、`readOnlyHint`/`destructiveHint`、Prompt Injection 禁令）與 Linked Billing 合規斷點，補入 `docs/claude-code-domain-skill-packs-and-mcp-audit.md`
+- [x] **`T-20261126-02`**｜**[優先級：中]** 萃取 Anthropic 官方 MCP Connectors 安全審查標準（讀寫分離、`readOnlyHint`/`destructiveHint`、Prompt Injection 禁令）與 Linked Billing 合規斷點，補入 `docs/claude-code-domain-skill-packs-and-mcp-audit.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-code-domain-skill-packs-and-mcp-audit.md`（收錄於集群 2）
   - **執行步驟**：
     1. 在 `docs/claude-code-domain-skill-packs-and-mcp-audit.md` 新增「官方 MCP Connectors 上架與自檢安全標準（對應 `review-criteria`）」小節，收錄讀寫工具分離、Hint 標註、工具描述防注入及禁讀記憶／對話紀錄規則。
     2. 補充 Claude Marketplace 雙軌採購（Committed Spend vs Linked Billing Beta）的 ZDR／HIPAA／FERPA／CMEK 排除邊界提醒。
   - **驗收標準（DoD）**：`docs/claude-code-domain-skill-packs-and-mcp-audit.md` 完成上述安全基準與合規邊界補充，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/claude-code-domain-skill-packs-and-mcp-audit.md 新增第 5 節；2026-12-08 以 WebFetch 讀取 claude.com review-criteria 與 marketplace/agents-products FAQ；定價、繁中、台灣可購、平台需求標未查證；未安裝或執行任何第三方程式
