@@ -119,9 +119,9 @@
 | 2026-12-06 | ⚪ | [X 與電腦王阿達雙源合併評估：Marcos Hernanz 60B-Token 極簡 AGENTS.md 與 OpenAI《GPT-6 Astra 規則瘦身》中文解析（歸檔備查，銜接 T-20261128-01／04）](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md) | `agents-md`, `skills`, `gpt-6-astra` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[yangmicky《Antigravity 4 外掛 + 2 自製側欄 Panel》評估：MCP Apps (ext-apps)、Context Mode 省額度與跨 AI 派工對照](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | `antigravity`, `mcp-apps`, `context-mode` | 0 / 1 |
 | 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
+| 2026-12-05 | 🔴 | [sw_ai_life《Firecrawl Local Rust 本機整站爬取》評估：單一執行檔架構、與 Scrapling 分工、本機 IP 封鎖風險及 Windows 編譯門檻](./notes/2026-12-05-sw-ai-life-firecrawl-local-rust-crawl-eval.md) | `firecrawl`, `rust`, `web-crawling` | 0 / 1 |
 | 2026-12-05 | ⚪ | [suki_bb22《Antigravity 操控瀏覽器做 AI 短劇（AI9app Skill）》評估：高 Token 消耗、閉源付費 SaaS 導流與歸檔決議](./notes/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval.md) | `ai-video`, `browser-automation`, `antigravity` | 0 / 0 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[吳秉承《即時繁中字幕（live-subtitle-pc）》評估：SenseVoice、聯發科 Breeze-ASR-26 台語辨識、指定 App 音訊與授權邊界](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | `live-subtitle`, `sensevoice`, `taiwanese` | 0 / 1 |
+| 2026-12-05 | 🔴 | [吳秉承《即時繁中字幕（live-subtitle-pc）》評估：SenseVoice、聯發科 Breeze-ASR-26 台語辨識、指定 App 音訊與授權邊界](./notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md) | `live-subtitle`, `sensevoice`, `taiwanese` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---

@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-08",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9197c91a71bbe5af376838fd259363c9375fd89b1195a909d1dc60d543782066",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval/2026-12-08-01-review-claude.md"
+  }
+ ]
+}

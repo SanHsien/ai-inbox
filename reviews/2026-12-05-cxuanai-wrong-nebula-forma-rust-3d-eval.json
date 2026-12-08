@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-08",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "09de19f8887e287e5b93d21aa07d36a4c3dba427ddbb80f966fb6957608088a3",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval/2026-12-08-01-review-claude.md"
+  }
+ ]
+}
