@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-08",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c3d7818f6f19dbe33ab8b3219185620f8d9beee210353db488894fd1bb1a9722",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval/2026-12-08-01-review-claude.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-chichieh-huang-multi-session-desk-engineering-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-08",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6121ba32026e69c8f2cf5629a93ef457599cabb232b3b8ff97195f8d3bf81b9e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval/2026-12-08-01-review-claude.md"
+  }
+ ]
+}
