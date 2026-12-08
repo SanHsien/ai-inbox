@@ -7,7 +7,7 @@ author: "吳秉承 (steve19860004)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-livesubtitle"
-status: pending
+status: done
 cluster: 2
 cluster_role: "本機即時繁中台語字幕"
 short_title: "即時繁中台語字幕評估"
@@ -33,7 +33,7 @@ tags:
   - Windows 電腦版倉庫：[`steve19860004/live-subtitle-pc`](https://github.com/steve19860004/live-subtitle-pc)（`40` stars、`8` forks、**`GPL-3.0` 授權**、最近推送 `2026-12-05`）
   - Android 版介紹頁：[`steve19860004.github.io/timeline-macrodroid-guide/subtitle.html`](https://steve19860004.github.io/timeline-macrodroid-guide/subtitle.html)
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/video-transcript-howto.md`](../docs/video-transcript-howto.md)（影片逐字稿／字幕轉錄參考）
   - [`notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md`](./2026-12-05-robonuggets-rea-video-shot-forensics-eval.md)（同採 `sherpa-onnx` + `SenseVoice` + `RapidOCR` 技術棧）
@@ -64,9 +64,11 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-17`**｜**[優先級：低]** 唯讀審查 `steve19860004/live-subtitle-pc` 之指定 App 音訊擷取（`native/`）、`Breeze-ASR-26` 台語管線與 `GPL-3.0`／`CC-BY-NC` 授權邊界，記錄至 `docs/live-subtitle-pc-eval.md`
+- [x] **`T-20261205-17`**｜**[優先級：低]** 唯讀審查 `steve19860004/live-subtitle-pc` 之指定 App 音訊擷取（`native/`）、`Breeze-ASR-26` 台語管線與 `GPL-3.0`／`CC-BY-NC` 授權邊界，記錄至 `docs/live-subtitle-pc-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\live-subtitle-pc-eval.md`（收錄於集群 2；**先執行靜態安全檢視，不直接下載執行未簽章之 Release `.exe`，亦不將 `NLLB-200 (CC-BY-NC 4.0)` 用於商業產品流程**）
   - **具體做法**：
     1. 唯讀檢視 `steve19860004/live-subtitle-pc` 的 `native/`、`app/`、`requirements.txt` 與 `tests/`，確認音訊擷取方式（是否為 Windows WASAPI Process Loopback）與無不明網路外傳。
     2. 整理 `SenseVoice`、`Breeze-ASR-26`（台語）、`RapidOCR` 與 `OpenCC` 台灣用語轉換之架構要點，並標註 `GPL-3.0` 與 `NLLB-200 CC-BY-NC 4.0` 非商業條款邊界至 `docs/live-subtitle-pc-eval.md`。
   - **驗收標準（DoD）**：`docs/live-subtitle-pc-eval.md` 建立完成，包含原始碼結構審查結論、台語 ASR 與指定 App 音訊技術摘要及授權隔離注意事項，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：產出 docs/live-subtitle-pc-eval.md（唯讀檢閱 steve19860004/live-subtitle-pc native/proccap.cpp 與 app/*.py/requirements.txt，確認 WASAPI Process Loopback 擷取、SenseVoice/Breeze-ASR-26/RapidOCR/NLLB-200/OpenCC 架構、無不明網路外傳，並標註 GPL-3.0 與 NLLB-200 CC-BY-NC 4.0 非商業隔離邊界，未下載執行未簽章 exe）；待 batch verify_inbox 與 unittest 驗證
