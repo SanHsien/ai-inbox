@@ -15,7 +15,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取 TechOrange 全文（2026-10-07，無留言區）與 1/1 張記事首圖（Sierra PAP 架構圖，視覺判讀其 5 層結構與 8 家創始夥伴），並抓取核對 Sierra 10/6 發布公告與 10/9 Poppy 草案更新原文（新增 35 家設計夥伴含 OpenAI、Visa、Cloudflare、Okta 等，並詳述 /.well-known/poppy.json 五大組件）。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "Agent協議與PAP"
 short_title: "Meta+Sierra PAP協議與協議棧"
@@ -38,7 +38,7 @@ tags:
   - [Introducing Personal Agent Protocol — Sierra](https://sierra.ai/uk/blog/introducing-personal-agent-protocol)（`2026-10-06`，Bret Taylor & Clay Bavor）
   - [Sharing a draft of Personal Agent Protocol（代號 **Poppy**）— Sierra](https://sierra.ai/blog/poppy)（`2026-10-09`，公布協議草案並新增 `35` 家設計夥伴）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-19-crossroad-a2a-agent-mail-relay.md`](./2026-10-19-crossroad-a2a-agent-mail-relay.md)（非同步 Agent 信箱中繼 vs Google A2A）
   - [`notes/2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md`](./2026-11-30-woshipm-claude-mcp-skills-tasks-elicitation-eval.md)（MCP 進階標準：Skills / Tasks / Elicitation）
@@ -97,11 +97,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-07`**｜**[優先級：低]** 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md`
+- [x] **`T-20261206-07`**｜**[優先級：低]** 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-protocol-stack-comparison.md`（收錄於集群 3；僅產出唯讀協議比較與架構選型文件，不實作任何商務金流串接）
   - **具體做法**：
     1. 整理 `MCP`、`A2A`、`UCP`、`ACP`（明註區分 `Agentic Commerce Protocol` 與 `Agent Client Protocol`）、`AP2`、`TAP`、`PAP (Poppy)` 的層級定位、主導方、底層標準（`OAuth`/`JWT`/`HTTPS`/`OpenAPI`/`MCP`）與適用邊界。
     2. 記錄 `Poppy` 五大組件（`/.well-known/poppy.json` 發現、訪客會話、OAuth 權限授權、跨通道單一會話、Website／API／Company Agent 三軌交付）與企業導入前檢查項目。
   - **驗收標準（DoD）**：完成 `docs/agent-protocol-stack-comparison.md` 撰寫，且 `python tools/verify_inbox.py` 驗證通過。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/agent-protocol-stack-comparison.md；verify_inbox PASS

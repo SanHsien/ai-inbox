@@ -10,7 +10,7 @@
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](../notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
 | 2026-12-06 | ⚪ | [Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）](../notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `loop-engineering`, `agent-loop` | 0 / 0（+1 不做） |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](../notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
-| 2026-12-06 | 🔴 | [TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](../notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 0 / 1 |
+| 2026-12-06 | 🟢 | [TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](../notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 1 / 1 |
 | 2026-12-06 | 🔴 | [雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](../notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 0 / 1 |
 | 2026-12-06 | ⚪ | [電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](../notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | 🔴 | [n8n 官方技術基準與 3.x 演進（v3.4/3.5 GitHub、TypeSafe AI Jev 節點、Git Promote 與 Google Custom OAuth2）](../notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | `n8n`, `changelog`, `oauth2` | 0 / 1 |
@@ -260,7 +260,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 196 項）
+## 2. 已做任務明細（Done，共 197 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -460,6 +460,7 @@
 | `T-20261201-01` | 2026-12-07 | 唯讀檢閱 `itsthecsguy/ratchet`（`v0.1.2`，MIT）原始碼與 `docs/GUIDE.md`，評估靜態規則 Linter（`W102`–`W108`）、`fail_closed: true` 與 Windows 11 原生編譯可行性，產出 `docs/ratchet-rule-linter-and-hook-eval.md` | 產出 docs/ratchet-rule-linter-and-hook-eval.md（含 commit 023d97f6 唯讀檢閱、W102-W108/E005-E006 評估、Windows 11 結論與繞過矩陣）；verify_inbox.py 通過 | [2026-12-01-aiposthub-ratchet-agents-md-hooks-eval](../notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md) |
 | `T-20261202-01` | 2026-12-07 | 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md` | 產出 docs/silent-sabotage-and-cross-model-guard-eval.md（含 commit e110e1ab 唯讀檢閱、安檢 FAIL -a never 結果、Windows 11 靜態評估與三項防靜默退化模式）；verify_inbox.py 通過 | [2026-12-02-schirano-donotsabotage-claude-research-guard-eval](../notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) |
 | `T-20261203-01` | 2026-12-07 | 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md` | 更新 docs/agent-skills-curation-and-context-budget-spec.md 第 13 節補入 Anthropic 九類職責參考與自訂政策標註、觸發式描述正反例、Gotchas 與目錄衛生條款；verify_inbox.py 通過 | [2026-12-03-yangmicky-anthropic-9-skill-categories-eval](../notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) |
+| `T-20261206-07` | 2026-12-08 | 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md` | docs/agent-protocol-stack-comparison.md；verify_inbox PASS | [2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval](../notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) |
 
 ## 3. 不做 / 已關閉任務明細（Archived，共 99 項）
 
