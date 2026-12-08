@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-colabcli; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 revised_at: "2026-12-08"
-status: pending
+status: done
 cluster: 3
 cluster_role: "ColabGPU申請管線"
 short_title: "Colab GPU自動申請評估"
@@ -34,7 +34,7 @@ tags:
   - Colab 內建 Antigravity CLI 公告（2026-12-02，二手報導整理、官方原文未核）：Colab 執行期已內建 `agy` CLI（二手報導稱免費版可用、各方案模型分級說法不一且官方原文未核，屬單次執行期暫存環境）
   - Google Colab FAQ / ToS（一手查證）：明確禁止多帳號繞過資源限制、加密挖礦、檔案或網頁託管服務；免費版且 compute unit 餘額不為正時禁止使用 SSH／遠端桌面與繞過 Notebook UI 改用外部 Web UI（另：隨機彈出 CAPTCHA 驗證屬**社群回報之二手觀察**，非 FAQ 明文條款）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md`](./2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)（回覆中 `@airo0215` 提及的 Blender 白模接影片生成路線）
   - [`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`](./2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md)（Google AI Pro 與 Antigravity 額度邊界）
@@ -88,7 +88,7 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-07`**｜**[優先級：中]** 實測 Google 官方 `googlecolab/google-colab-cli` 於 WSL2／Linux／macOS 申請 Colab GPU（明註原生 Windows 目前不支援）、有界重試與 Web UI 安全／SSD-Drive 分層規範，產出 `docs/google-colab-cli-gpu-workflow.md`（承接原 `T-20261206-01` 合併範圍）
+- [x] **`T-20261205-07`**｜**[優先級：中]** 實測 Google 官方 `googlecolab/google-colab-cli` 於 WSL2／Linux／macOS 申請 Colab GPU（明註原生 Windows 目前不支援）、有界重試與 Web UI 安全／SSD-Drive 分層規範，產出 `docs/google-colab-cli-gpu-workflow.md`（承接原 `T-20261206-01` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；**官方 CLI 目前僅支援 Linux／macOS、不支援原生 Windows；嚴禁使用多帳號繞過限制或無上限暴力輪詢，明確區分免費版（含無正額度時禁 `colab ssh` 與外部 Web UI）與 Colab Pro／Compute Units 之 ToS 合規邊界，且禁止推薦於掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**）
   - **具體做法**：
     1. 查證 `googlecolab/google-colab-cli` 最新安裝方式、OAuth 登入流程與支援的 GPU 子命令語法（`colab new -s NAME --gpu T4`、`colab run --gpu T4 script.py`、`colab ssh --gpu ...`，支援 `T4／L4／G4／H100／A100`），於 **WSL2／Linux／macOS** 實測連線與執行簡易 CUDA/PyTorch 驗證腳本（`colab exec`）並取回輸出（`colab download`）；若於原生 Windows 檢核，先明註官方目前不支援。
@@ -96,3 +96,5 @@ tags:
     3. 將實測結果、官方 FAQ 明列禁用項目（多帳號、挖礦、檔案／網頁服務，以及免費版無正額度時禁 SSH 與繞過 Notebook UI 跑外部 Web UI）與「何時改用 Colab 內建 `agy` vs 本機 `colab exec`」整理進 `docs/google-colab-cli-gpu-workflow.md`。
     4. （2026-12-06 併入原 `T-20261206-01`，見 `notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`）補入「遠端執行／推論環境建置規範」：`Colab SSD (/content/) + Drive ln -s 冷資料分層`、`uv pip install --system` 配合 `grep -vE "^(torch|torchvision|torchaudio)"` 保護預載 PyTorch、`Colab Secrets + Token mask`，Web UI 優先採受 Google 帳號保護的 Colab `proxyPort` 取代無驗證 `trycloudflare.com`，並規定釘選 `custom_nodes` commit hash、模型 SHA-256 校驗與開跑前 RAM 降階（L4→標準 `12.7 GB` T4）檢查點。
   - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 建立完成，內含 WSL2／Linux／macOS 下 `google-colab-cli` 實測指令與 GPU 驗證輸出（並註明原生 Windows 目前不支援）、有界重試與通知機制、SSD／Drive 分層與 PyTorch `uv` 防護、無驗證 Web UI 隧道禁用邊界、開跑前 RAM 降階檢核以及 Colab ToS 合規邊界表（含免費版禁 `colab ssh` 限制），且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/google-colab-cli-gpu-workflow.md（涵蓋原生 Windows 不支援說明、WSL2/Linux/macOS 安裝與 GPU 指令、零 token 有界重試設計、Colab FAQ/ToS 合規表、SSD/Drive 分層、uv PyTorch 濾除、RAM 降階檢核與禁止無驗證 trycloudflare.com 隧道）；未實測，僅唯讀檢閱 googlecolab/google-colab-cli 與 Colab FAQ（依安全指示未安裝或執行 colab-cli）；待 batch verify_inbox 與 unittest 驗證

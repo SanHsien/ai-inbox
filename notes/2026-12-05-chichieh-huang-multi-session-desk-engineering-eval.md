@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-multisession; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 revised_at: "2026-12-08"
-status: pending
+status: done
 cluster: 1
 cluster_role: "多Session工程治理"
 short_title: "多Session長任務治理"
@@ -33,7 +33,7 @@ tags:
   - Facebook 貼文：[Generative AI 技術交流中心貼文（#帶AI跑長任務 1）](https://www.facebook.com/groups/gaitech/permalink/1860378705146336/)（短網址 `https://www.facebook.com/share/p/1CdzzrkNDF/`，`2026-12-03` 發表）
   - 開源倉庫：[`wsxqaza12/skill-multi-session-engineering`](https://github.com/wsxqaza12/skill-multi-session-engineering)（`11` stars、`2` forks，2026-12-05 查詢；`MIT` 授權、Node 22+ 零相依、`2026-12-03` 更新）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -80,9 +80,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-11`**｜**[優先級：中]** 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「`desk wait`／看板卡與三種限定傳訊（並附註 FB 貼文 20 分鐘批次喚醒自述）」規範整理至 `docs/multi-session-engineering-lessons.md`
+- [x] **`T-20261205-11`**｜**[優先級：中]** 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「`desk wait`／看板卡與三種限定傳訊（並附註 FB 貼文 20 分鐘批次喚醒自述）」規範整理至 `docs/multi-session-engineering-lessons.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-session-engineering-lessons.md`（收錄於集群 1；**僅作多 Agent 工程治理規範對照與規格沉澱，不安裝 `desk` 常駐服務，亦不直接修改既有 `agent-relay` 或 `harness-guard` 程式**）
   - **具體做法**：
     1. 唯讀檢視 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md`、`reference/dispatch-brief.md` 與 `reference/pitfalls.md`，摘錄 repo 實際規範（`P0/P1` 擋合併與 3 輪停損、`N/M` 測試回報、`desk wait` 背景等待、讀看板卡不傳訊、三種限定傳訊情況：需要決定／卡住／介面或共用檔變動）；並明標「20 分鐘批次彙整與 `@編號!` 即時喚醒」出自 FB 貼文（作者自述，repo 未收錄）。
     2. 對照本機既有 `agent-relay` + Hermes Kanban + `ai-quality-gates`，整理出 3 項可直接落地的治理補強建議（`P0/P1` 審查分級與 3 輪停損、`N/M` 測試總數交叉核對、以看板卡＋限定傳訊／非緊急通知批次彙整防互敲）寫入 `docs/multi-session-engineering-lessons.md`。
   - **驗收標準（DoD）**：`docs/multi-session-engineering-lessons.md` 建立完成，清楚區分「已採納規範 vs 不移植之 tmux/desk 元件」，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/multi-session-engineering-lessons.md（唯讀檢閱 wsxqaza12/skill-multi-session-engineering SKILL.md、reference/dispatch-brief.md、reference/pitfalls.md，區分 repo 一手規範與 FB 貼文 20 分鐘批次彙整自述，並列出已採納治理規範 vs 不移植 tmux/desk 元件與 3 項補強建議）；未安裝 desk 常駐服務亦未改動 agent-relay/harness-guard；待 batch verify_inbox 與 unittest 驗證

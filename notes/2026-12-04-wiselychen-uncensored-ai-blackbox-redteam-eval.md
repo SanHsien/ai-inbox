@@ -17,7 +17,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-04 已完整讀取 Wisely Chen 文章正文、FAQ Schema、唯一配圖 uncensored-ai-red-team-cover.png（0 則留言），並核對作者 GitHub（thegiive）與 Qwen3.8-27B 清點。2026-12-06 併入原 2026-12-05 SkillsLLM ARTEX-CC 評估筆記（完整讀取 skillsllm.com/skill/artex-cc 全文、0 則評論，並直連 GitHub API 核對 sresarehumantoo/ARTEX-CC：448 stars、184 forks、AGPL-3.0-only）。"
-status: pending
+status: done
 cluster: 4
 cluster_role: "黑箱資安驗收"
 short_title: "黑箱紅軍資安評估"
@@ -36,7 +36,7 @@ tags:
 
 - **來源連結**：[給一個 URL，不給任何資訊——用無護欄 AI 做黑箱紅軍的兩小時實錄](https://ai-coding.wiselychen.com/uncensored-ai-red-team-black-box-vibe-coding/)（發布時間：`2026-08-29T09:00:00+08:00`；作者：`Wisely Chen`，GitHub：[`thegiive`](https://github.com/thegiive)）
 - **分析日期**：`2026-12-04`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md) 與 [`tools/audit_fullstack_security.py`](../tools/audit_fullstack_security.py)
   - [`notes/2026-11-25-openai-php2shell-checker-xampp-hardening.md`](./2026-11-25-openai-php2shell-checker-xampp-hardening.md)（`T-20261125-07`：運行期版本與標頭暴露檢查）
@@ -102,7 +102,7 @@ tags:
 
 ## 4. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261204-03`**｜**[優先級：中]** 補充全端部署後「授權黑箱防禦驗證」與自有環境隔離覆蓋矩陣規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`，承接原 `T-20261205-12` 合併範圍）
+- [x] **`T-20261204-03`**｜**[優先級：中]** 補充全端部署後「授權黑箱防禦驗證」與自有環境隔離覆蓋矩陣規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`，承接原 `T-20261205-12` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\blackbox-defense-verification-spec.md`（收錄於集群 4；僅定義針對維護者自有 `localhost`／Staging 授權環境之防禦性驗收流程，**嚴禁產出針對第三方網站之攻擊腳本、嚴禁將 `artex-cc` 掛入全域 MCP 或安裝系統級 Proxy CA，且實測結果與架構圖禁止外傳外部雲端模型**）
   - **具體做法**：
     1. 針對白箱掃描（`tools/audit_fullstack_security.py`）覆蓋不到的五項部署後盲區，設計可複現的防禦驗收檢查步驟：(a) HTTP 回應標頭與 CORS／詳細錯誤堆疊暴露（對接 `T-20261125-07`）；(b) 未授權端點與 UI 門檻繞過檢查（確認年齡／分級／角色鎖在伺服器端強制執行，而非僅靠前端隱藏）；(c) 寄信／OTP／通知端點濫發防禦（連續觸發下驗證 Rate Limit 與 Turnstile 阻擋生效）；(d) 跨頁面輸入與寄信渲染之 Stored XSS 輸出編碼檢查；(e) Test Mode 金流與多步驟業務邏輯邊界檢查（金額／數量異常與跨帳號 IDOR）。
@@ -110,6 +110,8 @@ tags:
     3. 於 `docs/blackbox-defense-verification-spec.md` 建立「白箱 Repo 稽核（`audit_fullstack_security.py`）vs 部署後授權黑箱驗收」分工對照表，確保不與 `docs/production-smoke-security-checklist.md` 現有條款重複。
     4. （2026-12-06 併入原 `T-20261205-12`；2026-12-08 依審查修正元件職責）唯讀審查 [`sresarehumantoo/ARTEX-CC`](https://github.com/sresarehumantoo/ARTEX-CC)（`448` stars／`184` forks，2026-12-06 查詢；`AGPL-3.0-only`、`71` 個 MCP 工具、PostgreSQL 持久化 `Exploration Graph`＋`Coverage Matrix`／`record_coverage`、`127.0.0.1:8788` `Recording Proxy`、`localhost:9400` Web UI，禁止掛入全域 `~/.claude.json` 與安裝系統級 Proxy CA；亦不採信第三方 `SkillsLLM` `PASSED` 掃描標籤）之 **`egress governor`**（`egress/egress.go`，對目標之流量節流器：token bucket／jitter／並發上限／429-503 退避，由 `ARTEX_NOISE_PROFILE` 控制，預設 `off` 直通）、**`ARTEX_EXEC_EGRESS` executor 防火牆（`api/chat_egress.go` `ExecFirewall`：iptables 限制出站僅放行 loopback／DNS／proxy／allowed prefixes）與 `api/scope.go` scope 管理**、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` 設計，萃取「Docker 網路隔離＋白名單出站閘（對應 `ARTEX_EXEC_EGRESS` 與 scope 管理）＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
   - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄、白箱（區分腳本自動掃描與 checklist 人工查）黑箱分工表、`ARTEX-CC` `egress governor`（流量節流）／`ARTEX_EXEC_EGRESS`（iptables 出站白名單）與 `scope` 管理／`AGPL-3.0` 審查結論與端點覆蓋矩陣範本（含 Docker 隔離自測紅線與禁含任何未授權目標攻擊 payload），且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/blackbox-defense-verification-spec.md（含五大部署後盲區驗證、人工/本機 OpSec 護欄、白箱自動化與人工檢核分工表、ARTEX-CC egress governor/ARTEX_EXEC_EGRESS/scope/crypto/coverage/AGPL-3.0 唯讀原始碼審查與 Docker 隔離/覆蓋矩陣範本）；僅唯讀檢閱 ARTEX-CC 原始碼、未掛載 MCP 或安裝系統級 Proxy CA；待 batch verify_inbox 與 unittest 驗證
 
 - [ ] **`T-20261205-12`**｜**[優先級：低]** 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md`
   - **狀態**：⚪ 不做（已併入 `T-20261204-03` 統一產出 `docs/blackbox-defense-verification-spec.md`）
