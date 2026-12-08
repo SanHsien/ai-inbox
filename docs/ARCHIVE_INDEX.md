@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 261 篇，最新在前）
+## 1. 全庫分析筆記索引（共 262 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-08 | ⚪ | [人人都是產品經理《易安說AI：Graph Engineering 多 Agent 生產化組織架構》評估：Org/Work 雙圖分離與 HITL 邊界](../notes/2026-12-08-woshipm-yian-graph-engineering-org-work-eval.md) | `graph-engineering`, `loop-engineering`, `langgraph` | 0 / 0 |
 | 2026-12-08 | ⚪ | [Will 保哥《Claude 幫 Muse 按下上百次權限核可（AI-in-the-loop）》評估：審批疲勞與自動核可反模式](../notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md) | `muse-bot`, `claude-in-chrome`, `human-in-the-loop` | 0 / 0 |
 | 2026-12-08 | 🔴 | [Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](../notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 0 / 1 |
 | 2026-12-08 | ⚪ | [iThome 評估：《mjmirza/app-store-compliance》用 JSON 規則庫＋Skill＋PreToolUse Hook 把關 App 上架合規](../notes/2026-12-08-ithome-app-store-compliance-skill-hook-eval.md) | `app-store-compliance`, `agent-skills`, `pre-tool-use-hook` | 0 / 0 |
@@ -49,15 +50,15 @@
 | 2026-12-05 | ⚪ | [libknowsai《Anthropic 8 種 Agent 設計模式》評估：Single-Loop 優先與固定流程 Hardcode 原則](../notes/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval.md) | `agent-architecture`, `anthropic`, `single-loop` | 0 / 0 |
 | 2026-12-05 | ⚪ | [laeshaai《8 個 GitHub 工具長片轉短片技術棧》事實查核與評估：ClipsAI 停更與 LosslessCut 流程矛盾拆解、及活躍 CLI 元件選型](../notes/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval.md) | `video-editing`, `shorts`, `yt-dlp` | 0 / 0 |
 | 2026-12-05 | ⚪ | [Kruk2/jasna《GPU 影片馬賽克修復與畫質增強工具》評估：AGPL-3.0、贊助商模型授權與歸檔決議](../notes/2026-12-05-kruk2-jasna-video-mosaic-restoration-eval.md) | `video-restoration`, `gpu`, `agpl` | 0 / 0 |
-| 2026-12-05 | 🟡 | [k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](../notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 0 / 1 |
+| 2026-12-05 | 🟢 | [k13080215《叫 Antigravity 自動搶開 Colab》評估：改用官方 Google Colab CLI 零 Token 申請 GPU 與合規風控邊界](../notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) | `google-colab`, `gpu`, `antigravity` | 1 / 1 |
 | 2026-12-05 | ⚪ | [goldfishbrainmarketing《index-tts 工業級零樣本語音合成》評估：IndexTTS-2.5 架構能力、Bilibili 自訂授權限制與本機 Edge-TTS 路線對照](../notes/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) | `tts`, `voice-cloning`, `zero-shot` | 0 / 0 |
 | 2026-12-05 | 🔴 | [enskylin《台灣一人開發者跨國金流（Creem / Paddle / Polar）實戰比較》評估：MoR 稅務邊界、Lemon Squeezy 退場對策與商業變現對接](../notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | `payment`, `mor`, `creem` | 0 / 1 |
 | 2026-12-05 | ⚪ | [cz88422《368 個動態元素免費展示牆（一鍵複製 AI 動效描述）》評估：Prompt 詞彙速查參考與歸檔決議](../notes/2026-12-05-cz88422-368-motion-prompt-wall-eval.md) | `animation`, `motion-design`, `prompt-engineering` | 0 / 0 |
 | 2026-12-05 | 🔴 | [cxuanai《Forma 純 Rust 重寫無頭 Blender》事實查核與評估：Forma-Pipe 宣告式 3D 建模、與真 bpy 邊界及 GPL-3.0 注意事項](../notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | `3d-modeling`, `rust`, `wasm` | 0 / 1 |
-| 2026-12-05 | 🟡 | [Chichieh Huang《#帶AI跑長任務 1（desk / skill-multi-session-engineering）》評估：寫審分離 3 輪停損、防互敲 Token 節流與人類決策收斂](../notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | `multi-agent`, `claude-code`, `codex` | 0 / 1 |
+| 2026-12-05 | 🟢 | [Chichieh Huang《#帶AI跑長任務 1（desk / skill-multi-session-engineering）》評估：寫審分離 3 輪停損、防互敲 Token 節流與人類決策收斂](../notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) | `multi-agent`, `claude-code`, `codex` | 1 / 1 |
 | 2026-12-05 | 🔴 | [ailaodao《Chrome DevTools MCP》評估：v1.15.0 雙模態（MCP vs 獨立 CLI + 8 官方 Skills）、隱私遙測預設與本機除錯隔離邊界](../notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | `chrome-devtools`, `mcp`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | [1weiho《open-slide 突破 10,000 顆星》評估：Agent 原生 React 簡報框架架構、本機離線優勢與簡報路線橫向對照](../notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | `slides`, `agent-native-ui`, `react` | 0 / 1 |
-| 2026-12-04 | 🟡 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](../notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 0 / 1（+1 不做） |
+| 2026-12-04 | 🟢 | [Wisely Chen《無護欄 AI 黑箱紅軍兩小時實錄》評估：白箱／黑箱盲區互補、CQR 證據核對與全端授權驗收補強](../notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) | `appsec`, `black-box-testing`, `red-team` | 1 / 1（+1 不做） |
 | 2026-12-04 | 🔴 | [雷蒙三十《AI Agent 搬家教學：Claude Code 轉 Codex》評估：對照 agent-assets 四端 SSOT、Windows Symlink 陷阱與跨端 MCP 盤點缺口](../notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | `claude-code`, `codex`, `ssot` | 0 / 1 |
 | 2026-12-04 | 🔴 | [後量子加密（PQC）遷移評估與本機實測：Windows OpenSSH 10.6p1／Preview、九大廠聯合聲明與四層加密健檢](../notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | `windows-11`, `openssh`, `post-quantum-cryptography` | 0 / 1（+1 不做） |
 | 2026-12-03 | 🟢 | [Threads 評估：Anthropic 團隊 9 類內部 Skill 分類與 Micky Yang 54 個 Skill 實戰盤點——觸發式描述與 Gotchas 治理](../notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) | `agent-skills`, `skill-md`, `claude-code` | 1 / 1 |
@@ -268,7 +269,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 204 項）
+## 2. 已做任務明細（Done，共 207 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -474,6 +475,9 @@
 | `T-20261202-01` | 2026-12-07 | 唯讀檢閱並安檢 `eliseorobles/claude-research-guard`（MIT），評估「規則／記憶限制衝突掃描」、「退出碼 0 亂碼偵測」與「跨模型異常轉派」於 Windows 11 之適用性，產出 `docs/silent-sabotage-and-cross-model-guard-eval.md` | 產出 docs/silent-sabotage-and-cross-model-guard-eval.md（含 commit e110e1ab 唯讀檢閱、安檢 FAIL -a never 結果、Windows 11 靜態評估與三項防靜默退化模式）；verify_inbox.py 通過 | [2026-12-02-schirano-donotsabotage-claude-research-guard-eval](../notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md) |
 | `T-20261202-02` | 2026-12-08 | 查證 Antigravity 官方服務條款第 6 條並整合多 Worktree SPEC／Commit／PR 審查契約更新 `docs/multi-agent-parallel-dispatch-spec.md`（承接原 `T-20261206-09` 合併範圍） | docs/multi-agent-parallel-dispatch-spec.md 新增 2.1 條款邊界(2026-12-08 查官方 ToS/FAQ)與第 9 節 worktree 交付；X 公告 HTTP 402 未查證；未實測 agy/pnpm；verify_inbox 通過 | [2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval](../notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md) |
 | `T-20261203-01` | 2026-12-07 | 唯讀核對 Anthropic 原文《Lessons from Building Claude Code: How We Use Skills》與 Claude／Codex 官方文件，將「九類職責對照與混雜拆分準則」、「觸發式 `description` 寫法」與「`Gotchas`／目錄清理準則」補入 `docs/agent-skills-curation-and-context-budget-spec.md` | 更新 docs/agent-skills-curation-and-context-budget-spec.md 第 13 節補入 Anthropic 九類職責參考與自訂政策標註、觸發式描述正反例、Gotchas 與目錄衛生條款；verify_inbox.py 通過 | [2026-12-03-yangmicky-anthropic-9-skill-categories-eval](../notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md) |
+| `T-20261204-03` | 2026-12-08 | 補充全端部署後「授權黑箱防禦驗證」與自有環境隔離覆蓋矩陣規格 `docs/blackbox-defense-verification-spec.md`（銜接 `production-smoke-security-checklist.md` 與 `T-20261125-07`，承接原 `T-20261205-12` 合併範圍） | 產出 docs/blackbox-defense-verification-spec.md（含五大部署後盲區驗證、人工/本機 OpSec 護欄、白箱自動化與人工檢核分工表、ARTEX-CC egress governor/ARTEX_EXEC_EGRESS/scope/crypto/coverage/AGPL-3.0 唯讀原始碼審查與 Docker 隔離/覆蓋矩陣範本）；僅唯讀檢閱 ARTEX-CC 原始碼、未掛載 MCP 或安裝系統級 Proxy CA；待 batch verify_inbox 與 unittest 驗證 | [2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval](../notes/2026-12-04-wiselychen-uncensored-ai-blackbox-redteam-eval.md) |
+| `T-20261205-07` | 2026-12-08 | 實測 Google 官方 `googlecolab/google-colab-cli` 於 WSL2／Linux／macOS 申請 Colab GPU（明註原生 Windows 目前不支援）、有界重試與 Web UI 安全／SSD-Drive 分層規範，產出 `docs/google-colab-cli-gpu-workflow.md`（承接原 `T-20261206-01` 合併範圍） | 產出 docs/google-colab-cli-gpu-workflow.md（涵蓋原生 Windows 不支援說明、WSL2/Linux/macOS 安裝與 GPU 指令、零 token 有界重試設計、Colab FAQ/ToS 合規表、SSD/Drive 分層、uv PyTorch 濾除、RAM 降階檢核與禁止無驗證 trycloudflare.com 隧道）；未實測，僅唯讀檢閱 googlecolab/google-colab-cli 與 Colab FAQ（依安全指示未安裝或執行 colab-cli）；待 batch verify_inbox 與 unittest 驗證 | [2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval](../notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) |
+| `T-20261205-11` | 2026-12-08 | 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「`desk wait`／看板卡與三種限定傳訊（並附註 FB 貼文 20 分鐘批次喚醒自述）」規範整理至 `docs/multi-session-engineering-lessons.md` | 產出 docs/multi-session-engineering-lessons.md（唯讀檢閱 wsxqaza12/skill-multi-session-engineering SKILL.md、reference/dispatch-brief.md、reference/pitfalls.md，區分 repo 一手規範與 FB 貼文 20 分鐘批次彙整自述，並列出已採納治理規範 vs 不移植 tmux/desk 元件與 3 項補強建議）；未安裝 desk 常駐服務亦未改動 agent-relay/harness-guard；待 batch verify_inbox 與 unittest 驗證 | [2026-12-05-chichieh-huang-multi-session-desk-engineering-eval](../notes/2026-12-05-chichieh-huang-multi-session-desk-engineering-eval.md) |
 | `T-20261206-04` | 2026-12-08 | 對照 Anthropic Dynamic Workflows 與 Loop/Graph 選型實務，建立程式化工作流可靠性、Edge 契約與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`（承接原 `T-20261206-05` 合併範圍） | docs/dynamic-workflow-orchestration-spec.md；涵蓋決策樹、選型矩陣、五大防呆契約（含覆蓋帳本JSON）、Edge契約與四項驗收、本機樣板；成本倍數4.7-6.6x、64並發不保證、program_error 說明已寫對；未實測，僅唯讀檢閱官方文件與審查報告 | [2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval](../notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md) |
 | `T-20261206-07` | 2026-12-08 | 唯讀追蹤 Sierra `Personal Agent Protocol (Poppy)` 草案細節，並彙整七大 Agent 協議分層對照表至 `docs/agent-protocol-stack-comparison.md` | docs/agent-protocol-stack-comparison.md；verify_inbox PASS | [2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval](../notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) |
 
