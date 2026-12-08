@@ -8,8 +8,8 @@ source_platform: "woshipm.com (易安说AI) ＋ infoq.cn（馬可薇譯）＋ cl
 author: "易安说AI / Robert Krzaczyński（馬可薇譯）；一手原文 Addy Osmani, Morgan Westlee Lunt, Qing Wang"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 source_review: full
 source_reviewed_at: "2026-12-06"
 source_images: 4
@@ -59,9 +59,9 @@ tags:
   - Woshipm `1` 則留言（`柠檬不酸`）：總結核心在於把注意力從「有沒有人讀過」改為按風險配置檢查、以最合適的關卡攔住風險；InfoQ `comment_count` 為 `0`。
 - **一手原文補齊的關鍵細節（兩篇中文文章皆未講全）**：
   1. **真實失控反例與「59% 重複舊碼」**：原文揭露曾有一支 CLI PR 在作者 Agent 與審查 Agent 之間隔夜來回超過 **`50` 輪**直到作者人工喊停；團隊用 `git blame` 分析反覆被標記的項目，發現約 **`59%`** 的問題其實從第一輪起就在同一段舊程式碼裡，並非每次都有新 bug，因此才強制「超過 3 輪退回重新檢討設計方案，且後續只審增量 diff」。
-  2. **驗證者絕不能被待測變更竄改（`Changes can't modify their own checks`）**：Anthropic 強制在 Code Review 讀取**基準分支（base/default branch）上的 `REVIEW.md`**，而非讀取 PR 分支裡被修改過的 `REVIEW.md`（避免 Agent 在同一個 PR 裡偷偷放寬規則讓自己過關）。
+  2. **驗證者絕不能被待測變更竄改（`Changes can't modify their own checks`，出自姊妹篇 `how-the-claude-code-team-thinks-about-verification`）**：Anthropic 強制在 Code Review 讀取**基準分支（base/default branch）上的 `REVIEW.md`**，而非讀取 PR 分支裡被修改過的 `REVIEW.md`（避免 Agent 在同一個 PR 裡偷偷放寬規則讓自己過關）。
   3. **Commit Gate 的三態漸進模式與逃生門**：`off` / `observe` / `enforce`，無 `/code-review` 或 `/verify` 時在 `enforce` 模式阻擋 commit，但若同一個工作階段已被擋 2 次，第 3 次放行（附 explanation）避免卡死；同時在 commit 打上驗證方式戳記（含 `"none"`）。
-  4. **三類核心測試與 39 項 Diff 觸發檢核清單（`thinking-about-verification`）**：推崇 **E2E 測試**、**Property 測試**（往返／不變量／冪等／對等模型）與 **Differential 測試**（舊系統當 oracle）；`REVIEW.md` 配 `39` 項依 diff 路徑自動觸發的歷史事故檢核項，每次僅需檢查命中的 `3–10` 項。
+  4. **三類核心測試、`REVIEW.md` 與獨立 39 項 Reliability Checklist（`how-the-claude-code-team-thinks-about-verification`，2026-12-08 依審查拆清兩機制）**：推崇 **E2E 測試**、**Property 測試**（往返／不變量／冪等／對等模型）與 **Differential 測試**（舊系統當 oracle）。需區分兩套獨立機制：(a) **`REVIEW.md`** 由 code owners 撰寫「這段程式碼審查要注意什麼」（reviewer 注意事項）；(b) **39 項 reliability checklist** 為另一份獨立清單，依可從 diff 讀出的觸發條件（原文未限定為檔案路徑）篩選，每次約命中 `3–10` 項。
   5. **回滾與事故 Eval 雙軌驗證**：每日用歷史事故 PR＋fix-forward＋revert 重跑審查器測 recall，同時拿乾淨 PR 當對照組監控誤報率；強調**發現實質 bug 優先於減少輪數**。
 
 ---
@@ -81,7 +81,8 @@ tags:
         │                     ├── 安全審查未結案即阻斷合併
         │                     └── 收斂上限：超過 3 輪改方案；續審僅看新增 Diff
         ▼
-[風險分級人工把關] Low (僅自動門禁) / Medium (1人) / High & CI敏感路徑 (2人)；Agent 不抵人類名額、新 commit 作廢舊批准
+[風險分級人工把關] Low (僅自動門禁) / Medium (1人) / CI workflow與CODEOWNERS敏感路徑 (至少1人) / High最高風險與少數指定路徑 (2人)
+                   （註：「CI 敏感路徑需 2 人」為 woshipm 二手說法；Agent 不抵人類名額、新 commit 作廢舊批准）
         │
         ▼
 [發布與退場安全網] Merge Queue 再跑 main 合成檢查 ──▶ Feature Flag 員工內測/灰度 ──▶ 一鍵回滾 ＋ 事故進每日 Eval
@@ -110,7 +111,7 @@ tags:
 - [ ] **`T-20261206-03`**｜**[優先級：中]** 對照 Anthropic 審查收斂與基線隔離實務，補強 `docs/claude-code-review-and-verification-patterns.md` 並評估導入 `review-pipeline-plan.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-code-review-and-verification-patterns.md`（收錄於集群 1；僅作架構規範與評估比較，不得引入文內出現之未驗證第三方中轉 API `code.ai80.vip`）
   - **具體做法**：
-    1. 統整 Anthropic 兩篇一手原文（`solving-code-review-at-anthropic` 與 `how-the-claude-code-team-thinks-about-verification`）的工程設計清單：7 層防線、3 輪收斂機制（只審增量 diff＋同類問題一次修完＋禁止重複意見）、`Important / Nit / Pre-existing` 分級、Commit 驗證戳記與三態 Gate（`off / observe / enforce`）、Base-branch `REVIEW.md` 隔離與 `E2E / Property / Differential` 三層測試原則。
-    2. 逐項比對 [`docs/review-pipeline-plan.md`](../docs/review-pipeline-plan.md) 與 [`docs/review-pipeline-postmortem.md`](../docs/review-pipeline-postmortem.md)，列出「本庫已實作項目」（單道收斂、Blocking vs Minor、複審只看退修清單與 diff）與「4 項待補強項目」（3 輪硬上限升級人工、`Pre-existing` 標籤隔離、Base-branch 驗證規則保護、從歷史 `task_impact` 建立回歸 Eval 抽樣組）。
-    3. 針對維護者日常多 Agent 開發倉庫（含全域 `REVIEW.md` 規則與 `SanHsien/agent-assets` `skills/receiving-code-review`），給出可直接複用的 `REVIEW.md` Diff-Trigger 精簡寫法範本（以明確行號／檔案證據替代猜測，並要求簡短計數摘要）。
-  - **驗收標準（DoD）**：`docs/claude-code-review-and-verification-patterns.md` 建立完成，明確對齊 `review-pipeline-plan.md` 現況、列出 4 項可落地改進與 `REVIEW.md` Diff-Trigger 範本，無未查證第三方中轉設定，且 `python tools/verify_inbox.py` 驗證通過。
+    1. 統整 Anthropic 兩篇一手原文（`solving-code-review-at-anthropic` 與 `how-the-claude-code-team-thinks-about-verification`）的工程設計清單：6 層檢查＋底層 fast rollback（woshipm 合稱 7 層）、3 輪收斂機制（超過 3 輪請作者退一步重想做法＋只審增量 diff＋同類問題一次修完＋禁止重複意見）、`Important / Nit / Pre-existing` 分級、一手人工核准分級（High 最高風險＋少數指定路徑 2 人；CI workflow／auth／billing／installer 至少 1 人）、Commit 驗證戳記與三態 Gate（`off / observe / enforce`）、Base-branch `REVIEW.md` 隔離與 `E2E / Property / Differential` 三層測試原則。
+    2. 逐項比對 [`docs/review-pipeline-plan.md`](../docs/review-pipeline-plan.md) 與 [`docs/review-pipeline-postmortem.md`](../docs/review-pipeline-postmortem.md)，列出「本庫已實作項目」（單道收斂、Blocking vs Minor、複審只看退修清單與 diff）與「4 項待補強項目」（3 輪硬上限升級人工〔註：屬本庫延伸設計，一手原文為請作者重想做法〕、`Pre-existing` 標籤隔離、Base-branch 驗證規則保護、從歷史 `task_impact` 建立回歸 Eval 抽樣組）。
+    3. 針對維護者日常多 Agent 開發倉庫（含全域 `REVIEW.md` 規則與 `SanHsien/agent-assets` `skills/receiving-code-review`），**分開**給出兩套可直接複用範本：(a) `REVIEW.md` 精簡寫法範本（code owners 審查重點、限制 nit 數、列跳過路徑、要求檔案與行號證據）；(b) 獨立的 Diff-Triggered Reliability Checklist 範本（依 diff 條件篩選命中的 3–10 項檢核）。
+  - **驗收標準（DoD）**：`docs/claude-code-review-and-verification-patterns.md` 建立完成，明確對齊 `review-pipeline-plan.md` 現況、列出 4 項可落地改進並分開提供 `REVIEW.md` 與獨立 Diff-Triggered Reliability Checklist 範本（核准分級依一手原文標註 CI 至少 1 人），無未查證第三方中轉設定，且 `python tools/verify_inbox.py` 驗證通過。

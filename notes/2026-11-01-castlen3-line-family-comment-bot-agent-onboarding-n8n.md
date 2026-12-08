@@ -1,6 +1,6 @@
 ---
 id: 2026-11-01-castlen3-line-family-comment-bot-agent-onboarding-n8n
-title: "HengYu Lin LINE 家庭群組機器人開源架構：面向非技術者的 Agent-Driven 引導部署、n8n 27 節點意圖分流與生產級安全實踐"
+title: "HengYu Lin LINE 家庭群組機器人開源架構：面向非技術者的 Agent-Driven 引導部署、n8n 27 節點關鍵字＋LLM 插話分流與安全實踐"
 source_url: "https://www.threads.com/@castlen3/post/DXoGXDECXlk"
 source_platform: "Threads (@castlen3)"
 author: "HengYu Lin (@castlen3)"
@@ -23,11 +23,11 @@ tags:
   - family-care
   - security-sanitization
   - production-deployment
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 ---
 
-# HengYu Lin LINE 家庭群組機器人開源架構：面向非技術者的 Agent-Driven 引導部署、n8n 27 節點意圖分流與生產級安全實踐
+# HengYu Lin LINE 家庭群組機器人開源架構：面向非技術者的 Agent-Driven 引導部署、n8n 27 節點關鍵字＋LLM 插話分流與安全實踐
 
 - **來源連結**：[Threads 原文貼文 (@castlen3)](https://www.threads.com/@castlen3/post/DXoGXDECXlk) ｜ [短網址](https://www.threads.com/share/F5GOlEH9b/)
 - **核心作者**：HengYu Lin（@castlen3）
@@ -93,103 +93,71 @@ HengYu Lin 提出的核心破局點為：**將開源專案的安裝文件直接�
 
 ---
 
-## 2. 架構核心解構與技術深度
+## 2. 架構核心解構與技術深度（2026-12-08 依 workflow JSON `10be9bf` 一手修正）
 
 ```text
                   ┌──────────────────────────────────────────────┐
                   │          LINE Family Group Webhook           │
                   └──────────────────────┬───────────────────────┘
-                                         │
                                          ▼
                             ┌──────────────────────────┐
-                            │    01. Webhook 接收端    │
+                            │   Webhook + LINE Config  │
                             └────────────┬─────────────┘
-                                         │
                                          ▼
                             ┌──────────────────────────┐
-                            │ 02. LINE Config 參數載入 │
-                            └────────────┬─────────────┘
-                                         │
+                            │     Gatekeeper Code      │ (解析事件、判斷 @、sessionKey、
+                            └────────────┬─────────────┘  比對醫療關鍵字 /[醫藥病痛診癌感血糖壓眠]/)
                                          ▼
                             ┌──────────────────────────┐
-                            │  03. Gatekeeper 門禁過濾 │ (過濾貼圖、防連發洗版)
-                            └────────────┬─────────────┘
-                                         │
-                      ┌──────────────────┴──────────────────┐
-                      ▼                                     ▼
-        ┌───────────────────────────┐         ┌───────────────────────────┐
-        │  圖片分支 (Vision Pipeline)│         │  文字分支 (Text Pipeline) │
-        └─────────────┬─────────────┘         └─────────────┬─────────────┘
-                      │                                     │
-                      ▼                                     ▼
-        ┌───────────────────────────┐         ┌───────────────────────────┐
-        │ 07. Download LINE Image   │         │ 11. Prepare Context       │
-        └─────────────┬─────────────┘         └─────────────┬─────────────┘
-                      │                                     │
-                      ▼                                     ▼
-        ┌───────────────────────────┐         ┌───────────────────────────┐
-        │ 08. Image Throttle Gate   │         │ 12. General Chat Whitelist│
-        └─────────────┬─────────────┘         └─────────────┬─────────────┘
-                      │                                     │
-                      ▼                                     ▼
-        ┌───────────────────────────┐         ┌───────────────────────────┐
-        │ 10. Vision LLM Chain      │         │ 13. Intent Judge Chain    │ (意圖識別判定)
-        └─────────────┬─────────────┘         └─────────────┬─────────────┘
-                      │                                     │
-                      ▼                                     ├──────────────────────────┐
-        ┌───────────────────────────┐                       ▼                          ▼
-        │ 24. Reply Analysis        │         ┌───────────────────────────┐ ┌───────────────────────────┐
-        └───────────────────────────┘         │ 16. Normal Chat Agent     │ │ 17. Medical Search Agent  │
-                                              │     + Simple Memory       │ │     + Wikipedia Tool      │
-                                              └─────────────┬─────────────┘ └─────────────┬─────────────┘
-                                                            │                             │
-                                                            ▼                             ▼
-                                              ┌───────────────────────────┐ ┌───────────────────────────┐
-                                              │ 26. Reply Normal Message  │ │ 25. Reply Medical Response│
-                                              └───────────────────────────┘ └───────────────────────────┘
+                            │  Branch Switch（三路分流）│
+                            └─────┬──────────┬─────────┘
+             ┌────────────────────┘          │                       └────────────────────┐
+             ▼                               ▼                                            ▼
+┌─────────────────────────┐   ┌─────────────────────────────┐              ┌──────────────────────────────┐
+│ 1. 圖片分支 (Image)      │   │ 2. 醫療關鍵字分支 (直入，不經 │              │ 3. 其他文字／fallback（含貼圖） │
+│ Download LINE Image     │   │    白名單、@ 判斷或 Intent)  │              │ 白名單或 @ 判斷                │
+│ → Image Throttle Gate   │   │ Medical Search Agent        │              │ → General Chat Intent Judge  │
+│   (鎖 70s / 冷卻 30s)   │   │   + Wiki Tool               │              │   (僅輸出 allow: true/false) │
+│ → Vision LLM Chain      │   │   (Prompt 指示提醒非診斷)    │              │ → Normal Chat Agent          │
+│ → Reply Analysis        │   │ → Reply Medical Response    │              │   + Simple Memory (預設 5)   │
+└─────────────────────────┘   └─────────────────────────────┘              │ → Reply Normal Message       │
+                                                                           └──────────────────────────────┘
 ```
+> 註：上圖為核心路徑簡圖，實際 27 節點另含 `Fetch LINE Profile`、`Merge Profile Name`、`Reply Image Fallback`、`Image Throttle Switch` 等輔助節點。
 
-### 2.1 n8n 27 節點視覺化編排與多軌分流
-專案在 `workflows/LINE_FAMILY_COMMENT_BOT.public.json` 中配置了 27 個節點，劃分為兩大處理管線：
+### 2.1 n8n 27 節點視覺化編排與三路分流（依 `workflows/LINE_FAMILY_COMMENT_BOT.public.json` 實查）
+專案在 `workflows/LINE_FAMILY_COMMENT_BOT.public.json` 中配置了 27 個節點，經 `Branch Switch` 分為三路：
 
-1. **文字訊息管線（Text Pipeline）**：
-   - **Gatekeeper Code**：識別 LINE 訊息類型。對 `Sticker` 貼圖直接忽略或給予免調用回應，防止中斷工作流並降低 LLM 呼叫成本。
-   - **Context 準備與白名單過濾**：抓取長輩 DisplayName 並載入稱呼對照表（如「林媽媽」、「阿公」），使回應自然親切。
-   - **Intent Judge（意圖識別大腦）**：透過前置 Chain 判定文字意圖為「日常關懷」、「健康諮詢／轉傳謠言查證」或「雜訊閒聊」。若為一般群組閒聊且未 @ 機器人，則靜默不插話。
-   - **雙 Agent 分流**：
-     - *Normal Chat Agent*：串接 `Simple Memory`（README 寫預設保留最近約 5 則上下文，可調），以溫馨、尊重語氣回應生活近況。
-     - *Medical Search Agent*：串接 Wikipedia 工具檢索醫學與健康常識，強制附帶非診斷免責聲明（例如：「這可能需要由專業醫師看診確認喔～」），杜絕醫療幻覺。
-
-2. **多模態視覺管線（Vision Pipeline）**：
-   - **Download LINE Image**：從 LINE Content API 下載二進位圖片。
-   - **Image Throttle Gate**：內建圖片限流保護，避免群組連續拋送大量照片導致視覺模型呼叫爆量或記憶體耗盡。
-   - **Vision LLM Chain**：解析長輩圖、藥品外盒或日常近況照片，轉化為具備同理心的溫馨回饋。
+1. **Gatekeeper Code**：負責處理 webhook 驗證事件、取出訊息欄位、判斷是否被 `@`、計算 `sessionKey`，並以正規表示式 `isMedicalCandidate = /[醫藥病痛診癌感血糖壓眠]/.test(text)` 標記醫療候選。**實查限制**：整份 workflow JSON 中 `sticker` 出現 `0` 次，Gatekeeper **未實作貼圖過濾或文字防連發洗版**；貼圖會落入 `Branch Switch` fallback 進入一般聊天路徑（若發話者為白名單長輩，仍會呼叫 Intent Judge LLM）。唯一限流為圖片分支之 `Image Throttle Gate`（鎖 70 秒／單用戶冷卻 30 秒）。
+2. **醫療關鍵字分支（`Medical Search Agent`）**：凡文字命中上述醫療關鍵字，由 `Branch Switch` **直接送進 `Medical Search Agent`**（**繞過白名單、@ 判斷與 Intent Judge**，群組內任何人提到「痛」「感」等字即觸發）。Agent 串接 `Wiki Tool`，並於 **Prompt 中以條件式指示**要求涉及醫療時提醒「這不是正式診斷、應詢問醫師或藥師」（屬模型提示詞指示，無後處理節點硬性檢查，無法「強制」或「杜絕」醫療幻覺）。
+3. **一般文字分支（`General Chat Intent Judge` → `Normal Chat Agent`）**：先依 `ELDER_A`／`ELDER_B` 兩組設定比對白名單與稱呼，再由 `General Chat Intent Judge` 僅輸出 `{"allow": true/false}` 決定是否插話（不做三類意圖分類、亦不轉送醫療分支）；核准後交由 `Normal Chat Agent` 搭配 `Simple Memory`（`contextWindowLength` 固定預設 `5`，需人工依 README 調整）回覆。
+4. **圖片分支（Vision Pipeline）**：依序經過 `Download LINE Image`、`Image Throttle Gate`、`Vision LLM Chain` 並回覆分析結果。
 
 ### 2.2 AGENTS.md 協作規格：面向小白的 Agent 互動準則
 專案定義的 `AGENTS.md` 是目前開源社群極少數為「非工程背景使用者」量身打造的 Agent Prompt 規範：
 - **微步推進（Single-step pacing）**：每次只指導一個操作，先解釋「現在做什麼、為什麼」，等待確認再前進。
 - **機密零接觸（Zero-secret leakage）**：明訂 Agent 不得要求使用者將 Token、密碼貼入對話、Issue 或公開 commit；敏感資料一律引導填寫於本地 n8n UI 的 `LINE Config`。
 - **漸進式架構選擇（Progressive Tiering）**：
-  - *本機隱私優先*：引導搭配 LM Studio / Ollama 本地模型，對話不離開家庭內網。
+  - *本機隱私優先*：`AGENTS.md` 與 `setup-llm.md` 路線為 **LM Studio** 本地模型（Ollama 僅出現於 README 測試矩陣之自訂替換備註）。
   - *開箱極簡*：引導搭配 Google Gemini API 免費層或 OpenAI-compatible 雲端服務。
-- **家庭防噪驗證（Anti-slop & Anti-chatter matrix）**：建立標準 Test Matrix，包含「圖片暢通」、「貼圖防錯」、「感冒關懷強意圖」、「流鼻水模糊邊界識別」、「群組閒聊靜默過濾」以及「5 分鐘跨輪上下文記憶連貫性」。這份測試矩陣是社群成員 `wolfgangyu` 在 issue #1 提議、PR #2 加入的（2026-11-16 重審補註）。
+- **README 測試矩陣（二手期望，非 workflow 已驗證行為）**：社群成員 `wolfgangyu` 於 issue #1 提議、PR #2 加入測試矩陣（列出「圖片暢通」、「貼圖防錯」、「感冒關懷」、「流鼻水模糊邊界」、「群組閒聊靜默」等項目）。**實查落差**：該矩陣屬於 README 文件期望，與實際 workflow JSON 不完全一致（例如「流鼻水」不會命中 `/[醫藥病痛診癌感血糖壓眠]/` 關鍵字，實際走一般聊天路徑；「貼圖安全跳過」亦未於 Gatekeeper 實作）。
 - **上線順序**：作者在貼文建議先把 bot 加成自己的 LINE 好友測試，確認不吵、圖文正常，再拉進家庭群組。
 
-### 2.3 資安防護與開源發布清洗規約（Sanitization & Least Privilege）
+### 2.3 資安防護與開源發布掃描規約（Sanitization & Least Privilege）
 專案建立了完善的開源安全防禦矩陣：
-- **進階自動部署的授權隔離（`advanced-agent-deployment.md`）**：明確警示 n8n API 與 MCP 具有完全控制權限，新手主線強制走 UI 手動匯入；僅在使用者明確知悉風險時，方可開立臨時短期 API Key，並在部署後立即撤銷。
-- **自動化防外洩掃描（`scripts/security-scan.sh`）**：嚴禁提交 `database.sqlite`、憑證快取或家庭真實成員個資，提供發布前自動清洗工具。
+- **進階自動部署的授權隔離（`advanced-agent-deployment.md`）**：明確警示 n8n API 與 MCP 具有完全控制權限，新手主線強制走 UI 手動匯入；僅在使用者明確知悉風險時，方可開立臨時短期 API Key，並在部署後撤銷。
+- **自動化防外洩掃描（`scripts/security-scan.sh`）**：掃描並列出可疑檔案（如 `database.sqlite`）與疑似金鑰字串（屬唯讀掃描提醒工具，不會自動清洗刪除，亦無禁止提交機制）。
 
 ---
 
 ## 3. 對現有系統的啟發與落差分析
 
-| 評估維度 | `line-family-comment-bot` 實踐特徵 | 本知識庫與現有 Agent 體系現狀 | 落地借鑑與差距縮小方向 |
+| 評估維度 | `line-family-comment-bot` 實踐特徵（依程式碼實查） | 本知識庫與現有 Agent 體系現狀 | 落地借鑑與差距縮小方向 |
 | :--- | :--- | :--- | :--- |
 | **開源交付規範** | 以 `AGENTS.md` 作為非技術者安裝主線，由 Coding Agent 陪伴式引導 | 現有規範多偏向工程師自我約束（如 Karpathy 四原則），缺乏面向「終端小白」的引導手冊 | 制定通用 `agent-driven-onboarding-and-security-spec.md`，納入微步引導與資安硬閘門 |
-| **家庭群組防噪** | 結合 Gatekeeper 與意圖裁判，閒聊不回、貼圖防錯、長輩優先 | 多數 Chatbot 採全部攔截或固定關鍵字，易過度發言引發用戶反感 | 建立家庭與社群 Bot 專用之「意圖邊界裁判與防噪過濾測試矩陣」 |
-| **醫療健康防禦** | 雙層防護：Wikipedia 查證 Agent + 強制非診斷免責聲明 | 既有 Prompt 庫多針對代碼生成與文案創作，缺乏醫療/健康合規與同理心範本 | 產出標準化家庭關懷與健康諮詢安全 Prompt 範本庫 |
-| **可觀測與記憶調校**| `Simple Memory` 窗口動態調校（3~10 則）結合本地硬體分級 | 目前針對多輪對話多採全局上下文或無邊界保留，容易造成本地模型卡頓 | 引入上下文滑動窗口最佳實踐（弱算力 3、標準 5~10） |
+| **家庭群組防噪** | 靠白名單、@ 判斷與 `General Chat Intent Judge`（`allow: true/false`）防一般閒聊插話；限流僅限圖片分支（貼圖過濾未實作，醫療關鍵字亦繞過白名單） | 多數 Chatbot 採全部攔截或固定關鍵字，易過度發言引發用戶反感 | 若日後實作群組 Bot，須補齊貼圖前置跳過與關鍵字誤觸發白名單護欄 |
+| **醫療健康防禦** | `Wiki Tool` 查證 ＋ Prompt 條件式指示提醒非正式診斷（非硬性檢查節點） | 既有 Prompt 庫多針對代碼生成與文案創作，缺乏醫療/健康合規與同理心範本 | 若需嚴格醫療免責，應以確定性後處理節點固定附加免責聲明，不可單靠 Prompt |
+| **可觀測與記憶調校**| `Simple Memory` 固定預設 5 則（需人工手動調整）結合本地硬體分級 | 目前針對多輪對話多採全局上下文或無邊界保留，容易造成本地模型卡頓 | 引入上下文滑動窗口最佳實踐（弱算力 3、標準 5~10） |
 
 ---
 

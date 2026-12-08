@@ -23,14 +23,14 @@ tags:
   - prompt-engineering
   - human-in-the-loop
   - kiss-principle
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 ---
 
 # 「麥克風的市場求生手冊」給 Agent 的 8 條極簡治病規約：終結 Codex 過度設計、無休止審查與規則通膨
 
 - **來源連結**：[Facebook 貼文：麥克風的市場求生手冊](https://www.facebook.com/100044633940228/posts/1648280996669683/) ｜ [分享短網址](https://www.facebook.com/share/1ExNpch5ia/)
-- **核心作者**：麥克風（知名投資與工程觀察粉專「麥克風的市場求生手冊」）
+- **核心作者**：麥克風（粉專「麥克風的市場求生手冊」）
 - **發布時間**：2026-10-31
 - **歸屬集群**：集群 1：Agent 開發方法論與工程實踐（角色：`Agent防過度設計與輕量工作規約`）
 - **當前狀態**：`🟢 已結案 (Resolved)`
@@ -59,13 +59,13 @@ revised_at: "2026-12-06"
   - **原文主張的對象更正**：貼文原話是受不了 **Codex** 的過度設計，所以叫 **Claude** 寫了這 8 條。第 1 節原寫成作者對「Codex 及 Claude Code」都難以忍受，與原文不符，已改。
   - **8 條是白話轉述，不是規則原文**：貼文開頭就說「白話說就是」，Claude 實際寫出的規則全文沒有公開。第 2 節的「病灶」名稱（Mock Theatre、Rube Goldberg 等）、「貝佐斯決策模型」「Rule of Three」「調試成本暴增 10 倍」都是分析者的延伸，不是作者說的；已在第 2 節開頭加註。
   - **留言指出的缺口**：三則留言（`AI Hot Shorts`、`林晉賢`，加上 2026-11-17 補讀到的 `Edward Lee`）都說這類規則光寫在提示詞裡不夠，要用 hooks、腳本或程式強制。補讀沒有帶來新的做法，下面的判斷不變。本 repo 的落地（`T-20261102-11` 的靜態稽核腳本）只涵蓋規則 2 與規則 6 的行數檢查；規則 5（高風險動作）在維護者環境已有 PreToolUse hook 攔截，規則 3、7 目前仍只靠提示詞。已補進第 3 節。不另開任務：規則 7 的「同一原因卡兩次」難以用程式可靠判定，硬做會變成又一個關鍵字型檢查器。
-  - 已完成任務的三個產出檔重審後沒有發現與原文衝突的事實錯誤。
+  - 2026-12-08 依獨立審查修正：`T-20261102-11` 工具僅依呼叫者提供的 `--lines` 參數判斷是否超過 300 行（未實作 git diff 掃描），且已同步修正 `templates/anti-overengineering-agent-prompt.md` 第 2、4、6 條使之對齊原文。
 
 ---
 
 ## 1. 來源摘要與核心論述
 
-台灣知名科技與投資觀察者「麥克風」在 2026 年 10 月底於 Facebook 發文指出：受不了 **Codex 的過度設計毛病**（2026-11-16 更正：原文只點名 Codex，Claude 是幫忙寫規則的一方；「官僚化傾向」是分析者的用詞）。
+粉專「麥克風的市場求生手冊」在 2026 年 10 月底於 Facebook 發文指出：受不了 **Codex 的過度設計毛病**（2026-11-16 更正：原文只點名 Codex，Claude 是幫忙寫規則的一方；「官僚化傾向」是分析者的用詞）。
 
 作者請 Claude 寫了給 agent 的 **8 條規則**，貼文公開的是這 8 條的白話轉述（規則原文沒有貼出）：
 
@@ -131,7 +131,7 @@ revised_at: "2026-12-06"
 
 ### 2.6 規則 6：規則淨零增長法（Rule Sunset / Zero-Growth）
 - **病灶**：開發者每次踩坑就往 `CLAUDE.md`、`AGENTS.md` 或全域 Prompt 加一條規則。幾個月後規則庫膨脹至數千行，模型被互相矛盾的規則綁手綁腳，Token 成本爆表。
-- **解法**：**「想加一條新規則，必須先嘗試刪掉一條舊規則」**。強制規則庫保持精簡，避免規約通膨窒息系統。
+- **解法**：新增新規則或新關卡須經使用者同意，並說明能否順便刪掉一條舊規則。強制規則庫保持精簡，避免規約通膨窒息系統。
 
 ### 2.7 規則 7：兩次撞牆即停（Fail Fast, Talk Plain）
 - **病灶**：當指令報錯或權限被拒，Agent 經常自行發明複雜的臨時腳本、Wrapper 或沙盒繞過，越陷越深，製造難以挽回的破壞。
@@ -178,7 +178,7 @@ revised_at: "2026-12-06"
 - [x] **`T-20261102-11`**｜**[優先級：中]** 實作「Agent 單次改動規模與規則通膨靜態稽核腳本」於 `tools/verify_agent_lean_rules.py` 與單元測試
   - **目標範圍**：`tools/verify_agent_lean_rules.py`、`tests/test_verify_agent_lean_rules.py`
   - **具體做法**：
-    1. 實作純 Python 稽核工具 `tools/verify_agent_lean_rules.py`，支援掃描 Git diff 或檔案變更行數，當單次變更超過 300 行且未包含宣告說明時發出提醒。
+    1. 實作純 Python 稽核工具 `tools/verify_agent_lean_rules.py`，依呼叫者提供的變更行數（`--lines`）判斷是否超過 300 行，若未附宣告說明（`--reason`）則發出提醒（註：現行版本未實作直接掃描 git diff）。
     2. 檢查規則檔案（如 `AGENTS.md`、`CLAUDE.md`）之行數與規則條目通膨率，落實規則精簡方針。
     3. 撰寫單元測試套件 `tests/test_verify_agent_lean_rules.py`，驗證行數門檻判斷、說明匹配邏輯與無違規放行機制。
   - **驗收標準（DoD）**：執行 `python -m unittest tests/test_verify_agent_lean_rules.py` 綠燈通過。

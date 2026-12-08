@@ -10,8 +10,8 @@ source_platform: "ai-coding.wiselychen.com ＋ SkillsLLM / GitHub"
 author: "Wisely Chen / sresarehumantoo"
 analyzed_at: "2026-12-04"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 source_review: full
 source_reviewed_at: "2026-12-06"
 source_images: 1
@@ -79,7 +79,7 @@ tags:
 ## 2. CQR 論證檢驗（技術案例與數據核對）
 
 - **Claim（核心主張）**：
-  1. 即使已用 Claude Code／Codex 完成多輪白箱掃描，上線後的網站仍可能透過黑箱測試在 2 小時內被發現嚴重的業務邏輯與配置漏洞；因此白箱與黑箱盲區互補、兩者缺一不可。
+  1. 即使已用 Claude Code 白箱掃描三到四次（作者另建議以 Codex 交叉掃描），上線後的網站仍可能透過黑箱測試在 2 小時內被發現嚴重的業務邏輯與配置漏洞；因此白箱與黑箱盲區互補、兩者缺一不可。
   2. 授權黑箱測試應使用本機推論（例如 27B 無護欄模型），以避免架構與漏洞日誌外洩至第三方雲端服務。
 - **Evidence（個案證據）**：
   - 作者提出單一未具名友站個案的時間軸對照（`3 分鐘` Recon、`30 分鐘` 2 個 finding、`2 小時`合計 10 個問題），並於封面截圖附上 `createdAt` 時間戳與具體問題代號（`W25 email XSS`、`R18 繞過`、`email 轟炸`、`金流實打`）。
@@ -92,7 +92,7 @@ tags:
 ## 3. 落差核對與適用性評估
 
 - **對應現有系統 / 專案**：
-  - **本機全端安全檢核體系**：[`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md) 搭配 `tools/audit_fullstack_security.py`（已涵蓋 `.env`、`NEXT_PUBLIC_`、RLS SQL、Cloudflare `.dev.vars` 白箱掃描與黃金路徑 Smoke Test）以及未結案之 `T-20261125-07`（標頭與 PHP 版本暴露檢查）。
+  - **本機全端安全檢核體系**：[`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md) 搭配 `tools/audit_fullstack_security.py`（體系已涵蓋 `.env`、RLS SQL、Cloudflare `.dev.vars` 腳本白箱掃描與 checklist 人工檢核之 `NEXT_PUBLIC_`、黃金路徑 Smoke Test）以及未結案之 `T-20261125-07`（標頭與 PHP 版本暴露檢查）。
   - **本機模型與運算安全防線**：維護者已在本地完成 `Qwen3.8-27B` 等無審查 GGUF 權重下載與 SHA-256 校驗（詳見 [`2026-11-16`](./2026-11-16-darkschen-open-weights-google-drive-backup.md) 與 [`2026-11-27`](./2026-11-27-darkschen-10-uncensored-local-llms-benchmark.md) 筆記），但主要評估硬體適配與安全性，尚無針對全端產品部署後「防禦性黑箱驗收」的操作邊界規格。
 - **落差與採納判斷**：
   - **值得採納（轉為純防禦與授權驗收規格）**：將封面截圖與案例揭示的四類部署後盲區——**未授權 API／UI 分級鎖繞過、發信端點缺少 Rate Limit（轟炸）、跨表單與通知信 Stored XSS、Test Mode 金流／IDOR 異常路徑**——補強進本庫全端上線前驗收規格，作為 `production-smoke-security-checklist.md` 白箱腳本之外的授權黑箱防禦檢查補充。
@@ -108,8 +108,8 @@ tags:
     1. 針對白箱掃描（`tools/audit_fullstack_security.py`）覆蓋不到的五項部署後盲區，設計可複現的防禦驗收檢查步驟：(a) HTTP 回應標頭與 CORS／詳細錯誤堆疊暴露（對接 `T-20261125-07`）；(b) 未授權端點與 UI 門檻繞過檢查（確認年齡／分級／角色鎖在伺服器端強制執行，而非僅靠前端隱藏）；(c) 寄信／OTP／通知端點濫發防禦（連續觸發下驗證 Rate Limit 與 Turnstile 阻擋生效）；(d) 跨頁面輸入與寄信渲染之 Stored XSS 輸出編碼檢查；(e) Test Mode 金流與多步驟業務邏輯邊界檢查（金額／數量異常與跨帳號 IDOR）。
     2. 制定授權與 OpSec 硬性護欄：開測前紀錄目標範圍與測試帳號、寫入／Test Mode 金流動作採人工逐步確認、要求留存 HTTP 請求與時間戳證據防止 LLM 時間線幻覺，以及明確規範異常日誌僅限本機保存或由本機推論模型整理。
     3. 於 `docs/blackbox-defense-verification-spec.md` 建立「白箱 Repo 稽核（`audit_fullstack_security.py`）vs 部署後授權黑箱驗收」分工對照表，確保不與 `docs/production-smoke-security-checklist.md` 現有條款重複。
-    4. （2026-12-06 併入原 `T-20261205-12`）唯讀審查 [`sresarehumantoo/ARTEX-CC`](https://github.com/sresarehumantoo/ARTEX-CC)（`448` stars、`AGPL-3.0-only`、`71` 個 MCP 工具、PostgreSQL 持久化 `Exploration Graph`＋`Coverage Matrix`／`record_coverage`、`127.0.0.1:8788` `Recording Proxy`＋`egress governor`、`localhost:9400` Web UI，禁止掛入全域 `~/.claude.json` 與安裝系統級 Proxy CA；亦不採信第三方 `SkillsLLM` `PASSED` 掃描標籤）之 `egress governor`（網域／IP 白名單）、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` 設計，萃取「Docker 網路隔離＋白名單出站閘＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
-  - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄、白箱黑箱分工表、`ARTEX-CC` `egress governor`／`AGPL-3.0` 審查結論與端點覆蓋矩陣範本（含 Docker 隔離自測紅線與禁含任何未授權目標攻擊 payload），且 `python tools/verify_inbox.py` 驗證通過。
+    4. （2026-12-06 併入原 `T-20261205-12`；2026-12-08 依審查修正元件職責）唯讀審查 [`sresarehumantoo/ARTEX-CC`](https://github.com/sresarehumantoo/ARTEX-CC)（`448` stars／`184` forks，2026-12-06 查詢；`AGPL-3.0-only`、`71` 個 MCP 工具、PostgreSQL 持久化 `Exploration Graph`＋`Coverage Matrix`／`record_coverage`、`127.0.0.1:8788` `Recording Proxy`、`localhost:9400` Web UI，禁止掛入全域 `~/.claude.json` 與安裝系統級 Proxy CA；亦不採信第三方 `SkillsLLM` `PASSED` 掃描標籤）之 **`egress governor`**（`egress/egress.go`，對目標之流量節流器：token bucket／jitter／並發上限／429-503 退避，由 `ARTEX_NOISE_PROFILE` 控制，預設 `off` 直通）、**`ARTEX_EXEC_EGRESS` executor 防火牆（`api/chat_egress.go` `ExecFirewall`：iptables 限制出站僅放行 loopback／DNS／proxy／allowed prefixes）與 `api/scope.go` scope 管理**、憑證加密、`AGPL-3.0` 授權邊界與 `Coverage Matrix` 設計，萃取「Docker 網路隔離＋白名單出站閘（對應 `ARTEX_EXEC_EGRESS` 與 scope 管理）＋端點覆蓋矩陣與證據綁定回報」範本並明訂嚴禁全域掛載或系統級 Proxy CA。
+  - **驗收標準（DoD）**：`docs/blackbox-defense-verification-spec.md` 建立完成，明確涵蓋五大部署後盲區之授權防禦驗證步驟、人工確認／本機 OpSec 護欄、白箱（區分腳本自動掃描與 checklist 人工查）黑箱分工表、`ARTEX-CC` `egress governor`（流量節流）／`ARTEX_EXEC_EGRESS`（iptables 出站白名單）與 `scope` 管理／`AGPL-3.0` 審查結論與端點覆蓋矩陣範本（含 Docker 隔離自測紅線與禁含任何未授權目標攻擊 payload），且 `python tools/verify_inbox.py` 驗證通過。
 
 - [ ] **`T-20261205-12`**｜**[優先級：低]** 唯讀審查 `sresarehumantoo/ARTEX-CC` 之 `egress governor`、憑證加密與 `Coverage Matrix` 設計，整理自有服務授權黑箱自測隔離規範至 `docs/artex-cc-authorized-pentest-eval.md`
   - **狀態**：⚪ 不做（已併入 `T-20261204-03` 統一產出 `docs/blackbox-defense-verification-spec.md`）

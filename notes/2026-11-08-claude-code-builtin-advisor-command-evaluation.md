@@ -22,8 +22,8 @@ tags:
   - sonnet
   - fable
   - agent-advisor
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 ---
 
 # Claude Code 原生 `/advisor` 指令與伺服端 `advisor_20260301` 工具評估：Sonnet 主模型＋Opus/Fable 顧問機制與本地 `SanHsien/agent-advisor` 架構對比
@@ -65,7 +65,7 @@ revised_at: "2026-12-06"
 - **對分析的影響**：
   - 作者欄原寫「Claude Taiwan 社團分享」，頁面顯示發文者是 Richie Yang；已更正。
   - 圖片顯示顧問也可以設成 `sonnet`，還有 `/advisor off` 與不帶參數的查詢用法；第 1 節 Where 原本只列 `opus` 與 `fable`，已補齊。
-  - 最重要的新資訊是成本：兩則高讚留言都指出顧問每次被呼叫都會收到整段對話，對話越長越貴，其中一則還說沒有快取。原筆記的對照表只把「讀完整歷史」當成思路被錨定的問題，沒提到費用；已在對照表補一列。「沒有快取」是留言者的說法，本次未對照官方文件查證。
+  - 最重要的新資訊是成本：兩則高讚留言都指出顧問每次被呼叫都會收到整段對話，對話越長越貴，其中一則還說沒有快取。原筆記的對照表只把「讀完整歷史」當成思路被錨定的問題，沒提到費用；已在對照表補一列。「沒有快取」後續已由 `T-20261108-07` 對照官方文件證實（Claude Code 內顧問讀對話不快取；API 端 `caching` 預設 `null` 可自行開啟，詳見 `docs/claude-advisor-cost-check.md`）。
   - 留言裡的替代做法（先整理成檔案再給顧問看、用子代理、上層派工）和本機 `agent-advisor` 的路線一致，補進第 3 節作為佐證。
   - 2026-11-17 補讀後：`江品陞` 的第二則留言是對「先整理成檔案再給顧問看」這個替代做法的實測反例。第 3 節原本把這個做法和子代理派工並列為「與本機路線一致」，寫得太寬；已改成只有「有工具、Context 乾淨的獨立代理」才算同向，純摘要輸入的做法要標明限制。這不影響已完成的 `T-20261108-07`（它查的是計費與快取），不新增任務。
   - 本機 `cost-policy.md` 目前只寫「要先確認費用來源支援」，沒有寫明「顧問呼叫成本隨對話長度成長」這個具體風險。新增任務 `T-20261108-07`：先查證官方計費與快取行為，再把結論寫進成本規則。狀態因此由 `archived` 改為 `pending`。
@@ -117,9 +117,9 @@ Anthropic 原生 `/advisor`（Executor 主導＋中途請教 Advisor）與本機
 | **主會話模型（Primary）** | 較小模型（如 `sonnet`），因規則限制顧問位階必須 $\ge$ 主模型 | 旗艦推理模型（`Opus 5.5 / medium`），直接把關需求理解與最終驗收 |
 | **觸發決策權** | 由較弱的 Executor 模型「自覺卡關」才觸發（顯示 `Advising` $\rightarrow$ `Reviewed`） | 由頂層 Architect 依任務風險與規格完整度事前強制分流（`SELECTIVE ROUTE`） |
 | **Context 隔離性** | 顧問直接讀取主會話完整歷史（共享同一段上下文，易受既有思路錨定） | 實作子代理（Implementer）與審查子代理（Reviewer）皆為 **Fresh Context**，不帶作者偏見 |
-| **顧問呼叫成本** | 留言回報：每次呼叫都把整段對話送給顧問，對話越長越貴；有留言稱沒有快取（未查證） | 派給子代理的是另外寫的精簡任務說明，不帶主對話歷史 |
+| **顧問呼叫成本** | 官方文件已證實（見 `docs/claude-advisor-cost-check.md`）：每次呼叫送出完整對話，Claude Code 內不快取（API 端預設關閉），以顧問模型費率計費 | 派給子代理的是另外寫的精簡任務說明，不帶主對話歷史 |
 | **3P Gateway 相容性** | 依賴 Anthropic 伺服端專用 `advisor-tool-2026-03-01` Beta，第三方代理（如 OpenCodex）未必支援 | 純標準 Subagent / Tool 契約，跨原生與 3P 環境、跨五大平台（Claude/Codex/AGY/Cursor/Hermes）皆可運作 |
-| **Fable 額度風險** | 若設 `/advisor fable`，每次自動觸發皆消耗額外點數（Credits），且觸發時機不受控 | 本機 `~/.claude/doctrine/10-model-dispatch.md` 明訂：`fable` 需額外點數，預設禁用，不自動混搭 |
+| **Fable 額度風險** | 若設 `/advisor fable`，部分將 Fable 計入 usage credits 的方案每次觸發皆消耗額外點數（其他方案計入方案用量上限），且觸發時機不受控 | 本機 `~/.claude/doctrine/10-model-dispatch.md` 允許子 agent 依任務選用 `fable`（消耗 Fable 週額度，週額度緊時改 `opus`）；`claude-3p.md` 規定不為混搭自動改用 Fable（2026-12-08 依審查更正，原寫「預設禁用」已過時） |
 
 ---
 
@@ -134,7 +134,7 @@ Anthropic 原生 `/advisor`（Executor 主導＋中途請教 Advisor）與本機
    - **「只給摘要」的做法有實測反例（2026-11-17 補讀）**：`江品陞` 回報他做過讓主 session 挑 Context 給顧問的外掛，顧問的建議常常不是最佳解，因為摘要帶著主 session 的先入為主，而顧問沒有工具可以自己補查。他改成開工前先派 Context 乾淨、有搜尋與讀檔工具的探索代理。本機的獨立審查代理本來就有讀檔與搜尋工具、不吃主對話，屬於他說的後者；派工時要注意的是**不要只丟一份主 session 寫的摘要給審查者**，要給它原始檔案路徑讓它自己讀。這是單一使用者的經驗，沒有對照實驗。
    - 也有相反的回報（覺得顧問模式省額度），以及 Opus 自行開出二十多個子代理、一天內用掉大量週額度的例子。兩種模式都可能失控，差別在有沒有事前的路由宣告與數量上限。
 3. **結論（原評估不衍生任務；重審後新增一項成本警語任務）**：
-   - 該貼文介紹的 `/advisor opus | fable` 屬於「以 Sonnet 為主模型」的省費折衷用法；而本機環境已採用更嚴謹的「Opus 5.5 主控 ＋ `SanHsien/agent-advisor` 風險分流 ＋ Fresh-Context 獨立審查」架構，並已在制度檔中針對原生 `/advisor` 與 `fable` 點數消耗訂立明確邊界。原評估因此把本篇歸檔備查。2026-11-16 重審留言後，發現成本規則少了一條具體警語，新增下列任務。
+   - 該貼文介紹的 `/advisor opus | fable` 屬於「以 Sonnet 為主模型」的省費折衷用法；而本機環境已採用更嚴謹的「Opus 5.5 主控 ＋ `SanHsien/agent-advisor` 風險分流 ＋ Fresh-Context 獨立審查」架構，並已在制度檔中針對原生 `/advisor` 預設關閉與不為混搭自動改用 `fable` 訂立邊界（子 agent 則依 `10-model-dispatch.md` 視任務選用 `fable` 或於週額度緊時改 `opus`）。原評估因此把本篇歸檔備查。2026-11-16 重審留言後，發現成本規則少了一條具體警語，新增下列任務。
 
 ---
 

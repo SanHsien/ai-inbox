@@ -6,7 +6,8 @@ source_platform: "Facebook / GitHub"
 author: "Chichieh Huang (wsxqaza12)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
-written_by: "hermes/gemini-4-hydrogen@20261205-multisession"
+written_by: "hermes/gemini-4-hydrogen@20261205-multisession; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 status: pending
 cluster: 1
 cluster_role: "多Session工程治理"
@@ -30,7 +31,7 @@ tags:
 
 - **來源連結**：
   - Facebook 貼文：[Generative AI 技術交流中心貼文（#帶AI跑長任務 1）](https://www.facebook.com/groups/gaitech/permalink/1860378705146336/)（短網址 `https://www.facebook.com/share/p/1CdzzrkNDF/`，`2026-12-03` 發表）
-  - 開源倉庫：[`wsxqaza12/skill-multi-session-engineering`](https://github.com/wsxqaza12/skill-multi-session-engineering)（`11` stars、`2` forks、`MIT` 授權、Node 22+ 零相依、`2026-12-03` 更新）
+  - 開源倉庫：[`wsxqaza12/skill-multi-session-engineering`](https://github.com/wsxqaza12/skill-multi-session-engineering)（`11` stars、`2` forks，2026-12-05 查詢；`MIT` 授權、Node 22+ 零相依、`2026-12-03` 更新）
 - **分析日期**：`2026-12-05`
 - **當前狀態**：`🔴 未做 (Pending)`
 
@@ -52,14 +53,14 @@ tags:
 1. **寫審分離＋硬上限停損**：
    - 非作者獨立審查（兩週跑 `634` 輪審查、首輪打回 `60%`，合併 `581` 個 PR 僅退回 `6` 個）。
    - **只修 `P0/P1` 才擋合併**，且明訂「**修正超過 `3` 輪或卡住超過半天強制往上報（換做法／縮範圍／停掉）**」，防止審查迴圈燒乾額度。
-2. **禁止無紀律互敲（防平方級喚醒爆炸）**：
-   - 下屬不跨部門私聊，只向直屬上級回報；跨線只留「合併、碰正式站、正式對外介面」三種接口。
-   - 一般進度寫入看板與日誌，不 `@` 任何人；非緊急點名改每 **`20` 分鐘批次彙整**，只有 `@編號!` 才即時喚醒。
+2. **禁止無紀律互敲（防平方級喚醒爆炸，2026-12-08 依審查區分來源）**：
+   - **出自 FB 貼文（作者自述，repo 未收錄）**：下屬不跨部門私聊，只向直屬上級回報；跨線只留「合併、碰正式站、正式對外介面」三種接口；非緊急點名改每 **`20` 分鐘批次彙整**，只有 `@編號!` 才即時喚醒。
+   - **出自 repo `SKILL.md`（一手實查）**：採 **`desk wait` 背景等待**與**讀看板卡不傳訊**機制，將跨線主動傳訊限縮為三種情況：**需要決定、卡住、介面或共用檔變動**。
 3. **四道防偽造驗證關卡**：
    - **(a) 交叉核對測試回報**：禁寫「全部通過」，強制報出「跑了 `N` 個／共 `M` 個」與每檔 exit code（作者曾遇報告全過卻漏跑 `458` 個核心測試中的 `356` 個）。
    - **(b) 發版前真實客戶端跑一輪**：揪出 mock 測不到的多餘欄位拒收問題。
-   - **(c) 「做完」定義到使用者拿到為止**：新功能預設開啟，避免 `94` 個 worker 產出全鎖在「尚未開啟」旗標後。
-   - **(d) 糾正即固化為執行前檢查（Pre-tool Hook）**：例如攔截 `pkill -f` 誤殺自己 session、自動推導受影響測試清單。
+   - **(c) 「做完」定義與預設旗標（區分情境）**：FB 貼文面向使用者交付主張新功能預設開啟，避免 `94` 個 worker 產出全鎖在「尚未開啟」旗標後；repo `SKILL.md`/`pitfalls.md` 則針對測試相容情境主張新功能預設關閉，以免影響既有測試。
+   - **(d) 糾正即固化為執行前檢查（Pre-tool Hook）**：例如 FB 貼文提及攔截 `pkill -f` 誤殺自己 session（repo `pitfalls.md` 實寫 `pgrep -f` 會比對到自己的 shell）、自動推導受影響測試清單。
 4. **人類決策收斂台（`desk`）與 Hook 自動再教育**：
    - 把所有待拍板事項收斂為單頁卡片（附背景、選項、建議；兩週處理 `327` 題、回覆中位數 `42` 分鐘）；提問 session 掛背景等待並先做其他事。
    - **只有本人親口答覆才算核准**（別的 session 轉述不算），既有決定原話編號保存；新開或壓縮醒來的 session 透過啟動 hook 自動重注組織圖與聯絡規則。
@@ -79,9 +80,9 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-11`**｜**[優先級：中]** 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「防互敲喚醒節流」規範整理至 `docs/multi-session-engineering-lessons.md`
+- [ ] **`T-20261205-11`**｜**[優先級：中]** 唯讀對照 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md` 與 `reference/`，抽取「`P0/P1` 擋合併與 3 輪停損」、「`N/M` 測試交叉核對」及「`desk wait`／看板卡與三種限定傳訊（並附註 FB 貼文 20 分鐘批次喚醒自述）」規範整理至 `docs/multi-session-engineering-lessons.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-session-engineering-lessons.md`（收錄於集群 1；**僅作多 Agent 工程治理規範對照與規格沉澱，不安裝 `desk` 常駐服務，亦不直接修改既有 `agent-relay` 或 `harness-guard` 程式**）
   - **具體做法**：
-    1. 唯讀檢視 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md`、`reference/dispatch-brief.md` 與相關檢查腳本概念，摘錄其可複用規則。
-    2. 對照本機既有 `agent-relay` + Hermes Kanban + `ai-quality-gates`，整理出 3 項可直接落地的治理補強建議（`P0/P1` 審查分級與 3 輪停損、`N/M` 測試總數交叉核對、非緊急通知批次彙整）寫入 `docs/multi-session-engineering-lessons.md`。
+    1. 唯讀檢視 `wsxqaza12/skill-multi-session-engineering` 的 `SKILL.md`、`reference/dispatch-brief.md` 與 `reference/pitfalls.md`，摘錄 repo 實際規範（`P0/P1` 擋合併與 3 輪停損、`N/M` 測試回報、`desk wait` 背景等待、讀看板卡不傳訊、三種限定傳訊情況：需要決定／卡住／介面或共用檔變動）；並明標「20 分鐘批次彙整與 `@編號!` 即時喚醒」出自 FB 貼文（作者自述，repo 未收錄）。
+    2. 對照本機既有 `agent-relay` + Hermes Kanban + `ai-quality-gates`，整理出 3 項可直接落地的治理補強建議（`P0/P1` 審查分級與 3 輪停損、`N/M` 測試總數交叉核對、以看板卡＋限定傳訊／非緊急通知批次彙整防互敲）寫入 `docs/multi-session-engineering-lessons.md`。
   - **驗收標準（DoD）**：`docs/multi-session-engineering-lessons.md` 建立完成，清楚區分「已採納規範 vs 不移植之 tmux/desk 元件」，且 `python tools/verify_inbox.py` 驗證通過。

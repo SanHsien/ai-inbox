@@ -24,8 +24,8 @@ tags:
   - cloud-security
   - claude-code-phishing
   - zero-trust
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 ---
 
 # Nicholas Lin 醫師 GCP Vertex AI 盜用案深度鑑別診斷：假 Claude Code 釣魚、AMOS 竊密木馬、Cookie 劫持與 LLMJacking 雲端算力變現攻擊鏈
@@ -36,8 +36,9 @@ revised_at: "2026-12-06"
 - **歸屬集群**：集群 3：Agent 原生工具鏈、環境感知與擴充生態（角色：`雲端憑證竊取與LLMJacking防禦`）
 - **當前狀態**：`🟢 已完成 (Done)`
 - **官方資安威脅報告參照**：
-  - [Google Cloud Threat Intelligence: LLMJacking - Monetizing Compromised Cloud Models](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models)
-  - [Huntress Threat Report: AMOS Stealer Targeting macOS Developers via AI Lures](https://www.huntress.com/blog/amos-stealer-chatgpt-grok-ai-trust)
+  - [Google Cloud Threat Intelligence: The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models)（GTIG / Mandiant，2026-11-03）
+  - [Bitdefender Labs: Fake Claude Code Google Ads Malware](https://www.bitdefender.com/en-us/blog/labs/fake-claude-code-google-ads-malware)（假 Claude Code 搜尋廣告散布 macOS 竊密程式之公開紀錄）
+  - [Huntress: AMOS Stealer Exploits AI Trust: Malware Delivered Through ChatGPT and Grok](https://www.huntress.com/blog/amos-stealer-chatgpt-grok-ai-trust)（2025-12-09；另一宗透過 ChatGPT／Grok 分享對話誘導之 AMOS 手法，僅供 IOC 參考）
 - **相關交叉參照**：
   - [`notes/2026-11-02-microphone-anti-overengineering-eight-agent-rules.md`](./2026-11-02-microphone-anti-overengineering-eight-agent-rules.md)（麥克風 8 條規約：雙向門自主推進 vs 單向門高危資安審批）
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四角色派工與執行時期規範）
@@ -91,7 +92,7 @@ revised_at: "2026-12-06"
 
 ### 1.1 災情爆發概況
 - **攻擊時間**：某日凌晨 4 點起，大量國外 IP（巴拿馬等跳板）於 1 小時內狂暴呼叫作者 GCP 專案的 **Vertex AI API**（主要為 Gemini Flash 與視訊生成模型）。
-- **財務損失**：1 小時內產生將近新台幣 30,000 元帳單（事後 Google 當天傍晚受理申訴，經協商減免大部分費用）；若非作者清晨 6 點早起收到 Google「Early signal anomaly detection（異常暴增 1000%）」警告信並緊急**關閉 Billing Account、撤下專案與網站止血**，帳單恐於幾小時內達到數萬美元破產級別。
+- **財務損失**：1 小時內產生將近新台幣 30,000 元帳單（事後 Google 當天傍晚受理申訴，經協商減免大部分費用）；若非作者清晨 6 點早起收到 Google「Early signal anomaly detection（異常暴增 1000%）」警告信並緊急**關閉 Billing Account、撤下專案與網站止血**，帳單恐於幾小時內持續擴大（註：數萬美元破產級別為本庫風險推算）。
 - **產業災情共振**：貼文下方多位工程師回報相同遭遇——有人被盜刷 18,000 美元（Google 甚至派遣代理商追討帳單），有人專案被未授權建立 8 台虛擬主機、Vertex AI 費用近二萬（留言未寫幣別），Google 多次延長審查仍無結果。
 
 ---
@@ -125,7 +126,7 @@ revised_at: "2026-12-06"
 |                                         ▼                                               |
 | [發動日] 雲端算力變現 (LLMJacking & Impact)                                             |
 | 凌晨利用巴拿馬跳板 IP，持 Service Account Private Key 大量呼叫 Vertex AI (Gemini Flash)  |
-| 進行黑產模型推理或轉售給下游黑產顧客 (每小時消耗數百至數千美元算力)                     |
+| 進行黑產模型推理或轉售給下游黑產顧客（本庫推算高併發下可達每小時數百至數千美元）        |
 +-----------------------------------------------------------------------------------------+
 ```
 
@@ -133,25 +134,25 @@ revised_at: "2026-12-06"
 
 ### 2.1 為什麼傳統防護完全失效？
 1. **沒有 API Key 洩漏**：作者電腦沒有存 `.env`，沒有 push 到 GitHub，也沒有安裝 `gcloud` CLI。傳統的 Git Secrets Scanner（如 TruffleHog、GitGuardian）在此情境完全靜默。
-2. **2FA（雙身分驗證）形同虛設**：AMOS 木馬竊取的是**已認證的瀏覽器 Session Cookie 與 Token**。駭客直接將 Cookie 導入瀏覽器發送請求，在 Google 看來完全是本人在正常操作，完全不會觸發「新裝置登入」通知或 2FA 推播。
+2. **2FA（雙身分驗證）形同虛設（作者推論）**：依作者排除法推論，若 AMOS 木馬竊取的是**已認證的瀏覽器 Session Cookie 與 Token**，駭客直接將 Cookie 導入瀏覽器發送請求，在 Google 看來即如同本人在正常操作，可能不會觸發「新裝置登入」通知或 2FA 推播。
 3. **GCP Budget Alert 只是「事後軟提醒」而非「即時硬熔斷」**：
-   - 作者原本已設定 50 美元花費通知，但 GCP 傳統的 Budget Alert 是**非即時的批次通知**（常延遲 3～5 小時）。
+   - 作者原本已設定 50 美元花費通知，但 GCP 傳統的 Budget Alert 是**非即時的批次通知**（官方說明第一封通知可能延遲數小時，成本資料亦有延遲）。
    - 更致命的是：**Budget Alert 預設不會中斷服務**！攻擊者可以毫無阻礙地繼續狂刷 API，直到信用卡額度刷爆。
    - 作者補充：Google 近期才推出 Hard cap（達上限即停用服務），但只涵蓋部分服務，不是整個專案都能設；事發當時擋不住這次攻擊。
 
 ---
 
-## 3. LLMJacking 新型態雲端威脅解構
+## 3. LLMJacking 新型態雲端威脅解構（2026-12-08 依 Google 原文修正）
 
-依據 Google Cloud Threat Intelligence 官方報告，**LLMJacking** 是 2024～2026 年威脅暴增最快的雲端攻擊手手法：
+依據 Google Cloud Threat Intelligence（GTIG）與 Mandiant 報告（2026-11-03），GTIG 預期攻擊者將越來越偏好 **LLMJacking** 以取代傳統加密貨幣挖礦（cryptojacking）；報告記載實際事件中費用於數小時內（`in a matter of hours`）即可累積，單日詐欺費用可超過 `10 萬美元`，有組織累計可達 `100 萬美元`。下表對照兩類攻擊特徵（除標註 GTIG 報告者外，其餘定性對比與量級為本庫推算、未查證）：
 
 | 攻擊維度 | 傳統虛擬貨幣挖礦（Cryptojacking） | 新型 LLM 算力竊取（LLMJacking） |
 | :--- | :--- | :--- |
-| **目標資源** | 雲端 CPU / GPU 實例算力 | Vertex AI, Bedrock, Azure OpenAI API |
-| **變現路徑** | 挖門羅幣等加密貨幣（收益每小時幾美分） | 透過反向代理轉售便宜 LLM Token（收益暴利） |
-| **偵測難度** | 高 CPU 使用率易被警報抓包 | 正常 HTTPS API 請求，偽裝成合法應用流量 |
-| **財務破壞力** | 受限於 VM 配額（每小時數十美元） | 依賴模型調用量計費，1 小時可刷破數千美元 |
-| **潛伏期** | 幾天內被監控驅逐 | 可埋設 Service Account 潛伏數週至數月 |
+| **目標資源** | 雲端 CPU / GPU 實例算力 | Vertex AI、Bedrock、`Microsoft.CognitiveServices` 等雲端模型 API（GTIG 原文） |
+| **變現路徑** | 挖取加密貨幣 | 透過反向代理轉售遭竊模型算力（GTIG 原文） |
+| **偵測難度** | 高 CPU 使用率較易觸發資源異常警報（本庫推算） | 正常 HTTPS API 請求，易混入合法應用流量 |
+| **財務破壞力** | 受限於 VM 配額（本庫推算） | 依模型調用量計費，數小時內即可累積高額費用，GTIG 報告記載單日可逾 10 萬美元 |
+| **潛伏期** | 較易因資源滿載暴露（本庫推算） | 可埋設 Service Account 維持長期存取（本庫推算） |
 
 ---
 

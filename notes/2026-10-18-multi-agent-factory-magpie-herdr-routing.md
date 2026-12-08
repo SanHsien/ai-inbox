@@ -3,11 +3,11 @@ id: 2026-10-18-multi-agent-factory-magpie-herdr-routing
 title: "多 Agent 生產力工廠實戰架構：Magpie 統一網關、Herdr 終端復用、Obsidian 接棒交接與額度感知動態路由解構"
 source_url: "https://github.com/yetone/magpie"
 source_platform: "Threads / GitHub"
-author: "Threads 社群實戰者 / yetone & herdrdev"
+author: "原 Threads 作者不明；工具作者：yetone（magpie）、herdrdev（herdr）"
 analyzed_at: 2026-10-18
 analyzed_by: "Antigravity"
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 status: done # pending | in-progress | done | archived
 cluster: "1"
 cluster_role: "跨 CLI 與階層派工"
@@ -28,8 +28,8 @@ tags:
 
 # 多 Agent 生產力工廠實戰架構：Magpie 統一網關、Herdr 終端復用、Obsidian 接棒交接與額度感知動態路由解構
 
-- **來源連結**：[yetone/magpie (GitHub)](https://github.com/yetone/magpie) ｜ [herdrdev/herdr (GitHub)](https://github.com/herdrdev/herdr) ｜ [OrcaRouter](https://github.com/orcarouter)
-- **發布平台 / 作者**：`Threads 對話節錄` / `yetone & herdrdev 社群實戰者`
+- **來源連結**：[yetone/magpie (GitHub)](https://github.com/yetone/magpie) ｜ [herdrdev/herdr (GitHub)](https://github.com/herdrdev/herdr) ｜ [OrcaRouter (Continuum AI)](https://www.orcarouter.ai/it/blog/what-is-an-llm-router) ｜ [stablyai/orca (GitHub)](https://github.com/stablyai/orca)
+- **發布平台 / 作者**：`Threads 對話節錄` / `原 Threads 作者不明；工具作者：yetone（magpie）、herdrdev（herdr）`
 - **相關交叉參照 / 整併來源**：
   - [`yetone/magpie` Routing 與訂閱風險增補（2026-10-31 `@elderengineer` 貼文，2026-12-06 整併入本篇）](https://www.facebook.com/share/p/1DUcM7oeus/)
   - `notes/2026-10-31-openbot-local-first-multi-agent-desktop-workspace.md`（OpenBot 本地優先工作台）
@@ -100,7 +100,7 @@ tags:
 3. **知識漂移與修改衝突**：多個 Agent 隨意改動專案程式碼與技能庫，缺乏簽入/簽出（打卡）與接力交接制度。
 4. **Token 焦慮與額度踩雷**：沒有全局額度感知，把簡單批次丟給貴模型（Opus）燒乾配額，或在大任務中途觸發 Rate Limit 導致整個任務爛尾。
 
-本則 Threads 節錄精準揭示了目前一線資深實戰者運作的**「多 Agent 生產力工廠（Multi-Agent Factory）四大支柱」**，並點名整合了 **Magpie**、**Herdr**、**ORCA** 與 **LibreChat** 等核心神器：
+本則 Threads 節錄提及多 Agent 工廠協同概念（註：下圖第 1、2、5 項無外部出處可對，詳見第 0 段），並點名整合了 **Magpie**、**Herdr**、**Orca (`stablyai/orca`) / OrcaRouter** 與 **LibreChat** 等工具：
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -154,16 +154,16 @@ tags:
    - 官方站點：`usemagpie.ai`。
    - **痛點解決**：各家 Coding Agent（Claude Code, Codex, Aider, OpenCode）原本各自綁定特定設定。Magpie 在本地提供統一的 OpenAI/Anthropic 相容 Gateway。
    - **混搭突破**：支援將 **Codex 指向 DeepSeek-V3/R1**、或將 **Claude Code 指向 Kimi / GLM**，大幅降低日常施工成本。
-   - **自動容錯（Failover）**：內建 Quota 監控，當某家模型遇到 429 Rate Limit 或額度耗盡時，自動容錯切換至備援 Key 或模型。**前提**：同一供應商要有第二個帳號，或已把多個模型設成路由群組（策略有 fail-over／smart／pace）；只有一個帳號又沒有群組時無處可切，錯誤會照樣傳回 agent。
-   - **機密遮罩**：請求離開本機前把金鑰、密碼等換成佔位符，回應回來再還原；模型因此看不到真值。
-   - **額度風險**：經 magpie 使用 Claude 訂閱時走的是 `claude -p` 無頭模式，維護者在 issue #606 說明系統提示詞會疊加、快取接不上時會整段重寫；有使用者實測額度效率約為互動式的一半（樣本不大）。
+   - **自動容錯（Failover）**：內建 Quota 監控，當某家模型遇到 429 Rate Limit 或額度耗盡時，自動容錯切換至備援 Key 或模型。**前提**：同一供應商要有第二個帳號，或已把多個模型設成路由群組（架構圖列 `fail-over`／`smart`／`pace` 三種，README Routing groups 表實際模式為 `smart`、`order`、`rotate`、`usage`、`pace`、`weight`、`fast`）；只有一個帳號又沒有群組時無處可切，錯誤會照樣傳回 agent。
+   - **機密遮罩（預設關閉，需於 Settings → Privacy 開啟）**：請求離開本機前把金鑰、密碼等換成佔位符，回應回來再還原；模型因此看不到真值。
+   - **額度風險**：經 magpie 使用 Claude 訂閱時走的是 `claude -p` 無頭模式，維護者在 issue #606 說明系統提示詞會疊加、快取接不上時會整段重寫；有貢獻者實測額度效率約為互動式的一半（樣本不大，且同一 issue 另有反例，維護者亦未下定論）。
 2. **`herdrdev/herdr` (Rust 打造的 Agent-Native 終端復用器)**：
    - 官方站點：`herdr.dev`。
    - **非傳統 tmux**：傳統 tmux 只能分屏文字；Herdr 原生解析 PTY 的輸出狀態，直接在介面標示各 pane 的 agent 狀態。官方 README 只列三種：**working（執行中）、blocked（停下來等回答）、idle（閒置）**；原稿寫的 Completed／Errored 查無依據。（2026-11-18 補：示範影片的側邊欄另有 `done` 標籤，介面上至少四種。）
    - **Agent 互派工（Agent-to-Agent Socket API）**：Agent 可以透過 Herdr 提供的 Socket API 主動在相鄰 Pane 召喚另一個 Agent 執行子任務，並監聽其完成訊號。
-3. **`ORCA` / `OrcaRouter` (智慧動態模型路由與多 Agent 開發環境)**：
-   - **OrcaRouter**：動態分析 Prompt 語意複雜度，自動選擇性價比最高之模型（大腦 vs. 施工）。
-   - **Orca ADE**：利用 Git Worktrees 為平行執行的多個 Coding Agent 提供完全隔離的工作目錄，避免代碼覆寫衝突。
+3. **`OrcaRouter`（Continuum AI）與 `Orca`（`stablyai/orca`）——兩個不同團隊的獨立產品（2026-12-08 依審查拆開）**：
+   - **`OrcaRouter`**（[Continuum AI](https://www.orcarouter.ai/it/blog/what-is-an-llm-router)、[arXiv/alphaXiv `2605.30736`](https://www.alphaxiv.org/abs/2605.30736)）：依 Prompt 語意複雜度分流到不同模型的 LLM 路由服務。
+   - **`Orca`**（[`stablyai/orca`](https://github.com/stablyai/orca)，MIT，官網 `orca.dev`）：利用 Git Worktrees 隔離平行執行多個 Coding Agent 的桌面工作環境（原第 0 段 `@lihuaizhi` 列於多 Agent 編排層之「Orca」應指此工具）。
 4. **`LibreChat`**：
    - 作為人工介入、視覺化 Prompt 測試、知識庫調用與各模型對話的統一多模型 UI 前端。
 

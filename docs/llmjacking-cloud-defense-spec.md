@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | 來源自述（未查證原文） | 既有筆記將 Nicholas Lin 的遭遇描述為假 Claude Code 下載後發生 GCP 異常費用 | [原貼文](https://www.facebook.com/100044633940228/posts/29811157725155734/) 本次無法取得全文；[本庫轉述](../notes/2026-11-04-nicholas-lin-gcp-vertex-ai-amos-llmjacking.md) 不是獨立證據。姓名歸屬、日期、損失及細節皆未查證。**2026-11-21 更正**：這一列寫於 11-14；筆記在 11-16、11-17 重審時已讀到貼文全文、1 張圖與平台可顯示的 67 則留言（見筆記第 0 段）。所以「發文者、發文時間（11 月 4 日 00:03，UTC+8）、損失將近新台幣 3 萬元、Google 受理申訴後減免大部分」現在是**讀過原文的作者自述**，不再是「無法取得原文」。但圖只是標題卡，沒有帳單、Log 或木馬檔案截圖；作者說 `~/.agent` 腳本已不存在，「Cookie／Session 被偷」是他用排除法的推論。鑑識層級的證據仍然沒有，下一列的判斷不變。 |
 | 個案鑑別推測 | 木馬竊取 Cookie／憑證，再建立服務帳號維持存取，最後呼叫模型 API，是待驗假說 | 需個案端點鑑識、登入與 Cloud Audit Logs 支持；目前未取得。不能宣稱「完美繞過 2FA」、精確啟用時間／數量、來源 IP 國別或特定模型已確認。 |
-| 已確認的一般威脅指標 | Huntress 調查另一宗 AMOS 入侵，列出 `/Library/LaunchDaemons/com.finder.helper.plist`、`.agent` 與 `.helper` | [Huntress 原始調查及 IOC 表](https://www.huntress.com/blog/amos-stealer-chatgpt-grok-ai-trust)；不能用另一案 IOC 證明本案感染 AMOS。`~/.mainhelper` 作為本案特徵仍未查證。 |
+| 已確認的一般威脅指標 | Huntress 調查另一宗 AMOS 入侵，列出 `/Library/LaunchDaemons/com.finder.helper.plist`、`.agent` 與 `.helper`；Trend Micro 公開 IOC 另列出 `~/.mainhelper` | [Huntress 原始調查及 IOC 表](https://www.huntress.com/blog/amos-stealer-chatgpt-grok-ai-trust)、[Trend Micro AMOS 分析](https://www.trendmicro.com/en_gb/research/25/i/an-mdr-analysis-of-the-amos-stealer-campaign.html)；不能用他案 IOC 證明本案感染 AMOS。`~/.mainhelper` 已是公開 AMOS IOC，本案是否命中仍未查證。 |
 | 已確認的一般雲端濫用行為 | 竊取憑證、建立未授權身分與濫用模型資源有研究紀錄 | [Google 原始調查](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models)；不是 Nicholas Lin 案的鑑識報告。 |
 
 以下是**待驗攻擊鏈**，不是已確認的個案時序：
@@ -33,7 +33,7 @@
 
 | 平台 | AI 計費範圍（不列固定價格） | 預算通知後可採取的機制 | 邊界與限制 |
 | :--- | :--- | :--- | :--- |
-| GCP Vertex AI | 模型與輸入／輸出等使用量依 [官方價目](https://cloud.google.com/vertex-ai/generative-ai/pricing)；不同模式／SKU 須逐項查價 | Budget -> Pub/Sub -> 函式比對成本 -> `projects.updateBillingInfo` 清空計費帳戶 | 屬於**延遲式自動停用**；[官方 Limitations](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications#limitations) 明言仍可能超支。停用波及專案服務，可能造成資源刪除；重新啟用需手動配置，不能保證服務復原。 |
+| GCP Vertex AI | 模型與輸入／輸出等使用量依 [官方價目](https://cloud.google.com/vertex-ai/generative-ai/pricing)；不同模式／SKU 須逐項查價 | 支援的服務可設官方 [spend cap budget](https://docs.cloud.google.com/billing/docs/how-to/budgets) 自動暫停；其餘走 Budget -> Pub/Sub -> 函式比對成本 -> `projects.updateBillingInfo` 清空計費帳戶 | spend cap 僅涵蓋官方明列支援之服務；Pub/Sub 方案屬於**延遲式自動停用**，[官方 Limitations](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications#limitations) 明言仍可能超支。停用波及專案服務，可能造成資源刪除；重新啟用需手動配置，不能保證服務復原。 |
 | AWS Bedrock | 隨選依模型用量計價，另有預佈建等模式，參照 [官方價目](https://aws.amazon.com/bedrock/pricing/) | [Budgets Actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html) 可自動或核准後套用 IAM／SCP，或處置指定 EC2／RDS；模型呼叫須另設拒絕策略 | [AWS 通知延遲說明](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) 指出收到通知前可能已超支。停 EC2 不等同封鎖 Bedrock；策略範圍外的資源與既有費用須另查。 |
 | Azure OpenAI | 用量與部署計費模式應依 [官方成本規劃](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/manage-costs) 核對 | Cost Management Budget -> Action Group -> Logic App／Automation Runbook 等，[官方範例](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cost-management-budget-scenario) 示範自動化資源處置 | [官方預算文件](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) 明言預算本身不停用資源；資料通常延遲 8–24 小時、每 24 小時評估。Action Group 僅支援訂用帳戶與資源群組範圍；不是全訂用帳戶即時停費保證。 |
 

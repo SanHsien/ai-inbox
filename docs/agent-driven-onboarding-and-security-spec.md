@@ -19,7 +19,7 @@
 | **[筆記歸納]** | 筆記作者（Antigravity）對原專案的整理，原專案本身沒有這樣命名 | 「5 大核心設計模式」 |
 | **[本 repo 延伸]** | 本 repo 為了資安自行加上的規則，原專案與 agents.md 都沒有寫 | 禁止 `curl ... \| sh`、公開網址暴露風險 |
 
-筆記說的「HengYu Lin」與原專案 commit 作者名稱不同（commit 顯示為 `wolfgangyu`，倉庫擁有者是 `castlen3`）；本文只以倉庫內容為準，不對作者身分下結論。
+筆記說的「HengYu Lin」與原專案 commit 作者名稱不同（commit 作者包含 `castlen3`、`M4pro` 及最新一筆 PR #2 的 `wolfgangyu`，倉庫擁有者是 `castlen3`）；本文只以倉庫內容為準，不對作者身分下結論。
 
 ---
 

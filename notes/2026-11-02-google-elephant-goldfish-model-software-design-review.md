@@ -25,8 +25,8 @@ tags:
   - claude-code
   - antigravity
   - codex
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; antigravity/gemini-4-neon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-08"
 ---
 
 # Google 開源 Elephant-Goldfish Model (EGM) 架構解構：大象長記憶規劃、金魚零上下文對抗審查與軟體設計工業化
@@ -35,7 +35,7 @@ revised_at: "2026-12-06"
 - **核心作者**：WhaleAgent（@whaleagent）
 - **發明者與原創文獻**：Dave Rensin（上游 README 列出他的原始文章〈Elephants, Goldfish, and the New Golden Age of Software Engineering〉；「Google 傑出工程師」頭銜未查證）
 - **開源專案**：[google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)（放在 `google` 組織下，README 註明不是 Google 官方支援的產品；網站 [egm.dev](https://egm.dev)；2026-11-16 查 GitHub API 約 2 萬星）
-- **分析主題**：解構 Google 開源之軟體工程 AI 協同外掛「**Elephant-Goldfish Model（EGM，大象-金魚模型）**」。剖析每日支撐數千名 Google 工程師的「設計先行（Design-first）」核心範式——由具備深厚歷史記憶的「**大象（Elephant）**」負責梳理需求、記錄決策並草擬系統規格，再派發多個**完全不帶對話歷史、純粹依據文件與源碼進行挑剔的「金魚（Goldfish）」零記憶子代理**進行對抗式盲審，設計過關後才實作（上游並未用工具強制這個順序，README 也寫明小而明確的 bug 修復不必走這套流程；2026-11-16 更正，原寫「嚴禁跳過設計直接寫代碼」）。深入解析其跨 Antigravity（`agy`）、Claude Code 與 Codex 的 7 大專用工作流技能（Brainstorm、Draft、Review、Resolve、Bootstrap、Review-loop、Drift-report），推導企業級 AI 研發架構的工程落地標準。
+- **分析主題**：解構 Google 開源（放在 `google` 組織下、非官方支援產品）之軟體工程 AI 協同外掛「**Elephant-Goldfish Model（EGM，大象-金魚模型）**」。剖析上游 README（2026-10-30 版）自述數千名 Google 工程師使用的「設計先行（Design-first）」核心範式——由具備深厚歷史記憶的「**大象（Elephant）**」負責梳理需求、記錄決策並草擬系統規格，再派發多個**完全不帶對話歷史、純粹依據文件與源碼進行挑剔的「金魚（Goldfish）」零記憶子代理**進行對抗式盲審，設計過關後才實作（上游並未用工具強制這個順序，README 也寫明小而明確的 bug 修復不必走這套流程；2026-11-16 更正，原寫「嚴禁跳過設計直接寫代碼」）。深入解析其跨 Antigravity（`agy`）、Claude Code 與 Codex 的 7 大專用工作流技能（`403d888` 時為 Brainstorm、Draft、Review、Resolve、Bootstrap、Review-loop、Drift-report；上游 2026-11-18 起新增第 8 個技能 `egm-lite`），推導企業級 AI 研發架構的工程落地標準。
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四級模型分工架構解構）
@@ -79,10 +79,10 @@ revised_at: "2026-12-06"
 - **會話偏誤（Context Anchoring）**：在同一個長會話中，模型受先前聊天脈絡與妥協方案干擾，無法以客觀視角審視自己提出的方案是否有安全漏洞或架構缺陷。
 - **代碼越界與無效修補**：一旦架構方向錯誤，後續測試紅燈便會引發「補丁疊補丁（whack-a-mole）」的崩潰循環。
 
-### 1.2 Google 內部工程實踐：EGM 三方制衡體系
-Dave Rensin 與研發團隊將 Google 內部成熟的「設計審查（Design Review）」體系轉化為 AI 開源外掛 `google/elephant-goldfish-model`：
+### 1.2 Google 開源實踐：EGM 三方制衡體系
+Dave Rensin 與研發團隊推出開源外掛 `google/elephant-goldfish-model`：
 - **核心哲學**：**「Design with an elephant. Review with a goldfish.（與大象一同設計，用金魚進行審查）」**。
-- 將架構設計階段與代碼實作階段嚴格物理切分，並透過子代理的「記憶隔離」達成真正客觀的架構壓力測試。
+- 建議將架構設計階段與代碼實作階段切分，並透過子代理的「記憶隔離」進行客觀的架構壓力測試。
 
 ---
 
@@ -117,7 +117,7 @@ Dave Rensin 與研發團隊將 Google 內部成熟的「設計審查（Design Re
        ┌─────────────────────────────────────────────────────────────┐
        │                  正式核准規格 (Approved Spec)               │
        │  - 歸檔於 docs/designs/                                      │
-       │  - 此時才允許調用 Coding Agent 進行代碼實作                  │
+       │  - 建議此時才調用 Coding Agent 進行代碼實作                  │
        └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -186,7 +186,7 @@ EGM 外掛支援目前三大主流 Agent 平台：
 
 ## 4. 具體待辦任務與落地拆解（Action Items）
 
-為將 Google 官方開源之 Elephant-Goldfish Model 軟體設計審查體系納入工程落地，規劃以下 3 項任務：
+為將 Google 開源（放在 `google` 組織下、非官方支援產品）的 Elephant-Goldfish Model 軟體設計審查體系納入工程落地，規劃以下 3 項任務：
 
 > ⚠️ 本節是任務的唯一資料來源：改完執行 `python tools/build_index.py` 重產 [`README.md`](../README.md) 總表。
 
