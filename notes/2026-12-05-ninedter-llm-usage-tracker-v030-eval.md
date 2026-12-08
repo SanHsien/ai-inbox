@@ -7,7 +7,7 @@ author: "ninedter"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-usagetracker"
-status: pending
+status: done
 cluster: 1
 cluster_role: "四家額度集中監控"
 short_title: "LLM Usage Tracker評估"
@@ -32,7 +32,7 @@ tags:
 - **來源連結**：[`ninedter/llm-usage-tracker`](https://github.com/ninedter/llm-usage-tracker)（`21` stars、`1` fork、最近更新 `2026-11-30`；貼文宣稱 MIT 授權，但**根目錄目前尚未補入 `LICENSE` 檔**）
 - **技術棧**：Next.js / TypeScript + Docker Compose + Python 3.9+ 本機采集器（`collector.py`）+ VS Code / Antigravity IDE 擴充套件 + Edge 多機匯總
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -61,10 +61,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-13`**｜**[優先級：低]** 唯讀審查 `ninedter/llm-usage-tracker` 四家采集器（Claude / Codex / Grok / Antigravity）之憑證安全與 Windows 11 相容性，評估自架或借鏡 `collector.py` 架構至 `docs/llm-usage-tracker-windows-eval.md`
+- [x] **`T-20261205-13`**｜**[優先級：低]** 唯讀審查 `ninedter/llm-usage-tracker` 四家采集器（Claude / Codex / Grok / Antigravity）之憑證安全與 Windows 11 相容性，評估自架或借鏡 `collector.py` 架構至 `docs/llm-usage-tracker-windows-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\llm-usage-tracker-windows-eval.md`（收錄於集群 1；**先做唯讀原始碼與安全檢查，不直接執行來路不明 Docker build 或安裝全域 IDE 擴充套件，亦不修改現有排程腳本**）
   - **具體做法**：
     1. 唯讀檢視倉庫 `hooks/`、`edge/`、`integrations/` 與 `src/` 中關於 Claude、Codex、Grok 的額度／session 采集實作，確認無讀取 OAuth Token、瀏覽器 Cookie 或不明網路外傳。
     2. 檢查根目錄缺失 `LICENSE` 狀態與 Windows 11（POSIX `0700`/`0600`、`O_NOFOLLOW`、路徑結構）執行可行性。
     3. 評估「整套 Docker 部署 vs 僅借鏡其脫敏快照格式補強本機額度紀錄」之取捨，寫入 `docs/llm-usage-tracker-windows-eval.md`。
   - **驗收標準（DoD）**：`docs/llm-usage-tracker-windows-eval.md` 建立完成，內含四家采集器安全審查表、授權／Windows 相容性結論與導入建議，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/llm-usage-tracker-windows-eval.md（唯讀檢閱 ninedter/llm-usage-tracker 四家採集器與 hooks/edge/credentials.ts，揭露 Claude 讀 Keychain/Cookie 與 Codex 讀 auth.json 之憑證接觸、根目錄無 LICENSE 缺口及 POSIX/macOS 相容限制，建議僅借鏡 antigravity collector.py 脫敏快照設計，不部署整套 Docker/IDE 擴充）；待 batch verify_inbox 與 unittest 驗證

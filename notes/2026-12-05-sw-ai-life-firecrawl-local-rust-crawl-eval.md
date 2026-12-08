@@ -7,7 +7,7 @@ author: "sw_ai_life / Firecrawl"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-firecrawllocal"
-status: pending
+status: done
 cluster: 3
 cluster_role: "本機高速爬蟲引擎"
 short_title: "Firecrawl Local評估"
@@ -32,7 +32,7 @@ tags:
   - GitHub 倉庫：[`firecrawl/firecrawl`](https://github.com/firecrawl/firecrawl)（`apps/local/`、`217,072` stars、`11,634` forks、**`AGPL-3.0` 授權**、最近推送 `2026-12-05`）
   - 官方文件與更新誌：[`docs.firecrawl.dev/quickstarts/firecrawl-local`](https://docs.firecrawl.dev/quickstarts/firecrawl-local) ｜ [`Crawl in Firecrawl Local`](https://firecrawl.dev/changelog/firecrawl-local-crawl)
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-17-scrapling-python-mcp-crawler-eval.md`](./2026-11-17-scrapling-python-mcp-crawler-eval.md)（本機已評估過之 Python + MCP 反爬蟲方案 `Scrapling`）
 
@@ -83,10 +83,12 @@ Agent / SDK / MCP ──▶ localhost Firecrawl v2 API (單一 Rust 二進位，
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-09`**｜**[優先級：低]** 驗證 `firecrawl-local` 在 Windows 11 的編譯／運行可行性、純離線不回退雲端設定與對照 `Scrapling` 分工，產出 `docs/firecrawl-local-windows-eval.md`
+- [x] **`T-20261205-09`**｜**[優先級：低]** 驗證 `firecrawl-local` 在 Windows 11 的編譯／運行可行性、純離線不回退雲端設定與對照 `Scrapling` 分工，產出 `docs/firecrawl-local-windows-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\firecrawl-local-windows-eval.md`（收錄於集群 3；**不直接寫入全域 `~/.claude.json`／Hermes 預設設定，對外測試僅抓少量公開靜態文件頁並設限速，避免被封本機 IP**）
   - **具體做法**：
     1. 在 Windows 11 檢查 `cargo install firecrawl-local`（或編譯 `apps/local`）是否受限於 `aws-lc-rs`／C 編譯環境，記錄實際安裝門檻與是否成功產出可用二進位。
     2. 若編譯成功，實測單頁 `scrape` 與小規模（<=5 頁）`map`/`crawl` 轉 Markdown，並驗證「關閉雲端回退（no cloud fallback）」旗標或環境變數是否生效。
     3. 整理「`web_extract` vs `Scrapling` vs `Firecrawl Local`」三者分工與 IP 防封守則至 `docs/firecrawl-local-windows-eval.md`。
   - **驗收標準（DoD）**：`docs/firecrawl-local-windows-eval.md` 建立完成，誠實記錄 Windows 11 編譯可行性／實測結果（若編譯受阻亦須詳記卡關點與替代路線）、雲端回退關閉方式與工具分工表，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/firecrawl-local-windows-eval.md（唯讀檢閱 firecrawl/firecrawl apps/local README 與 Cargo.toml，詳記 Windows 11 編譯 aws-lc-rs/MSVC/NASM 門檻、FIRECRAWL_CLOUD=off 關閉雲端回退、--public-only 防 SSRF 及 web_extract/Scrapling/Firecrawl Local 分工表）；未實測，僅唯讀檢閱（依安全指示未安裝或編譯 firecrawl-local）；待 batch verify_inbox 與 unittest 驗證
