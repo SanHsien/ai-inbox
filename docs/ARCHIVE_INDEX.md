@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 254 篇，最新在前）
+## 1. 全庫分析筆記索引（共 255 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-08 | 🔴 | [Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](../notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 0 / 1 |
 | 2026-12-08 | 🔴 | [Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](../notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 0 / 1 |
 | 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](../notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](../notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |

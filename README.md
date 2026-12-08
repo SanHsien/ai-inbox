@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 332 項任務：🔴 未做 29／🟡 進行中 0／🟢 已做 204／⚪ 不做 99
+> 共 333 項任務：🔴 未做 30／🟡 進行中 0／🟢 已做 204／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -75,6 +75,7 @@
 | `T-20261206-10` | 🔴 未做 | 低 | 萃取 MECE 分類工具箱與 Double Diamond 四階段產品企劃方法論（任務切分 Persona、Barrett 情緒粒度、CBT/ACT/EFT 三軌解法與可量化 Validation 假設），補入 `docs/ai-agency-delivery-playbook.md` | `C:\GitHub\ai-inbox\docs\ai-agency-delivery-playbook.md`（收錄於集群 4；因上游倉庫無 `LICENSE`，嚴禁直接複製 `product-planning-skill/SKILL.md` 原文或大量模板段落，須改寫為原創方法論檢核清單並標明來源出處） | [2026-12-06-mrpm-mece-and-product-planning-skill-eval](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | 2026-12-06 |
 | `T-20261206-11` | 🔴 未做 | 低 | 將「音訊優先降 Token」、「兩階段疑惑專有名詞先對齊」提示法與剪映文稿匹配錯位／隱私對比補入 `docs/video-transcript-howto.md` | `C:\GitHub\ai-inbox\docs\video-transcript-howto.md`（收錄於集群 2；僅增補流程實務技巧與比較註記，不更動 `tools/video_transcript.py` 程式邏輯） | [2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | 2026-12-06 |
 | `T-20261206-12` | 🔴 未做 | 低 | 撰寫自架 n8n `2.x → 3.4+` 升級避坑與 Google Custom OAuth2 恢復檢核表 `docs/n8n-selfhosted-upgrade-and-oauth-checklist.md` | `C:\GitHub\ai-inbox\docs\n8n-selfhosted-upgrade-and-oauth-checklist.md`（收錄於集群 3；**僅撰寫離線工程備忘與檢核規格，依 `C:\GitHub\n8n\ROADMAP.md` 維護者未指示恢復前，嚴禁重啟實例、修改 `C:\GitHub\n8n\*.json` 或存取任何實際憑證／Token**） | [2026-12-06-n8n-official-docs-3x-jev-oauth-eval](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | 2026-12-06 |
+| `T-20261208-02` | 🔴 未做 | 低 | 將 Boris Cherny「殘害效應（Hobbling）與定期提示詞／Skill 消融測試（Prompt Ablation）」準則補入 `docs/agent-skills-curation-and-context-budget-spec.md` | `C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md`（收錄於集群 3） | [2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | 2026-12-08 |
 
 ### 🟢 已做（204 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -86,10 +87,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 254 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 255 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-08 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 0 / 1 |
 | 2026-12-08 | 🔴 | ⏳ 待獨立審查｜[Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 0 / 1 |
 | 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
@@ -119,7 +121,6 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[robonuggets《REA Video 逐鏡頭影片逆向工具（VIDEO.md）》評估：實拍/AI/程式鏡頭鑑識、Python 依賴與 Remotion 串接](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | `video-analysis`, `reverse-engineering`, `video-md` | 0 / 1 |
 | 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ninedter《LLM Usage Tracker 0.3.0》評估：四家模型額度集中監控、無憑證外洩設計與 Windows 相容性核對](./notes/2026-12-05-ninedter-llm-usage-tracker-v030-eval.md) | `usage-tracker`, `quota-monitoring`, `claude-code` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -309,6 +310,7 @@
 - Agent協議與PAP：[Meta+Sierra PAP協議與協議棧](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md)
 - Jev上下文剪枝實作：[Jev快速剪枝工程實踐](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md)
 - 逆向護城河反思：[AI逆向與軟體護城河](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md)
+- Skill架構與消融：[Skills取代百Agent與消融](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
