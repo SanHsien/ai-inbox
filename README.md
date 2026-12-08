@@ -87,10 +87,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 255 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 256 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-08 | ⚪ | [Will 保哥《Claude 幫 Muse 按下上百次權限核可（AI-in-the-loop）》評估：審批疲勞與自動核可反模式](./notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md) | `muse-bot`, `claude-in-chrome`, `human-in-the-loop` | 0 / 0 |
 | 2026-12-08 | 🔴 | ⏳ 待獨立審查｜[Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 0 / 1 |
 | 2026-12-08 | 🔴 | ⏳ 待獨立審查｜[Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 0 / 1 |
 | 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
@@ -120,7 +121,6 @@
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[ryanchou0210《x-post-reader 免登入免 Cookie 讀 X》評估：FxEmbed 公開鏡像原理與替代 agent-reach Twitter Cookie 方案分析](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | `x-twitter`, `fxembed`, `cli` | 0 / 1 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[robonuggets《REA Video 逐鏡頭影片逆向工具（VIDEO.md）》評估：實拍/AI/程式鏡頭鑑識、Python 依賴與 Remotion 串接](./notes/2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) | `video-analysis`, `reverse-engineering`, `video-md` | 0 / 1 |
 | 2026-12-05 | ⚪ | [oversightstudio《Kill the slop（Oversight Supply / Shipframe / Lucide）》評估：商業付費模板導流與歸檔決議](./notes/2026-12-05-oversightstudio-supply-ui-templates-eval.md) | `ui-ux`, `react`, `templates` | 0 / 0 |
-| 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[otto.scope《OpenUI 開放式 Generative UI 標準》評估：OpenUI Lang 省 Token 機制、Zod 受控元件與對照 json-render／單檔 HTML 選型](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | `generative-ui`, `openui`, `dsl` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -197,6 +197,7 @@
 - 程式化工作流編排：[Anthropic動態工作流架構](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md)
 - Loop與Graph：[Loop與Graph工程分工](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md)
 - 技術債稽核與R&D閘門：[Hao0321清理與R&D Skill](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md)
+- AI自動核可反模式：[Claude代點Muse權限評估](./notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
