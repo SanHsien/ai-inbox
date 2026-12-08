@@ -65,6 +65,23 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-12-04-04-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-08",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "cc2720b3e3b711796048205759151b46af5959d449439cb581845edd2a42bf9a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-12-08-05-review-claude.md"
   }
  ]
 }
