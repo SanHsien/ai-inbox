@@ -15,7 +15,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 2
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取 InfoQ 文章全文與 __NUXT_DATA__ 中繼資料（2026-10-13T17:41:43+08:00、11,882 閱讀、comment_count=0）、視覺判讀全部 2/2 張文章圖片（含現場 Watchlist scanner 投影片之 17:1 盲測、88% vs 52% 召回與 $33–$46 vs $7 實測成本數據），並已抓取核對 Anthropic 一手官方文件 multiagent-orchestration 與 workflow-runs 全文及本機 Antigravity run-workflow SKILL.md。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "程式化工作流編排"
 short_title: "Anthropic動態工作流架構"
@@ -37,7 +37,7 @@ tags:
   - [`Workflow runs — Claude Platform Docs`](https://platform.claude.com/docs/en/managed-agents/workflow-runs)
   - 現場演講來源參考（文章附連結）：[`latent.space/p/claude-dynamic-workflows`](https://www.latent.space/p/claude-dynamic-workflows)（`2026-10-12` AI Engineer New York 2026 工作坊，CJ Avilla & Harrison Stall）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md`](./2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark.md)（前期對 `Dynamic workflows` 283 子代理實測觀察）
   - [`notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md`](./2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md)（單迴圈 vs 顯式圖編排之邊界對照）
@@ -96,7 +96,7 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-04`**｜**[優先級：中]** 對照 Anthropic Dynamic Workflows 與 Loop/Graph 選型實務，建立程式化工作流可靠性、Edge 契約與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`（承接原 `T-20261206-05` 合併範圍）
+- [x] **`T-20261206-04`**｜**[優先級：中]** 對照 Anthropic Dynamic Workflows 與 Loop/Graph 選型實務，建立程式化工作流可靠性、Edge 契約與預算防呆規格 `docs/dynamic-workflow-orchestration-spec.md`（承接原 `T-20261206-05` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\dynamic-workflow-orchestration-spec.md`（收錄於集群 1；僅產出跨代理／`run-workflow` 編排選型與執行規格，不改動 Antigravity 內建 builtin skill 原檔）
   - **具體做法**：
     1. 建立「單 Loop vs Graph 編排（含 Context Rot／真獨立驗證／無相依並行三大瓶頸決策樹，要求切換 Graph 前須留單 Loop 失敗證據）」與「對話式 Subagent vs 程式化 Workflow vs 單代理 Advisor」選型表，明列各自上限、上下文隔離與成本放大係數（`88% vs 52%` 召回、`~5–6.5x` 費用實測邊界）。
@@ -104,3 +104,5 @@ tags:
     3. （2026-12-06 併入原 `T-20261206-05`，見 `notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md`）納入 **Edge 契約與雙圖追蹤樣板**：明確區分「Agent Node vs 確定性程式碼 Node vs 人類審批 Node」、檢查執行序與真實資料依賴圖防止假線性等待、定義 `{required_fields, owner, validation_gate, fallback_target, checkpoint_key}` 邊契約欄位，並設定故障注入、證據追溯、局部重跑與淨 ROI 檢核標準。
     4. 附上對接本機 `run-workflow`（`phase` / `parallel` / `pipeline` / `schema`）與 `agent-relay` 派工驗收流程之標準樣板。
   - **驗收標準（DoD）**：`docs/dynamic-workflow-orchestration-spec.md` 建立完成，涵蓋 Loop/Graph 決策樹與選型矩陣、五大防呆契約（含覆蓋帳本 JSON 範例與共享沙箱隔離條款）、Node 分派原則與 Edge 契約範本（含四項反膨脹驗收基準）及本機實務樣板，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/dynamic-workflow-orchestration-spec.md；涵蓋決策樹、選型矩陣、五大防呆契約（含覆蓋帳本JSON）、Edge契約與四項驗收、本機樣板；成本倍數4.7-6.6x、64並發不保證、program_error 說明已寫對；未實測，僅唯讀檢閱官方文件與審查報告

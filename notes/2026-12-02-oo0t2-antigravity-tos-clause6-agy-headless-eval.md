@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-02"
 source_images: 3
 source_replies: 17
 source_review_note: "2026-12-02 透過未登入瀏覽器讀取完整主貼文、1 張主文附圖（Varun Mohan X 貼文截圖）、2 張留言附圖（Antigravity ToS 第 6 條中英對照截圖、帳號停權錯誤截圖）及 17/21 則可見回覆；剩餘 4 則未登入不顯示。圖內提及之 X 原文（x.com/_mohansolo/status/2127598572006744189）待任務階段直接開啟官方條款頁與 X 核對。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "AGY條款第6條更新"
 short_title: "AGY條款允許agy-p"
@@ -33,7 +33,7 @@ tags:
 - **官方一手文件核對（`2026-12-04` 確認現行頁面文字）**：[Antigravity Terms of Service 第 6 條](https://antigravity.google/terms) ｜ [Antigravity FAQ（headless / 跨 harness / 共用帳戶條款）](https://antigravity.google/docs/faq#can-i-use-antigravity-cli-headless-mode-from-another-harness-or-share-accounts)（註：官方條款頁面未標示最後更新日期，因此「`2026-12-01` 修訂日期」與 Varun Mohan X 公告內容仍列為社群截圖轉述，待直接核對原 X 公告）
 - **發布平台 / 作者**：`threads` / `0t2 (@oo0t2)`
 - **分析日期**：`2026-12-02`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md)（Antigravity 派工守則與禁止轉送代理政策）
   - [`docs/agy-fast-io-and-codebase-memory-audit.md`](../docs/agy-fast-io-and-codebase-memory-audit.md)（禁止經 API／OAuth 消耗 Antigravity 訂閱額度邊界）
@@ -81,7 +81,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261202-02`**｜**[優先級：中]** 查證 Antigravity 官方服務條款第 6 條並整合多 Worktree SPEC／Commit／PR 審查契約更新 `docs/multi-agent-parallel-dispatch-spec.md`（承接原 `T-20261206-09` 合併範圍）
+- [x] **`T-20261202-02`**｜**[優先級：中]** 查證 Antigravity 官方服務條款第 6 條並整合多 Worktree SPEC／Commit／PR 審查契約更新 `docs/multi-agent-parallel-dispatch-spec.md`（承接原 `T-20261206-09` 合併範圍）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\multi-agent-parallel-dispatch-spec.md`（僅透過 GitHub API／唯讀文字整理 `deancourse/git-worktree-demo` 架構對照，不直接覆寫本機 `~/.gemini/config/skills/using-git-worktrees/` 或 Antigravity 全域工作流）
   - **執行步驟**：
     1. 直接讀取 Antigravity 官方最新 Terms of Service 網頁第 6 條原文與 Varun Mohan `2026-12-01` X 公告（`https://x.com/_mohansolo/status/2127598572006744189`），確認條款生效狀態、ACP／`agy -p` 允許清單與申訴／僅限 Antigravity 停權範圍聲明。
@@ -89,3 +89,5 @@ tags:
     3. （2026-12-06 併入原 `T-20261206-09`，見 `notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md`）唯讀對照 `deancourse/git-worktree-demo`（`.agent/skills` 與 `exec-worktree-spec.md`），將「單分支單任務 `git-worktree-spec.md` + `pnpm` 省碟連結 + 本地合併解衝突再推（禁 GitHub 網頁盲改）」、「8 層優先級分組 Conventional Commit」與「純功能描述＋每模組附測試與截圖之 PR 審查範本」增補進多代理工作區隔離與交付章節（並區分互動確認與背景自動化邊界）。
     4. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：更新 `docs/multi-agent-parallel-dispatch-spec.md`，附官方條款查證日期與網址（清楚區分 ToS 紅線、合法呼叫介面與本機派工偏好），並完整納入多 Worktree SPEC／`pnpm` 省碟／本地解衝突與 Review 友善 PR 交付規範，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：docs/multi-agent-parallel-dispatch-spec.md 新增 2.1 條款邊界(2026-12-08 查官方 ToS/FAQ)與第 9 節 worktree 交付；X 公告 HTTP 402 未查證；未實測 agy/pnpm；verify_inbox 通過
