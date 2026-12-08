@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 13
 source_replies: 32
 source_review_note: "2026-12-04 已完整讀取《Claude Code 轉 Codex》正文（2026-06-09）、9/9 張圖片、WP 留言（1 則）、d7qmp6gjpiU 影片資訊，並查證 lifehacker-tw/claude-code-mini-course（404 私人）、Raymondhou0917/claude-code-resources（325 stars）與 vercel-labs/skills。2026-12-06 併入同作者《Claude Code 零基礎入門（上＋下）》雙集 YouTube 實查（xo7dE80ktu4 2,108s / 775 行公式 zh-TW 字幕 ＋ 80kCvbsuniw 2,051s / 691 行官方 zh-TW 字幕，共 30 則留言），以及《雷蒙週報 #171（2026-01-19）》早期原型全文、4/4 張配圖與 1 則 WP 留言（post=36771）。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "跨Agent搬家評估"
 short_title: "雙棲搬家SSOT評估"
@@ -37,7 +37,7 @@ tags:
   - 公開資源倉庫：[`Raymondhou0917/claude-code-resources`](https://github.com/Raymondhou0917/claude-code-resources)（`325` stars，最近推送 `2026-12-04`；對應網站 `cc.lifehacker.tw`，內含 `starter-kit/01`~`06` 公開設定指南）
   - 圖 4 實測來源：[`vercel-labs/skills/skills/find-skills/SKILL.md`](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md)
 - **分析日期**：`2026-12-04`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)（Level 1/2/3 上下文預算、觸發衝突與精簡技能範本）
   - [`notes/2026-11-15-openai-codex-plugin-cc-collaboration.md`](./2026-11-15-openai-codex-plugin-cc-collaboration.md)（Claude Code × Codex 雙引擎協作）
@@ -115,10 +115,12 @@ AGENTS.md ──symlink──▶   (SSOT)                ~/.codex/AGENTS.md（�
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261204-02`**｜**[優先級：低]** 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md`
+- [x] **`T-20261204-02`**｜**[優先級：低]** 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\cross-agent-mcp-parity-spec.md`（收錄於集群 1；對照 `C:\GitHub\agent-assets\docs\DECISIONS.md`，**嚴禁讀取、印出或寫入任何 API Key、Token、Header 憑證內容，且不得未經核准同步安裝或啟用新 MCP**）
   - **具體做法**：
     1. 以唯讀方式解析本機三端設定檔的 MCP Server 名稱與傳輸類型（`~/.claude.json` 的 `mcpServers`、`~/.codex/config.toml` 的 `[mcp_servers.*]`、`~/.gemini/config/mcp_config.json` 的 `mcpServers`），過濾移除所有 `env`、`headers`、授權字串與本機私密路徑值。
     2. 產出三端 MCP Server 對照表，區分四類狀態：「三端皆有（對等）」、「特定 runtime 原生專屬（不需強制同步）」、「真實遷移遺漏缺口」、「已於 `agent-assets/docs/DECISIONS.md` 明確排除（例如 `filesystem`、`Khoj`、`Codebase Memory`、`LINE MCP`）」。
     3. 定義可納入 `agent-assets` 後續巡檢的最小唯讀 parity 檢查欄位與脫敏規則（對接 [`SanHsien/agent-safety-checks`](https://github.com/SanHsien/agent-safety-checks) 之 `audit_oauth_credentials` 憑證稽核邊界），寫入 `docs/cross-agent-mcp-parity-spec.md`。
   - **驗收標準（DoD）**：`docs/cross-agent-mcp-parity-spec.md` 建立完成，內含三端脱敏後之實測 MCP 名稱與傳輸類型對照表、與 `agent-assets/docs/DECISIONS.md` 對齊之排除邊界說明，不含任何憑證／環境變數實值，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/cross-agent-mcp-parity-spec.md（唯讀解析 ~/.claude.json、~/.codex/config.toml、~/.gemini/config/mcp_config.json 脫敏 Server 名稱與傳輸類型，對照 agent-assets DECISIONS.md/README.md/SSOT_EXECUTION_PLAN.md 排除清單與 audit_oauth_credentials.py 邊界，無憑證實值亦未新增/啟用 MCP）；待 batch verify_inbox 與 unittest 驗證

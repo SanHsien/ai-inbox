@@ -39,14 +39,13 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 334 項任務：🔴 未做 28／🟡 進行中 0／🟢 已做 207／⚪ 不做 99
+> 共 334 項任務：🔴 未做 25／🟡 進行中 0／🟢 已做 210／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261206-03` | 🔴 未做 | 中 | 對照 Anthropic 審查收斂與基線隔離實務，補強 `docs/claude-code-review-and-verification-patterns.md` 並評估導入 `review-pipeline-plan.md` | `C:\GitHub\ai-inbox\docs\claude-code-review-and-verification-patterns.md`（收錄於集群 1；僅作架構規範與評估比較，不得引入文內出現之未驗證第三方中轉 API `code.ai80.vip`） | [2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md) | 2026-12-06 |
 | `T-20261206-08` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\open-design-readonly-eval.md`（收錄於集群 2；僅以 `-c core.hooksPath=NUL -c core.symlinks=false` 唯讀 clone 至隔離沙盒目錄檢閱並執行 `verify_agent_skill_pack_safety.py --pack`，**嚴禁執行 `curl\|sh`、`pnpm dev`、桌面安裝檔或 `od mcp install`**） | [2026-12-06-kocpc-open-design-claude-design-oss-eval](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | 2026-12-06 |
 | `T-20261208-01` | 🔴 未做 | 中 | 唯讀萃取 `Hao0321/claude-skill-code-cleanup`（`v0.25.0`，MIT）之靜態掃描防靜默失效、突變驗證、`skill_mirror` 單一正本同步與分階段 `context_intake` 模式至 `docs/code-cleanup-and-rd-skill-patterns.md` | `C:\GitHub\ai-inbox\docs\code-cleanup-and-rd-skill-patterns.md`（收錄於集群 1；僅作唯讀模式萃取與規格對照，不直接安裝覆蓋本機 `~/.claude` 或 `~/.gemini` 既有 Skill） | [2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | 2026-12-08 |
 | `T-20261208-03` | 🔴 未做 | 中 | 唯讀評估 `huggingface/safeagents` 本地 LLM Proxy 工具呼叫安全攔截層對本機 Claude Code / Hermes Agent 的防護補位價值 | `C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md` 或新增 `docs/safeagents-proxy-guard-eval.md`（收錄於集群 1） | [2026-12-08-infoq-hf-harness-adapters-safeagents-eval](./notes/2026-12-08-infoq-hf-harness-adapters-safeagents-eval.md) | 2026-12-08 |
@@ -55,8 +54,6 @@
 | `T-20261130-02` | 🔴 未做 | 低 | 唯讀核對 JioHotstar 原文數據，評估 Sourcebot（依版本及功能核對授權）、CocoIndex Code（Apache-2.0）與 Graphify（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md` | `C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md` | [2026-11-30-infoq-jiohotstar-coding-agent-kb-eval](./notes/2026-11-30-infoq-jiohotstar-coding-agent-kb-eval.md) | 2026-11-30 |
 | `T-20261201-02` | 🔴 未做 | 低 | 將 Prompt Caching 四項前綴／斷點觀測候選指標與單一 agent / `/swarm` / `/teamwork` 官方用途及高耗額提醒補入 `docs/model-burn-rate-routing-matrix.md` | `C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md` | [2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval](./notes/2026-12-01-tzangms-gemini-neon-teamwork-prompt-caching-eval.md) | 2026-12-01 |
 | `T-20261204-01` | 🔴 未做 | 低 | 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案） | `C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**） | [2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval](./notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) | 2026-12-04 |
-| `T-20261204-02` | 🔴 未做 | 低 | 盤點跨 Agent（Claude Code / Codex / Antigravity）MCP Server 設定差異並產出唯讀對等檢查規格 `docs/cross-agent-mcp-parity-spec.md` | `C:\GitHub\ai-inbox\docs\cross-agent-mcp-parity-spec.md`（收錄於集群 1；對照 `C:\GitHub\agent-assets\docs\DECISIONS.md`，**嚴禁讀取、印出或寫入任何 API Key、Token、Header 憑證內容，且不得未經核准同步安裝或啟用新 MCP**） | [2026-12-04-raymondhouch-claude-code-codex-migration-eval](./notes/2026-12-04-raymondhouch-claude-code-codex-migration-eval.md) | 2026-12-04 |
-| `T-20261205-01` | 🔴 未做 | 低 | 在隔離測試目錄實測 `open-slide`（`@open-slide/cli`）於 Windows 11 的中文簡報製作與 HTML／PDF／PPTX 匯出品質，產出 `docs/open-slide-windows-export-eval.md` | `C:\GitHub\ai-inbox\docs\open-slide-windows-export-eval.md`（收錄於集群 2；測試工作區僅限暫存隔離目錄，**不全域安裝 `open-slide` skills 至本機設定目錄，亦不把測試專案提交進本 repo**） | [2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval](./notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md) | 2026-12-05 |
 | `T-20261205-03` | 🔴 未做 | 低 | 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（含 `--no-usage-statistics --no-performance-crux`）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md` | `C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時嚴禁連接含真實登入 Session 的個人 Chrome Profile**） | [2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | 2026-12-05 |
 | `T-20261205-04` | 🔴 未做 | 低 | 靜態安檢並隔離實測 `escape9th/x-post-reader`（`scripts/xpost.py`）於 Windows 11 免 Cookie 讀取 X 推文、串文與回覆，評估作為 `agent-reach` Twitter 替代路由 | `C:\GitHub\ai-inbox\docs\x-post-reader-fxembed-eval.md`（收錄於集群 3；**先以 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 掃描通過後再於暫存目錄執行，不寫入全域 `~/.claude/skills/` 亦不啟用 MCP server**） | [2026-12-05-ryanchou0210-x-post-reader-fxembed-eval](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | 2026-12-05 |
 | `T-20261205-05` | 🔴 未做 | 低 | 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md` | `C:\GitHub\ai-inbox\docs\openui-vs-json-render-eval.md`（收錄於集群 2；僅做隔離環境實測與選型文件，**不接入 `@openuidev/observability-cloud` 雲端上報，亦不替換既有 `assets/` 單檔 HTML 展示規範**） | [2026-12-05-otto-scope-thesysdev-openui-genui-eval](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | 2026-12-05 |
@@ -75,7 +72,7 @@
 | `T-20261206-12` | 🔴 未做 | 低 | 撰寫自架 n8n `2.x → 3.4+` 升級避坑與 Google Custom OAuth2 恢復檢核表 `docs/n8n-selfhosted-upgrade-and-oauth-checklist.md` | `C:\GitHub\ai-inbox\docs\n8n-selfhosted-upgrade-and-oauth-checklist.md`（收錄於集群 3；**僅撰寫離線工程備忘與檢核規格，依 `C:\GitHub\n8n\ROADMAP.md` 維護者未指示恢復前，嚴禁重啟實例、修改 `C:\GitHub\n8n\*.json` 或存取任何實際憑證／Token**） | [2026-12-06-n8n-official-docs-3x-jev-oauth-eval](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | 2026-12-06 |
 | `T-20261208-02` | 🔴 未做 | 低 | 將 Boris Cherny「殘害效應（Hobbling）與定期提示詞／Skill 消融測試（Prompt Ablation）」準則補入 `docs/agent-skills-curation-and-context-budget-spec.md` | `C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md`（收錄於集群 3） | [2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | 2026-12-08 |
 
-### 🟢 已做（207 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（210 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -114,7 +111,7 @@
 | 2026-12-06 | ⚪ | [陳辰鈺《Google AI Pro 200 Colab 單元一鍵部署 ComfyUI ZIT V7》實碼稽核：SSD／Drive 分層、`uv` 防護與無驗證 Cloudflare 隧道風險](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) | `google-colab`, `comfyui`, `google-ai-pro` | 0 / 0（+1 不做） |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[數位時代／Anthropic《兩週讓 claude.ai 快 3 倍》一手查證：確定性代理指標、只降不升 CI 門檻與 V8／Chrome 實戰坑點](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | `claude-code`, `performance`, `ci-ratchet` | 0 / 1 |
 | 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[Anthropic OSS Scanner 開源免費漏洞掃描服務與一手文件查證：零人工分流、離線 Docker 沙盒與 threat_model.md 契約](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md) | `oss-scanner`, `anthropic`, `claude-mythos` | 0 / 1 |
-| 2026-12-06 | 🔴 | [InfoQ／人人都是產品經理《Claude Code 團隊程式碼審查自動化》雙源與 Anthropic 原文查證：7 層防線、3 輪收斂機制與基線隔離對照](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md) | `code-review`, `verification`, `review-pipeline` | 0 / 1 |
+| 2026-12-06 | 🟢 | [InfoQ／人人都是產品經理《Claude Code 團隊程式碼審查自動化》雙源與 Anthropic 原文查證：7 層防線、3 輪收斂機制與基線隔離對照](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md) | `code-review`, `verification`, `review-pipeline` | 1 / 1 |
 | 2026-12-06 | ⚪ | [X 與電腦王阿達雙源合併評估：Marcos Hernanz 60B-Token 極簡 AGENTS.md 與 OpenAI《GPT-6 Astra 規則瘦身》中文解析（歸檔備查，銜接 T-20261128-01／04）](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md) | `agents-md`, `skills`, `gpt-6-astra` | 0 / 0 |
 | 2026-12-05 | 🔴 | ⏳ 待獨立審查｜[yangmicky《Antigravity 4 外掛 + 2 自製側欄 Panel》評估：MCP Apps (ext-apps)、Context Mode 省額度與跨 AI 派工對照](./notes/2026-12-05-yangmicky-antigravity-plugins-mcp-apps-cospan-eval.md) | `antigravity`, `mcp-apps`, `context-mode` | 0 / 1 |
 | 2026-12-05 | ⚪ | [Will 保哥《Muse Bot 邀請碼交換所（10 億 Tokens 活動）》評估：閉源雲端託管 Agent 定位與不導入決議](./notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md) | `muse-bot`, `cloud-agent`, `promotion` | 0 / 0 |
@@ -453,8 +450,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 110 份）
-<details><summary>展開查看全部 110 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 113 份）
+<details><summary>展開查看全部 113 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -495,6 +492,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/claude-code-domain-skill-packs-and-mcp-audit.md`](./docs/claude-code-domain-skill-packs-and-mcp-audit.md) | Claude Code 垂直領域 Skill 與 MCP 生態系盤點及安全採納規範 |
 | [`docs/claude-code-mods-windows-validation.md`](./docs/claude-code-mods-windows-validation.md) | Claude Code Mods 自體改造機制 Windows 11 本機二進位深度查驗與替代方案驗證報告 |
 | [`docs/claude-code-playground-and-cma-review.md`](./docs/claude-code-playground-and-cma-review.md) | `anthropics/claude-code-playground` 與 `anthropics/launch-your-agent` 唯讀檢閱報告 |
+| [`docs/claude-code-review-and-verification-patterns.md`](./docs/claude-code-review-and-verification-patterns.md) | Claude Code 審查收斂與基線隔離實務：Anthropic 原文對照與 `review-pipeline-plan` 補強評估 |
 | [`docs/claude-idle-compaction-setup.md`](./docs/claude-idle-compaction-setup.md) | Claude Code 閒置壓縮（Idle Compaction）Windows 11 本地配置與實測指南 |
 | [`docs/claude-plugins-official-review.md`](./docs/claude-plugins-official-review.md) | Anthropic 官方 Claude Code 外掛清單深度檢閱與工作流適配報告 |
 | [`docs/claude-prompt-and-api-readonly-audit.md`](./docs/claude-prompt-and-api-readonly-audit.md) | Claude 提示檔與 API 相容性唯讀稽核 |
@@ -506,6 +504,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/codex-skills-agents-bootstrap-guide.md`](./docs/codex-skills-agents-bootstrap-guide.md) | Codex／Claude Code／Antigravity：AGENTS.md 起步與 Skill 預算控制手冊 |
 | [`docs/codync-agent-fallback-and-mobile-relay-spec.md`](./docs/codync-agent-fallback-and-mobile-relay-spec.md) | Codync 解析：ACP 橋接、Agent 容錯降級與 E2EE 遠端審批規格 |
 | [`docs/correction-queue-evaluation.md`](./docs/correction-queue-evaluation.md) | 評估：在共用 SSOT 倉庫引進「糾正審查佇列」（correction-queue.jsonl） |
+| [`docs/cross-agent-mcp-parity-spec.md`](./docs/cross-agent-mcp-parity-spec.md) | 跨 Agent（Claude Code / Codex / Antigravity）MCP Server 唯讀對等檢查規格 |
 | [`docs/cross-platform-skill-spec.md`](./docs/cross-platform-skill-spec.md) | SKILL.md 跨平台相容性檢查清單與提示詞定錨規範 |
 | [`docs/deterministic-gtd-agent-harness-spec.md`](./docs/deterministic-gtd-agent-harness-spec.md) | 以 Markdown 為外部硬碟之確定性 GTD Agent Harness 與沙盒邊界規範 |
 | [`docs/director-work-hooks-eval.md`](./docs/director-work-hooks-eval.md) | DIRECTOR-WORK（`cld-DIRECTOR-WORKER` / `agy-DIRECTOR-WORKER`）單行程 Hook 分派器、安全設定與交接開卷檢核評析 |
@@ -538,6 +537,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/multi-agent-parallel-dispatch-spec.md`](./docs/multi-agent-parallel-dispatch-spec.md) | 四 Agent 平行派工協議與人類審核門檻規範 |
 | [`docs/multi-session-engineering-lessons.md`](./docs/multi-session-engineering-lessons.md) | 多 Session 工程協作規範借鏡與本機治理對照 |
 | [`docs/nvidia-nemotron-transcribe-pipeline-spec.md`](./docs/nvidia-nemotron-transcribe-pipeline-spec.md) | NVIDIA Nemotron 3.5 Transcribe 語音辨識模型技術規格與 Windows 本機語音輸入適用性評估 |
+| [`docs/open-slide-windows-export-eval.md`](./docs/open-slide-windows-export-eval.md) | `open-slide`（`@open-slide/cli`）Windows 11 架構審查與簡報匯出路線評估 |
 | [`docs/openai-plugin-submission-feasibility.md`](./docs/openai-plugin-submission-feasibility.md) | OpenAI Plugins（原 Apps SDK）上架可行性檢核表 |
 | [`docs/photo-riso-poster-readonly-assessment.md`](./docs/photo-riso-poster-readonly-assessment.md) | photo-riso-poster 唯讀評估：構圖規則、授權與提示詞安全 |
 | [`docs/pi-hybrid-harness-readonly-assessment.md`](./docs/pi-hybrid-harness-readonly-assessment.md) | Pi 混合型 Harness 唯讀評估 |

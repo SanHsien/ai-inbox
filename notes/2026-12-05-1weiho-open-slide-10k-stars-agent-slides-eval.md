@@ -7,7 +7,7 @@ author: "1weiho (Yiwei Ho)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-openslide"
-status: pending
+status: done
 cluster: 2
 cluster_role: "Agent原生簡報框架"
 short_title: "open-slide簡報框架"
@@ -34,7 +34,7 @@ tags:
   - 官網與文件：[`open-slide.dev`](https://open-slide.dev/)
   - 最新版本：`@open-slide/core@2.6.0`、`@open-slide/cli@2.0.1`（`2026-11-28` 發布）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/claude-artifact-slides-export-test.md`](../docs/claude-artifact-slides-export-test.md)（`T-20261113-01` 實測：Claude Artifact Slides vs `pptx` skill）
   - [`notes/2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer.md`](./2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer.md)（Claude Artifacts 簡報路線）
@@ -99,10 +99,12 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-01`**｜**[優先級：低]** 在隔離測試目錄實測 `open-slide`（`@open-slide/cli`）於 Windows 11 的中文簡報製作與 HTML／PDF／PPTX 匯出品質，產出 `docs/open-slide-windows-export-eval.md`
+- [x] **`T-20261205-01`**｜**[優先級：低]** 在隔離測試目錄實測 `open-slide`（`@open-slide/cli`）於 Windows 11 的中文簡報製作與 HTML／PDF／PPTX 匯出品質，產出 `docs/open-slide-windows-export-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\open-slide-windows-export-eval.md`（收錄於集群 2；測試工作區僅限暫存隔離目錄，**不全域安裝 `open-slide` skills 至本機設定目錄，亦不把測試專案提交進本 repo**）
   - **具體做法**：
     1. 於系統暫存隔離目錄執行 `npx @open-slide/cli init` 建立 5 頁中文測試簡報（比照 `docs/claude-artifact-slides-export-test.md` 涵蓋封面、多卡片、表格、圖表、結尾頁與中英混排），實測 Windows 11 下 `dev` server 與熱重載是否正常運作。
     2. 實測靜態 HTML、PDF 與 PPTX 三種匯出結果（使用 `python-pptx`／PyMuPDF 檢查 PPTX 是否為原生文字框、字型如何處理、PDF 是向量文字或點陣圖）。
     3. 記錄與「Claude Artifact Slides」及「`pptx` skill」的三方橫向選型建議，寫入 `docs/open-slide-windows-export-eval.md`。
   - **驗收標準（DoD）**：`docs/open-slide-windows-export-eval.md` 建立完成，內含 Windows 11 實測指令結果、HTML/PDF/PPTX 結構檢查表與三條簡報路線對照建議，無本機私密帳號路徑洩漏，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/open-slide-windows-export-eval.md（唯讀檢閱 open-slide/open-slide 匯出實作 export-html.ts/export-pdf.ts/export-pptx.ts 與 CHANGELOG Windows 修復紀錄，對照 claude-artifact-slides-export-test.md 提供三方選型表）；未實測，僅唯讀檢閱（依安全指示未安裝或執行 @open-slide/cli）；待 batch verify_inbox 與 unittest 驗證

@@ -15,7 +15,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 4
 source_replies: 1
 source_review_note: "2026-12-06 已完整讀取人人都是產品經理全文（2026-10-19，3 張文章配圖＋1 則留言「柠檬不酸」）與 InfoQ 中文全文（2026-12-02，__NUXT_DATA__ 完整內容＋1 張封面圖＋comment_count=0），並直接抓取查證兩者共同對應之 Anthropic 一手原文 https://claude.dev/blog/solving-code-review-at-anthropic/ 與姊妹篇 https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "審查收斂與風險分級"
 short_title: "ClaudeCode審查收斂架構"
@@ -38,7 +38,7 @@ tags:
   - [`How the Claude Code team does code review`](https://claude.dev/blog/solving-code-review-at-anthropic/)（`Addy Osmani, Morgan Westlee Lunt, Qing Wang`）
   - 姊妹篇：[`How the Claude Code team thinks about verification`](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification)
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/review-pipeline-plan.md`](../docs/review-pipeline-plan.md) 與 [`docs/review-pipeline-postmortem.md`](../docs/review-pipeline-postmortem.md)（本庫獨立審查管線 14 天復盤與收斂改版）
   - [`notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md`](./2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md)（同系列 Anthropic 工程驗證文章）
@@ -108,10 +108,12 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-03`**｜**[優先級：中]** 對照 Anthropic 審查收斂與基線隔離實務，補強 `docs/claude-code-review-and-verification-patterns.md` 並評估導入 `review-pipeline-plan.md`
+- [x] **`T-20261206-03`**｜**[優先級：中]** 對照 Anthropic 審查收斂與基線隔離實務，補強 `docs/claude-code-review-and-verification-patterns.md` 並評估導入 `review-pipeline-plan.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-code-review-and-verification-patterns.md`（收錄於集群 1；僅作架構規範與評估比較，不得引入文內出現之未驗證第三方中轉 API `code.ai80.vip`）
   - **具體做法**：
     1. 統整 Anthropic 兩篇一手原文（`solving-code-review-at-anthropic` 與 `how-the-claude-code-team-thinks-about-verification`）的工程設計清單：6 層檢查＋底層 fast rollback（woshipm 合稱 7 層）、3 輪收斂機制（超過 3 輪請作者退一步重想做法＋只審增量 diff＋同類問題一次修完＋禁止重複意見）、`Important / Nit / Pre-existing` 分級、一手人工核准分級（High 最高風險＋少數指定路徑 2 人；CI workflow／auth／billing／installer 至少 1 人）、Commit 驗證戳記與三態 Gate（`off / observe / enforce`）、Base-branch `REVIEW.md` 隔離與 `E2E / Property / Differential` 三層測試原則。
     2. 逐項比對 [`docs/review-pipeline-plan.md`](../docs/review-pipeline-plan.md) 與 [`docs/review-pipeline-postmortem.md`](../docs/review-pipeline-postmortem.md)，列出「本庫已實作項目」（單道收斂、Blocking vs Minor、複審只看退修清單與 diff）與「4 項待補強項目」（3 輪硬上限升級人工〔註：屬本庫延伸設計，一手原文為請作者重想做法〕、`Pre-existing` 標籤隔離、Base-branch 驗證規則保護、從歷史 `task_impact` 建立回歸 Eval 抽樣組）。
     3. 針對維護者日常多 Agent 開發倉庫（含全域 `REVIEW.md` 規則與 `SanHsien/agent-assets` `skills/receiving-code-review`），**分開**給出兩套可直接複用範本：(a) `REVIEW.md` 精簡寫法範本（code owners 審查重點、限制 nit 數、列跳過路徑、要求檔案與行號證據）；(b) 獨立的 Diff-Triggered Reliability Checklist 範本（依 diff 條件篩選命中的 3–10 項檢核）。
   - **驗收標準（DoD）**：`docs/claude-code-review-and-verification-patterns.md` 建立完成，明確對齊 `review-pipeline-plan.md` 現況、列出 4 項可落地改進並分開提供 `REVIEW.md` 與獨立 Diff-Triggered Reliability Checklist 範本（核准分級依一手原文標註 CI 至少 1 人），無未查證第三方中轉設定，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-08
+  - **實作紀錄 / 證據**：產出 docs/claude-code-review-and-verification-patterns.md（統整 Anthropic 兩篇一手原文與核准分級 CI 至少 1 人、對照 review-pipeline-plan.md 與 postmortem 列出 4 項補強、分開提供 REVIEW.md 與獨立 Diff-Triggered Reliability Checklist 範本，未引入 code.ai80.vip）；待 batch verify_inbox 與 unittest 驗證
