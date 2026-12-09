@@ -14,7 +14,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 3
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取電腦王阿達全文（2026-04-30 發布、2026-10-21 更新，無留言區）與全部 3/3 張非裝飾圖片（官網特色圖、4 格工作流程操作圖、4 種交付成品預覽圖）；並透過 GitHub API 核對 nexu-io/open-design 現行公開數據（111,236 stars、Apache-2.0、2026-12-06 最新提交）及完整 README.md。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "開源設計代理平台"
 short_title: "OpenDesign開源設計工作區"
@@ -33,7 +33,7 @@ tags:
 - **報導來源**：[電腦王阿達《Open Design：5K Stars高度好評 Claude Design 逆向開源專案，任何模型都可以使用》](https://www.kocpc.com.tw/archives/641080)（`2026-04-30` 發布、`2026-10-21` 更新，無留言區）
 - **GitHub 一手實查（`2026-12-06`）**：[`nexu-io/open-design`](https://github.com/nexu-io/open-design)（**`111,236` stars**、**`Apache-2.0` 授權**、最後推送 `2026-12-06T06:18:04Z`；與文章寫作時 5K stars 快照相比已成長逾 20 倍）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-29-huashu-design-and-notebooklm-py-eval.md`](./2026-11-29-huashu-design-and-notebooklm-py-eval.md)（`alchaincyf/huashu-design`，原文反 AI-slop 靈感來源之一）
   - [`notes/2026-11-29-agent-video-edit-and-design-md-eval.md`](./2026-11-29-agent-video-edit-and-design-md-eval.md)（`T-20261129-03`：`browser-use/video-use`、`VoltAgent/awesome-design-md`、`huashu-design`）
@@ -78,11 +78,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-08`**｜**[優先級：中]** 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md`
+- [x] **`T-20261206-08`**｜**[優先級：中]** 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\open-design-readonly-eval.md`（收錄於集群 2；僅以 `-c core.hooksPath=NUL -c core.symlinks=false` 唯讀 clone 至隔離沙盒目錄檢閱並執行 `verify_agent_skill_pack_safety.py --pack`，**嚴禁執行 `curl|sh`、`pnpm dev`、桌面安裝檔或 `od mcp install`**）
   - **具體做法**：
     1. 對 `nexu-io/open-design`（紀錄檢閱 commit）執行靜態安全掃描與人工複核（重點檢查 `apps/daemon`、`scripts/`、BYOK proxy 與遙測設定）。
     2. 對比本庫 `T-20261129-03` 對象（`huashu-design`／`video-use`）與 `docs/anti-ai-slop-frontend.md`，評估其「問卷表單優先＋五維自我評分」及 `HyperFrames`（GSAP→MP4）對 `code-as-video-studio` 與本機 HTML Artifact 產出的可借鏡設計。
   - **驗收標準（DoD）**：完成 `docs/open-design-readonly-eval.md`（含檢閱 commit、安全掃描結果與架構取捨結論），並通過 `python tools/verify_inbox.py`。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/open-design-readonly-eval.md；SHA 7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5；安檢 exit 1 (13539 檔/155 FAIL/104 REVIEW/794 UNSCANNED)；待 build_index 與 verify_inbox 驗證
