@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-01"
 source_images: 1
 source_replies: 26
 source_review_note: "2026-12-01 透過未登入瀏覽器讀取完整貼文正文、1 張全解析度終端截圖（2048x1026，圖內上下兩段共約 11 行經作者模糊遮罩）及 26/28 則可見留言（11 則主留言＋15 則回覆）；剩餘 2 則位於未登入無法展開之『查看隱藏的留言 11/13』。貼文為私有／未公開專案內部實測，未附公開 GitHub 倉庫連結。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "NeonPrompt快取"
 short_title: "Neon+teamwork快取"
@@ -31,7 +31,7 @@ tags:
 - **來源貼文**：[Facebook 海總理貼文 (`10163400254147657`)](https://www.facebook.com/tzangms/posts/pfbid02FnxfY28ZDwwiTM4PbJA76MNR6A5b4QXD8ivvHAx9G6rwPn8tsgMdEoQKAvENsyZ2l)（原分享連結 `https://www.facebook.com/share/p/1CMEiKLpza/`；發布時間 `2026-11-29 08:55 UTC+8`；反應 `345`〔讚 `337`〕、留言 `28`、分享 `74`）
 - **發布平台 / 作者**：`facebook` / `海總理 (@tzangms)`
 - **分析日期**：`2026-12-01`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-19-atonny-shen-antigravity-swarm-tw-pack.md`](./2026-11-19-atonny-shen-antigravity-swarm-tw-pack.md)（`/swarm` vs `/teamwork` 分工體感與社群討論）
   - [`notes/2026-10-26-llm-burn-rate-cache-routing-benchmark.md`](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md)（Prompt Caching 效益與燒額速率基準）
@@ -76,10 +76,12 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261201-02`**｜**[優先級：低]** 將 Prompt Caching 四項前綴／斷點觀測候選指標與單一 agent / `/swarm` / `/teamwork` 官方用途及高耗額提醒補入 `docs/model-burn-rate-routing-matrix.md`
+- [x] **`T-20261201-02`**｜**[優先級：低]** 將 Prompt Caching 四項前綴／斷點觀測候選指標與單一 agent / `/swarm` / `/teamwork` 官方用途及高耗額提醒補入 `docs/model-burn-rate-routing-matrix.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\model-burn-rate-routing-matrix.md`
   - **執行步驟**：
     1. 在 `docs/model-burn-rate-routing-matrix.md` 第 6 節補充 Prompt Caching 觀測候選指標（System Prefix 一致命中率、Tools Prefix 一致命中率、History Breakpoint 啟用率、品質 Rubric 通過率對照），並明確註記來源為單一私有專案前後實測個案（缺指標定義、逐請求紀錄與評分規則，未公開原始碼、未獨立複現）。
     2. 分開補充官方模式選擇準則（日常優先單一 agent、可並行拆分子任務才用 `/swarm`、大型多里程碑專案用 `/teamwork`）與社群單日耗盡可用額度警訊（註明「一天燒完」未標示 5 小時或每週週期），提醒控管高耗額模式之觸發門檻。
     3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py` 驗證。
   - **驗收標準（DoD）**：更新 `docs/model-burn-rate-routing-matrix.md`，納入前綴命中指標與 `/teamwork` 額度分級提醒，標清個案證據邊界，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/model-burn-rate-routing-matrix.md §6.1-6.2

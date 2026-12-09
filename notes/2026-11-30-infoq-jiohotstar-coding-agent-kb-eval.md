@@ -13,7 +13,7 @@ source_reviewed_at: "2026-11-30"
 source_images: 3
 source_replies: 0
 source_review_note: "2026-11-30 透過瀏覽器完整讀取 infoq.cn 正文、3 張編輯圖片（封面圖 1 張＋基準流程圖與工具呼叫堆疊長條圖 2 張，不含頁尾會議廣告橫幅）與 0 則評論（頁面顯示暫無評論）；另透過 GitHub API 核對文內 5 個開源倉庫元資料。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "程式代理知識庫評測"
 short_title: "JioHotstar知識庫評測"
@@ -32,7 +32,7 @@ tags:
 - **來源文章**：[给 AI 编码智能体装上知识库，反而更费 Token？JioHotstar 测完六种方案，文件搜索依然能打（InfoQ 中文）](https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h)（發布時間 `2026-11-27 15:00`，23,973 次閱讀；[InfoQ 英文原文](https://www.infoq.com/news/2026/11/jiohotstar-codingagent-retrieval/)；[JioHotstar 工程部落格原文](https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727)）
 - **發布平台 / 作者**：`infoq.cn` / `Leela Kumili`（譯者：`田橙`）
 - **分析日期**：`2026-11-30`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-21-ben-thompson-write-things-down-harness-memory.md`](./2026-11-21-ben-thompson-write-things-down-harness-memory.md)（外部 Markdown 狀態管理與 Harness 設計）
   - [`notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`](./2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md)（按需載入與 Tool Retrieval 架構）
@@ -91,7 +91,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261130-02`**｜**[優先級：低]** 唯讀核對 JioHotstar 原文數據，評估 Sourcebot（依版本及功能核對授權）、CocoIndex Code（Apache-2.0）與 Graphify（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md`
+- [x] **`T-20261130-02`**｜**[優先級：低]** 唯讀核對 JioHotstar 原文數據，評估 Sourcebot（依版本及功能核對授權）、CocoIndex Code（Apache-2.0）與 Graphify（Apache-2.0）在本機 Coding Agent 檢索分流的適用邊界，產出 `docs/coding-agent-retrieval-routing.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\coding-agent-retrieval-routing.md`
   - **執行步驟**：
     1. 從 [JioHotstar 原文](https://blog.hotstar.com/what-we-learned-from-benchmarking-knowledge-bases-for-coding-agents-6bbdd9e53727) 擷取已公開的準確率與 Token 消耗，逐組註明題集和比較範圍。逐次數據或變異量未公開時，記錄缺口。
@@ -99,3 +99,5 @@ tags:
     3. 制定本機檢索分流準則：明確區分「檔案系統基線（`rg` + 讀檔）」、「結構化／符號索引（大型跨檔修改）」與「語意檢索（模糊需求）」的觸發條件，並納入 `DECISIONS.md` / `REVIEW.md` 作為架構決策與事故脈絡來源。
     4. 產出 `docs/coding-agent-retrieval-routing.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/coding-agent-retrieval-routing.md`，含原文補齊數據或缺失聲明、各倉庫授權與 Windows 11 相容性評估、檢索分流決策表，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/coding-agent-retrieval-routing.md

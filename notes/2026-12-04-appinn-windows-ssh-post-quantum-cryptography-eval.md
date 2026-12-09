@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-05"
 source_images: 5
 source_replies: 5
 source_review_note: "2026-12-04 已完整讀取 appinn.com 正文、5 張實測截圖、Discourse 串（0 外部回覆）與本機 Win11 唯讀實測；2026-12-06 併入李卓軒 Facebook 貼文 posts/10165778907773529（5 則可見留言）及 Anthropic/OpenAI 2026-12-02 九大廠 PQC 聯合聲明查證。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "PQC與SSH加密評估"
 short_title: "Windows SSH與四層PQC評估"
@@ -40,7 +40,7 @@ tags:
   - [OpenSSH Official Post-Quantum Cryptography](https://www.openssh.org/pq.html)
   - [Microsoft Learn: Upgrade in-box OpenSSH to the latest OpenSSH release](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/upgrade-in-box-openssh-to-latest-openssh-release)
 - **分析日期**：`2026-12-04`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/windows-24x7-agent-ops-spec.md`](../docs/windows-24x7-agent-ops-spec.md)（Windows 11 原生執行與不擅改系統設定原則）
   - [`notes/2026-10-21-agent-relay-pipeline-phase4.md`](./2026-10-21-agent-relay-pipeline-phase4.md)（`SanHsien/agent-relay` SSH 簽章與跨機器協作）
@@ -95,7 +95,7 @@ tags:
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261204-01`**｜**[優先級：低]** 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案）
+- [x] **`T-20261204-01`**｜**[優先級：低]** 產出 Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 `docs/windows-ssh-pqc-assessment.md`（對照系統 `9.5p2`、Git `10.6p1` 與 `Win32-OpenSSH 10.4 Preview` 三方案）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\windows-ssh-pqc-assessment.md`（收錄於集群 3；**僅做唯讀排查分析與撰寫決策文件，嚴禁未經維護者明確同意擅自執行 `winget install`、修改系統 `PATH` 或變動 `C:\ProgramData\ssh`**）
   - **執行步驟**：
     1. 盤點 SSH 呼叫路徑。分別記錄 `where.exe ssh`、`ssh -V`、Git 的 `GIT_SSH_COMMAND`／`core.sshCommand`／`GIT_SSH` 覆寫及實際啟動的 SSH 完整路徑。診斷表區分 `ssh -Q kex` 的支援清單、`ssh -G <host>` 的設定首選與實際連線的 `kex: algorithm:`。
@@ -103,6 +103,8 @@ tags:
     3. 依據 OpenSSH `pq.html` 與 Microsoft 升級指南補充關鍵密碼學邊界：混合式 KEX 防 SNDL 限制、遠端 `sshd` 須雙邊支援才生效、`10.1+` `WarnWeakCrypto` 行為、傳統簽章金鑰不在 KEX 保護範圍，以及若未來含 `Server` 升級時 `C:\ProgramData\ssh` 與主機金鑰 ACL 備份步驟。
     4. 產出 `docs/windows-ssh-pqc-assessment.md`（引用非 legacy 筆記時須使用反引號路徑），並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：產出 `docs/windows-ssh-pqc-assessment.md`，包含本機路徑對照實測、三方案決策與風險表、不改機唯讀檢核步驟與 OpenSSH 官方 KEX／簽章邊界說明，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/windows-ssh-pqc-assessment.md (2026-12-09 Win11 read-only check)
 
 - [ ] **`T-20261205-16`**｜**[優先級：低]** 彙整四層 PQC（`X25519MLKEM768` / OpenSSL 3.5 / Cloudflare Tunnel 回源 / IaC 政策）唯讀健檢清單至 `docs/production-smoke-security-checklist.md`（銜接 `T-20261204-01`）
   - **狀態**：⚪ 不做（已併入 `T-20261125-07` 統一更新 `docs/production-smoke-security-checklist.md`）

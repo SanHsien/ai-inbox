@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-08"
 source_images: 1
 source_replies: 14
 source_review_note: "2026-12-08 透過瀏覽器讀取完整主串文 4 則（DgHypuMG7Iu 及 3 則作者續串）、1 張主圖（Jay E 影片縮圖）、YouTube 預覽卡（C9XzsJF-FNY）與登入牆前 14 則完整留言（12 主留言＋2 子回覆；第 15 則 @hibiscus.dev 遭截斷）；總計 52 則回覆受 Threads 登入彈窗（「透過 Threads 暢所欲言」）阻擋無法全數展開。已透過 search_web 核對 Barry Zhang/Mahesh Murag 演講與 Boris Cherny YC Startup School 訪談原始脈絡；轉介之 YouTube 影片本體未觀看逐字稿。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "Skill架構與消融"
 short_title: "Skills取代百Agent與消融"
@@ -35,7 +35,7 @@ tags:
 - **來源貼文**：[Threads `@rain.snoopy` (`DgHypuMG7Iu`)](https://www.threads.com/@rain.snoopy/post/DgHypuMG7Iu)（短網址 `https://www.threads.com/share/_w4KJhIJn`，`2026-11-24 18:56 UTC+8` 發布；主文 `16 萬` 瀏覽、`749` 讚、`52` 回覆、`82` 轉發、`557` 分享；含 3 則作者續串）
 - **文末導流影片**：[YouTube《Anthropic 工程師：別再做 AI Agent 了！改用 Skills 的 6 個層級｜Jay E》](https://www.youtube.com/watch?v=C9XzsJF-FNY)（未觀看影片本體，列為二手轉述）
 - **分析日期**：`2026-12-08`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)（Skill 三層載入、9 類職責、觸發式 `description` 與 `Gotchas` 治理）
   - [`docs/cross-platform-skill-spec.md`](../docs/cross-platform-skill-spec.md)（`agentskills.io` 跨平台規範與第 4 節高自主模型規則精簡折衷）
@@ -74,10 +74,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261208-02`**｜**[優先級：低]** 將 Boris Cherny「殘害效應（Hobbling）與定期提示詞／Skill 消融測試（Prompt Ablation）」準則補入 `docs/agent-skills-curation-and-context-budget-spec.md`
+- [x] **`T-20261208-02`**｜**[優先級：低]** 將 Boris Cherny「殘害效應（Hobbling）與定期提示詞／Skill 消融測試（Prompt Ablation）」準則補入 `docs/agent-skills-curation-and-context-budget-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\agent-skills-curation-and-context-budget-spec.md`（收錄於集群 3）
   - **具體做法**：
     1. 在 `docs/agent-skills-curation-and-context-budget-spec.md` 新增「定期消融測試與防殘害效應（Anti-Hobbling）」小節，明確引用 Boris Cherny YC Startup School 訪談與 Barry Zhang 軟硬體類比（區分一手訪談概念 vs 二手影片「6 個層級／桌面錄影」轉述）。
     2. 制定本庫分級消融規則：模型世代升級時，僅對**流程微管理與舊模型防呆鷹架**進行對照消融（先移除、只在實際失敗時補回），**明文豁免安全與證據硬閘門**（不可因消融而移除憑證隔離、審批確認與實測驗證規則）。
     3. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：`docs/agent-skills-curation-and-context-budget-spec.md` 完成上述增補且明確區分可消融鷹架與不可消融硬閘門，`python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/agent-skills-curation-and-context-budget-spec.md §13.5 Anti-Hobbling

@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取 mrpm.cc/1814/ 與 mrpm.cc/1818/ 兩篇全文（均無留言區）、視覺檢視 1/1 張非裝飾流程圖（最佳切入點邏輯推導鏈圖）、下載並全文讀取 1818 嵌入 YouTube 影片 2HupdmYg_s0（1,349 秒、官方 zh-Hant 字幕 545 行），並直接核對 MrPM-Stanley/product-planning-skill（43 stars、無 LICENSE 檔）534 行 SKILL.md 全文。"
-status: pending
+status: done
 cluster: 4
 cluster_role: "MECE產品企劃框架"
 short_title: "MECE×產品企劃Skill評估"
@@ -40,7 +40,7 @@ tags:
   - 完整理論實戰影片：[`5-1 產品企劃實作框架範例：線上課程`](https://www.youtube.com/watch?v=2HupdmYg_s0)（`22:29`，`53` 次觀看，公式與表單實例完整講解）
   - 開源倉庫（`2026-12-06` 實查）：[`MrPM-Stanley/product-planning-skill`](https://github.com/MrPM-Stanley/product-planning-skill)（`43` stars，僅 `README.md` 與 `SKILL.md` 兩檔，**無開源授權條款 `license: None`**）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/ai-agency-delivery-playbook.md`](../docs/ai-agency-delivery-playbook.md)（本庫 AI 接案／產品交付探索與驗收手冊）
   - [`docs/ai-monetization-playbook-and-index.md`](../docs/ai-monetization-playbook-and-index.md)（產品定義與變現索引）
@@ -75,11 +75,11 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-10`**｜**[優先級：低]** 萃取 MECE 分類工具箱與 Double Diamond 四階段產品企劃方法論（任務切分 Persona、Barrett 情緒粒度、CBT/ACT/EFT 三軌解法與可量化 Validation 假設），補入 `docs/ai-agency-delivery-playbook.md`
+- [x] **`T-20261206-10`**｜**[優先級：低]** 萃取 MECE 分類工具箱與 Double Diamond 四階段產品企劃方法論（任務切分 Persona、Barrett 情緒粒度、CBT/ACT/EFT 三軌解法與可量化 Validation 假設），補入 `docs/ai-agency-delivery-playbook.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ai-agency-delivery-playbook.md`（收錄於集群 4；因上游倉庫無 `LICENSE`，嚴禁直接複製 `product-planning-skill/SKILL.md` 原文或大量模板段落，須改寫為原創方法論檢核清單並標明來源出處）
   - **具體做法**：
     1. 在 `docs/ai-agency-delivery-playbook.md` 新增「產品探索前期檢核：MECE 框架與雙鑽石推導清單」小節，整合 4 類 MECE 切法、按任務動機切 Persona、8 題內篩選訪綱與「需求類型（功能／情緒／意義）」盲點自檢。
     2. 加入可量化「低成本前置驗證表（Validation Table）」範例，確保進入開發報價前先驗證購買意願與目標客群假設。
   - **驗收標準（DoD）**：`docs/ai-agency-delivery-playbook.md` 完成上述增補且通過 `python tools/verify_inbox.py`。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/ai-agency-delivery-playbook.md MECE & Double Diamond checklist

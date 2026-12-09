@@ -7,7 +7,7 @@ author: "Micky Yang (@yangmicky)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-agyplugins"
-status: pending
+status: done
 cluster: 1
 cluster_role: "AGY外掛與側欄UI"
 short_title: "AGY外掛與側欄評估"
@@ -34,7 +34,7 @@ tags:
   - [`Domush/antigravity-plugin-context-mode`](https://github.com/Domush/antigravity-plugin-context-mode)（`175` stars、`MIT` 授權、號稱壓縮工具輸出省下 `90%+` Context）
   - [`biTQ-m/awesome-antigravity-plugins`](https://github.com/biTQ-m/awesome-antigravity-plugins)（`149` stars、Antigravity 外掛與 UI Sidecars 精選目錄）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md`](./2026-11-29-agent-output-compression-and-ecc-ecosystem-eval.md)（Context 輸出壓縮技術對照）
   - [`notes/2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md`](./2026-12-03-yangmicky-anthropic-9-skill-categories-eval.md)（同作者之 Skill 分類對照）
@@ -84,10 +84,12 @@ Antigravity 主視窗
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-08`**｜**[優先級：低]** 對 `Domush/antigravity-plugin-context-mode` 執行靜態安全掃描並評估其與本機 Context 壓縮規範的差異，同時整理 `modelcontextprotocol/ext-apps` 側欄開發邊界至 `docs/antigravity-context-mode-and-ext-apps-eval.md`
+- [x] **`T-20261205-08`**｜**[優先級：低]** 對 `Domush/antigravity-plugin-context-mode` 執行靜態安全掃描並評估其與本機 Context 壓縮規範的差異，同時整理 `modelcontextprotocol/ext-apps` 側欄開發邊界至 `docs/antigravity-context-mode-and-ext-apps-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\antigravity-context-mode-and-ext-apps-eval.md`（收錄於集群 1；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接安裝進 `~/.gemini/config/plugins/`，亦不以 `cospan` 取代既有 `agent-relay`**）
   - **具體做法**：
     1. 唯讀檢視並對 `Domush/antigravity-plugin-context-mode` 執行靜態安全檢查（確認無不明網路外傳、無提權或讀取系統憑證）。
     2. 比對其輸出壓縮策略與本庫 `2026-11-29` 已收錄方案之異同，評估是否值得於 Antigravity 端採用。
     3. 摘錄 `modelcontextprotocol/ext-apps` 製作側欄 UI 的最小安全規格（明訂禁止讀取 OAuth 憑證、寫入／排程開關須白名單與人工確認）寫入 `docs/antigravity-context-mode-and-ext-apps-eval.md`。
   - **驗收標準（DoD）**：`docs/antigravity-context-mode-and-ext-apps-eval.md` 建立完成，內含 `antigravity-plugin-context-mode` 靜態掃描結論、與既有壓縮方案比較及 `ext-apps` ToS／憑證安全邊界，未改動全域 Antigravity plugins，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/antigravity-context-mode-and-ext-apps-eval.md (commit 04c3bf62, safety scan EXIT=0)

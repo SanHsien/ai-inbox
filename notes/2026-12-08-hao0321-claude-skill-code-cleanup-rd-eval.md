@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-08"
 source_images: 0
 source_replies: 25
 source_review_note: "2026-12-08 透過瀏覽器讀取完整貼文正文（無截斷、0 張本文附圖，總計 380 心情、33 則留言、81 次分享）與置頂留言 GitHub 連結；登入牆（「在 Facebook 查看更多」）前已讀 20 則主留言＋5 則展開回覆（共 25 則），其餘約 8 則留言與 Bright Chen／林志賢回覆串受未登入牆阻擋。另透過 GitHub API 唯讀檢閱 Hao0321/claude-skill-code-cleanup（v0.25.0，commit 3e049468）全倉檔案樹與核心 SKILL.md，並對暫存複本執行 verify_agent_skill_pack_safety.py --pack（EXIT=0，225 檔、FAIL 0、REVIEW 2）。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "技術債稽核與R&D閘門"
 short_title: "Hao0321清理與R&D Skill"
@@ -35,7 +35,7 @@ tags:
 - **來源貼文**：[駱君昊 Facebook 貼文](https://www.facebook.com/100006855695547/posts/4615891268649351/)（短分享網址 `https://www.facebook.com/share/1BrZ9rRj54/`，約 `2026-12-07` 發布；`380` 心情、`33` 則留言、`81` 次分享）
 - **開源倉庫**：[`Hao0321/claude-skill-code-cleanup`](https://github.com/Hao0321/claude-skill-code-cleanup)（`MIT`、`131` stars、`19` forks、`v0.25.0`，`2026-12-08` 固定 `main` commit `3e0494689f94bea0e6b84eb39ec560405902cd1b`）
 - **分析日期**：`2026-12-08`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md`](./2026-11-30-hao0321-editkin-social-post-integration-eval.md)（同作者 `Hao0321` 之 `claude-skill-social-post` 與 `Editkin` 評估，`T-20261130-01`）
   - [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)（本庫 Skill 上下文預算與策展規範）
@@ -88,10 +88,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261208-01`**｜**[優先級：中]** 唯讀萃取 `Hao0321/claude-skill-code-cleanup`（`v0.25.0`，MIT）之靜態掃描防靜默失效、突變驗證、`skill_mirror` 單一正本同步與分階段 `context_intake` 模式至 `docs/code-cleanup-and-rd-skill-patterns.md`
+- [x] **`T-20261208-01`**｜**[優先級：中]** 唯讀萃取 `Hao0321/claude-skill-code-cleanup`（`v0.25.0`，MIT）之靜態掃描防靜默失效、突變驗證、`skill_mirror` 單一正本同步與分階段 `context_intake` 模式至 `docs/code-cleanup-and-rd-skill-patterns.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-cleanup-and-rd-skill-patterns.md`（收錄於集群 1；僅作唯讀模式萃取與規格對照，不直接安裝覆蓋本機 `~/.claude` 或 `~/.gemini` 既有 Skill）
   - **具體做法**：
     1. 唯讀檢閱 `Hao0321/claude-skill-code-cleanup`（`3e049468`）之 `code-cleanup-helper/scripts/cleanup_scan.py`、`mutation_check.py`、`skill_mirror.py`、`context_intake.py` 與 `references/spacex-authority.md`。
     2. 整理上述四項確定性機制與 `ai-inbox` 現有 `verify_inbox.py`／`audit_skills_context_budget.py` 的可吸收對照清單（特別是 Windows 大小寫連結誤判、NUL 位元防呆、截斷不靜默放行與多平台 Skill 單一正本鏡像）。
     3. 產出 `docs/code-cleanup-and-rd-skill-patterns.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/code-cleanup-and-rd-skill-patterns.md`，含固定 commit SHA、`verify_agent_skill_pack_safety.py` 安檢摘要、四項機制對照表與不整包安裝之邊界聲明，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/code-cleanup-and-rd-skill-patterns.md (commit 3e049468, safety scan EXIT=0)

@@ -14,7 +14,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 10
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取文章全文（2025-08-14 發布、2025-10-30 更新；轉貼連結尾端之 #171】... 錨點不影響本篇主體），視覺判讀 10/10 張文章實作截圖（含 Notion AI Meeting Notes、Gemini 2.5 Pro 對話截圖與排版前後對照）；以 WordPress REST API（post=33123）確認文章留言為 0 則；並以 yt-dlp --compat-options no-certifi 取得嵌入 YouTube 影片 TZHu811aViM（755 秒、57,001 次觀看）之官方 zh-TW 字幕全文（341 行）及置頂／前 5 則實測留言。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "音訊轉寫字幕流"
 short_title: "Podcast轉寫與AI字幕流"
@@ -37,7 +37,7 @@ tags:
   - 嵌入 YouTube 影片（`2025-10-24`）：[影音工作者必看！99% 準確度，免費 AI 字幕生成方法公開，完整教學（超越剪映）](https://www.youtube.com/watch?v=TZHu811aViM)
   - 影片置頂提示詞文件：[raymondhouch.notion.site/ai-subtitle](https://raymondhouch.notion.site/ai-subtitle)
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/video-transcript-howto.md`](../docs/video-transcript-howto.md)（本庫現有 `yt-dlp`＋`tools/video_transcript.py` `faster-whisper` GPU 轉寫規範）
   - [`notes/2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md`](./2026-12-05-steve19860004-live-subtitle-pc-taiwanese-eval.md)（本地端 Whisper／Breeze-ASR 字幕管線比較）
@@ -97,9 +97,11 @@ Input（Notion AI Meeting Notes 1小時→1分鐘摘要＋原始逐字稿）
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-11`**｜**[優先級：低]** 將「音訊優先降 Token」、「兩階段疑惑專有名詞先對齊」提示法與剪映文稿匹配錯位／隱私對比補入 `docs/video-transcript-howto.md`
+- [x] **`T-20261206-11`**｜**[優先級：低]** 將「音訊優先降 Token」、「兩階段疑惑專有名詞先對齊」提示法與剪映文稿匹配錯位／隱私對比補入 `docs/video-transcript-howto.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\video-transcript-howto.md`（收錄於集群 2；僅增補流程實務技巧與比較註記，不更動 `tools/video_transcript.py` 程式邏輯）
   - **具體做法**：
     1. 於 `docs/video-transcript-howto.md` 第 4 節「逐字稿的可信度與校對」補充**兩階段名詞對齊後校法**（先讓 LLM 讀粗逐字稿或音訊標記不確定專有名詞＋它/他指代，人工一行列出更正後再出終稿）以及可選字幕排版規則（≤18 字自然斷行、中英文空格、去語助詞與標點）。
     2. 補充外部「Gemini AI Studio 音訊轉稿＋剪映文稿匹配」之實務邊界對照：提醒僅能送 `.mp3` 等純音訊禁直接上傳 `.mp4` 影片、不適合機密音訊，以及 YouTube 實測揭露的**剪映 `5,000` 字上限、重複句子跨段錯位**與 LLM 直生 SRT 時間碼不準確之限制（確認預設保留本機 `faster-whisper` 直接生時間軸路線）。
   - **驗收標準（DoD）**：`docs/video-transcript-howto.md` 新增上述兩項實務補充與風險對照註記完成，`python tools/verify_inbox.py` 執行通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/video-transcript-howto.md §4.1-4.2

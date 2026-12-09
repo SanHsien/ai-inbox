@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-08"
 source_images: 0
 source_replies: 0
 source_review_note: "2026-12-08 透過瀏覽器完整讀取 InfoQ 中文站全文（1612 字、無登入牆、無正文技術插圖，含英文原文與 Hugging Face 部落格等 20 個出處連結），並透過 gh api 唯讀檢閱 huggingface/safeagents（fbc06c774bc22c8f0cc2abd463bc07ecda9cd6cc，Apache-2.0，461 stars）與 huggingface/Repo2RLEnv（Apache-2.0，833 stars）README 與結構。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "Harness適配器"
 short_title: "HF Harness適配器與SafeAgents"
@@ -88,7 +88,7 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261208-03`**｜**[優先級：中]** 唯讀評估 `huggingface/safeagents` 本地 LLM Proxy 工具呼叫安全攔截層對本機 Claude Code / Hermes Agent 的防護補位價值
+- [x] **`T-20261208-03`**｜**[優先級：中]** 唯讀評估 `huggingface/safeagents` 本地 LLM Proxy 工具呼叫安全攔截層對本機 Claude Code / Hermes Agent 的防護補位價值
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\claude-security-guidance-windows-setup.md` 或新增 `docs/safeagents-proxy-guard-eval.md`（收錄於集群 1）
   - **具體做法**：
     1. 唯讀檢閱 `huggingface/safeagents`（`fbc06c774bc22c8f0cc2abd463bc07ecda9cd6cc`）原始碼：`src/`、`scripts/install.ps1`、`docs/commands.md` 與 `atif-scan` 依賴，並執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <暫存只讀目錄>` 完成靜態安檢（嚴禁執行 `irm ... | iex`）。
@@ -96,3 +96,5 @@ tags:
     3. 對照現有 `docs/claude-security-guidance-windows-setup.md` 與 `docs/silent-sabotage-and-cross-model-guard-eval.md`，明確給出「採用建議（如 `--log-only` 試跑或自建規則插件）」或「不採用原因（如延遲、Windows POSIX 規則落差）」。
     4. 引用非 legacy 筆記時須使用反引號路徑，並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：完成 `huggingface/safeagents` 唯讀安檢與 Windows 11 / Hermes / Claude Code 相容性評估文件，`python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/safeagents-proxy-guard-eval.md (commit fbc06c77, safety scan + manual audit)

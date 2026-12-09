@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取流動日報原文（2026-10-09，無留言區）與 1/1 張本文首圖（Anthopic-Claude-800x500.jpg）；並抓取核對 Anthropic 一手公告（launching-opt-in-vuln-finding-service-for-open-source）、red.anthropic.com/oss-scanner/ 完整 FAQ 與 anthropics/oss-scanner GitHub 倉庫即時數據（1,917 stars、projects/ 共 555 個已註冊開源專案）。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "開源AI漏洞掃描"
 short_title: "Anthropic OSS Scanner評估"
@@ -38,7 +38,7 @@ tags:
   - [OSS Scanner 服務與 FAQ 規格頁](https://red.anthropic.com/oss-scanner/)（`2026-10-08` 上線、`2026-10-13` 增補資格與作用域驗證說明）
   - GitHub 報名倉庫：[`anthropics/oss-scanner`](https://github.com/anthropics/oss-scanner)（`2026-12-06` GitHub API 實查：**`1,917` stars**、`projects/` 目錄已收錄 **`555`** 個專案，涵蓋 `actix-web`、`airflow`、`3x-ui` 等）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-15-claude-mythos-cyber-verification-program.md`](./2026-11-15-claude-mythos-cyber-verification-program.md)（Claude Mythos 與 Cyber Verification Program 防禦存取資格）
   - [`docs/claude-bughunter-security-audit.md`](../docs/claude-bughunter-security-audit.md)（本地程式碼漏洞檢索樣式與自我否決清單安全借鏡）
@@ -100,11 +100,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-06`**｜**[優先級：低]** 萃取 Anthropic OSS Scanner 之離線 `Dockerfile` 沙盒隔離、`.oss-scanner/threat_model.md` 威脅邊界契約與依賴過濾規範，產出 `docs/oss-scanner-threat-model-and-sandbox-patterns.md`
+- [x] **`T-20261206-06`**｜**[優先級：低]** 萃取 Anthropic OSS Scanner 之離線 `Dockerfile` 沙盒隔離、`.oss-scanner/threat_model.md` 威脅邊界契約與依賴過濾規範，產出 `docs/oss-scanner-threat-model-and-sandbox-patterns.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\oss-scanner-threat-model-and-sandbox-patterns.md`（收錄於集群 2；僅沉澱防禦性架構規格與 `threat_model.md` 範本設計，不報名外部服務亦不將本機私有專案提交至外部掃描器）
   - **具體做法**：
     1. 彙整 Anthropic OSS Scanner 的兩段式沙盒（建置聯網預裝＋掃描斷網運行）、維護者身分／範圍雙重人工閘門，以及不強制 90 天揭露的未分流報告處理原則。
     2. 設計一份可直接放進維護者既有開源或內部儲存庫的 `.oss-scanner/threat_model.md` 與本地 AI 程式碼審計 Prompt 邊界範本（明確區分對抗輸入面、排除第三方依賴與 PoC 必備欄位）。
   - **驗收標準（DoD）**：完成 `docs/oss-scanner-threat-model-and-sandbox-patterns.md`（含標準範本與邊界檢查清單），並通過 `python tools/verify_inbox.py`。
-  - **完成日期**：
-  - **實作紀錄 / 證據**：
+  - **完成日期**：2026-12-09
+  - **實作紀錄 / 證據**：docs/oss-scanner-threat-model-and-sandbox-patterns.md
