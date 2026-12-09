@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-09",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d5d117cb207166de7eff65aaa389e1de019fa6285ab5702b72d658d60a4523f3",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval/2026-12-09-01-review-claude.md"
+  }
+ ]
+}
