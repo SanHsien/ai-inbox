@@ -7,6 +7,7 @@ author: "otto.scope / Thesys (thesysdev)"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-openui"
+revised_at: "2026-12-09"
 status: pending
 cluster: 2
 cluster_role: "生成式UI語言"
@@ -68,7 +69,7 @@ tags:
 ```
 
 - **When & Where**：適合開發對話式 AI 產品、Copilot 面板、或要求「AI 只能用指定設計系統元件、且需極低首屏延遲與省輸出 token」的 Web 應用。
-- **Key Metrics / Numbers**：`17,723` stars、`1,262` forks、`MIT` 授權；宣稱比 JSON **最高減少 `67%` token**（屬官方基準上限宣稱，跨不同 UI 複雜度之實際節省幅度仍需對照實測）。
+- **Key Metrics / Numbers**：`17,723` stars、`1,262` forks（`2026-12-05` 快照）、`MIT` 授權；官方 README 公布 7 個情境對 `vercel-labs/json-render` 之 tiktoken 實測基準：總計減少 **`52.8%`**，範圍介於 **`−45.4%` 至 `−67.1%`**（contact-form 達 `−67.1%`），跨不同 UI 複雜度之實際節省幅度仍需在自訂情境下對照實測。
 
 ---
 
@@ -80,8 +81,8 @@ tags:
 | 路線 | 代表方案 | 強項 | 限制 |
 | :--- | :--- | :--- | :--- |
 | **自由單檔 HTML/JS** | `answer-me-with-html` / Hermes `::preview` | 零建置、任意視覺自由度、可寫複雜互動 | 輸出 token 多、無元件白名單約束 |
-| **JSON AST 受控渲染** | `vercel-labs/json-render` | JSON Schema 嚴格、生態熟悉 | JSON 欄位鍵名重複佔用大量 output token |
-| **緊湊 DSL 串流渲染** | **`thesysdev/openui`（本案）** | **最高省 67% token + 串流邊吐邊畫 + Zod 受控 + `browser-bundle` 零構建包** | 需讓模型學習 OpenUI Lang 語法（靠元件庫自動產出 Prompt） |
+| **JSON Spec 受控渲染** | `vercel-labs/json-render` | Zod catalog（React renderer 需 Zod 4）＋ `catalog.prompt()` 自動產生 Prompt ＋ SpecStream 串流漸進渲染，輸出標準 JSON spec | JSON 欄位鍵名重複佔用較多 output token |
+| **緊湊 DSL 串流渲染** | **`thesysdev/openui`（本案）** | **輸出 OpenUI Lang 緊湊語法（官方對 json-render 實測總計省 52.8%、最高省 67.1%）＋ Zod 受控 ＋ 串流渲染 ＋ `browser-bundle` 零構建包** | 需讓模型遵循自訂 OpenUI Lang 語法（非標準 JSON） |
 
 - **採納判斷**：
   - 維護者日常 Hermes Desktop 已內建流暢的單檔 HTML `::preview` 機制，無須替換；但若後續在 **Web-to-App 接案** 或 **高頻對話式 Copilot UI** 中同時面臨「嚴格元件安全白名單 + 輸出 token 成本」問題，`OpenUI`（特別是 `@openuidev/browser-bundle` 與對比 `vercel-labs/json-render`）具有實際選型價值。
@@ -93,7 +94,7 @@ tags:
 - [ ] **`T-20261205-05`**｜**[優先級：低]** 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\openui-vs-json-render-eval.md`（收錄於集群 2；僅做隔離環境實測與選型文件，**不接入 `@openuidev/observability-cloud` 雲端上報，亦不替換既有 `assets/` 單檔 HTML 展示規範**）
   - **具體做法**：
-    1. 以同一組 3 個典型 Generative UI 場景（統計卡片＋圖表、多欄比較表、輸入表單）實際對照 JSON Schema（`json-render` 風格）與 OpenUI Lang 的字元／token 數，核實「最高省 67%」在實務場景下的真實縮減比例。
+    1. 以同一組 3 個典型 Generative UI 場景（統計卡片＋圖表、多欄比較表、輸入表單）實際對照 `json-render`（JSON spec）與 OpenUI Lang 的字元／token 數，對照官方基準（總計 `−52.8%`，範圍 `−45.4%` 至 `−67.1%`），並聚焦輸出格式差異而非誤將 Zod／Prompt 生成／串流歸為單方獨有。
     2. 檢查 `@openuidev/browser-bundle` 離線單檔／iframe 嵌入與 `CSP`／XSS 邊界（確保受控元件與外部輸入隔離）。
     3. 整理「單檔 HTML Artifact vs `json-render` vs `OpenUI`」三路線選型決策樹至 `docs/openui-vs-json-render-eval.md`。
   - **驗收標準（DoD）**：`docs/openui-vs-json-render-eval.md` 建立完成，內含真實對照範例的 token 實測數據、安全邊界與三路線選型矩陣，且 `python tools/verify_inbox.py` 驗證通過。

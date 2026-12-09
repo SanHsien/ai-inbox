@@ -7,6 +7,7 @@ author: "ailaodao / Google ChromeDevTools"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-chromedevtools"
+revised_at: "2026-12-09"
 status: pending
 cluster: 3
 cluster_role: "瀏覽器除錯CLI"
@@ -45,9 +46,9 @@ tags:
 
 - **貼文正文**：介紹 `ChromeDevTools/chrome-devtools-mcp`（當日 GitHub 熱榜 `+158★`），主打用 `npx -y chrome-devtools-mcp@latest` 即可讓 Claude／Cursor／Copilot 控制與檢查執行中的 Chrome：讀取 DevTools performance trace、網路請求、截圖與帶 source map 的 Console 錯誤、走 Puppeteer 自動等待、支援終端 CLI，並內建無障礙／LCP／記憶體洩漏／Cookie 等技能。該串文無附圖、無留言回覆（`0` 則）。
 - **GitHub 一手實查補充（貼文未提及的關鍵細節）**：
-  1. **已達 `60,791` stars 的成熟官方專案**（`v1.15.0`），且 **`bin` 已拆出獨立 `chrome-devtools` CLI**（搭配 `chrome-devtools-cli` skill），可不掛常駐 MCP Server。
-  2. **預設遙測與外部 API 呼叫**：官方 README 明載 **Usage statistics 預設開啟**（需加 `--no-usage-statistics` 或設環境變數 `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1` 關閉），且效能工具預設會將 trace URL 送往 Google **CrUX API**（需加 `--no-performance-crux` 關閉）。
-  3. **明確免責安全警告**：工具會將瀏覽器與 DevTools 內的頁面內容與資料完全暴露給 MCP Client，**嚴禁在掛載敏感個資或已登入帳號的瀏覽器視窗下使用**。
+  1. **已達 `60,791` stars 的成熟官方專案**（`v1.15.0`，`2026-12-05` 快照），且 **`bin` 已拆出獨立 `chrome-devtools` CLI**（搭配 `chrome-devtools-cli` skill），可不在 agent 設定檔註冊 MCP、零 schema token 成本；但依官方 `docs/cli.md`，CLI 實為背景 `chrome-devtools-mcp` daemon 的用戶端（Windows 用 named pipe），首次呼叫即自動在背景啟動 MCP server 與瀏覽器並預設常駐至 `stop`（除非指定 `--idleTimeout`）。
+  2. **預設遙測、外部 API 與自動重啟陷阱**：官方 README 明載 **Usage statistics 預設開啟**（`--no-usage-statistics` 或環境變數 `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1`），且效能工具預設會將 trace URL 送往 Google **CrUX API**（`--no-performance-crux`）。須特別留意：`chrome-devtools` 自動啟動或 idle 結束後重啟 daemon 時只套預設旗標與設定檔（`src/daemon/chrome-devtools-cli.ts` `start([])`），僅於單次 `start` 加旗標無法持續關閉，須以環境變數或設定檔（Windows `%LOCALAPPDATA%/Google/cd4a/config.json` 設 `usageStatistics: false`、`performanceCrux: false`）持久化關閉。
+  3. **明確免責安全警告**：官方 README 提醒工具會將瀏覽器與 DevTools 內的頁面內容暴露給 MCP Client、應避免分享不願提供的敏感資訊；依本庫安全政策，**嚴禁在掛載敏感個資或已登入帳號的瀏覽器視窗下使用**（CLI 預設 headless 且 isolated，未傳 `--userDataDir`／`--autoConnect` 時即為隔離狀態）。
 
 ---
 
@@ -60,11 +61,11 @@ tags:
 
 ```text
 Coding Agent (Claude Code / Codex / Cursor / Hermes)
-   ├── 路線 A：常駐 MCP Server (chrome-devtools-mcp) ── 會持續佔用 tool schema context
-   └── 路線 B：按需執行 CLI (chrome-devtools + skill) ── 僅在需要抓 trace/LCP/heap 時呼叫（省 token）
+   ├── 路線 A：在 agent 設定註冊 MCP Server (chrome-devtools-mcp) ── 會持續佔用 tool schema context
+   └── 路線 B：CLI 用戶端 (chrome-devtools + skill) ── 零 schema token，背景常駐 daemon 至 stop／idleTimeout
           │
-          ▼  (加註 --no-usage-statistics --no-performance-crux + 隔離 Chrome Profile)
-     本機測試中 Chrome / Chrome for Testing ──▶ 輸出 trace / console / network / a11y 診斷
+          ▼  (以環境變數 / cd4a config.json 持久關閉遙測與 CrUX，確認未傳 --userDataDir / --autoConnect)
+     本機隔離 headless Chrome / Chrome for Testing ──▶ 輸出 trace / console / network / a11y 診斷
 ```
 
 - **When & Where**：前端開發、LCP 效能調校、記憶體洩漏排查、或 `localhost`／Staging 網頁 UI 自動化除錯。
@@ -79,18 +80,18 @@ Coding Agent (Claude Code / Codex / Cursor / Hermes)
 - **落差與採納判斷**：
   - **值得採納的方向（CLI-first，不裝常駐 MCP）**：
     - 不建議把 `chrome-devtools-mcp` 寫進全域 `~/.claude.json` 或 `~/.codex/config.toml` 當常駐 MCP（會增加每次對話的 schema token 消耗，且與維護者現有「減法原則」背道而馳）。
-    - **改採 `chrome-devtools` 獨立 CLI ＋ 挑選對應技能（如 `debug-optimize-lcp`、`memory-leak-debugging`、`a11y-debugging`）按需呼叫**，零常駐 token 開銷，又能補齊 DevTools 深度診斷能力。
+    - **改採 `chrome-devtools` 獨立 CLI ＋ 挑選對應技能（如 `debug-optimize-lcp`、`memory-leak-debugging`、`a11y-debugging`）**，不在 agent 設定檔註冊 MCP（零常駐 schema token 開銷），並搭配 `--idleTimeout` 或用畢執行 `chrome-devtools stop` 結束背景 daemon。
   - **安全與隱私硬底線**：
-    - 必須明確封裝 **`--no-usage-statistics`、`--no-performance-crux`**（避免把本機測試 URL 或使用遙測外傳）以及**強制隔離測試 Profile（不可連上已登入帳號的預設 Chrome）**。
+    - 不可只靠單次 `start` 傳參；必須透過 **`CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1`** 或設定檔（`%LOCALAPPDATA%/Google/cd4a/config.json` 寫入 `usageStatistics: false`、`performanceCrux: false`）確保每次自動啟動／idle 重啟皆關閉遙測與 CrUX，且確認未傳 `--userDataDir`／`--autoConnect`（維持隔離 headless Profile）。
 
 ---
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-03`**｜**[優先級：低]** 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（含 `--no-usage-statistics --no-performance-crux`）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md`
-  - **目標範圍**：`C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時嚴禁連接含真實登入 Session 的個人 Chrome Profile**）
+- [ ] **`T-20261205-03`**｜**[優先級：低]** 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（以環境變數／`cd4a/config.json` 持久關閉遙測與 CrUX）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md`
+  - **目標範圍**：`C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時確認未傳 `--userDataDir`／`--autoConnect`，嚴禁連接含真實登入 Session 的個人 Chrome Profile**）
   - **具體做法**：
-    1. 在乾淨隔離瀏覽器實例測試 `npx -y chrome-devtools-mcp@latest` 隨附的 `chrome-devtools` CLI 指令，確認 Windows 11 下能否正常對本機靜態頁（如 `assets/anti-slop-demo/index.html`）抓取 Console、Network 與 LCP／Performance Trace。
-    2. 驗證 `--no-usage-statistics`、`--no-performance-crux` 與隔離 Profile 旗標的實際行為，並評估 `skills/`（`chrome-devtools-cli`、`debug-optimize-lcp`、`memory-leak-debugging`、`a11y-debugging`）是否值得擷取精簡指引（先過 `agent-safety-checks` 靜態檢查才考慮參考）。
+    1. 依官方 `docs/cli.md` 路徑測試 `chrome-devtools` CLI（`status`／`start`／`stop`／`--idleTimeout`），確認 Windows 11 下背景 daemon（named pipe）能否正常對本機靜態頁（如 `assets/anti-slop-demo/index.html`）抓取 Console、Network 與 LCP／Performance Trace。
+    2. 驗證以 `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1` 及 `%LOCALAPPDATA%/Google/cd4a/config.json`（`usageStatistics: false`、`performanceCrux: false`）配置後，daemon **自動啟動及 idle 重啟後**遙測與 CrUX 仍維持關閉，並評估 `skills/`（`chrome-devtools-cli`、`debug-optimize-lcp`、`memory-leak-debugging`、`a11y-debugging`）是否值得擷取精簡指引（先過 `agent-safety-checks` 靜態檢查才考慮參考）。
     3. 將實測結果與「何時用 Playwright／何時用 `chrome-devtools` CLI」分工整理進 `docs/chrome-devtools-cli-eval.md`。
-  - **驗收標準（DoD）**：`docs/chrome-devtools-cli-eval.md` 建立完成，內含 Windows 11 實測指令與結果、隱私／遙測關閉參數核對與工具分工表，未修改任何全域 MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。
+  - **驗收標準（DoD）**：`docs/chrome-devtools-cli-eval.md` 建立完成，內含 Windows 11 實測指令與結果、daemon 自動重啟後遙測與 CrUX 仍關閉之核對證據與工具分工表，未修改任何全域 MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。

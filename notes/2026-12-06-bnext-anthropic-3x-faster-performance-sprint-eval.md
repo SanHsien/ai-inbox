@@ -7,7 +7,7 @@ author: "李先泰整理；一手原文 Raymond Wang, Sam Attard, Issac G. (Anth
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-09"
 source_review: full
 source_reviewed_at: "2026-12-06"
 source_images: 1
@@ -31,7 +31,7 @@ tags:
 
 - **來源連結**：[數位時代《Anthropic 兩周讓 App 快 3 倍》](https://www.bnext.com.tw/article/92386/anthropic-claude-ai-3x-faster-performance-sprint)（`2026-09-28`，整理編輯：`李先泰`，註明 AI 初稿編撰）
 - **一手官方原文核對（`2026-12-06`）**：
-  - Anthropic 工程部落格：[`How we made claude.ai 3x faster in two weeks`](https://claude.dev/blog/how-we-made-claude-ai-faster/)（作者：`Raymond Wang, Sam Attard, Issac G.`）
+  - Anthropic 工程部落格：[`How we made claude.ai 3x faster in two weeks`](https://claude.dev/blog/how-we-made-claude-ai-faster/)（`2026-09-23` 發布，作者：`Raymond Wang, Sam Attard, Issac G.`）
   - 相關官方文章：[`Claude Tag`](https://www.anthropic.com/news/introducing-claude-tag)（Slack AI 隊友 beta）、[`How the Claude Code team thinks about verification`](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification)
 - **分析日期**：`2026-12-06`
 - **當前狀態**：`🔴 未做 (Pending)`
@@ -49,7 +49,7 @@ tags:
   1. **確定性實驗室代理指標（Deterministic Proxies）與驗證因果步驟**：數位時代僅簡述「執行次數、重繪次數」；一手原文揭露團隊在純 JS 熱路徑用 **`Valgrind` 量測精確 CPU 指令數**，瀏覽器路徑則依序量測 **React commits、V8 precise coverage 函式呼叫數、style recalculations、DOM mutations**，以及用 Chrome DevTools **`beginFrame` 控制把無頭 Chrome 鎖定在 `120 Hz`（`8.33 ms`／frame，剛好跑 240 個 begin-frames）**！且每次立新指標都要求 Claude 先證明它真的能轉成 wall-clock 加速（實測兩條熱路徑指令數砍 `48%` 與 `31%`，實機耗時下降 `78%` 與 `44%`），無法證明就立即撤除基準。
   2. **三個具體底層效能坑點**：
      - **V8 兩位元組慢速正則陷阱**：Markdown 內含非 Latin-1 字元（如全形破折號 em dash `—` 或彎引號）會讓 V8 把整段字串轉為 UTF-16 儲存，使語法高亮度正則退化成慢速 two-byte 路徑而凍結頁面近 1 秒；修法是 20 行程式碼先將程式碼區塊複製回單一位元組字串。
-     - **CLS `0.008` 漏掉的 `31%` 載入跳動**：改用 `PerformanceObserver` 直接記錄原始 `layout-shift` 條目並標記區域名稱與階段（如 typeable 之後），抓出側邊欄 `31%` 在可操作後仍跳動的問題。
+     - **CLS `0.008` 漏掉的 `31%` 載入跳動**：改用 `PerformanceObserver` 直接記錄原始 `layout-shift` 條目並標記區域名稱與階段（如 typeable 之後），抓出 `31%` 的網頁載入在可操作後仍有內容位移（由側邊欄跳動調查發現）。
      - **Chrome 組織管理新分頁 `56 px` prerender 位移**：地址列輸入網址觸發 Chrome 背景 prerender 時帶有 `56 px` 組織管理頁尾，切頁 `~100 ms` 後頁尾收起造成 `0.18 × 56 ≈ 10 px` 下移（headless Chrome 看不到瀏覽器 UI，須靠錄影＋特殊測試重現）。
   3. **靜態 HTML Composer 的極端護欄**：為讓使用者在 React 啟動前就能打字，以 `jsdom` 渲染真實 React 元件產出靜態 HTML，並跑 **14 種視窗尺寸 `<= 1 px` 對齊測試**與**交接期連續擊鍵不遺失／不亂序測試**。
   4. **其餘熱點實戰掃描**：React Hook 普查揪出輸入路徑 `6,900` 個 hooks 與 `900` 個 store 訂閱；單一 `:has(...)` 選擇器每次 DOM 變動多花 `24 ms`；殘留元件在首繪後造成每日 `50 萬次` 隱藏重載；閒置分頁每分鐘 2 次複製相同快取快照進 IndexedDB。
@@ -73,7 +73,7 @@ tags:
 
 - **When & Where**：適合前端互動、桌面／Electron 應用啟動、串流渲染或高頻熱路徑最佳化，且團隊已具備自動化測試、Feature Flag 與真實用戶監控（RUM）機制的情境。
 - **Key Metrics / Numbers（Anthropic 官方自述前後對比，非獨立第三方稽核）**：
-  - `2026-08-13` vs `2026-08-27` 真實用戶監測第 75 百分位（`p75`）：`13` 項核心指標幾何平均快 **`3.1` 倍**；網頁版開啟至可輸入 `3.1s → 0.55s`；開新對話 `0.8s → 0.3s`；載入雲端對話 `2.6s → 0.73s`；桌面 App 冷啟動 `1.9` 倍；Cowork 送出快 `19` 倍；串流長回覆主執行緒總阻塞 `~750 ms → ~200 ms`。
+  - `2026-08-13` vs `2026-08-27` 真實用戶監測第 75 百分位（`p75`）：`13` 項核心指標幾何平均快 **`3.1` 倍**；網頁版開啟至可輸入 `3.1s → 0.55s`；Claude Code 新 session 啟動 `0.8s → 0.3s`；Cowork 雲端 session 載入 `2.6s → 0.73s`；桌面 App 冷啟動 `1.9` 倍；Cowork 送出快 `19` 倍；串流長回覆主執行緒總阻塞 `~750 ms → ~200 ms`。
   - 兩週合併 **`3,000+`** 次修改、**`0`** 起用戶事故或線上回滾。
 
 ---
@@ -84,7 +84,7 @@ tags:
 - **Evidence（內部前後對照）**：提供 8 月中下旬 p75 RUM 幾何平均（`3.1x`）、lab 指令數與實機耗時對照（`48%/31%` vs `78%/44%`）以及 `20/20` 次重現測試轉全綠紀錄。
 - **Reasoning（推論邏輯與局限）**：
   1. **內部高配資源不可直接外推**：團隊使用的是內部研究模型（非外部公開 API 預設配額）加上完整 Datadog MCP Telemetry、Slack 自動化與「工程師可隨時核准並立刻部署上線」的授權機制。
-  2. **統計呈現限制**：如《RuntimeWire》評論與 Anthropic 自承，`3.1x` 為公司自行揭露之 `p75` 幾何平均（個別項目落差從 `1.9x` 到 `19x`），未公開流量樣本與 p95／最慢 `5%` 長尾結果（Anthropic 明言最慢 `5%` 與超長對話仍待改進）。
+  2. **統計呈現限制**：如《RuntimeWire》評論與 Anthropic 自承，`3.1x` 為公司自行揭露之 `p75` 幾何平均（個別項目落差從 `1.9x` 到 `19x`），未公開流量樣本與第 95 百分位（`p95`）長尾結果（Anthropic 原文明言第 95 百分位與超長對話仍待改進）。
   3. **方法論本體高度可遷移**：即便沒有 Anthropic 內部基礎設施，「先建確定性代理指標、先驗證其與真實延遲相關、用 CI Ratchet 只降不升鎖住成果、禁止為省 `2 ms` 增加重型維護複雜度」四原則完全可直接遷移至獨立開發與桌面／Web 工具維護。
 
 ---
