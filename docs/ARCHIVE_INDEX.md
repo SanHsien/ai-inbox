@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 264 篇，最新在前）
+## 1. 全庫分析筆記索引（共 265 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
 | 2026-12-09 | ⚪ | [Leo Chang《Hermes＋Gemini 4 Hydrogen 接管 Chrome 數位考古》評估：時間錨點反查推理、93.4% 快取長鏈探索與瀏覽器隔離邊界](../notes/2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval.md) | `hermes-agent`, `gemini-4-hydrogen`, `prompt-caching` | 0 / 0 |
 | 2026-12-09 | ⚪ | [lefthow《GTAI-1/flow-mcp 自動操作 Google Flow》評估：0 API 成本背後之 ToS 封號風險、Windows 未測狀態與不導入決議](../notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md) | `google-flow`, `mcp`, `playwright` | 0 / 0 |
 | 2026-12-08 | ⚪ | [人人都是產品經理《易安說AI：Graph Engineering 多 Agent 生產化組織架構》評估：Org/Work 雙圖分離與 HITL 邊界](../notes/2026-12-08-woshipm-yian-graph-engineering-org-work-eval.md) | `graph-engineering`, `loop-engineering`, `langgraph` | 0 / 0 |
