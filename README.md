@@ -39,14 +39,14 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 334 項任務：🔴 未做 9／🟡 進行中 1／🟢 已做 225／⚪ 不做 99
+> 共 334 項任務：🔴 未做 10／🟡 進行中 0／🟢 已做 225／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261206-08` | 🟡 進行中 | 中 | 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\open-design-readonly-eval.md`（收錄於集群 2；僅以 `-c core.hooksPath=NUL -c core.symlinks=false` 唯讀 clone 至隔離沙盒目錄檢閱並執行 `verify_agent_skill_pack_safety.py --pack`，**嚴禁執行 `curl\|sh`、`pnpm dev`、桌面安裝檔或 `od mcp install`**） | [2026-12-06-kocpc-open-design-claude-design-oss-eval](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | 2026-12-06 |
+| `T-20261206-08` | 🔴 未做 | 中 | 唯讀檢閱並安檢 `nexu-io/open-design`（`Apache-2.0`，111k stars），萃取 `DESIGN.md + tokens.css` 契約、問卷前置收斂與 `HyperFrames` GSAP→MP4 管線評估至 `docs/open-design-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\open-design-readonly-eval.md`（收錄於集群 2；僅以 `-c core.hooksPath=NUL -c core.symlinks=false` 唯讀 clone 至隔離沙盒目錄檢閱並執行 `verify_agent_skill_pack_safety.py --pack`，**嚴禁執行 `curl\|sh`、`pnpm dev`、桌面安裝檔或 `od mcp install`**） | [2026-12-06-kocpc-open-design-claude-design-oss-eval](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | 2026-12-06 |
 | `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度、8 大工具能力邊界與網頁版 Gemini MCP 接棒安全分級整合至 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（承接原 `T-20261205-02` 合併範圍） | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
 | `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
 | `T-20261205-03` | 🔴 未做 | 低 | 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（以環境變數／`cd4a/config.json` 持久關閉遙測與 CrUX）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md` | `C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時確認未傳 `--userDataDir`／`--autoConnect`，嚴禁連接含真實登入 Session 的個人 Chrome Profile**） | [2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | 2026-12-05 |
@@ -90,12 +90,12 @@
 | 2026-12-06 | ⚪ | [電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | 🟢 | [n8n 官方技術基準與 3.x 演進（v3.4/3.5 GitHub、TypeSafe AI Jev 節點、Git Promote 與 Google Custom OAuth2）](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | `n8n`, `changelog`, `oauth2` | 1 / 1 |
 | 2026-12-06 | 🟢 | [Mr. PM 下午先生雙文＋22 分鐘 YouTube 實作合併評估：MECE 框架百寶箱與 product-planning-skill（Double Diamond × CBT/ACT/EFT）](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | `mece`, `product-planning`, `double-diamond` | 1 / 1 |
-| 2026-12-06 | 🟡 | [電腦王阿達／GitHub 實查《Open Design（nexu-io/open-design）》：111K Stars 開源設計代理工作區、151 套 DESIGN.md 與 HyperFrames](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | `open-design`, `design-md`, `hyperframes` | 0 / 1 |
+| 2026-12-06 | 🔴 | [電腦王阿達／GitHub 實查《Open Design（nexu-io/open-design）》：111K Stars 開源設計代理工作區、151 套 DESIGN.md 與 HyperFrames](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | `open-design`, `design-md`, `hyperframes` | 0 / 1 |
 | 2026-12-06 | 🟢 | [InfoQ／Anthropic《Claude Managed Agents 動態工作流》一手文件查證：程式化編排、completed 隱性失敗陷阱與本地 run-workflow 對照](./notes/2026-12-06-infoq-anthropic-dynamic-workflows-managed-agents-eval.md) | `dynamic-workflows`, `managed-agents`, `multiagent-orchestration` | 1 / 1 |
 | 2026-12-06 | ⚪ | [n8n 中文社群、核心節點實戰與 LINE OA 四食譜綜合歸檔（林鼎淵×雷蒙三十×Darks×Akashio×Darrell×T客邦）](./notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md) | `n8n`, `loop-over-items`, `webhook` | 0 / 0 |
 | 2026-12-06 | ⚪ | [林鼎淵《Git Worktree 實戰×Agent Skills 協作體系》（含 31 分鐘 YouTube 實作影片逐字稿與技能原始碼核對）](./notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md) | `git-worktree`, `agent-skills`, `pnpm` | 0 / 0（+1 不做） |
 | 2026-12-06 | ⚪ | [陳辰鈺《Google AI Pro 200 Colab 單元一鍵部署 ComfyUI ZIT V7》實碼稽核：SSD／Drive 分層、`uv` 防護與無驗證 Cloudflare 隧道風險](./notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) | `google-colab`, `comfyui`, `google-ai-pro` | 0 / 0（+1 不做） |
-| 2026-12-06 | 🔴 | ⏳ 待獨立審查｜[數位時代／Anthropic《兩週讓 claude.ai 快 3 倍》一手查證：確定性代理指標、只降不升 CI 門檻與 V8／Chrome 實戰坑點](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | `claude-code`, `performance`, `ci-ratchet` | 0 / 1 |
+| 2026-12-06 | 🔴 | [數位時代／Anthropic《兩週讓 claude.ai 快 3 倍》一手查證：確定性代理指標、只降不升 CI 門檻與 V8／Chrome 實戰坑點](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | `claude-code`, `performance`, `ci-ratchet` | 0 / 1 |
 | 2026-12-06 | 🟢 | [Anthropic OSS Scanner 開源免費漏洞掃描服務與一手文件查證：零人工分流、離線 Docker 沙盒與 threat_model.md 契約](./notes/2026-12-06-anthropic-oss-scanner-newmobilelife-eval.md) | `oss-scanner`, `anthropic`, `claude-mythos` | 1 / 1 |
 | 2026-12-06 | 🟢 | [InfoQ／人人都是產品經理《Claude Code 團隊程式碼審查自動化》雙源與 Anthropic 原文查證：7 層防線、3 輪收斂機制與基線隔離對照](./notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md) | `code-review`, `verification`, `review-pipeline` | 1 / 1 |
 | 2026-12-06 | ⚪ | [X 與電腦王阿達雙源合併評估：Marcos Hernanz 60B-Token 極簡 AGENTS.md 與 OpenAI《GPT-6 Astra 規則瘦身》中文解析（歸檔備查，銜接 T-20261128-01／04）](./notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md) | `agents-md`, `skills`, `gpt-6-astra` | 0 / 0 |

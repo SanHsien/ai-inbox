@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval/2026-12-09-01-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-09",
+   "reviewer": "claude/opus-5.5@60104a30-0ffe-4da1-8878-9a1360d7af5b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "84fce1aae745c2315c7f8c2b8494ea23457e3a5f9259851387c5ba7450752c35",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval/2026-12-09-02-review-claude.md"
   }
  ]
 }
