@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 266 篇，最新在前）
+## 1. 全庫分析筆記索引（共 267 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](../notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](../notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
 | 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
 | 2026-12-09 | ⚪ | [Leo Chang《Hermes＋Gemini 4 Hydrogen 接管 Chrome 數位考古》評估：時間錨點反查推理、93.4% 快取長鏈探索與瀏覽器隔離邊界](../notes/2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval.md) | `hermes-agent`, `gemini-4-hydrogen`, `prompt-caching` | 0 / 0 |
