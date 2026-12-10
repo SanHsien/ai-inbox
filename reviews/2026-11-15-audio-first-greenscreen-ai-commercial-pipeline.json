@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-audio-first-greenscreen-ai-commercial-pipeline",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-10",
+   "reviewer": "codex/gpt-6.1-sol@01a260a4-5da5-7233-b5fc-662a69cddbd4",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ee4d8bdeffa0fb3d21677c490fbcc78b637fc0459f5e9bd23b4772fb51cb44e0",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-audio-first-greenscreen-ai-commercial-pipeline/2026-12-10-01-review-codex.md"
+  }
+ ]
+}

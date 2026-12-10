@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-20-antigravity-gemini4-neon-12-prompts-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-11",
+   "reviewer": "codex/gpt-6.1-sol@01a260a9-8eee-7603-a061-e4b191e6f83e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "de25cbb7db8774e140b283e62156a74b0dcf20b1d5c7f321af9980f27a847f95",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-20-antigravity-gemini4-neon-12-prompts-eval/2026-12-11-01-review-codex.md"
+  }
+ ]
+}
