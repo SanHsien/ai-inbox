@@ -1,0 +1,55 @@
+---
+id: "2026-12-10-shrak00-muse-taiwan-day1-referral-eval"
+title: "Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險"
+source_url: "https://www.threads.com/@shrak00/post/DgwMrwojso0"
+source_urls:
+  - "https://www.threads.com/share/BAs7Nydcu_"
+  - "https://www.threads.com/@shrak00/post/DgwMrwojso0"
+source_platform: "Threads (@shrak00)"
+author: "Hikaru (@shrak00)"
+analyzed_at: "2026-12-10"
+analyzed_by: "antigravity"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+source_review: partial
+source_reviewed_at: "2026-12-10"
+source_images: 1
+source_replies: 10
+source_review_note: "2026-12-10 透過未登入瀏覽器完整讀取主貼文（DgwMrwojso0，2026-12-10 11:33 發表，6.1 萬瀏覽、348 讚、103 留言）與 1/1 張資訊圖卡，無作者續串與無外部 GitHub repo；受 Threads 登入牆限制，僅讀到 6 組主留言串共 10/103 則公開留言與回覆。因屬閉源 SaaS 推廣引流與社群分享，直接歸檔不開待辦。"
+status: archived
+cluster: 1
+cluster_role: "Muse推廣與帳密風險"
+short_title: "Muse台灣Day1推廣評估"
+tags:
+  - muse-bot
+  - meta-muse
+  - credential-safety
+  - promotion
+  - threads
+---
+
+# Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險
+
+- **來源貼文**：[Hikaru Threads 貼文（`DgwMrwojso0`）](https://www.threads.com/@shrak00/post/DgwMrwojso0)（短網址 `https://www.threads.com/share/BAs7Nydcu_`，`2026-12-10 11:33` 發表；`6.1 萬`瀏覽、`348` 讚、`103` 留言）
+- **分析日期**：`2026-12-10`
+- **當前狀態**：`⚫ 已歸檔 (Archived)`（社群邀請碼導流指南與實測回饋，無技術元件或待辦缺口）
+- **相關交叉參照**：
+  - [`notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md`](2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md)（同日 Meta Muse AI 台灣正式開放實測）
+  - [`notes/2026-12-05-will-muse-bot-invite-1b-tokens-eval.md`](2026-12-05-will-muse-bot-invite-1b-tokens-eval.md)（Muse Bot 邀請碼活動與不導入決議）
+
+---
+
+## 0. 原始資料盤點（貼文、1 張圖卡與 10 則可見留言）
+
+- **貼文與圖卡核心（6 件事）**：主張 Muse 台灣開放首日先「開專用信箱 → 私訊熟識好友／同業勿公開洗邀請碼 → 串接長榮、Agoda、KKday、Klook、FunNow、inline、momo、PChome、蝦皮 → 建 3 個模板 → 實測真單整理價差表 → 週發 2–3 篇實測文」，並提醒 48 小時內兌換邀請碼。
+- **留言區關鍵對話（`10/103` 則可見留言與回覆）**：
+  - **`@suzukazeharuka` / `@winnie.chi` 詢問如何連台灣電商**：作者 `@shrak00` 回覆「直接下指令就好，例如進入 momo 連動並查詢今日主打商品；**需要帳號密碼授權，他會再問你**」。
+  - **`@ysl_1126` 實測案例**：Day 1 測試連結 Gmail＋行事曆整理未讀重點、每天 07:00 推播當天行程、以及價格監控（Apple Watch Ultra 4 降價通知）。
+  - **`@mario_tw` / `@meta.ai`**：討論公開貼邀請碼易淪為洗版互惠與降觸及。
+
+---
+
+## 1. 安全邊界評估與歸檔結論
+
+1. **第三方電商帳密授權風險（紅線）**：作者提及連動 momo 等台灣電商需在對話中提供帳號密碼授權由雲端 Agent 代登操作；將真實消費平台或旅行社帳號密碼交予閉源雲端服務具高度憑證外洩與誤下單風險，**本機工作流嚴禁採行**（貼文第 1 點「開專用信箱」僅能隔離收信，無法隔離已輸入的購物／金融平台帳密）。
+2. **社群導流性質**：主要分享「養信任→私訊兌換邀請碼」推廣策略；對個人排程／電商比價需求，本機已有自建 Hermes／Antigravity 排程與隔離瀏覽器路線，無須依賴 Muse。
+- **歸檔結論**：維持 `archived` 存檔備查。
