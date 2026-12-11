@@ -2,10 +2,12 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 269 篇，最新在前）
+## 1. 全庫分析筆記索引（共 271 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](../notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-11 | ⚪ | [數位時代／未來商務《Meta Muse 教學實測（5105／92505 雙站整併）》評估：Soul 對話約定 vs Connectors 硬邊界與 3 大玩法](../notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md) | `muse-bot`, `meta-muse`, `soul-md` | 0 / 0 |
 | 2026-12-10 | ⚪ | [Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](../notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
 | 2026-12-10 | 🔴 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](../notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 0 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](../notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
