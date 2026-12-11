@@ -167,10 +167,20 @@ class ParseTest(unittest.TestCase):
         root = self.tmp / "repo"
         for name in ("tools", "tests", "notes", "docs", "templates", "assets", "reviews"):
             shutil.copytree(bi.REPO_ROOT / name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
+        # 只複製有進版控的根目錄檔案：工作區裡被 .git/info/exclude 排除的本機檔（例如交接用 HANDOFF.md）不屬於 repo，
+        # 複製進來會讓 verify_inbox 掃到 repo 外的內容而誤判失敗。
+        tracked = subprocess.run(
+            ["git", "-C", str(bi.REPO_ROOT), "ls-files", "--", "."],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        tracked_top = {line for line in tracked.stdout.splitlines() if "/" not in line} if tracked.returncode == 0 else None
         for item in bi.REPO_ROOT.iterdir():
             # 在 git worktree 裡 `.git` 是指向原 repo 的檔案；複製它會讓複本的審查「只追加」檢查對照到原 repo 的 HEAD
-            if item.is_file() and item.name != ".git":
-                shutil.copy2(item, root / item.name)
+            if not item.is_file() or item.name == ".git":
+                continue
+            if tracked_top is not None and item.name not in tracked_top:
+                continue
+            shutil.copy2(item, root / item.name)
 
         def run():
             return subprocess.run(
