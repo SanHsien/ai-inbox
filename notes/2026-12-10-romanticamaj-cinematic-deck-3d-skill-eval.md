@@ -55,8 +55,10 @@ tags:
   - **跨平台外掛結構**：同時支援 Claude Code（`.claude-plugin/`）與 Codex CLI（`.agents/plugins/` + `.codex-plugin/`），內含 9 份參考指南（`setup`、`story`、`script-format`、`art-pipeline`、`scene-cookbook`、`quality-loop`、`sound`、`performance`、`ship`）。
   - **引擎與工具鏈**：`engine/`（`three.js` + GLSL + 19 種轉場 + 程式化 WebAudio 音樂／DSP）搭配 `tools/`（`shot.py`、`sheet.py`、`perf.py`、`e2e-slides.py`、`audio-check.py`），建置輸出單一離線 `docs/index.html`（含講者 `S` 鍵切投影片、`T`/`☰` 目錄、自動依設備調畫質）。
   - **靜態安檢結果**：
-    - `plugins/cinematic-deck`（13 檔）與 `engine/tools`（4 檔）執行 `verify_agent_skill_pack_safety.py --pack` 均為 **退出碼 `0`（`[PASS]`，FAIL 0、REVIEW 0）**。
-    - 整包掃描（203 檔）於已建置範例輸出 `docs/v1.html:130` 觸發 1 筆 `[REMOTE-EXEC]` 誤報（minified JS 內建資源解碼邏輯）及 `art-src/ref/alishan/*.md` 註解提及 `codex exec`（4 筆 REVIEW），無惡意程式或憑證竊取。
+    - `plugins/cinematic-deck`（13 檔）與 `engine/tools`（4 檔）執行 `verify_agent_skill_pack_safety.py --pack` 均為 **退出碼 `0`（`[PASS]`，FAIL 0、REVIEW 0）**；該工具屬靜態啟發式掃描，**掃描通過或未命中規則不代表安全，仍不能據此排除惡意行為或憑證竊取風險**，採納前仍須人工審查。
+    - 整包掃描（203 檔）於固定版本 `5d65edc0` 命中兩類項目（其餘未命中部分亦不代表安全）：
+      1. 已建置範例輸出 [`docs/v1.html#L130`](https://github.com/romanticamaj/cinematic-deck/blob/5d65edc07b3a1e2ea449d02d4630d390892fc738/docs/v1.html#L130) 觸發 1 筆 `[REMOTE-EXEC]`：人工查核該行（238,064 字元 minified Three.js bundle）為資源載入呼叫 `fetch(...)` 與正則匹配 `RegExp.exec(...)`（`/charset=.../i.exec(a)`、動畫軌道 `oy.exec(e)`）同行並存而命中關鍵字規則，判讀屬誤報而非遠端下載執行。
+      2. [`art-src/ref/alishan/`](https://github.com/romanticamaj/cinematic-deck/tree/5d65edc07b3a1e2ea449d02d4630d390892fc738/art-src/ref/alishan) 下之 `cypress.md`、`handcar.md`、`station.md` 第 1 行標題註記提及 `codex exec`（共 4 筆 REVIEW）：人工查核該處為生圖 prompt 紀錄標題（`# <name>.png — prompt sent to codex exec (image generation)`），非可執行腳本或自動執行 hook。
 
 ---
 

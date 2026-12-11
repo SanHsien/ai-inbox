@@ -126,8 +126,8 @@ tags:
 
 | 宣稱項目（Claim） | 官方文件與 GitHub 查證證據（Evidence） | 推論與邊界評估（Reasoning） |
 | :--- | :--- | :--- |
-| **C1：8GB RAM + Intel 第 6 代以上免獨顯即可跑 Frigate 物件偵測** | 查核 `blakeblackshear/frigate` 官方硬體文件（[docs.frigate.video 硬體](https://docs.frigate.video/frigate/hardware/)）：Intel 6th Gen（Skylake）起具備支援 AVX2 的 CPU 與支援 OpenVINO 之 Intel HD Graphics 500 系列內顯；Frigate 僅在偵測到像素位移時裁剪局部畫面，預設以 `5 fps` 送入偵測器。 | **成立**。5 FPS 動態局部推論大幅降低算力需求，單至數路鏡頭在 8GB RAM + Intel 6 代 iGPU（OpenVINO）即可穩定運行。 |
-| **C2：支援「用一句話找錄影」但建議 16GB RAM** | Frigate 自 v0.14 起內建 Semantic Search（[官方文件](https://docs.frigate.video/configuration/semantic_search/)）（基於 Jina CLIP v1 / MobileCLIP 視覺與文字嵌入模型），v0.18 將 `embeddings` 納入多角色 GenAI / 本地模型架構；啟用本地 CLIP 模型常駐記憶體約需額外數 GB RAM。 | **成立**。8GB 主機若同時跑系統、Docker、多路 FFmpeg 解碼與 CLIP 模型易發生 OOM，留言區與影片建議升至 16GB RAM 符合實際工程經驗。 |
+| **C1：8GB RAM + Intel 第 6 代以上免獨顯即可跑 Frigate 物件偵測** | 查核 `blakeblackshear/frigate` 官方文件（[偵測器文件](https://docs.frigate.video/configuration/object_detectors/)、[硬體文件](https://docs.frigate.video/frigate/hardware/)）：OpenVINO 支援第 6 代 Intel 平台（Skylake）起之 CPU 與 iGPU；Frigate 僅在偵測到像素位移時裁剪局部畫面，預設以 `5 fps` 送入偵測器。 | **硬體相容性成立，容量與穩定性待實測**。官方文件證實第 6 代 Intel 平台起具備 OpenVINO 後端相容性，且 5 FPS 動態局部推論可降低算力需求，但這不等於「8GB RAM + 第 6 代內顯可穩定運行單至數路鏡頭」的通用效能保證；本筆記未提供對應鏡頭數、解析度、模型與持續負載實測，該規格僅可作為評估起點，實際容量與穩定性須實測驗證。 |
+| **C2：支援「用一句話找錄影」但建議 16GB RAM** | Frigate 自 v0.15 起內建 Semantic Search（[v0.15.0 發布紀錄](https://github.com/blakeblackshear/frigate/releases/tag/v0.15.0)、[官方文件](https://docs.frigate.video/configuration/semantic_search/)）（基於 Jina CLIP v1 / MobileCLIP 視覺與文字嵌入模型），v0.18 將 `embeddings` 納入多角色 GenAI / 本地模型架構；啟用本地 CLIP 模型常駐記憶體約需額外數 GB RAM。 | **成立**。8GB 主機若同時跑系統、Docker、多路 FFmpeg 解碼與 CLIP 模型易發生 OOM，留言區與影片建議升至 16GB RAM 符合實際工程經驗。 |
 | **C3：v0.18 支援 AI 文字描述畫面，但需獨顯或外接雲端 API** | 查核 GitHub `v0.18.0`～`v0.18.2` Release Notes 與 [GenAI 設定文件](https://docs.frigate.video/configuration/genai/genai_config/)（2026-09～10）：`genai` 設定改為多 Provider 映射並支援 `roles`（`object descriptions`、`review summaries`、`embeddings`、`chat`），快照全面改存無標註 `.webp`（`<camera>-<id>-clean.webp`）。 | **成立**。多模態 VLM（如 Ollama 本地跑 Qwen-VL / LLaVA）在純內顯舊電腦上延遲過高，需獨立 GPU 或外接 Gemini / OpenAI API（後者需取捨隱私）。 |
 | **C4：請大型 AI 當裝機師傅時的三條資安鐵律** | 影片第 `05:27`～`05:40` 明確警告：<br>1. 監視器 RTSP 帳號密碼與內網網址不可貼給線上 AI；<br>2. AI 給的終端機指令先看懂再執行；<br>3. 若 AI 建議將監視器連接埠直接開到外網（Port Forwarding），立即停下。 | **高度吻合本庫資安規範**。RTSP 串流為明文或弱鑑權協議，直接暴露公網極易遭 Shodan 掃描入侵；遠端查看應走 Tailscale / WireGuard 或 Home Assistant 加密通道。 |
 
@@ -150,11 +150,11 @@ tags:
 
 - **實測邊界更正**：實測環境為 8 核純 CPU Docker（`ghcr.io/blakeblackshear/frigate:0.18.2-cfa08c5`）+ 本機轉播格拉斯哥街景測試片（`rtsp://127.0.0.1:18554/street` 單串流兼負 `detect`/`record`，640x360 @ 5 fps，推論 `2.56 ms` / 偵測器 CPU `81.8%`），`Tapo C200`、雙串流寫法（`stream1`/`stream2`）、`required_zones` 與 `/dev/dri` GPU 加速均無實機截圖、屬依官方文件未實測建議；Tapo 電池款（C410/C420/C425/D230）深睡眠不支援常駐 RTSP，小米／米家需靠 `go2rtc` 轉接。
 - **三大設定踩雷契約**：
-  1. `docker-compose.yml` 必須設 `shm_size: "512mb"`（預設 64MB 會 `Bus error`）及 `tmpfs: /tmp/cache`，僅映射 `:8971`（TLS+登入）與 `:8554`，**嚴禁暴露內部無鑑權 `:5000` 埠**。
+  1. `docker-compose.yml` 依[官方安裝文件](https://docs.frigate.video/frigate/installation/)應按偵測鏡頭數與偵測解析度估算 `shm_size`（官方基準如雙鏡 720p 偵測約 210MB 加最高 50MB 系統開銷；`"512mb"` 為設定範例，預設 64MB 觸發 `Bus error` 限定於實際負載超出 64MB 之測試環境，如許哲維實測回報），並建議將 `/tmp/cache` 掛載 `tmpfs`（屬官方建議，非所有部署之固定強制條件）；僅映射 `:8971`（TLS+登入）與 `:8554`，**嚴禁暴露內部無鑑權 `:5000` 埠**。
   2. `config/config.yml` 啟用 OpenVINO（`/openvino-model/ssdlite_mobilenet_v2.xml`）必須顯式宣告 `model:`（`width: 300`、`height: 300`、`input_tensor: nhwc`、`input_pixel_format: bgr`），否則套用預設 `320x320` 報 `buffer is too small`。
   3. **Background Calibration 死鎖**：若測試影片從頭到尾人車持續移動，無法完成背景校準導致偵測數維持 `0`，需含短暫靜態片段。
 - **`v0.18.2` Critical / Medium 安全漏洞查核（GitHub Security Advisories）**：
-  - `GHSA-93xj-hg88-ffg7`（Critical, `<0.18.2`）：Direct WebSocket Paths Root RCE（PR `#24658` 修補，禁開 5000 埠）。
+  - [`GHSA-93xj-hg88-ffg7`](https://github.com/blakeblackshear/frigate/security/advisories/GHSA-93xj-hg88-ffg7)（Critical，影響 `0.18.0`～`0.18.1`，`v0.18.2` 已修補）：已登入的最低權限 `viewer` 帳號亦可透過受驗證的 WebSocket 路徑（`/live/mse/api/ws`、`/live/webrtc/api/ws`、`/api/go2rtc/webrtc`，經 nginx `/auth` 直接轉發至 `go2rtc` 而未經來源過濾）在容器內取得 root 程式執行能力；須升級至 `v0.18.2+` 修補此路徑，限制／關閉內部無鑑權 `5000` 埠僅能隔離未經鑑權的內部存取，**不能取代升級**。
   - `GHSA-qjjw-3v66-279f`（Critical, `<0.18.2`）：`go2rtc` 複合 source scheme 繞過 `exec:` 過濾（需 admin 認證）之 Root RCE。
   - `GHSA-3cxh-fj2f-h497`（Medium, `<0.18.2`）：Nginx `/auth` raw path vs normalized path 鑑權繞過（PR `#24662` 修補）。結論：務必使用 `v0.18.2+` 並限內網部署。
 
