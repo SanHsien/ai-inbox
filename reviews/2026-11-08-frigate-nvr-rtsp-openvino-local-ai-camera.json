@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-08-frigate-nvr-rtsp-openvino-local-ai-camera",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-11",
+   "reviewer": "codex/gpt-6.1-sol@01a264c7-91ba-7690-b4b6-46a12579662b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5a99f65b53923c47abc44784c955b35dc0df2221c834ef9afc19c72eb4751eb2",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-08-frigate-nvr-rtsp-openvino-local-ai-camera/2026-12-11-01-review-codex.md"
+  }
+ ]
+}

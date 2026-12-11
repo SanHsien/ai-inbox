@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-11",
+   "reviewer": "codex/gpt-6.1-sol@01a264cf-1b23-79e3-a42c-1829ce90f369",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6ec3eb36629846cfce767151fcd1940c93a7f12eb5b52207771f1c48e00afcac",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval/2026-12-11-01-review-codex.md"
+  }
+ ]
+}

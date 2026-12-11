@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-ai-native-agency-retainer-and-org-playbook",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-11",
+   "reviewer": "codex/gpt-6.1-sol@01a264ca-2f10-7d32-a6e0-6987f1e45287",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fc8b92fa7310ca02494504ea1a5e32505b74a40714f52c6a4166b2d2cb9fc9a4",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-ai-native-agency-retainer-and-org-playbook/2026-12-11-01-review-codex.md"
+  }
+ ]
+}
