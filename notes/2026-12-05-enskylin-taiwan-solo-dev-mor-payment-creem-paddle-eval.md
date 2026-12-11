@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-solomor"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 4
 cluster_role: "台灣個人跨國金流"
 short_title: "台灣個人MoR金流選型"
@@ -34,7 +34,7 @@ tags:
   - Threads 串文：[enskylin Threads 貼文（@enskylin/post/DgkWoHnEZvd）](https://www.threads.com/@enskylin/post/DgkWoHnEZvd)（短網址 `https://www.threads.com/share/BAeYUQ2HUW`）
   - 原文長文：[台灣一人開發者跨國金流怎麼選？為什麼我從 Lemon Squeezy 換到 Creem（ensky.tw）](https://ensky.tw/creem-payment-for-solo-devs/)（`2026-12-05` 發表）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/ai-monetization-playbook-and-index.md`](../docs/ai-monetization-playbook-and-index.md)（AI 商業變現索引與交付路徑）
   - [`docs/saas-subscription-and-api-defense-spec.md`](../docs/saas-subscription-and-api-defense-spec.md)（SaaS 訂閱計費與 Webhook 防禦規格）
@@ -89,9 +89,11 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-10`**｜**[優先級：低]** 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md`
+- [x] **`T-20261205-10`**｜**[優先級：低]** 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**）
   - **具體做法**：
     1. 核對 `Polar.sh` 目前對台灣個人開發者之 MoR 支援與費率，補全 `Creem` vs `Paddle` vs `Polar.sh` vs 台灣在地金流對照表，並標註 `Lemon Squeezy` 已於 `2026-11-16` 停收新戶／`2027-03-31` 停服。
     2. 將文章整理的「送審前四項準備（獨立網域、去識別化數據佐證、推薦語同意證據、拒絕正式環境後台授權）」納入變現上線前檢核清單，銜接 `docs/saas-subscription-and-api-defense-spec.md` 之 Webhook 驗簽與訂閱狀態保護。
   - **驗收標準（DoD）**：`docs/ai-monetization-playbook-and-index.md` 新增「台灣一人開發者 MoR 選型與送審檢核」專節，含 `Polar.sh` 一手核對結果與台灣稅務邊界警語，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/ai-monetization-playbook-and-index.md；依任務信改為唯讀檢閱；未開戶／交易；Creem／Paddle 台灣個人資格、在地費率未查證；稅務須會計師判斷；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

@@ -13,7 +13,7 @@ source_reviewed_at: "2026-11-30"
 source_images: 1
 source_replies: 10
 source_review_note: "2026-11-30 透過未登入瀏覽器讀取完整貼文正文、1 張附圖及 10/11 則公開留言（5 串）；頁面標示共 11 則回覆，剩餘 1 則未登入不顯示。另透過 GitHub API 核對 Hao0321/Editkin（v0.32.0 / 474 stars / GPL-3.0）與 Hao0321/claude-skill-social-post（v2.6.1 / 911 stars / MIT）README。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "自動剪輯與發布"
 short_title: "Editkin整合發布"
@@ -36,7 +36,7 @@ tags:
   - [`Hao0321/video-autopilot-kit`](https://github.com/Hao0321/video-autopilot-kit)（配套剪輯規範 Skill）
 - **發布平台 / 作者**：`threads` / `@hao0321_studio`（Hao0321 工作室 / 駱君昊）
 - **分析日期**：`2026-11-30`（`2026-12-06` 整併 `2026-11-13-hao0321-editkin-free-ai-video-editor-windows`）
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-29-agent-video-edit-and-design-md-eval.md`](./2026-11-29-agent-video-edit-and-design-md-eval.md)（`browser-use/video-use` 與影音剪輯工作流）
   - [`docs/ai-monetization-playbook-and-index.md`](../docs/ai-monetization-playbook-and-index.md)（AI 變現與內容工作流總索引）
@@ -89,7 +89,7 @@ Editkin + Social Post                       1. Editkin (v0.32.0): 閉源安裝�
 
 ## 2. 行動清單（Action Items）
 
-- [ ] **`T-20261130-01`**｜**[優先級：低]** 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md`
+- [x] **`T-20261130-01`**｜**[優先級：低]** 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md`
   - **執行步驟**：
     1. 以唯讀方式檢視 `Hao0321/claude-skill-social-post`（釘選 `v2.6.1` 或當時最新 commit SHA，不直接執行安裝或第三方腳本），並依全域規範執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <目錄>` 紀錄靜態安全掃描結果與人工覆核結論。
@@ -97,3 +97,5 @@ Editkin + Social Post                       1. Editkin (v0.32.0): 閉源安裝�
     3. 明確記錄適用邊界：區分 `v2.6.1` MIT 開源 Skill 與閉源 Editkin 二進位安裝檔，註明 `live_browser_actuation_enabled` 預設為 `false` 且 Threads 貼文截圖僅為單帳號歷史快照、不構成收益保證。
     4. 產出 `docs/social-post-skill-and-actuator-patterns.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/social-post-skill-and-actuator-patterns.md`，附固定 commit SHA、安檢工具結果、三項確定性架構模式與證據邊界聲明，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/social-post-skill-and-actuator-patterns.md；依任務信改為唯讀檢閱；未跑雙重安檢；intake／actuator 指定原始碼不可讀，實作未查證；不安裝／發布；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

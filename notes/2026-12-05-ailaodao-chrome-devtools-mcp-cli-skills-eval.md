@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-chromedevtools"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 3
 cluster_role: "瀏覽器除錯CLI"
 short_title: "ChromeDevToolsMCP評估"
@@ -35,7 +35,7 @@ tags:
   - 最新版本：`chrome-devtools-mcp-v1.15.0`（`2026-12-02` 發布）；`package.json` 同時提供兩個執行檔：`chrome-devtools-mcp`（MCP Server）與 `chrome-devtools`（獨立 CLI）
   - 官方內建 `skills/`（共 8 支）：`a11y-debugging`、`chrome-devtools-cli`、`chrome-devtools`、`cookie-debugging`、`debug-optimize-lcp`、`inspect-in-devtools`、`memory-leak-debugging`、`troubleshooting`
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-08-claude-code-domain-skill-packs-media-design-social-claudex.md`](./2026-11-08-claude-code-domain-skill-packs-media-design-social-claudex.md)（先前僅於設計工具清單略提名字，未做單獨實務評估）
   - [`docs/production-smoke-security-checklist.md`](../docs/production-smoke-security-checklist.md)（全端部署與瀏覽器檢查規格）
@@ -88,10 +88,12 @@ Coding Agent (Claude Code / Codex / Cursor / Hermes)
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-03`**｜**[優先級：低]** 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（以環境變數／`cd4a/config.json` 持久關閉遙測與 CrUX）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md`
+- [x] **`T-20261205-03`**｜**[優先級：低]** 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（以環境變數／`cd4a/config.json` 持久關閉遙測與 CrUX）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時確認未傳 `--userDataDir`／`--autoConnect`，嚴禁連接含真實登入 Session 的個人 Chrome Profile**）
   - **具體做法**：
     1. 依官方 `docs/cli.md` 路徑測試 `chrome-devtools` CLI（`status`／`start`／`stop`／`--idleTimeout`），確認 Windows 11 下背景 daemon（named pipe）能否正常對本機靜態頁（如 `assets/anti-slop-demo/index.html`）抓取 Console、Network 與 LCP／Performance Trace。
     2. 驗證以 `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1` 及 `%LOCALAPPDATA%/Google/cd4a/config.json`（`usageStatistics: false`、`performanceCrux: false`）配置後，daemon **自動啟動及 idle 重啟後**遙測與 CrUX 仍維持關閉，並評估 `skills/`（`chrome-devtools-cli`、`debug-optimize-lcp`、`memory-leak-debugging`、`a11y-debugging`）是否值得擷取精簡指引（先過 `agent-safety-checks` 靜態檢查才考慮參考）。
     3. 將實測結果與「何時用 Playwright／何時用 `chrome-devtools` CLI」分工整理進 `docs/chrome-devtools-cli-eval.md`。
   - **驗收標準（DoD）**：`docs/chrome-devtools-cli-eval.md` 建立完成，內含 Windows 11 實測指令與結果、daemon 自動重啟後遙測與 CrUX 仍關閉之核對證據與工具分工表，未修改任何全域 MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/chrome-devtools-cli-eval.md；依任務信改為唯讀檢閱；daemon、遙測／CrUX idle 重啟、trace 與 Windows 權限未實測；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-openui"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 2
 cluster_role: "生成式UI語言"
 short_title: "OpenUI生成式UI評估"
@@ -35,7 +35,7 @@ tags:
   - 官網與遊樂場：[`openui.com`](https://www.openui.com/) / [`Playground`](https://www.openui.com/playground)
   - 核心套件：`@openuidev/lang-core`（無框架依賴解析器）、`@openuidev/react-lang` / `vue-lang` / `svelte-lang` / `angular-lang`、`@openuidev/browser-bundle`（CDN / iframe 零構建嵌入）、`@openuidev/a2ui`（A2UI v1.0 協定支援）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md`](./2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md)（收錄同賽道 [`vercel-labs/json-render`](https://github.com/vercel-labs/json-render)）
   - [`notes/2026-10-26-answer-me-with-html-visual-agent-artifacts.md`](./2026-10-26-answer-me-with-html-visual-agent-artifacts.md)（單檔 HTML Visual Artifacts 路線）
@@ -91,10 +91,12 @@ tags:
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-05`**｜**[優先級：低]** 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md`
+- [x] **`T-20261205-05`**｜**[優先級：低]** 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\openui-vs-json-render-eval.md`（收錄於集群 2；僅做隔離環境實測與選型文件，**不接入 `@openuidev/observability-cloud` 雲端上報，亦不替換既有 `assets/` 單檔 HTML 展示規範**）
   - **具體做法**：
     1. 以同一組 3 個典型 Generative UI 場景（統計卡片＋圖表、多欄比較表、輸入表單）實際對照 `json-render`（JSON spec）與 OpenUI Lang 的字元／token 數，對照官方基準（總計 `−52.8%`，範圍 `−45.4%` 至 `−67.1%`），並聚焦輸出格式差異而非誤將 Zod／Prompt 生成／串流歸為單方獨有。
     2. 檢查 `@openuidev/browser-bundle` 離線單檔／iframe 嵌入與 `CSP`／XSS 邊界（確保受控元件與外部輸入隔離）。
     3. 整理「單檔 HTML Artifact vs `json-render` vs `OpenUI`」三路線選型決策樹至 `docs/openui-vs-json-render-eval.md`。
   - **驗收標準（DoD）**：`docs/openui-vs-json-render-eval.md` 建立完成，內含真實對照範例的 token 實測數據、安全邊界與三路線選型矩陣，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/openui-vs-json-render-eval.md；依任務信改為唯讀檢閱；token 表為官方自測；自訂三場景、離線 bundle 與 CSP／XSS 未測；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

@@ -39,26 +39,17 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 336 項任務：🔴 未做 11／🟡 進行中 0／🟢 已做 226／⚪ 不做 99
+> 共 336 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 235／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261122-03` | 🔴 未做 | 低 | 將 Google AI Pro 跨產品 AI 點數制度、8 大工具能力邊界與網頁版 Gemini MCP 接棒安全分級整合至 `docs/google-ai-pro-ecosystem-and-credit-routing.md`（承接原 `T-20261205-02` 合併範圍） | `C:\GitHub\ai-inbox\docs\google-ai-pro-ecosystem-and-credit-routing.md`（收錄於集群 3；**不直接安裝或於本機啟動 `729-chazi/web-ai-local-mcp`，亦不對外開放具 `run_command` 權限的公網隧道**） | [2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval](./notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md) | 2026-11-22 |
-| `T-20261130-01` | 🔴 未做 | 低 | 唯讀檢閱並安檢 `Hao0321/claude-skill-social-post`（`v2.6.1`，MIT），萃取 `social_ask_gate`、雙雜湊 `intake` 紀錄與 `SUBMIT_CLAIM` 瀏覽器防重送帳本模式至 `docs/social-post-skill-and-actuator-patterns.md` | `C:\GitHub\ai-inbox\docs\social-post-skill-and-actuator-patterns.md` | [2026-11-30-hao0321-editkin-social-post-integration-eval](./notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md) | 2026-11-30 |
-| `T-20261205-03` | 🔴 未做 | 低 | 在隔離測試環境實測 `chrome-devtools` 獨立 CLI 模式（以環境變數／`cd4a/config.json` 持久關閉遙測與 CrUX）於 Windows 11 的運作與除錯實用性，產出選型備忘 `docs/chrome-devtools-cli-eval.md` | `C:\GitHub\ai-inbox\docs\chrome-devtools-cli-eval.md`（收錄於集群 3；**不寫入全域 `~/.claude.json`／`~/.codex/config.toml` MCP 清單，測試時確認未傳 `--userDataDir`／`--autoConnect`，嚴禁連接含真實登入 Session 的個人 Chrome Profile**） | [2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval](./notes/2026-12-05-ailaodao-chrome-devtools-mcp-cli-skills-eval.md) | 2026-12-05 |
-| `T-20261205-04` | 🔴 未做 | 低 | 靜態安檢並隔離實測 `escape9th/x-post-reader`（`scripts/xpost.py`）於 Windows 11 免 Cookie 讀取 X 推文、串文與回覆，評估作為 `agent-reach` Twitter 替代路由 | `C:\GitHub\ai-inbox\docs\x-post-reader-fxembed-eval.md`（收錄於集群 3；**先以 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 掃描通過後再於暫存目錄執行，不寫入全域 `~/.claude/skills/` 亦不啟用 MCP server**） | [2026-12-05-ryanchou0210-x-post-reader-fxembed-eval](./notes/2026-12-05-ryanchou0210-x-post-reader-fxembed-eval.md) | 2026-12-05 |
-| `T-20261205-05` | 🔴 未做 | 低 | 比較 `thesysdev/openui`（OpenUI Lang）與 `vercel-labs/json-render` 的輸出 Token 實測差距與 `@openuidev/browser-bundle` 零構建嵌入可行性，產出選型備忘 `docs/openui-vs-json-render-eval.md` | `C:\GitHub\ai-inbox\docs\openui-vs-json-render-eval.md`（收錄於集群 2；僅做隔離環境實測與選型文件，**不接入 `@openuidev/observability-cloud` 雲端上報，亦不替換既有 `assets/` 單檔 HTML 展示規範**） | [2026-12-05-otto-scope-thesysdev-openui-genui-eval](./notes/2026-12-05-otto-scope-thesysdev-openui-genui-eval.md) | 2026-12-05 |
-| `T-20261205-06` | 🔴 未做 | 低 | 在隔離暫存目錄實測 `npx -y sculta-3d`（原 `forma-3d`，WASM CLI）於 Windows 11 的 3D 建模、`.glb`／4 視圖 PNG／SVG 匯出與 `sculta lint` 檢驗，產出 `docs/sculta-rust-3d-eval.md` | `C:\GitHub\ai-inbox\docs\sculta-rust-3d-eval.md`（收錄於集群 2；**僅於系統暫存目錄以 `npx -y sculta-3d` CLI 實測，不安裝全域 MCP Server，不內嵌 GPL-3.0-or-later 原始碼**） | [2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval](./notes/2026-12-05-cxuanai-wrong-nebula-forma-rust-3d-eval.md) | 2026-12-05 |
-| `T-20261205-10` | 🔴 未做 | 低 | 將台灣一人開發者跨國金流（Creem／Paddle／Polar／台灣在地金流）選型決策樹、Creem 審核前置檢核清單與海外所得邊界補入 `docs/ai-monetization-playbook-and-index.md` | `C:\GitHub\ai-inbox\docs\ai-monetization-playbook-and-index.md`（收錄於集群 4；僅作架構選型與合規檢核文件補充，**不提供避稅建議，台灣端稅務聲明明確標示須諮詢專業會計師**） | [2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval](./notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md) | 2026-12-05 |
-| `T-20261205-14` | 🔴 未做 | 低 | 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md` | `C:\GitHub\ai-inbox\docs\reanimate-motion-skill-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接執行 `npx skills add -g` 寫入全域 skills，亦嚴禁複製商用受版權保護之完整產品動畫**） | [2026-12-05-nick-saraev-reanimate-motion-skill-eval](./notes/2026-12-05-nick-saraev-reanimate-motion-skill-eval.md) | 2026-12-05 |
-| `T-20261206-02` | 🔴 未做 | 低 | 撰寫確定性代理指標與只降不升 CI 效能門檻規格 `docs/ai-performance-ratchet-spec.md` | `C:\GitHub\ai-inbox\docs\ai-performance-ratchet-spec.md`（收錄於集群 1；僅產出通用效能方法論與本機可重現檢核規格，無須更動業務專案程式碼） | [2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval](./notes/2026-12-06-bnext-anthropic-3x-faster-performance-sprint-eval.md) | 2026-12-06 |
 | `T-20261210-01` | 🔴 未做 | 低 | 唯讀萃取 `romanticamaj/cinematic-deck`（`5d65edc0`）之簡報形狀閘門、`quality-loop` 接觸表審圖與 `perf.py` 效能預算模式至 `docs/cinematic-deck-3d-slides-eval.md` | `C:\GitHub\ai-inbox\docs\cinematic-deck-3d-slides-eval.md`（收錄於集群 2；**僅做唯讀規格萃取與本庫簡報／HTML 視覺報告對照，不直接全域安裝 `/plugin install` 進 `~/.claude` 或 `~/.codex`**） | [2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | 2026-12-10 |
 | `T-20261212-01` | 🔴 未做 | 低 | 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**） | [2026-12-12-yung13yubabie-line-summary-mcp-eval](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | 2026-12-12 |
 
-### 🟢 已做（226 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（235 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -447,8 +438,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 125 份）
-<details><summary>展開查看全部 125 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 133 份）
+<details><summary>展開查看全部 133 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -468,6 +459,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/ai-agency-delivery-playbook.md`](./docs/ai-agency-delivery-playbook.md) | AI-Native 一人接案營運總綱（7 階段交付流水線與人工閘門規範） |
 | [`docs/ai-influencer-claims-check.md`](./docs/ai-influencer-claims-check.md) | AI 網紅與數位人口播流程宣稱查證報告（Claims Verification） |
 | [`docs/ai-monetization-playbook-and-index.md`](./docs/ai-monetization-playbook-and-index.md) | AI 變現（AI Monetization）筆記、任務與落地成果整合總覽 |
+| [`docs/ai-performance-ratchet-spec.md`](./docs/ai-performance-ratchet-spec.md) | AI 效能 Ratchet 規格：門檻只降不升 |
 | [`docs/ai-persona-compliance-checklist.md`](./docs/ai-persona-compliance-checklist.md) | AI 生成人物與聲音使用合規檢查清單（AI Persona Compliance Checklist） |
 | [`docs/ai-shared-memory-engineering-spec.md`](./docs/ai-shared-memory-engineering-spec.md) | 多 Agent 團隊共用記憶系統工程規範 |
 | [`docs/always-on-relay-gap-check.md`](./docs/always-on-relay-gap-check.md) | agent-relay 對照常駐 Agent 五原語的缺口盤點 |
@@ -484,6 +476,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/buzz-nostr-agent-architecture.md`](./docs/buzz-nostr-agent-architecture.md) | Block Buzz 架構解析與 Nostr + ACP/MCP 代理人協同設計指引 |
 | [`docs/caveman-and-ecc-token-eval.md`](./docs/caveman-and-ecc-token-eval.md) | `JuliusBrussee/caveman` 工具輸出壓縮與 `affaan-m/ECC` MCP 上下文治理唯讀評估 |
 | [`docs/ccc-mcp-architecture-review.md`](./docs/ccc-mcp-architecture-review.md) | ccc-mcp 架構唯讀檢閱：與 agent-relay、claim-guard 的對照 |
+| [`docs/chrome-devtools-cli-eval.md`](./docs/chrome-devtools-cli-eval.md) | Chrome DevTools CLI：唯讀選型備忘 |
 | [`docs/claude-advisor-cost-check.md`](./docs/claude-advisor-cost-check.md) | Claude Code 原生顧問（`/advisor`）計費與快取行為查證 |
 | [`docs/claude-artifact-slides-export-test.md`](./docs/claude-artifact-slides-export-test.md) | Claude Artifact「Slides」簡報匯出實測 |
 | [`docs/claude-bughunter-security-audit.md`](./docs/claude-bughunter-security-audit.md) | Claude-BugHunter 零信任安全審查：不安裝，只借鏡兩段純文字清單 |
@@ -513,6 +506,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/elephant-goldfish-model-spec.md`](./docs/elephant-goldfish-model-spec.md) | 大象-金魚模型（EGM）規格手冊：長上下文起草、零上下文審查與 CUJ 驅動設計流程 |
 | [`docs/evidence/2026-10-26-buzz-windows-build.md`](./docs/evidence/2026-10-26-buzz-windows-build.md) | Buzz 在 Windows 11 的編譯檢查與 Job Object 驗證 |
 | [`docs/evidence/external-refs-check-2026-11.md`](./docs/evidence/external-refs-check-2026-11.md) | T-20261108-06：2026-11 外部連結巡檢證據 |
+| [`docs/evidence/relay-20261211-readonly-tasks.md`](./docs/evidence/relay-20261211-readonly-tasks.md) | Relay 九項待辦唯讀交付證據 |
 | [`docs/evidence/windows-agent-ops-readonly-check.md`](./docs/evidence/windows-agent-ops-readonly-check.md) | Windows Agent 維運唯讀檢查證據 |
 | [`docs/external-judge-audit.md`](./docs/external-judge-audit.md) | AI Inbox 任務 DoD 外部裁判（External Judge）稽核報告 |
 | [`docs/fastmcp-scaffolding-eval.md`](./docs/fastmcp-scaffolding-eval.md) | PrefectHQ/fastmcp 本機 Python MCP Server 腳手架評估與安全邊界規範 |
@@ -544,6 +538,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/open-design-readonly-eval.md`](./docs/open-design-readonly-eval.md) | `nexu-io/open-design` 唯讀安全稽核與架構採納評估（`T-20261206-08`） |
 | [`docs/open-slide-windows-export-eval.md`](./docs/open-slide-windows-export-eval.md) | `open-slide`（`@open-slide/cli`）Windows 11 架構審查與簡報匯出路線評估 |
 | [`docs/openai-plugin-submission-feasibility.md`](./docs/openai-plugin-submission-feasibility.md) | OpenAI Plugins（原 Apps SDK）上架可行性檢核表 |
+| [`docs/openui-vs-json-render-eval.md`](./docs/openui-vs-json-render-eval.md) | OpenUI Lang 與 json-render：唯讀選型 |
 | [`docs/oss-scanner-threat-model-and-sandbox-patterns.md`](./docs/oss-scanner-threat-model-and-sandbox-patterns.md) | Anthropic OSS Scanner 威脅模型契約與離線沙盒範式 |
 | [`docs/photo-riso-poster-readonly-assessment.md`](./docs/photo-riso-poster-readonly-assessment.md) | photo-riso-poster 唯讀評估：構圖規則、授權與提示詞安全 |
 | [`docs/pi-hybrid-harness-readonly-assessment.md`](./docs/pi-hybrid-harness-readonly-assessment.md) | Pi 混合型 Harness 唯讀評估 |
@@ -554,6 +549,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/ratchet-rule-linter-and-hook-eval.md`](./docs/ratchet-rule-linter-and-hook-eval.md) | Ratchet（`itsthecsguy/ratchet`）靜態規則 Linter、Fail-Closed 邊界與 Windows 11 相容性評估 |
 | [`docs/rea-sandbox-evaluation-evidence.md`](./docs/rea-sandbox-evaluation-evidence.md) | REA（Reverse Engineer Anything）沙盒環境實測報告 |
 | [`docs/rea-video-windows-eval.md`](./docs/rea-video-windows-eval.md) | `JuneYaooo/rea-video` 靜態安全審查與 `code-as-video-studio` 串接評估 |
+| [`docs/reanimate-motion-skill-eval.md`](./docs/reanimate-motion-skill-eval.md) | reanimate：短動效唯讀評估 |
 | [`docs/reverse-engineering-pipeline-spec.md`](./docs/reverse-engineering-pipeline-spec.md) | REA + CLI-Anything 逆向分析與功能重造流水線規格 (Reverse Engineering Pipeline Spec) |
 | [`docs/review-pipeline-plan.md`](./docs/review-pipeline-plan.md) | 新筆記獨立審查管線：規劃 |
 | [`docs/review-pipeline-postmortem.md`](./docs/review-pipeline-postmortem.md) | 獨立審查管線（2026-11-21～12-05）Token 消耗與 ROI 復盤 |
@@ -561,7 +557,9 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/safeagents-proxy-guard-eval.md`](./docs/safeagents-proxy-guard-eval.md) | `huggingface/safeagents` 本地 LLM Proxy 工具呼叫安全攔截層唯讀評估 |
 | [`docs/scan-to-threejs-spatial-agent-spec.md`](./docs/scan-to-threejs-spatial-agent-spec.md) | 空間運算 Agent 規範：LiDAR 測量、Three.js 程式化建模與相機內參比對閉環 |
 | [`docs/scrapling-windows-eval.md`](./docs/scrapling-windows-eval.md) | Scrapling 在 Windows 11 的沙盒實測 |
+| [`docs/sculta-rust-3d-eval.md`](./docs/sculta-rust-3d-eval.md) | Sculta（原 Forma）：唯讀 3D 選型備忘 |
 | [`docs/silent-sabotage-and-cross-model-guard-eval.md`](./docs/silent-sabotage-and-cross-model-guard-eval.md) | 防靜默退化與跨模型覆核評估：`eliseorobles/claude-research-guard`（MIT）唯讀檢閱與安檢報告 |
+| [`docs/social-post-skill-and-actuator-patterns.md`](./docs/social-post-skill-and-actuator-patterns.md) | Social Post：唯讀模式與發布防重送設計 |
 | [`docs/source-review-sop.md`](./docs/source-review-sop.md) | 筆記原始資料重審 SOP |
 | [`docs/speak-human-tw-assessment.md`](./docs/speak-human-tw-assessment.md) | speak-human-tw 唯讀評估 |
 | [`docs/system-one-decision-model-landscape.md`](./docs/system-one-decision-model-landscape.md) | System One 決策模型全景與 Agent 守門／路由架構手冊 |
@@ -574,6 +572,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/web-to-app-freelance-workflow.md`](./docs/web-to-app-freelance-workflow.md) | 網站轉 Android App 接案標準作業流程與風險防範規格 |
 | [`docs/windows-24x7-agent-ops-spec.md`](./docs/windows-24x7-agent-ops-spec.md) | Windows 11 常駐 Agent 維運規格 |
 | [`docs/windows-ssh-pqc-assessment.md`](./docs/windows-ssh-pqc-assessment.md) | Windows 11 OpenSSH 後量子加密（PQC）遷移評估與不改機檢核規格 |
+| [`docs/x-post-reader-fxembed-eval.md`](./docs/x-post-reader-fxembed-eval.md) | x-post-reader：FxEmbed 唯讀評估 |
 | [`docs/xampp-php2shell-hardening-checklist.md`](./docs/xampp-php2shell-hardening-checklist.md) | Windows XAMPP 架站安全加固與 PHP2Shell 應變檢核表 (XAMPP & PHP2Shell Hardening Checklist) |
 | [`docs/zeabur-incident-credential-audit.md`](./docs/zeabur-incident-credential-audit.md) | Zeabur 資安事件衝擊盤點與憑證安全稽核報告 |
 | [`docs/zero-build-shader-hero-sections-spec.md`](./docs/zero-build-shader-hero-sections-spec.md) | Zero-Build WebGL/Shader Hero Section 架構規範與視覺資產手冊 |

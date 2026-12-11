@@ -107,3 +107,40 @@ AI 變現相關資產（ai-inbox）
 2. **接案總控與雙階段簽約**：依 [`docs/ai-agency-delivery-playbook.md`](./ai-agency-delivery-playbook.md) 啟動 7 階段流程，先用 [`templates/client-requirement-decomposition-prompt.md`](../templates/client-requirement-decomposition-prompt.md) 拆解需求，再套用 [`templates/agency-retainer-proposal-template.md`](../templates/agency-retainer-proposal-template.md) 與 [`docs/freelance-contract-scope-and-prerequisites-spec.md`](./freelance-contract-scope-and-prerequisites-spec.md)（或 [`docs/web-to-app-freelance-workflow.md`](./web-to-app-freelance-workflow.md)）鎖定建置前提與月費維運邊界。
 3. **開發與上線稽核**：依 [`templates/fullstack-website-builder-skill.md`](../templates/fullstack-website-builder-skill.md) 建置，並執行 `python tools/audit_fullstack_security.py`、`python tools/verify_no_slop.py` 與 [`docs/production-smoke-security-checklist.md`](./production-smoke-security-checklist.md)。
 4. **客觀驗收與月費維運**：使用 `python tools/generate_dod_verifier.py` 產出專案驗收腳本實跑結案；進入維運期後透過 [`templates/feedback-desk-agent-prompt.md`](../templates/feedback-desk-agent-prompt.md) 分流例行微調與付費變更單（CR）。
+
+
+## 6. 台灣一人開發者 MoR 選型與送審檢核
+
+2026-12-11 唯讀核對；T-20261205-10。MoR（名義銷售方）處理買方端銷售稅，不代表替台灣開發者處理所得稅。未開戶、未送審、未交易實測。來源筆記：`notes/2026-12-05-enskylin-taiwan-solo-dev-mor-payment-creem-paddle-eval.md`。
+
+| 路線 | 官方價格快照（USD） | 台灣個人／限制 |
+| --- | --- | --- |
+| [Creem](https://www.creem.io/pricing) | 3.9%＋0.40／成功交易，無月費 | 官網明示 MoR；本次價格頁未足以證明台灣個人必過審，資格與出金未查證 |
+| [Paddle](https://www.paddle.com/pricing) | 5%＋0.50／Checkout 交易，量大另議 | MoR；台灣個人開戶資格與個案審查未查證 |
+| [Polar](https://polar.sh/resources/pricing) | Starter 5%＋0.50；Pro 月20、3.8%＋0.40；Growth 月100、3.6%＋0.35；Scale 月400、3.4%＋0.30 | [支援國家](https://polar.sh/docs/merchant-of-record/supported-countries) 明列 Taiwan，Stripe Connect Express 可向個人／企業出金；仍需 KYC 與商品審核，不能等同 Stripe Payments 台灣可直接開戶 |
+| 台灣在地金流 | [綠界](https://www.ecpay.com.tw/)／[藍新](https://www.newebpay.com/)：依商店契約，本文未查證費率 | 適合國內付款／發票整合需求；不得假設代負全球 MoR 義務，海外銷售稅需自行安排 |
+
+Polar 的非美國卡另加 1.5%；出金及換匯另計。舊 Early Member 4%＋0.40（訂閱另0.5%）只適用 2026-05-27 前建立的組織，不可套用新戶。以上為價格頁快照，不是最低總成本保證，退款、爭議與出金按當期條款核算。
+
+[Lemon Squeezy 官方遷移公告](https://docs.lemonsqueezy.com/migration)：2026-11-16 停新用戶／新商店註冊；2027-03-31 停處理交易（含訂閱續扣），不提供延長。既有用戶需規劃遷移，不能假設 Stripe Managed Payments 自動符合台灣資格。
+
+```text
+主要客戶在台灣、要本地付款／發票 -> 比較在地金流與會計流程
+全球數位產品、要外包買方銷售稅   -> 比較 MoR
+ +-- 台灣個人出金條件可核對     -> Polar 可列候選，仍須個案審核
+ +-- Creem／Paddle              -> 先確認資格與商品，再算總費用
+ +-- 任何路線無法證明資格        -> 保留未查證，不先上正式收款
+```
+
+### 送審前四項準備（文章經驗整理，非官方保證）
+
+- 獨立網域：產品、定價、聯絡方式、服務條款、隱私與退款政策一致。
+- 數據佐證：只交去識別化使用量／訂單與必要證據，保留取得來源，不能偽造營收。
+- 推薦語：留同意範圍、日期與可撤回方式；不把私人訊息直接當公開證言。
+- 後台授權：拒絕提供正式環境管理權、密碼或 API key；改用遮蔽畫面、唯讀 demo 或合成資料。
+
+正式開通前銜接 `docs/saas-subscription-and-api-defense-spec.md`：Webhook 以原始 body 驗簽、重播時窗與 event ID 去重；訂閱權益只由伺服器可信事件更新，不能由 return URL／前端金額決定；漏單、亂序與退款需對帳。這是設計檢核，本次沒有測交易。
+
+### 台灣稅務邊界
+
+境外付款、美元或 MoR 匯款本身不能證明是海外所得。[財政部來源所得認定原則](https://law-out.mof.gov.tw/LawContent.aspx?id=FL050237) 仍看服務行為與所得性質；[海外所得定義](https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/basic-tax-question/oversea-income/ZrPmV2V) 排除中華民國及大陸來源所得。保存 gross sales、平台代扣稅／費用、退款、出金、匯率與契約，不能只以銀行淨入帳算營收。台灣所得分類、稅籍／發票、基本稅額與申報須諮詢專業會計師；本文不提供避稅建議，也不判定個案所得來源或應納稅額。

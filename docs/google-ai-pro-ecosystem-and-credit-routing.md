@@ -84,9 +84,9 @@
 
 《數位時代》報導建議使用者「建立專用資料夾（如日本旅遊網站）並在 New Project 載入以降低誤改風險」。**從資安與工程角度，建立專用資料夾只是操作習慣建議，本身並非安全邊界**——Agent 實際能讀寫哪些路徑、能否直接執行高危指令，完全取決於 Antigravity 的**權限模式（Permission Presets）**與跨工作區設定。
 
-### 3.1 官方四種權限預設模式對照表
+### 3.1 歷史四種權限預設模式對照表（v2.38.0 及以前）
 
-依 [Antigravity 官方權限文件](https://antigravity.google/docs/permissions)，系統提供四種權限預設（Presets）：
+依 [Antigravity 官方權限文件](https://antigravity.google/docs/permissions)，舊版提供四種權限預設（Presets）；以下保留版本對照，不代表最新介面：
 
 | 權限預設模式 | 檔案系統存取範圍 | 終端機指令與動作核准行為 | 本機安全治理定位與適用規範 |
 | :--- | :--- | :--- | :--- |
@@ -107,3 +107,31 @@
    - 針對跨檔案修改、架構重構或刪除操作，即使客戶端處於 `Auto` 模式，Prompt 層仍須維持「先調研、提出變更計畫與影響範圍，必要時向使用者確認後再寫入」的工程紀律，不可在提示詞中強行注入「禁止停頓確認」而導致雙重煞車失效。
 4. **統一專案根目錄與版控保護**：
    - 所有正式專案一律置於 `C:\GitHub\<repo>` 並確保 Git 工作樹乾淨；不將一般私人文書資料夾、桌面（Desktop）或整個家目錄掛載為 Antigravity 工作區。
+
+
+## 4. 2026-12-11 唯讀更新與網頁 Gemini 接棒
+
+本次依任務信將安裝、啟動與隔離實測改為文件／原始碼唯讀檢閱；未實測，未啟用 MCP、未開隧道。來源筆記：`notes/2026-11-22-bnext-google-ai-pro-8-tools-antigravity-flow-eval.md`。
+
+[官方權限文件](https://antigravity.google/docs/permissions/)已註明 v2.39.0 起將 Default 與 Request Review 合併。新版 Request Review 在有沙盒時允許工作區與暫存目錄內指令，沙盒外詢問；無沙盒時每個指令詢問。Auto 的沙盒外安全操作可自動核准，敏感動作仍需詢問；Turbo 關閉沙盒並開放全檔案系統。本庫建議：外部不可信資料一律禁 Turbo，檢查 allow/ask/deny 與沙盒外授權；舊版／企業設定另查 [Non-Workspace Access](https://antigravity.google/docs/agent-settings)，維持關閉。以上為治理建議，非本機設定實測。
+
+[Flow 官方點數](https://support.google.com/flow/answer/16526234?hl=en)：每日 50 點，Pro 每月另加 1,000 點，僅 Flow 使用；[另購 AI credits](https://support.google.com/googleone/answer/16287445)可補 Gemini、Flow、Antigravity 額度，仍受資格與地區限制。[Settings](https://antigravity.google/docs/settings/) 中 Models 的 AI credit overages 控制超額扣點。API 則依[獨立價目](https://aistudio.google.com/docs/pricing)按模型／功能收費，每百萬 token 僅限該計價項目，不推導訂閱送 API 額度。
+
+```text
+Antigravity 額度耗盡
+ +-- 純文字摘要貼到 Gemini：預設選擇
+ +-- 必須讀檔：唯讀、單目錄、白名單 MCP（另行實作與驗收）
+ +-- 必須執行指令：只評估可拋棄 VM，取得另行授權後再測
+```
+
+| 接棒方式 | 能力／風險 | 本庫准入條件 |
+| --- | --- | --- |
+| 純貼上脈絡 | 無本機控制，但內容送往網頁服務 | 人工去機密，只貼必要差異、檔名與下一步 |
+| 唯讀單目錄 MCP | 仍可能洩漏目錄內資料；不是原工具既有保證 | canonical path／junction／symlink 檢查，拒絕目錄外與寫入工具，網路認證和最小權限另驗 |
+| 全權限 VM | 執行任意命令、網路外傳與帳號風險 | 拋棄式 VM、假資料、無宿主共享盤／個人登入／金鑰，限制出口；主力機不採用 |
+
+上游 [README](https://github.com/729-chazi/web-ai-local-mcp) 說明以 `cloudflared --protocol http2` 降低傳輸問題；[server.py](https://raw.githubusercontent.com/729-chazi/web-ai-local-mcp/main/server.py) 的背景命令回傳 `job_id`，再以 `get_background_job` 輪詢；[activity_monitor.py](https://raw.githubusercontent.com/729-chazi/web-ai-local-mcp/main/activity_monitor.py) 的 `/activity` 是本機 Diff 監控。HTTP/2、Diff 與背景 job 均不等於隔離或授權控制；本次 README 可讀，兩個原始碼細節沿用最近審查，未重新實測。
+
+Windows 移植硬防線（本庫設計，非上游保證）：`run_command` 預設拒絕；只允許指定 worktree，不跨磁碟掃描、不列全域 skills、不讀瀏覽器 Cookie／Session；拒絕 junction 逃逸與 UNC 路徑；隧道不得公開帶命令權限的主力機。輪詢需固定 job、有限次數與逾時停止；Diff 審計只供人覆核，不能當防止惡意指令的控制。
+
+報導操作案例、圖片解析、提示詞均是二手轉述／待測；星等是報導評分，非官方評級。本次沒有驗證圖片產物或 Windows MCP 相容性。

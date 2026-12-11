@@ -13,7 +13,7 @@ source_reviewed_at: "2026-12-06"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-06 已完整讀取數位時代文章全文（published 2026-09-28T09:00:00+08:00，文末註明「本文初稿為AI編撰」）、視覺判讀唯一文章圖表 jbds-1790239395.png（Performance Loop 流程圖，頁面未設留言區為 0 則）；並進一步抓取查證 Anthropic 一手工程原文 https://claude.dev/blog/how-we-made-claude-ai-faster/ 全文及 Claude Tag 公告。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "效能代理門檻循環"
 short_title: "Anthropic 3倍效能衝刺"
@@ -34,7 +34,7 @@ tags:
   - Anthropic 工程部落格：[`How we made claude.ai 3x faster in two weeks`](https://claude.dev/blog/how-we-made-claude-ai-faster/)（`2026-09-23` 發布，作者：`Raymond Wang, Sam Attard, Issac G.`）
   - 相關官方文章：[`Claude Tag`](https://www.anthropic.com/news/introducing-claude-tag)（Slack AI 隊友 beta）、[`How the Claude Code team thinks about verification`](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification)
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md`](./2026-12-01-aiposthub-ratchet-agents-md-hooks-eval.md)（規則靜態 Linter 與 Ratchet 門檻概念）
   - [`notes/2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md`](./2026-12-06-anthropic-claude-code-review-infoq-woshipm-eval.md)（同系列 Anthropic 工程審查與驗證機制）
@@ -100,10 +100,12 @@ tags:
 
 ## 4. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261206-02`**｜**[優先級：低]** 撰寫確定性代理指標與只降不升 CI 效能門檻規格 `docs/ai-performance-ratchet-spec.md`
+- [x] **`T-20261206-02`**｜**[優先級：低]** 撰寫確定性代理指標與只降不升 CI 效能門檻規格 `docs/ai-performance-ratchet-spec.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\ai-performance-ratchet-spec.md`（收錄於集群 1；僅產出通用效能方法論與本機可重現檢核規格，無須更動業務專案程式碼）
   - **具體做法**：
     1. 整理「確定性代理指標階梯」：區分 CLI／純 JS／Python 熱路徑（指令／呼叫／記憶體配置／啟動次數）與瀏覽器／Electron UI 路徑（React render/commit 次數、style recalc、DOM mutations、DevTools `beginFrame` 固定幀率預算與 `PerformanceObserver` 原始 `layout-shift` 追蹤），並納入「先驗證代理指標與 wall-clock 正相關才納入 CI」之汰除原則。
     2. 設計輕量只降不升（Ratchet）門檻與人間止損檢查清單：定義 baseline JSON 格式、PR 不可上修門檻上限（回歸即失敗）、小步 Feature Flag＋14 視窗對齊／擊鍵不掉字等極端保護模式，以及「維護複雜度大於收益（如 900 行換 2 ms）即駁回」之人類審查標準。
     3. 彙整本案真實踩坑表（V8 非 Latin-1 字串退化兩位元組正則路徑、CLS `0.008` 遮蔽互動後跳動、`56 px` 瀏覽器外框 prerender 位移與未清理 Feature Flag 債務控管）進 `docs/ai-performance-ratchet-spec.md`。
   - **驗收標準（DoD）**：`docs/ai-performance-ratchet-spec.md` 建立完成，內含確定性代理指標對照表、Ratchet baseline 檢核契約與前端／V8 常見坑點防線，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/ai-performance-ratchet-spec.md；依任務信改為唯讀檢閱；只交規格；未改 CI／業務程式、未量產品效能或重現文章案例；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

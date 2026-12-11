@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-reanimate"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 2
 cluster_role: "動效逐幀逆向Skill"
 short_title: "Reanimate動效Skill評估"
@@ -33,7 +33,7 @@ tags:
   - Threads 貼文：[nick_saraev Threads 貼文（@nick_saraev/post/DgkovDdk0kb）](https://www.threads.com/@nick_saraev/post/DgkovDdk0kb)（短網址 `https://www.threads.com/share/FYOD8zyj4`，`7.2 萬`瀏覽）
   - 一手開源倉庫：[`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate)（`3,360` stars、`323` forks、`MIT` 授權、Bun 1.1+、無須額外 API Key）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -60,10 +60,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-14`**｜**[優先級：低]** 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md`
+- [x] **`T-20261205-14`**｜**[優先級：低]** 對 `NiazMorshed2007/reanimate` 執行靜態安全掃描並評估 Windows 11 + Bun 1.1+ 相容性，整理「2–3 秒短動效 Frame-Diff 自驗證」與 Remotion／UI 整合規範至 `docs/reanimate-motion-skill-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\reanimate-motion-skill-eval.md`（收錄於集群 2；**先經 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 檢驗後才可評估，不直接執行 `npx skills add -g` 寫入全域 skills，亦嚴禁複製商用受版權保護之完整產品動畫**）
   - **具體做法**：
     1. 唯讀檢視並對 `NiazMorshed2007/reanimate` 之 `skills/` 目錄執行靜態安檢，確認下載 `ffmpeg`/Chromium 來源與無不明網路外傳。
     2. 檢查在 Windows 11 下以 `Bun` 執行之相容性障礙（是否依賴 POSIX shell / symlink / Unix 路徑）與本庫自訂 token 保守節流上限（限制 `2–3` 秒短片段，並標明與上游 12s/25s 範例之差異）。
     3. 評估能否把其「雙向錄影比對（before/after frame diff）」模式自行整合借鏡到本機 Remotion（上游本身不輸出 Remotion）／前端元件視覺回歸測試，寫入 `docs/reanimate-motion-skill-eval.md`。
   - **驗收標準（DoD）**：`docs/reanimate-motion-skill-eval.md` 建立完成，內含靜態掃描結果、Windows 11 相容性評估、token 節流上限（`2–3` 秒）與授權倫理邊界，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/reanimate-motion-skill-eval.md；依任務信改為唯讀檢閱；未跑安檢／Bun／錄影；下載 host、digest、外傳與 Windows 路徑未查證；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

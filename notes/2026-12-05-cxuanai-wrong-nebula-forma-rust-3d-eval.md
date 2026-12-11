@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-forma3d"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 2
 cluster_role: "Agent3D建模引擎"
 short_title: "Forma純Rust3D評估"
@@ -34,7 +34,7 @@ tags:
   - GitHub 倉庫：[`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta)（原 `wrong-nebula/forma`，於 `2026-12-07` 全面改名 **Sculta**；`2026-12-05` 快照 `8,815` stars、`714` forks、**`GPL-3.0-or-later` 授權**、建立於 `2026-12-02`）
   - 執行方式：原生 Rust 二進位（`~1.7–1.8 MB`）、跨平台 npm WASM CLI（`npx -y sculta-3d`、`~0.8–0.99 MB`；舊包 `forma-3d` 已標記 `deprecated: Renamed to sculta-3d`）、MCP Server（僅 4 個工具、`900` tokens schema）
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md`](./2026-11-27-tracy-ai-claude-blender-edimakor-mv-eval.md)（`bpy` 灰盒運鏡影片路線）
   - [`notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md`](./2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)（Blender `bpy` 動畫與渲染框架對比）
@@ -92,10 +92,12 @@ Agent 撰寫精簡宣告式建模腳本 (如 box | bevel | cut)
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-06`**｜**[優先級：低]** 在隔離暫存目錄實測 `npx -y sculta-3d`（原 `forma-3d`，WASM CLI）於 Windows 11 的 3D 建模、`.glb`／4 視圖 PNG／SVG 匯出與 `sculta lint` 檢驗，產出 `docs/sculta-rust-3d-eval.md`
+- [x] **`T-20261205-06`**｜**[優先級：低]** 在隔離暫存目錄實測 `npx -y sculta-3d`（原 `forma-3d`，WASM CLI）於 Windows 11 的 3D 建模、`.glb`／4 視圖 PNG／SVG 匯出與 `sculta lint` 檢驗，產出 `docs/sculta-rust-3d-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\sculta-rust-3d-eval.md`（收錄於集群 2；**僅於系統暫存目錄以 `npx -y sculta-3d` CLI 實測，不安裝全域 MCP Server，不內嵌 GPL-3.0-or-later 原始碼**）
   - **具體做法**：
     1. 於暫存目錄實跑官方範例與一個自訂多零件組裝案例（含 `--strict`、`--out .glb`、`--render .png`、`--draw .svg` 與 `inspect` / `sculta lint`），記錄 Windows 11 下 WASM 版實際冷啟動與耗時。
     2. 檢視產出的 4 視圖 PNG 與 `.glb` 在本機瀏覽器／Three.js 的相容性，並驗證 `sculta lint` 能否正確抓出故意製造的穿模（`INTERSECTING`）或懸空（`DISJOINT`）。
     3. 整理「`Sculta`（原 `Forma`） vs 真 `Blender (bpy)`」分工對照表與 `GPL-3.0-or-later` 合規注意至 `docs/sculta-rust-3d-eval.md`。
   - **驗收標準（DoD）**：`docs/sculta-rust-3d-eval.md` 建立完成，內含 Windows 11 實測指令輸出、4 視圖與 `sculta lint` 驗證結果及路線分工表，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/sculta-rust-3d-eval.md；依任務信改為唯讀檢閱；未跑 npx／匯出／lint／四視圖／Three.js；授權全文未逐行覆核；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md

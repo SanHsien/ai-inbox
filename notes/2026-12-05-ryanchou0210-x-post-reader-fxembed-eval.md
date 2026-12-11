@@ -8,7 +8,7 @@ analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
 written_by: "hermes/gemini-4-hydrogen@20261205-xpostreader"
 revised_at: "2026-12-09"
-status: pending
+status: done
 cluster: 3
 cluster_role: "免Cookie讀X工具"
 short_title: "x-post-reader免Cookie讀X"
@@ -34,7 +34,7 @@ tags:
   - GitHub 倉庫：[`escape9th/x-post-reader`](https://github.com/escape9th/x-post-reader)（`168` stars、`16` forks、`MIT` 授權、建立於 `2026-10-09`、最近推送 `2026-10-18`）
   - 檔案組成：單支零依賴 Python 3 標準庫腳本 `scripts/xpost.py`（12.1 KB）＋ 可選 MCP server（`mcp/server.py`）＋ `SKILL.md`
 - **分析日期**：`2026-12-05`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`templates/agent-reach/SKILL.md`](../templates/agent-reach/SKILL.md)（維護者於 `2026-11-16` 加註警告：禁止 `configure --from-browser` 與在主帳號 Chrome 啟用需登入平台；讀 X 仍須使用者手動提供 `auth_token`/`ct0` Cookie）
   - [`notes/2026-10-17-agent-reach-social-intelligence.md`](./2026-10-17-agent-reach-social-intelligence.md)（`Agent-Reach` 全網免 Key 檢索層）
@@ -88,10 +88,12 @@ api.fxtwitter.com（為主）──失敗時依序 fallback──▶ api.vxtwitt
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261205-04`**｜**[優先級：低]** 靜態安檢並隔離實測 `escape9th/x-post-reader`（`scripts/xpost.py`）於 Windows 11 免 Cookie 讀取 X 推文、串文與回覆，評估作為 `agent-reach` Twitter 替代路由
+- [x] **`T-20261205-04`**｜**[優先級：低]** 靜態安檢並隔離實測 `escape9th/x-post-reader`（`scripts/xpost.py`）於 Windows 11 免 Cookie 讀取 X 推文、串文與回覆，評估作為 `agent-reach` Twitter 替代路由
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\x-post-reader-fxembed-eval.md`（收錄於集群 3；**先以 `SanHsien/agent-safety-checks` 之 `verify_agent_skill_pack_safety.py --pack` 掃描通過後再於暫存目錄執行，不寫入全域 `~/.claude/skills/` 亦不啟用 MCP server**）
   - **具體做法**：
     1. 檢視並以 `agent-safety-checks` 靜態掃描 `escape9th/x-post-reader`（確認無讀本機 Cookie、外連端點僅限 `api.fxtwitter.com`、`api.vxtwitter.com` 與 `cdn.syndication.twimg.com`，並將 `vxtwitter` 穩定性納入風險評估）。
     2. 於暫存目錄以公開 X 貼文 URL 實測 `python xpost.py tweet`、`replies`、`thread`、`user` 在 Windows 11（含代理與 UTF-8 輸出）之實際回傳完整度與延遲。
     3. 整理實測結果與「何時改 fallback 到公開閱讀／瀏覽器」對照表至 `docs/x-post-reader-fxembed-eval.md`。
   - **驗收標準（DoD）**：`docs/x-post-reader-fxembed-eval.md` 建立完成，內含靜態安全掃描結果、Windows 11 實測指令與限制紀錄，未修改全域 skill／MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-11
+  - **實作紀錄 / 證據**：docs/x-post-reader-fxembed-eval.md；依任務信改為唯讀檢閱；未跑安檢／API／Windows 代理；main 未釘 SHA，回覆完整度與延遲未知；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md
