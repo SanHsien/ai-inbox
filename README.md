@@ -68,7 +68,7 @@
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代／未來商務《Meta Muse 教學實測（5105／92505 雙站整併）》評估：Soul 對話約定 vs Connectors 硬邊界與 3 大玩法](./notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md) | `muse-bot`, `meta-muse`, `soul-md` | 0 / 0 |
 | 2026-12-10 | ⚪ | [Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](./notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
-| 2026-12-10 | 🔴 | ⏳ 待獨立審查｜[Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 0 / 1 |
+| 2026-12-10 | 🔴 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 0 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](./notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](./notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
 | 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
