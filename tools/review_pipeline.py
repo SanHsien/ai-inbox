@@ -30,6 +30,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 import time
 from dataclasses import asdict, dataclass, replace
@@ -358,13 +359,62 @@ def codex_ready() -> tuple[bool, str]:
             time.sleep(30)
         # 0 READY、2 UNKNOWN（沒 ping 時的正常結果）可以派；3 額度用完、4 bridge 不通，其他當工具壞了
         if r.returncode not in (0, 2):
-            return False, f"codex_status.py exit {r.returncode}：{(r.stdout + r.stderr).strip()[-300:]}"
+            msg = f"codex_status.py exit {r.returncode}：{(r.stdout + r.stderr).strip()[-300:]}"
+            if r.returncode == 3:
+                raise CodexLimitHit(msg)
+            return False, msg
     return True, exe
+
+
+# Codex 撞額度／連線上限時通知維護者換帳號。做法與 repo-fleet-ops 艦隊長的 codex-run.sh 相同：
+# codex 結束後看 log 最後 60 行；全機共用一個戳記檔，20 分鐘內只發一次，兩邊一起撞上限只收到一則。
+CODEX_LIMIT_RE = re.compile(r"usage limit|hit your|rate limit|quota|try again at|Reconnecting\.\.\. 5/5", re.I)
+CODEX_LIMIT_DEBOUNCE_S = 1200
+
+
+class CodexLimitHit(PipelineError):
+    """Codex 額度用完：這批後面的也會失敗，整批停下。"""
+
+
+def codex_limit_line(log_text: str) -> str:
+    """log 最後 60 行裡第一個額度／重連上限的行；沒有回空字串。"""
+    for line in log_text.splitlines()[-60:]:
+        if CODEX_LIMIT_RE.search(line):
+            return line.strip()[:200]
+    return ""
+
+
+def notify_codex_limit(what: str, line: str) -> bool:
+    """用 telegram-send.sh 通知；戳記檔 20 分鐘內有更新就不發。回傳有沒有發。"""
+    stamp = Path(os.environ.get("CODEX_LIMIT_STAMP") or Path(tempfile.gettempdir()) / "codex-limit-notified")
+    try:
+        if time.time() - stamp.stat().st_mtime < CODEX_LIMIT_DEBOUNCE_S:
+            return False
+    except OSError:
+        pass
+    sender = Path(os.environ.get("AI_INBOX_TELEGRAM_SEND") or Path.home() / ".claude" / "scripts" / "telegram-send.sh")
+    bash = shutil.which("bash")
+    if not sender.is_file() or not bash:
+        return False
+    text = f"Codex 額度用完（ai-inbox 審查排程）：{what}\n{line}\n換好帳號後排程每 4 小時會自動接續。"
+    try:
+        r = subprocess.run([bash, str(sender), text], capture_output=True, timeout=60, creationflags=rl.NO_WINDOW)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    if r.returncode != 0:
+        return False
+    stamp.parent.mkdir(parents=True, exist_ok=True)
+    stamp.touch()
+    return True
 
 
 def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_min: int) -> tuple[str, str]:
     """跑一次 codex 審查，回傳 (報告文字, thread id)。"""
-    ok, exe = codex_ready()
+    try:
+        ok, exe = codex_ready()
+    except CodexLimitHit as e:
+        notify_codex_limit(order.slug, str(e))
+        raise
     if not ok:
         raise PipelineError(exe)
     run_dir = STATE_DIR / "runs" / f"{dt.datetime.now():%Y%m%d-%H%M%S}-{order.slug[:40]}"
@@ -384,6 +434,10 @@ def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_m
     events = (run_dir / "events.jsonl").read_text(encoding="utf-8", errors="replace")
     thread = next((m.group(1) for m in re.finditer(r'"thread_id"\s*:\s*"([^"]+)"', events)), "")
     if proc.returncode != 0:
+        hit = codex_limit_line(events)
+        if hit:
+            notify_codex_limit(order.slug, hit)
+            raise CodexLimitHit(f"codex 額度／連線上限（{hit}），紀錄在 {run_dir}")
         raise PipelineError(f"codex exit {proc.returncode}，紀錄在 {run_dir}")
     if not thread:
         raise PipelineError(f"codex 事件裡找不到 thread_id，無法記錄審查者身分；紀錄在 {run_dir}")
@@ -701,6 +755,9 @@ def cmd_run(args) -> int:
             files.extend(entry_files(o.slug, entry))
             jobs.append(dict(slug=o.slug, report=report, reviewer=f"codex/{args.model}@{thread}", lane=o.lane, role=o.role,
                              scopes=o.scopes, sha=o.sha, source_ref=f"codex thread {thread}"))
+        except CodexLimitHit as e:
+            failed.append(f"{o.slug}: {e}（額度用完，這批其餘 {len(orders) - orders.index(o) - 1} 篇不跑）")
+            break
         except PipelineError as e:
             failed.append(f"{o.slug}: {e}")
     if done and args.commit:

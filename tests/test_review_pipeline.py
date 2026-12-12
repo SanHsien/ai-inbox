@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -743,3 +744,61 @@ class NoWindowTest(unittest.TestCase):
                         and isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess":
                     flags = [k for k in node.keywords if k.arg == "creationflags"]
                     self.assertTrue(flags, f"{name}:{node.lineno} 的 subprocess.{node.func.attr} 沒有 creationflags=NO_WINDOW")
+
+
+class CodexLimitNotifyTest(unittest.TestCase):
+    """Codex 撞額度要通知維護者換帳號（2026-12-12），20 分鐘內只發一次，且整批停下。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.stamp = self.tmp / "stamp"
+        self.sender = self.tmp / "send.sh"
+        self.sender.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+        env = {"CODEX_LIMIT_STAMP": str(self.stamp), "AI_INBOX_TELEGRAM_SEND": str(self.sender)}
+        p = unittest.mock.patch.dict(os.environ, env)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_limit_line_only_in_last_60_lines(self):
+        log = "You've hit your usage limit. try again at 18:00\n" + "ok\n" * 60
+        self.assertEqual("", rp.codex_limit_line(log))
+        self.assertIn("usage limit", rp.codex_limit_line("ok\n" + log.splitlines()[0]))
+        self.assertTrue(rp.codex_limit_line("Reconnecting... 5/5\n"))
+        self.assertEqual("", rp.codex_limit_line("Reconnecting... 1/5\nfinished\n"))
+
+    def test_notify_debounced_by_shared_stamp(self):
+        calls = []
+        real_run = subprocess.run
+
+        def fake_run(argv, **kw):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0)
+        with unittest.mock.patch.object(rp.subprocess, "run", side_effect=fake_run):
+            self.assertTrue(rp.notify_codex_limit("slug-a", "usage limit"))
+            self.assertFalse(rp.notify_codex_limit("slug-b", "usage limit"))  # 20 分鐘內不再發
+            old = time.time() - rp.CODEX_LIMIT_DEBOUNCE_S - 5
+            os.utime(self.stamp, (old, old))
+            self.assertTrue(rp.notify_codex_limit("slug-c", "usage limit"))
+        self.assertEqual(2, len(calls))
+        self.assertIn("slug-a", calls[0][-1])
+        self.assertIs(real_run, subprocess.run)
+
+    def test_failed_send_leaves_no_stamp(self):
+        with unittest.mock.patch.object(rp.subprocess, "run",
+                                        return_value=subprocess.CompletedProcess([], 1)):
+            self.assertFalse(rp.notify_codex_limit("slug", "quota"))
+        self.assertFalse(self.stamp.exists())
+
+    def test_batch_stops_after_limit_hit(self):
+        orders = [rp.WorkOrder(slug=f"s{i}", lane="codex", role="review", scopes=["facts"], sha="x", reason="") for i in range(3)]
+        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, legacy=0, max=3, model="m", timeout=1)
+        with unittest.mock.patch.object(rp, "queue", return_value=orders), \
+                unittest.mock.patch.object(rp.bi, "parse_note", return_value=None), \
+                unittest.mock.patch.object(rp, "Snapshot"), \
+                unittest.mock.patch.object(rp, "run_codex", side_effect=rp.CodexLimitHit("usage limit")) as run, \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(1, rp.cmd_run(args))
+        self.assertEqual(1, run.call_count)
+        self.assertIn("其餘 2 篇不跑", out.getvalue())
