@@ -17,7 +17,7 @@ source_reviewed_at: "2026-12-10"
 source_images: 7
 source_replies: 15
 source_review_note: "2026-12-10 透過瀏覽器完整讀取主貼文（DguXsNbkqKM，6.0 萬瀏覽、841 讚、74 留言）與全部 3 則作者續串（DguX4CdkgqY、Dgu3B5lEt17、Dgu9bfqEim-），視覺檢視續串 2 全部 7/7 張輪播截圖與續串 3 之 51 秒實機演示影片畫面；留言區受未登入牆限制僅讀到前 8 串主留言共 15 則訊息。另唯讀 clone romanticamaj/cinematic-deck（5d65edc07b3a1e2ea449d02d4630d390892fc738，MIT，102 stars）並完成安檢（plugins/ 與 engine/tools/ 均 EXIT=0）。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "3D離線簡報引擎"
 short_title: "CinematicDeck3D簡報評估"
@@ -38,7 +38,7 @@ tags:
   - GitHub 倉庫：[`romanticamaj/cinematic-deck`](https://github.com/romanticamaj/cinematic-deck)（`MIT`、`102` stars、`14` forks、HEAD `5d65edc07b3a1e2ea449d02d4630d390892fc738`、`2026-12-10`）
   - 線上範例：《一隻台灣藍鵲：從文字接龍，到會做事的 AI 代理人》（`https://romanticamaj.github.io/cinematic-deck/`，11 課 AI 課程）
 - **分析日期**：`2026-12-10`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md`](./2026-12-05-1weiho-open-slide-10k-stars-agent-slides-eval.md)（Agent 簡報製作對照）
   - [`notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md`](./2026-12-06-kocpc-open-design-claude-design-oss-eval.md)（`nexu-io/open-design` 工作區對照）
@@ -73,10 +73,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261210-01`**｜**[優先級：低]** 唯讀萃取 `romanticamaj/cinematic-deck`（`5d65edc0`）之簡報形狀閘門、`quality-loop` 接觸表審圖與 `perf.py` 效能預算模式至 `docs/cinematic-deck-3d-slides-eval.md`
+- [x] **`T-20261210-01`**｜**[優先級：低]** 唯讀萃取 `romanticamaj/cinematic-deck`（`5d65edc0`）之簡報形狀閘門、`quality-loop` 接觸表審圖與 `perf.py` 效能預算模式至 `docs/cinematic-deck-3d-slides-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\cinematic-deck-3d-slides-eval.md`（收錄於集群 2；**僅做唯讀規格萃取與本庫簡報／HTML 視覺報告對照，不直接全域安裝 `/plugin install` 進 `~/.claude` 或 `~/.codex`**）
   - **具體做法**：
     1. 唯讀檢閱 `plugins/cinematic-deck/skills/cinematic-deck/references/` 中的 `quality-loop.md`、`performance.md`、`scene-cookbook.md` 與 `engine/tools/verify.py`、`tools/perf.py`、`tools/e2e-slides.py`。
     2. 整理其與本庫既有簡報／HTML 視覺化路線（如 `docs/open-design-readonly-eval.md`、`render_artifact_html.py`）之分工對照表：何時用輕量單檔 HTML／React 簡報，何時以 `cinematic-deck` 作為模板 fork 產出 3D 故事型課程。
     3. 彙整可獨立遷移至本機 HTML 簡報流程的 3 項檢查（Recap Slide 形狀 lint、Contact Sheet 五大差異審圖、離線單檔效能預算）至 `docs/cinematic-deck-3d-slides-eval.md`。
   - **驗收標準（DoD）**：完成 `docs/cinematic-deck-3d-slides-eval.md`，含固定 commit SHA、安檢摘要、分工對照表與可借鏡工程檢查，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-12
+  - **實作紀錄 / 證據**：docs/cinematic-deck-3d-slides-eval.md；固定 5d65edc07b3a1e2ea449d02d4630d390892fc738 唯讀檢閱 README、三份 references 與 verify/perf/e2e/lint/perf-budget 原始碼；build_index.py、verify_inbox.py 退出碼 0，tests.test_inbox 53 tests OK；未實測，僅唯讀檢閱：未安裝、未跑第三方腳本或安檢、未驗建置／離線請求／導覽／視覺／音訊／跨設備效能；既有掃描數字與第四筆 REVIEW 未獨立查證

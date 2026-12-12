@@ -39,17 +39,16 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 336 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 235／⚪ 不做 99
+> 共 336 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261210-01` | 🔴 未做 | 低 | 唯讀萃取 `romanticamaj/cinematic-deck`（`5d65edc0`）之簡報形狀閘門、`quality-loop` 接觸表審圖與 `perf.py` 效能預算模式至 `docs/cinematic-deck-3d-slides-eval.md` | `C:\GitHub\ai-inbox\docs\cinematic-deck-3d-slides-eval.md`（收錄於集群 2；**僅做唯讀規格萃取與本庫簡報／HTML 視覺報告對照，不直接全域安裝 `/plugin install` 進 `~/.claude` 或 `~/.codex`**） | [2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | 2026-12-10 |
 | `T-20261212-01` | 🔴 未做 | 低 | 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**） | [2026-12-12-yung13yubabie-line-summary-mcp-eval](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | 2026-12-12 |
 
-### 🟢 已做（235 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（236 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -68,7 +67,7 @@
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代／未來商務《Meta Muse 教學實測（5105／92505 雙站整併）》評估：Soul 對話約定 vs Connectors 硬邊界與 3 大玩法](./notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md) | `muse-bot`, `meta-muse`, `soul-md` | 0 / 0 |
 | 2026-12-10 | ⚪ | [Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](./notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
-| 2026-12-10 | 🔴 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 0 / 1 |
+| 2026-12-10 | 🟢 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 1 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](./notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](./notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
 | 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
@@ -438,8 +437,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 133 份）
-<details><summary>展開查看全部 133 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 134 份）
+<details><summary>展開查看全部 134 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -477,6 +476,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/caveman-and-ecc-token-eval.md`](./docs/caveman-and-ecc-token-eval.md) | `JuliusBrussee/caveman` 工具輸出壓縮與 `affaan-m/ECC` MCP 上下文治理唯讀評估 |
 | [`docs/ccc-mcp-architecture-review.md`](./docs/ccc-mcp-architecture-review.md) | ccc-mcp 架構唯讀檢閱：與 agent-relay、claim-guard 的對照 |
 | [`docs/chrome-devtools-cli-eval.md`](./docs/chrome-devtools-cli-eval.md) | Chrome DevTools CLI：唯讀選型備忘 |
+| [`docs/cinematic-deck-3d-slides-eval.md`](./docs/cinematic-deck-3d-slides-eval.md) | Cinematic Deck：3D 簡報工程模式唯讀評估 |
 | [`docs/claude-advisor-cost-check.md`](./docs/claude-advisor-cost-check.md) | Claude Code 原生顧問（`/advisor`）計費與快取行為查證 |
 | [`docs/claude-artifact-slides-export-test.md`](./docs/claude-artifact-slides-export-test.md) | Claude Artifact「Slides」簡報匯出實測 |
 | [`docs/claude-bughunter-security-audit.md`](./docs/claude-bughunter-security-audit.md) | Claude-BugHunter 零信任安全審查：不安裝，只借鏡兩段純文字清單 |

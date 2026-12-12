@@ -11,7 +11,7 @@
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](../notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代／未來商務《Meta Muse 教學實測（5105／92505 雙站整併）》評估：Soul 對話約定 vs Connectors 硬邊界與 3 大玩法](../notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md) | `muse-bot`, `meta-muse`, `soul-md` | 0 / 0 |
 | 2026-12-10 | ⚪ | [Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](../notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
-| 2026-12-10 | 🔴 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](../notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 0 / 1 |
+| 2026-12-10 | 🟢 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](../notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 1 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](../notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](../notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
 | 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
@@ -280,7 +280,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 235 項）
+## 2. 已做任務明細（Done，共 236 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -519,6 +519,7 @@
 | `T-20261208-01` | 2026-12-09 | 唯讀萃取 `Hao0321/claude-skill-code-cleanup`（`v0.25.0`，MIT）之靜態掃描防靜默失效、突變驗證、`skill_mirror` 單一正本同步與分階段 `context_intake` 模式至 `docs/code-cleanup-and-rd-skill-patterns.md` | docs/code-cleanup-and-rd-skill-patterns.md (commit 3e049468, safety scan EXIT=0) | [2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval](../notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) |
 | `T-20261208-02` | 2026-12-09 | 將 Boris Cherny「殘害效應（Hobbling）與定期提示詞／Skill 消融測試（Prompt Ablation）」準則補入 `docs/agent-skills-curation-and-context-budget-spec.md` | docs/agent-skills-curation-and-context-budget-spec.md §13.5 Anti-Hobbling | [2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval](../notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) |
 | `T-20261208-03` | 2026-12-09 | 唯讀評估 `huggingface/safeagents` 本地 LLM Proxy 工具呼叫安全攔截層對本機 Claude Code / Hermes Agent 的防護補位價值 | docs/safeagents-proxy-guard-eval.md (commit fbc06c77, safety scan + manual audit) | [2026-12-08-infoq-hf-harness-adapters-safeagents-eval](../notes/2026-12-08-infoq-hf-harness-adapters-safeagents-eval.md) |
+| `T-20261210-01` | 2026-12-12 | 唯讀萃取 `romanticamaj/cinematic-deck`（`5d65edc0`）之簡報形狀閘門、`quality-loop` 接觸表審圖與 `perf.py` 效能預算模式至 `docs/cinematic-deck-3d-slides-eval.md` | docs/cinematic-deck-3d-slides-eval.md；固定 5d65edc07b3a1e2ea449d02d4630d390892fc738 唯讀檢閱 README、三份 references 與 verify/perf/e2e/lint/perf-budget 原始碼；build_index.py、verify_inbox.py 退出碼 0，tests.test_inbox 53 tests OK；未實測，僅唯讀檢閱：未安裝、未跑第三方腳本或安檢、未驗建置／離線請求／導覽／視覺／音訊／跨設備效能；既有掃描數字與第四筆 REVIEW 未獨立查證 | [2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval](../notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) |
 
 ## 3. 不做 / 已關閉任務明細（Archived，共 99 項）
 

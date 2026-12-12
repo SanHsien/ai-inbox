@@ -73,7 +73,7 @@ tags:
 - [ ] **`T-20261212-01`**｜**[優先級：低]** 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**）
   - **具體做法**：
-    1. 於隔離暫存目錄執行 `pytest` 離線測試套件（排除 `test_live_opt_in.py` 真實環境測試），記錄 Python 3.14 / Windows 11 下離線相容性與測試覆蓋情況。
+    1. 於隔離暫存目錄執行完整 `tests/` 離線測試套件，絕不加 `--run-live-line`；真正讀取 LINE 記憶體與 `.edb` 的 `tests/test_integration.py` 帶有 `integration` 標記，未明確 opt-in 時會自動 skip。`tests/test_live_opt_in.py` 是驗證 opt-in 前不載入 live 模組的合成離線防線測試，必須保留並記錄結果；另記錄 Python 3.14 / Windows 11 相容性與覆蓋情況。一手來源：[離線防線測試](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/tests/test_live_opt_in.py)、[opt-in 閘門](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/tests/conftest.py)、[pytest 設定](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/pytest.ini)。
     2. 萃取其四項安全設計（`settings.json` 不可變白名單、`safety.py` HMAC Scope Cursor、`item_exceeds_byte_budget` 不靜默跳過、`_SafeCoreMCP` 錯誤遮罩）與本庫 [`docs/mcp-skills-tasks-elicitation-governance.md`](../docs/mcp-skills-tasks-elicitation-governance.md) 對照。
     3. 寫入 `docs/line-summary-mcp-readonly-eval.md`（含無 LICENSE 法律邊界與資料出境警語），並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：完成 `docs/line-summary-mcp-readonly-eval.md`，含離線測試結果、四項安全模式對照表與授權／資料隱私邊界聲明，未讀取真實 LINE 資料庫或改動全域 MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。
