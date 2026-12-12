@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b4b-8cdb-77e1-8dce-7d6ce75bdb11",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f47d0a05c12a7317826ab38dd381425d374efdc9ef67516c97b501172c85d690",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

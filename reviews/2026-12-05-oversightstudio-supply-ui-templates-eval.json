@@ -15,6 +15,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-05-oversightstudio-supply-ui-templates-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b43-e5bb-7ff0-b165-39b844a46dd2",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "528adf112c62b87229e13fb4352d78167af253332038c3fe4751dbc5233eb357",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-oversightstudio-supply-ui-templates-eval/2026-12-13-02-review-codex.md"
   }
  ]
 }

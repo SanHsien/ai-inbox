@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b45-6b09-7f63-828d-d929eb77eb44",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3e92647448fc8329f34b09d87ef31fb5d6d92dcd2f544707070c050b2fbcac69",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

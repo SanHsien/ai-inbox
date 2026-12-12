@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-libknowsai-anthropic-8-agent-patterns-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b49-a6b1-7b70-a982-ad5e84bef589",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4bcf092e3de9191e51cc8780c236e9a964c985a65f3fa47ea33289b7fd865edf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-libknowsai-anthropic-8-agent-patterns-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

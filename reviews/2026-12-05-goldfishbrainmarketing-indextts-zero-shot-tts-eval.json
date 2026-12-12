@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b4f-5440-7580-b8c6-0a7b9b816d2c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "300792d6cb28a12066c4fdcd085bd18bbfb86e2161498e93bce49cc7f52b54fd",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

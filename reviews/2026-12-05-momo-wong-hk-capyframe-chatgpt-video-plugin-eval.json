@@ -15,6 +15,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b48-038d-7b63-9ddc-b8b901f96997",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "7cf8ae64a19fd2b7f029eb6dee5c974616e8a5a47054c53fd3b1b6962dcacc7f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval/2026-12-13-02-review-codex.md"
   }
  ]
 }

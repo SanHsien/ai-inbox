@@ -15,6 +15,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-05-will-muse-bot-invite-1b-tokens-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b3e-982c-7161-a963-29e1cab4de95",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "28f9fa7158d4e4545d01677873145a481e54df4da410ec379e03f34072bee3b9",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-will-muse-bot-invite-1b-tokens-eval/2026-12-13-02-review-codex.md"
   }
  ]
 }

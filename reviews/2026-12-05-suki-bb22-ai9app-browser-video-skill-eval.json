@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-05-suki-bb22-ai9app-browser-video-skill-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26b40-6403-7bc0-89b7-00748389d3c2",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f57bcf48dee875b567e8637023dfcb6b7ce8b52d370842b9c409752cdaebd6fe",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-05-suki-bb22-ai9app-browser-video-skill-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}
