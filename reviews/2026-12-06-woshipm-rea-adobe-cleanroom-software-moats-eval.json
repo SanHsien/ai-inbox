@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269c1-227f-74a0-9a11-792f3c9cae27",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c370b611407a9695187656b3f3423c01038ce73b4f0fa7ddc1dfd03a8129dfad",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

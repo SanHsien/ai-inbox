@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269dc-d78a-7060-bf63-923c368c7ce5",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "aca7210ef3729592630ea9f23361c55a4819c9c6caf7c635bd1f48d278473e8f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

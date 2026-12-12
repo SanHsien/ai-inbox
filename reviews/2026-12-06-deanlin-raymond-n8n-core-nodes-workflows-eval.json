@@ -1,0 +1,21 @@
+{
+ "note": "2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269d1-afed-76f1-a4f7-1912778edfdd",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "02af37fe43767d3d11d74dfe3d894bd5653728ed7dc3ef6330feb0fbdde9ca50",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

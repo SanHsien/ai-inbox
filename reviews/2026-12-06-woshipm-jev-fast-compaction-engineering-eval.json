@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-06-woshipm-jev-fast-compaction-engineering-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269c4-a93d-7402-af86-f5a8af6beab7",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7105f073c71f0721bfacacf761de077e7107430037b044e76a72b5dc355de0b7",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-woshipm-jev-fast-compaction-engineering-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

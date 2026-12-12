@@ -15,6 +15,22 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-06-woshipm-agent-era-pm-three-shifts-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269cc-86a1-7572-8f12-f30d98e29cf0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence"
+   ],
+   "content_sha256": "dc71aa3ad6183776eff66542a808665f56245947a48a358a18f4b37abacb424a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-woshipm-agent-era-pm-three-shifts-eval/2026-12-12-02-review-codex.md"
   }
  ]
 }

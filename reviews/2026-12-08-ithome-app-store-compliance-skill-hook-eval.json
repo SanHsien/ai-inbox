@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-08-ithome-app-store-compliance-skill-hook-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269b7-2fb8-70f2-86b6-ce7258c1f390",
+   "role": "audit",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "89970f27dc2329ffe7e835539fd941cba1643c3c889ff5bce8102e775d4cac66",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-08-ithome-app-store-compliance-skill-hook-eval/2026-12-12-02-audit-codex.md"
   }
  ]
 }

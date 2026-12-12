@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-08-appinn-openssh-post-quantum-mldsa87-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a269bc-5c59-7281-9dc9-46c1cb0db612",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d2546668002de7d71257dd7770126aa7785979e7f374745f0f6261347fbe6d2c",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-08-appinn-openssh-post-quantum-mldsa87-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}
