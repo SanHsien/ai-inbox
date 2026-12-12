@@ -104,7 +104,7 @@ def queue(notes: list[bi.Note] | None = None, lane: str | None = None, legacy: i
                         key=lambda n: n.slug, reverse=True):
             if picked >= legacy:
                 break
-            st = rl.evaluate(n, baseline, dt.date.today(), backfill=True)
+            st = rl.evaluate(n, baseline, rl.bi.repo_today(), backfill=True)
             if st.reviewed:
                 continue
             found = [o for o in orders_for(n, st) if not lane or o.lane == lane]
@@ -271,7 +271,7 @@ def ingest(slug: str, report_text: str, reviewer: str, lane: str, role: str, sco
 
     author_claim 不由呼叫端給：一律從筆記 frontmatter 的 source_review 讀（審查者不能自己填）。"""
     root = root or bi.REPO_ROOT
-    today = today or dt.date.today()
+    today = today or rl.bi.repo_today()
     note_path = root / "notes" / f"{slug}.md"
     if not note_path.is_file():
         raise PipelineError(f"找不到筆記 notes/{slug}.md")

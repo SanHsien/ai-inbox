@@ -664,6 +664,23 @@ class GovernanceTest(Base):
         st = self.state(today=dt.date(2026, 11, 21))
         self.assertTrue(any("analyzed_at" in e for e in st.errors), st.errors)
 
+    def test_today_is_taiwan_date_even_when_runner_is_utc(self):
+        """CI 跑在 UTC：台灣 00:05（UTC 前一天 16:05）寫的筆記，不可被判成 analyzed_at 晚於今天。"""
+        utc = dt.timezone.utc
+        just_after_tw_midnight = dt.datetime(2026, 11, 21, 16, 5, tzinfo=utc)  # 台灣 2026-11-22 00:05
+        self.assertEqual(dt.date(2026, 11, 22), rl.bi.repo_today(just_after_tw_midnight))
+        self.assertEqual(dt.date(2026, 11, 21), rl.bi.repo_today(dt.datetime(2026, 11, 21, 15, 59, tzinfo=utc)))
+        # 範例筆記 analyzed_at 2026-11-22：用台灣日期判斷沒有錯；用 UTC 日期（舊行為）就會誤判。
+        st = self.state(self.write_note(), today=rl.bi.repo_today(just_after_tw_midnight))
+        self.assertFalse(any("analyzed_at" in e for e in st.errors), st.errors)
+        st = self.state(self.write_note(), today=just_after_tw_midnight.date())
+        self.assertTrue(any("analyzed_at" in e for e in st.errors), st.errors)
+
+    def test_evaluate_all_defaults_to_repo_today(self):
+        with unittest.mock.patch.object(rl.bi, "repo_today", return_value=dt.date(2026, 11, 21)) as fake:
+            rl.evaluate_all([], root=self.root)
+        fake.assert_called_once_with()
+
 
 class PendingTaskLockTest(Base):
     """F4：筆記待審時，任務不可手動結案或認領（task_cli 的鎖之外，驗證器事後也要擋）。"""

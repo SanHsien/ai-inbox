@@ -12,12 +12,25 @@ README 中只有 `<!-- BEGIN GENERATED: name -->` 與 `<!-- END GENERATED: name 
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# 本庫所有日期欄位（analyzed_at、reviewed_at、完成日期…）都是台灣日期。台灣沒有夏令時間，固定 UTC+8。
+REPO_TZ = dt.timezone(dt.timedelta(hours=8), "Asia/Taipei")
+
+
+def repo_today(now: dt.datetime | None = None) -> dt.date:
+    """本庫的「今天」：一律用台灣日期，不跟執行環境時區走。
+
+    CI 跑在 UTC，台灣 00:00–08:00 之間 UTC 還是前一天；用 date.today() 會把當天寫的筆記判成「晚於今天」。
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return now.astimezone(REPO_TZ).date()
 NOTES_DIR = REPO_ROOT / "notes"
 README_FILE = REPO_ROOT / "README.md"
 ARCHIVE_INDEX_FILE = REPO_ROOT / "docs" / "ARCHIVE_INDEX.md"

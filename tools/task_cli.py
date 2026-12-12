@@ -319,7 +319,7 @@ def cmd_complete(args: argparse.Namespace) -> int:
     if missing:
         raise ValueError(f"{args.task_id} 的 DoD 要求產出的檔案不存在，不可結案：{', '.join(missing)}")
     _require_reviewed(notes, task)
-    date_str = args.date or dt.date.today().isoformat()
+    date_str = args.date or bi.repo_today().isoformat()
     _require_hash_stable(notes, task, lambda work: apply_complete(work, args.task_id, args.evidence, date_str))
     new_status = apply_complete(task.note.path, args.task_id, args.evidence, date_str)
     bi.main([])

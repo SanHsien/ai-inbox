@@ -821,7 +821,7 @@ def load_removed(root: Path, today: dt.date) -> tuple[set[str], list[str]]:
 def evaluate_all(notes: list[bi.Note], today: dt.date | None = None, root: Path | None = None) -> tuple[dict[str, ReviewState], list[str]]:
     """全部筆記的審查狀態，以及與單篇無關的錯誤（基準被改、孤兒紀錄、已提交的紀錄被改動、移出清單）。"""
     root = root or bi.REPO_ROOT
-    today = today or dt.date.today()
+    today = today or bi.repo_today()
     legacy, errors = load_legacy(root)
     states = {n.slug: evaluate(n, legacy, today, root) for n in notes}
     removed, removed_errors = load_removed(root, today)
