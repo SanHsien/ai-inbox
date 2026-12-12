@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-10-shrak00-muse-taiwan-day1-referral-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268a6-39c1-71b1-97ab-ceba014fa6e2",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4318304b0694c3485a4cac8e10ec7ccba1c53e807c23d746e6c4d907c2f29985",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-10-shrak00-muse-taiwan-day1-referral-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

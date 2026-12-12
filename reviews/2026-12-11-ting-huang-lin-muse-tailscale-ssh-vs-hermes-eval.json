@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a2689d-cd7b-7100-87f5-c0fb4c48a925",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "21876e924231427dc6ebd530a3559b41da4fa88fa772200fbeb9b37a6344f16d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

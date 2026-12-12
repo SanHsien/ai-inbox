@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268af-20ee-78d2-b096-440fe8ce2e8e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "df0fb6daf825ba8937881cd1c2bb95b4b1bd55f45b37b77bc6a4743df20822ec",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

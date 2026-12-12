@@ -1,0 +1,20 @@
+{
+ "note": "2026-12-06-woshipm-agent-era-pm-three-shifts-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268e1-8598-7883-ac04-23ccc090eb76",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "dc71aa3ad6183776eff66542a808665f56245947a48a358a18f4b37abacb424a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-woshipm-agent-era-pm-three-shifts-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

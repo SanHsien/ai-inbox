@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-08-woshipm-yian-graph-engineering-org-work-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268b4-1fbc-7410-8679-711a632bc84b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "98e80756aa2c3a4060c8012402e574a5aad6e3c6d79b80397eec680a44bbd93a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-08-woshipm-yian-graph-engineering-org-work-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

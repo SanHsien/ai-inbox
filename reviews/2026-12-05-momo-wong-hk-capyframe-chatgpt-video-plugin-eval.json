@@ -1,0 +1,20 @@
+{
+ "note": "2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268fb-dcb4-7841-b9a5-b81f971435d8",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "7cf8ae64a19fd2b7f029eb6dee5c974616e8a5a47054c53fd3b1b6962dcacc7f",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

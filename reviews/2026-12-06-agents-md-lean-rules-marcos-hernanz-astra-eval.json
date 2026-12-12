@@ -1,0 +1,20 @@
+{
+ "note": "2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268eb-f403-7fa1-aa3c-5ae6b147190c",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "b2e16e3619620d727606bcbf4e5125dd1771eb228f7a8ddcfed96a4214ac71ed",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

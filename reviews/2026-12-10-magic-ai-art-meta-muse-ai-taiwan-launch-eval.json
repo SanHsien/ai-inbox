@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268a8-d2f3-74b1-9872-3f08a2369198",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "15d55a14d1868362503e6d3d7d5e10ee96d2171bb3178c28df16583cef1d76e3",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

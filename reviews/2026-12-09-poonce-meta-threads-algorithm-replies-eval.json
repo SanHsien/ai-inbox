@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-09-poonce-meta-threads-algorithm-replies-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268ad-187a-7840-96fa-e7c4b9f170e5",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "783ae18a1444ce22e1f5af09cd4e0f14f522687d84678f19cba380b4fcb9a16e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-09-poonce-meta-threads-algorithm-replies-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}

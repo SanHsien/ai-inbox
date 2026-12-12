@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-12",
+   "reviewer": "codex/gpt-6.1-sol@01a268b6-9fde-7d83-97d1-eda0f92b498a",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f14340aecfdd8fa7325fe061e9dcaf222a5ecc38b389965102f14831cd331238",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval/2026-12-12-01-review-codex.md"
+  }
+ ]
+}
