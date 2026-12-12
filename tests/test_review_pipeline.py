@@ -290,6 +290,131 @@ class IngestTest(PipelineBase):
         self.assertEqual("full", entry["source_review"])
 
 
+class LenientResultTest(PipelineBase):
+    """2026-12-12：8 份 Codex 報告因格式小差錯作廢（缺 json 區塊、值不合法、範圍空）。
+    容錯只放寬「找結果」與「值的寫法」，入帳後報告改寫成標準區塊，驗證器照樣讀得到同一份。"""
+
+    NO_SOURCE = ["facts", "evidence", "task_impact"]
+
+    def data(self, **kw):
+        d = {"verdict": "pass", "source_review": "full", "source_images": 0, "source_replies": -1,
+             "corrections": 0, "scope": self.NO_SOURCE, "findings": [], "task_impact": []}
+        d.update(kw)
+        return d
+
+    def assert_ingested(self, text, scope=None, **expect):
+        self.setUp()
+        self.write_note()
+        entry = self.ingest(text, scope=scope or self.NO_SOURCE)
+        for k, v in expect.items():
+            self.assertEqual(v, entry[k], text[-200:])
+        body = (self.root / entry["report"]).read_text(encoding="utf-8")
+        res = rl.last_json_block(body)  # 驗證器用的嚴格解析
+        self.assertEqual(entry["verdict"], res["verdict"])
+        self.assertEqual(entry["scope"], res["scope"])
+        self.assertEqual(1, body.count('"verdict"'), body)  # 原本的區塊被換掉，不是另外加一份
+        st = rl.evaluate(bi.parse_note(self.note_path()), {}, INGEST_DAY, self.root)
+        self.assertFalse([e for e in st.errors if entry["report"] in e], st.errors)
+        return entry, body
+
+    def test_result_block_variants_are_found(self):
+        j = json.dumps(self.data(), ensure_ascii=False)
+        pretty = json.dumps(self.data(), ensure_ascii=False, indent=2)
+        variants = [
+            f"# 報告\n\n正文\n\n```JSON\n{j}\n```\n",  # 大寫標籤
+            f"# 報告\n\n正文\n\n``` json\n{pretty}\n```\n",  # 標籤前有空白
+            f"# 報告\n\n正文\n\n```\n{pretty}\n```\n",  # 沒有標籤
+            f"# 報告\n\n正文\n\n```text\n{j}\n```\n",  # 學指示用了 text
+            f"# 報告\n\n正文\n\n```json\n{j}```\n",  # 結尾圍欄沒換行
+            f"# 報告\r\n\r\n正文\r\n\r\n```json\r\n{j}\r\n```\r\n",  # CRLF
+            f"# 報告\n\n正文\n\n結果：\n{pretty}\n\n以上。\n",  # 沒包圍欄
+        ]
+        for text in variants:
+            self.assert_ingested(text, verdict="pass", scope=self.NO_SOURCE)
+
+    def test_value_spellings_are_normalized(self):
+        d = self.data(verdict="Changes-Requested", findings=[FINDING], corrections="1", scope="facts, evidence")
+        entry, _ = self.assert_ingested(report_of(d), verdict="changes_requested", scope=["facts", "evidence"],
+                                        corrections=1)
+        self.assertEqual("changes_requested", entry["verdict"])
+        self.assert_ingested(report_of(self.data(verdict=" PASS ")), verdict="pass")
+
+    def test_source_review_ignored_when_source_not_in_scope(self):
+        for junk in ("照抄作者聲明", "n/a", "full|partial|unavailable", None):
+            entry, _ = self.assert_ingested(report_of(self.data(source_review=junk)), source_review="full")
+
+    def test_source_review_still_checked_when_source_in_scope(self):
+        self.write_note()
+        with self.assertRaises(rp.PipelineError):
+            self.ingest(report_of(self.data(source_review="照抄作者聲明", scope=list(rl.SCOPES))))
+
+    def test_no_real_result_is_still_rejected(self):
+        bad = [
+            "# 報告\n\n網頁搜尋被限額，無法完成審查。\n",
+            report_of(self.data(scope=[])),
+            report_of(self.data(verdict="pass 或 changes_requested")),
+            report_of(self.data(verdict="通過")),
+            report_of(self.data(corrections="一")),
+            report_of({k: v for k, v in self.data().items() if k != "findings"}),
+            "```text\n{\"verdict\": \"pass 或 changes_requested\", \"source_images\": 看過的作者圖片數}\n```",
+            "筆記引用的設定：{\"verdict\": \"pass\"}",  # 只有 verdict 的物件不是結果
+        ]
+        for text in bad:
+            self.setUp()
+            self.write_note()
+            with self.assertRaises(rp.PipelineError, msg=text[:80]):
+                self.ingest(text, scope=self.NO_SOURCE)
+            self.assertFalse((self.root / "reviews" / f"{self.slug}.json").exists())
+
+    def test_strict_report_is_stored_unchanged(self):
+        self.write_note()
+        text = report()
+        entry = self.ingest(text)
+        body = (self.root / entry["report"]).read_text(encoding="utf-8")
+        self.assertTrue(body.endswith(text.strip() + "\n"))
+
+    def test_events_pick_message_with_loose_result(self):
+        body = "# 報告\n\n```\n" + json.dumps(self.data()) + "\n```\n"
+        events = "\n".join(json.dumps(e, ensure_ascii=False) for e in [
+            {"type": "item.completed", "item": {"type": "agent_message", "text": body}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": "收尾一句"}},
+        ])
+        self.assertEqual(body, rp.report_from_events(events))
+
+    def test_format_failure_with_limit_in_events_stops_the_batch(self):
+        order = rp.WorkOrder(slug=self.slug, lane="codex", role="review", scopes=self.NO_SOURCE, sha="x", reason="")
+        events = "\n".join(json.dumps(e) for e in [
+            {"type": "thread.started", "thread_id": "t-1"},
+            {"type": "item.completed", "item": {"type": "web_search", "error": "You've hit your usage limit"}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": "無法完成審查"}},
+        ]) + "\n" + "{}\n" * 80  # 額度訊息不在最後 60 行也要抓到
+        self.run_fake_codex(order, events, expect=rp.CodexLimitHit)
+        ok = events.replace("You've hit your usage limit", "page not found")
+        self.assertEqual("無法完成審查", self.run_fake_codex(order, ok)[0])  # 沒有額度訊息：照舊交給入帳判作廢
+
+    def run_fake_codex(self, order, events, expect=None):
+        state = self.root / "state"
+
+        def fake_run(argv, input=None, stdout=None, **kw):
+            stdout.write(events.encode("utf-8"))
+            Path(argv[argv.index("-o") + 1]).write_text("無法完成審查", encoding="utf-8")  # -o 存最後一則訊息
+            return subprocess.CompletedProcess(argv, 0)
+        with unittest.mock.patch.object(rp, "STATE_DIR", state), \
+                unittest.mock.patch.object(rp, "codex_ready", return_value=(True, "codex")), \
+                unittest.mock.patch.object(rp, "build_prompt", return_value="p"), \
+                unittest.mock.patch.object(rp, "notify_codex_limit", return_value=False), \
+                unittest.mock.patch.object(rp.subprocess, "run", side_effect=fake_run):
+            if expect:
+                with self.assertRaises(expect):
+                    rp.run_codex(order, None, self.root, "m", 1)
+                return None
+            return rp.run_codex(order, None, self.root, "m", 1)
+
+
+def report_of(data: dict) -> str:
+    return f"# 報告\n\n逐項結果……\n\n```json\n{json.dumps(data, ensure_ascii=False)}\n```\n"
+
+
 class CliIdentityTest(PipelineBase):
     """F2/F3：ingest（CLI）不接受 codex 身分；claude 的 session 必須等於 CLAUDE_CODE_SESSION_ID。"""
 
