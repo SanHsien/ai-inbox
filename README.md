@@ -67,7 +67,7 @@
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
-| 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 0 / 1 |
+| 2026-12-13 | 🔴 | [Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 0 / 1 |
 | 2026-12-13 | ⚪ | [鄭安宏《Muse AI 信箱（@muse.ai）四種用法》評估：白手套詢價與名單分流提示詞、外部來信提示注入及帳號綁定風險](./notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 0 |
 | 2026-12-12 | 🔴 | [yung13yubabie/line-summary 評估：Windows 本機 LINE wxSQLite3 唯讀 MCP、不可變白名單與 HMAC 分頁防線](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | `line`, `mcp`, `windows-11` | 0 / 1 |
 | 2026-12-11 | ⚪ | [丁煌霖《放棄 Hermes 改用 Muse + Tailscale + 本機 OpenSSH》評估：雲端代建 SSH 金鑰風險與本地自架對照](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md) | `muse-bot`, `hermes-agent`, `tailscale` | 0 / 0 |

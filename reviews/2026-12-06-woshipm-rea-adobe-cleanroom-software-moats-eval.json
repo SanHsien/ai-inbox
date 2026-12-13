@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval/2026-12-12-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26f9d-0ae1-7653-8c3d-af2104eb86a0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1bcde636d1156981b3d8af4161a46c6e0575227bf7835a6c109a67ac0c89dd9f",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval/2026-12-13-02-review-codex.md"
   }
  ]
 }

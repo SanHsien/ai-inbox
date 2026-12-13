@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26f87-33d5-7d53-94f9-5b84f63e8f6b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7e4804f5fb6f20a583ed57ba79f47bf542f83a8c161679d50dfa9f8da2232463",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}
