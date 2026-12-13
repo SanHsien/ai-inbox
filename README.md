@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 336 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
+> 共 337 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -47,6 +47,7 @@
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 | `T-20261212-01` | 🔴 未做 | 低 | 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**） | [2026-12-12-yung13yubabie-line-summary-mcp-eval](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | 2026-12-12 |
+| `T-20261213-01` | 🔴 未做 | 低 | 比對 `templates/muse-humanizer-zh-tw-prompt.md` 第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md` | `C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
 
 ### 🟢 已做（236 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -58,10 +59,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 273 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 274 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理《Muse 實用功能、@muse.ai 信箱全攻略與台灣繁中去 AI 味整合提示詞》：專屬信箱隔離、定價額度與 31 模式／台灣口播規範](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 1 |
 | 2026-12-12 | 🔴 | [yung13yubabie/line-summary 評估：Windows 本機 LINE wxSQLite3 唯讀 MCP、不可變白名單與 HMAC 分頁防線](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | `line`, `mcp`, `windows-11` | 0 / 1 |
 | 2026-12-11 | ⚪ | ⏳ 待獨立審查｜[丁煌霖《放棄 Hermes 改用 Muse + Tailscale + 本機 OpenSSH》評估：雲端代建 SSH 金鑰風險與本地自架對照](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md) | `muse-bot`, `hermes-agent`, `tailscale` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
@@ -91,7 +93,6 @@
 | 2026-12-06 | ⚪ | ⏳ 待獨立審查｜[電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | 🟢 | [n8n 官方技術基準與 3.x 演進（v3.4/3.5 GitHub、TypeSafe AI Jev 節點、Git Promote 與 Google Custom OAuth2）](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | `n8n`, `changelog`, `oauth2` | 1 / 1 |
 | 2026-12-06 | 🟢 | [Mr. PM 下午先生雙文＋22 分鐘 YouTube 實作合併評估：MECE 框架百寶箱與 product-planning-skill（Double Diamond × CBT/ACT/EFT）](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | `mece`, `product-planning`, `double-diamond` | 1 / 1 |
-| 2026-12-06 | 🟢 | [電腦王阿達／GitHub 實查《Open Design（nexu-io/open-design）》：111K Stars 開源設計代理工作區、151 套 DESIGN.md 與 HyperFrames](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md) | `open-design`, `design-md`, `hyperframes` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -179,6 +180,7 @@
 - Muse連接器與技能：[Muse連接器與15技能清單](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md)
 - Muse+SSH遠控評估：[放棄Hermes改Muse+SSH評估](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md)
 - LINE本機唯讀MCP：[LINE本機唯讀摘要MCP](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md)
+- Muse攻略與提示詞：[Muse信箱攻略與去AI味提示](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
@@ -579,8 +581,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 
 </details>
 
-### 3. 可重用 Prompt 與 Skill 範本（`templates/`，共 25 份）及互動展示（`assets/`，共 7 組）
-- **範本（`templates/`）**：[學術閱讀與知識管理三層框架提示詞範本 (5W1H -> CQR -> KSU)](./templates/academic-reading-prompt.md) ｜ [建置導入＋月費維運（Retainer）雙階段提案與邊界範本](./templates/agency-retainer-proposal-template.md) ｜ [Agent 桌面操控指令集與 STALE_REF 安全重試 Prompt 模板](./templates/agent-desktop-skill-prompt.md) ｜ [Agent Reach — 互联网能力路由器](./templates/agent-reach/SKILL.md) ｜ [AI 野心升級檢查表（Ambition Prompt Checklist）](./templates/ambition-prompt-checklist.md) ｜ [8 條輕量治病 Agent 系統提示詞模組（適用 CLAUDE.md / AGENTS.md / GEMINI.md）](./templates/anti-overengineering-agent-prompt.md) ｜ [article-analysis 範本](./templates/article-analysis.md) ｜ [Claude Code security-guidance 自訂資安審查規範範本與三層防禦配置手冊](./templates/claude-security-guidance.md) ｜ [需求解壓縮與名詞規格化提示詞範本](./templates/client-requirement-decomposition-prompt.md) ｜ [EGM 工作流 Prompt 範本庫（Brainstorm／Draft／Review／Resolve／Drift-report）](./templates/egm-workflow-prompts.md) ｜ [feedback-desk 跨 Agent 工單認領與調整說明 Prompt 範本](./templates/feedback-desk-agent-prompt.md) ｜ [Fullstack Website Builder Agent Skill (全端商業建站技能規格)](./templates/fullstack-website-builder-skill.md) ｜ [GitHub App S2S 認證腳本與夜間 Agent 工作流範本](./templates/github-app-s2s-agent-workflow.md) ｜ [Karpathy 風格加固版 AGENTS.md 範本](./templates/karpathy-hardened-agents-md.md) ｜ [學術論文雙語解讀與翻譯：LaTeX 數學公式與引用保護提示詞範本](./templates/latex-citation-protection-prompt.md) ｜ [輕量化 Agent Skill 範本](./templates/lightweight-skill-template.md) ｜ [雲端 AI API 延遲式預算停用與安裝審查 Prompt](./templates/llmjacking-defense-checklist-prompt.md) ｜ [託管平台資安事件應變清單（Platform Breach Response Checklist）](./templates/platform-breach-response.md) ｜ [Public APIs 動態檢索 Skill / MCP 伺服器規格 (Public APIs Search Protocol)](./templates/public-apis-search-skill.md) ｜ [Single-File Creative Coding Skill 範本](./templates/single-file-creative-coding-skill.md) ｜ [一人公司 48 小時極速商業驗證與 Lean Canvas 評估範本](./templates/solopreneur-48h-validation-canvas.md) ｜ [主體資產盤點 (Subject Inventory) 與論證寫作前置提示詞範本](./templates/subject-inventory-argument-writing-prompt.md) ｜ [Team-Dispatch：先拆單、等「派」、再同時派工](./templates/team-dispatch-skill-template.md) ｜ [Coding Agent 上游端點容錯切換策略範本](./templates/upstream-proxy-fallback-policy.md) ｜ [Zero-Build Hero Section 快速注入技能 (Skill 範本)](./templates/zero-build-hero-injector-skill.md)
+### 3. 可重用 Prompt 與 Skill 範本（`templates/`，共 26 份）及互動展示（`assets/`，共 7 組）
+- **範本（`templates/`）**：[學術閱讀與知識管理三層框架提示詞範本 (5W1H -> CQR -> KSU)](./templates/academic-reading-prompt.md) ｜ [建置導入＋月費維運（Retainer）雙階段提案與邊界範本](./templates/agency-retainer-proposal-template.md) ｜ [Agent 桌面操控指令集與 STALE_REF 安全重試 Prompt 模板](./templates/agent-desktop-skill-prompt.md) ｜ [Agent Reach — 互联网能力路由器](./templates/agent-reach/SKILL.md) ｜ [AI 野心升級檢查表（Ambition Prompt Checklist）](./templates/ambition-prompt-checklist.md) ｜ [8 條輕量治病 Agent 系統提示詞模組（適用 CLAUDE.md / AGENTS.md / GEMINI.md）](./templates/anti-overengineering-agent-prompt.md) ｜ [article-analysis 範本](./templates/article-analysis.md) ｜ [Claude Code security-guidance 自訂資安審查規範範本與三層防禦配置手冊](./templates/claude-security-guidance.md) ｜ [需求解壓縮與名詞規格化提示詞範本](./templates/client-requirement-decomposition-prompt.md) ｜ [EGM 工作流 Prompt 範本庫（Brainstorm／Draft／Review／Resolve／Drift-report）](./templates/egm-workflow-prompts.md) ｜ [feedback-desk 跨 Agent 工單認領與調整說明 Prompt 範本](./templates/feedback-desk-agent-prompt.md) ｜ [Fullstack Website Builder Agent Skill (全端商業建站技能規格)](./templates/fullstack-website-builder-skill.md) ｜ [GitHub App S2S 認證腳本與夜間 Agent 工作流範本](./templates/github-app-s2s-agent-workflow.md) ｜ [Karpathy 風格加固版 AGENTS.md 範本](./templates/karpathy-hardened-agents-md.md) ｜ [學術論文雙語解讀與翻譯：LaTeX 數學公式與引用保護提示詞範本](./templates/latex-citation-protection-prompt.md) ｜ [輕量化 Agent Skill 範本](./templates/lightweight-skill-template.md) ｜ [雲端 AI API 延遲式預算停用與安裝審查 Prompt](./templates/llmjacking-defense-checklist-prompt.md) ｜ [中文潤飾提示詞：去 AI 味・台灣繁體中文版](./templates/muse-humanizer-zh-tw-prompt.md) ｜ [託管平台資安事件應變清單（Platform Breach Response Checklist）](./templates/platform-breach-response.md) ｜ [Public APIs 動態檢索 Skill / MCP 伺服器規格 (Public APIs Search Protocol)](./templates/public-apis-search-skill.md) ｜ [Single-File Creative Coding Skill 範本](./templates/single-file-creative-coding-skill.md) ｜ [一人公司 48 小時極速商業驗證與 Lean Canvas 評估範本](./templates/solopreneur-48h-validation-canvas.md) ｜ [主體資產盤點 (Subject Inventory) 與論證寫作前置提示詞範本](./templates/subject-inventory-argument-writing-prompt.md) ｜ [Team-Dispatch：先拆單、等「派」、再同時派工](./templates/team-dispatch-skill-template.md) ｜ [Coding Agent 上游端點容錯切換策略範本](./templates/upstream-proxy-fallback-policy.md) ｜ [Zero-Build Hero Section 快速注入技能 (Skill 範本)](./templates/zero-build-hero-injector-skill.md)
 - **互動展示與擴充資產（`assets/`）**：[`anti-slop-demo`](./assets/anti-slop-demo/index.html) ｜ [`creative-coding-demo`](./assets/creative-coding-demo/threejs-particle-galaxy.html) ｜ [`inbox-band-mod`](./assets/inbox-band-mod/.claude-plugin/plugin.json) ｜ [`open-meteo-weather-chart`](./assets/open-meteo-weather-chart/index.html) ｜ [`shader-hero-demo`](./assets/shader-hero-demo/index.html) ｜ [`spatial-room-viewer`](./assets/spatial-room-viewer/index.html) ｜ [`target-story-editor`](./assets/target-story-editor/index.html)
 <!-- END GENERATED: catalog -->
 
