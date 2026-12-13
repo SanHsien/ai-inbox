@@ -16,6 +16,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-12-05-cz88422-368-motion-prompt-wall-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26ea2-8fbd-7951-98c4-52688bd58cb7",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "b5c40102a3d47e5b0544b30bbd16492a026f8d2c980120f14739ec8c8d3cd2f7",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-cz88422-368-motion-prompt-wall-eval/2026-12-13-02-review-codex.md"
   }
  ]
 }

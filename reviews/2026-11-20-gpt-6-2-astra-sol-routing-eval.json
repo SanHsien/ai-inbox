@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-20-gpt-6-2-astra-sol-routing-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26eb5-41dc-77b0-b221-e284841c754d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5592b24f2158998772717498467822adcd24b9ced3aeec2e0f1a48d3601dfa88",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-20-gpt-6-2-astra-sol-routing-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-20-citrolabs-ego-lite-browser-handoff-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26eba-77aa-71c3-ad09-af1a84e91a57",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "bb3edf525c108504844246635b621d2d95f50a503c004189c9077c92c8f1ecee",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-20-citrolabs-ego-lite-browser-handoff-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

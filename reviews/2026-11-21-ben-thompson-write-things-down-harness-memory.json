@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-21-ben-thompson-write-things-down-harness-memory",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26eaa-f2df-7801-9da5-444318a8ce73",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "083009a7126b3c91053550f98a84479d28d3491997db12b7157f7cc18228e341",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-21-ben-thompson-write-things-down-harness-memory/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

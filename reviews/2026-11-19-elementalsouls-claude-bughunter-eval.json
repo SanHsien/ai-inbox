@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-19-elementalsouls-claude-bughunter-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26ec2-0b15-7ac0-a17f-1145c4e25a69",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b8415acd03834136ded49a2185943e2091459c6142a2fa3ff802a3d01dc12e5d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-19-elementalsouls-claude-bughunter-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

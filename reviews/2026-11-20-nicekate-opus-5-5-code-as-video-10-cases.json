@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-20-nicekate-opus-5-5-code-as-video-10-cases",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26eb0-2766-71c1-b109-fd586f3ba30f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9d38421bb9e57032c8409a89cdd24d85a6c872f03e6087bdfd0b8b506ee6800f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-20-nicekate-opus-5-5-code-as-video-10-cases/2026-12-13-01-review-codex.md"
+  }
+ ]
+}

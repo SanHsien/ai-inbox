@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-19-lobehub-super-agent-and-acceptance-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-13",
+   "reviewer": "codex/gpt-6.1-sol@01a26ebf-81a4-77a1-92c0-b389211e3794",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e2965efb78c0cfdea2b5dd6315e583b48ee898404e5afc351fb00778d8c5ef0c",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-19-lobehub-super-agent-and-acceptance-eval/2026-12-13-01-review-codex.md"
+  }
+ ]
+}
