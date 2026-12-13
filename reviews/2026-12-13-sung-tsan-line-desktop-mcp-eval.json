@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-13-sung-tsan-line-desktop-mcp-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a2705d-91bb-7200-ab66-adb332478e95",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6940a7c5d416ce4bc713c61a018113c292fe5f0cf275326d4a2168acbf7fb8ad",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-13-sung-tsan-line-desktop-mcp-eval/2026-12-14-01-review-codex.md"
+  }
+ ]
+}

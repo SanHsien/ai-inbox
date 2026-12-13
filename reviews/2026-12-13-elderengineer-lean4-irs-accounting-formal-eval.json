@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-13-elderengineer-lean4-irs-accounting-formal-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a27061-17f0-7c61-a909-02761e7e23cb",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b2422fcdddc1def944a5066c2420377879099a26315b28a1fd19d20fff620109",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval/2026-12-14-01-review-codex.md"
+  }
+ ]
+}

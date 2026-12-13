@@ -16,6 +16,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-20-gemini-decision-1-decisions-api-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a27076-363e-7310-a2a5-6e01f00171b9",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "bfecf9e03c7745cf9d832a0a1943049f9cb8cc4b671d9c58c2dbb7ad805f14c0",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-20-gemini-decision-1-decisions-api-eval/2026-12-14-02-review-codex.md"
   }
  ]
 }

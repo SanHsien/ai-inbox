@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-13-cheng-anhung-muse-mail-four-prompts-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a27063-7109-7822-84f2-ecabaf7f1f8d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fc4bb520727cab999f00aec44c7a4fa2de7e1af1f276bfbc71c6907ad6efebff",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval/2026-12-14-01-review-codex.md"
+  }
+ ]
+}

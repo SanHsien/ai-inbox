@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-19-anthropic-building-always-on-agents-blueprint",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a27087-127a-73d0-ae41-d683bd5c1d69",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "8fefde3f47aed43b3205b384cf6768bde94c777be50663cf1192c1a060d409ec",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-19-anthropic-building-always-on-agents-blueprint/2026-12-14-01-review-codex.md"
+  }
+ ]
+}
