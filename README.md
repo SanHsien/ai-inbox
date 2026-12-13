@@ -39,13 +39,14 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 338 項任務：🔴 未做 3／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
+> 共 339 項任務：🔴 未做 4／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
+| `T-20261213-03` | 🔴 未做 | 中 | 制定「網頁與內網工具隱藏 DOM（`display: none`）間接提示注入剝離與長期記憶污染清查規範」寫入 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md` | `C:\GitHub\ai-inbox\docs\hidden-dom-prompt-injection-and-memory-taint-defense.md`（收錄於集群 3；純唯讀防禦規格與檢查清單設計，不跨倉修改 `SanHsien/agent-safety-checks` 程式碼或全域 `AGENTS.md`） | [2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | 2026-12-13 |
 | `T-20261212-01` | 🔴 未做 | 低 | 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**） | [2026-12-12-yung13yubabie-line-summary-mcp-eval](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | 2026-12-12 |
 | `T-20261213-01` | 🔴 未做 | 低 | 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md` | `C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
 | `T-20261213-02` | 🔴 未做 | 低 | 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md` | `C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
@@ -60,11 +61,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 274 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 275 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
+| 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 0 / 1 |
 | 2026-12-12 | 🔴 | [yung13yubabie/line-summary 評估：Windows 本機 LINE wxSQLite3 唯讀 MCP、不可變白名單與 HMAC 分頁防線](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | `line`, `mcp`, `windows-11` | 0 / 1 |
 | 2026-12-11 | ⚪ | [丁煌霖《放棄 Hermes 改用 Muse + Tailscale + 本機 OpenSSH》評估：雲端代建 SSH 金鑰風險與本地自架對照](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md) | `muse-bot`, `hermes-agent`, `tailscale` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
@@ -93,7 +95,6 @@
 | 2026-12-06 | 🟢 | [雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 1 / 1 |
 | 2026-12-06 | ⚪ | ⏳ 待獨立審查｜[電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 | 2026-12-06 | 🟢 | [n8n 官方技術基準與 3.x 演進（v3.4/3.5 GitHub、TypeSafe AI Jev 節點、Git Promote 與 Google Custom OAuth2）](./notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md) | `n8n`, `changelog`, `oauth2` | 1 / 1 |
-| 2026-12-06 | 🟢 | [Mr. PM 下午先生雙文＋22 分鐘 YouTube 實作合併評估：MECE 框架百寶箱與 product-planning-skill（Double Diamond × CBT/ACT/EFT）](./notes/2026-12-06-mrpm-mece-and-product-planning-skill-eval.md) | `mece`, `product-planning`, `double-diamond` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -302,6 +303,7 @@
 - 發布合規Hook範式：[App上架合規Skill與Hook](./notes/2026-12-08-ithome-app-store-compliance-skill-hook-eval.md)
 - Skill架構與消融：[Skills取代百Agent與消融](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md)
 - Flow自動化MCP：[flow-mcp與GoogleFlow評估](./notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md)
+- 隱藏DOM注入防線：[GitLab隱藏指令注入評估](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
