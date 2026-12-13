@@ -61,10 +61,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 278 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 279 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
 | 2026-12-13 | ⚪ | [大齡工程師《Neon × Lean 4 形式化驗證 IRS 會計法規》評估：神經符號確定性閘門與「形式化忠實度／免人工背書」盲點](./notes/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval.md) | `lean-4`, `formal-verification`, `neuro-symbolic` | 0 / 0 |
@@ -94,7 +95,6 @@
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
 | 2026-12-06 | ⚪ | [Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `loop-engineering`, `agent-loop` | 0 / 0（+1 不做） |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
-| 2026-12-06 | 🟢 | [TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -237,6 +237,7 @@
 - 開源設計代理平台：[OpenDesign開源設計工作區](./notes/2026-12-06-kocpc-open-design-claude-design-oss-eval.md)
 - 音訊轉寫字幕流：[Podcast轉寫與AI字幕流](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md)
 - 3D離線簡報引擎：[CinematicDeck3D簡報評估](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md)
+- Astra雲端MV省點：[Astra×Suno雲端MV架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
