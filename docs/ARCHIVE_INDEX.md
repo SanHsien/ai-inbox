@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 276 篇，最新在前）
+## 1. 全庫分析筆記索引（共 277 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](../notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](../notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
 | 2026-12-13 | 🔴 | [Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](../notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 0 / 1 |
 | 2026-12-13 | ⚪ | [鄭安宏《Muse AI 信箱（@muse.ai）四種用法》評估：白手套詢價與名單分流提示詞、外部來信提示注入及帳號綁定風險](../notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 0 |

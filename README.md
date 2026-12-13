@@ -61,10 +61,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 276 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 277 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 0 / 1 |
 | 2026-12-13 | ⚪ | [鄭安宏《Muse AI 信箱（@muse.ai）四種用法》評估：白手套詢價與名單分流提示詞、外部來信提示注入及帳號綁定風險](./notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 0 |
@@ -94,7 +95,6 @@
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
 | 2026-12-06 | 🟢 | [TechOrange／Sierra 一手查證：Meta 與 Sierra 推出 Personal Agent Protocol（Poppy）與七大 Agent 協議分層圖譜](./notes/2026-12-06-techorange-meta-sierra-pap-poppy-agent-protocols-eval.md) | `personal-agent-protocol`, `poppy`, `agent-protocols` | 1 / 1 |
 | 2026-12-06 | 🟢 | [雷蒙《Podcast 訪談精華稿 AI 寫作流 × Gemini AI Studio 字幕生成》（含 10 張文章配圖與 12 分鐘 YouTube 字幕教學核對）](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md) | `transcription`, `subtitles`, `srt` | 1 / 1 |
-| 2026-12-06 | ⚪ | ⏳ 待獨立審查｜[電腦玩物（Esor）《ChatGPT 專案管理多個 AI 員工實戰流程》（含 22 張截圖、留言與 9 分鐘 YouTube 影片）歸檔備查](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md) | `chatgpt-projects`, `multi-agent`, `context-isolation` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -184,6 +184,7 @@
 - LINE本機唯讀MCP：[LINE本機唯讀摘要MCP](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md)
 - Muse信箱四提示詞：[Muse信箱白手套提示詞](./notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md)
 - Muse攻略與雙技能：[Muse攻略與換路去AI味](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md)
+- LINE桌面OCR分支：[line-desktop-mcp評估](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
