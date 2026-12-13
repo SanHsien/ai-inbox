@@ -21,7 +21,7 @@ author: "林鼎淵 (Dean Lin) ＋ 侯智薰 (雷蒙) ＋ 陳盟升 Darks ＋ Aka
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-13"
 source_review: partial
 source_reviewed_at: "2026-12-06"
 source_images: 22
@@ -69,7 +69,7 @@ tags:
 5. **群發寄信與錯誤容錯（`On Error: Continue` ＋ Notion 回寫）**：
    - 超過 `50` 人群發應避開 Gmail BCC 防進垃圾信箱，改採 `Notion Get Many` → `Loop Over Items (batch=1)` → `Gmail HTML`（帶入個人唯一優惠碼）→ 回寫 Notion Checkbox（已發信勾選）→ `Wait 10s`（98–100 筆約 1,000 秒）。設定節點 `On Error: Continue (using error output)` 避免單一失效地址中斷整批寄信。
 6. **Telegram 取代 LINE 推播與除錯紀律**：
-   - `CgPEN3sewwA`（2025-04，第 625–658 行）提醒 LINE OA 自動化推播收費收緊後，個人警報／通知預設優先用免費無限額度的 Telegram Bot，並在 Additional Fields 關閉 `Append n8n Attribution`（消除 `Message is sent by n8n` 頁尾）；設定好工作流時區為 `Asia/Taipei` 再啟用，開發過程堅持單步 `Execute step` 逐顆測試。
+   - `CgPEN3sewwA`（2025-04，第 625–658 行）提醒 LINE OA 自動化推播收費收緊後，個人警報／通知預設優先用免按則計費的 Telegram Bot（註：仍受 [Telegram Bot API 官方發送速率限制](https://core.telegram.org/bots/faq#my-bot-is-hitting-limits-how-do-i-avoid-this) 約束，非無限吞吐量），並在 Additional Fields 關閉 `Append n8n Attribution`（消除 `Message is sent by n8n` 頁尾）；設定好工作流時區為 `Asia/Taipei` 再啟用，開發過程堅持單步 `Execute step` 逐顆測試。
 
 ---
 
@@ -88,7 +88,7 @@ tags:
     1. **`Webhook + Respond to Webhook`** 於 `<=2.37.0` 中途失敗仍回 `HTTP 200` 空包（`2.38.1` 改回 `HTTP 500`）。
     2. **`Gmail Trigger` 單輪逾 `100` 封靜默漏信**（須同時升級節點版本 `>=1.4` 才啟用 `nextPageToken` 翻頁）。
     3. **Expression 對唯讀 `$json` 陣列 `.sort()` / `.push()` 靜默失效**（`2.35–2.37.0`，`2.38.1` 改 copy-on-write）。
-    4. **外部 Task Runner 版本不同步**導致非標準 Error 被吞成 `Unknown error`；另含 `2.37.0` Anthropic Prompt Caching 與 `2.33.0` Google/MS 自訂 Scope 紀錄。
+    4. **舊版錯誤訊息解析缺陷與外部 Task Runner 同步升級要求**：原始錯誤訊息被遮蔽成 `Unknown error` 的根因是舊版錯誤解析邏輯缺陷，[PR `#36820`](https://github.com/n8n-io/n8n/pull/36820)（收錄於 `2.38.1`）已針對解析缺陷修復；Darrell 個案為主實例升級後舊版外部 Runner 尚未同步更新而未取得修復。依[官方 Task Runners 文件](https://docs.n8n.io/hosting/configuration/task-runners/)，外部 Runner 本身須與主實例保持版本同步，才能確保修復一致生效。另含 `2.37.0` Anthropic Prompt Caching 與 `2.33.0` Google/MS 自訂 Scope 紀錄。
 
 ---
 

@@ -1,7 +1,7 @@
 # 自架 n8n `2.x → 3.4+` 升級避坑與 Google Custom OAuth2 恢復檢核表
 
 > **定位**：收錄於知識圖譜集群 3，彙整未來若維護者決定從 `C:\GitHub\n8n` 凍結備份庫重建自架 n8n 實例時必查的版本差異與 OAuth2 恢復規範。  
-> **來源筆記**：[`2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`](../notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)（`T-20261206-12`）與 [`2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md`](../notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md)。  
+> **來源筆記**：`notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`（`T-20261206-12`）與 `notes/2026-12-06-deanlin-raymond-n8n-core-nodes-workflows-eval.md`。  
 > **不越權操作紅線（對齊 `C:\GitHub\n8n\ROADMAP.md`）**：依 `C:\GitHub\n8n\ROADMAP.md` 記載，該備份庫自 `2026-10` 起已停用凍結（最後備份 `2026-10-07`，commit `d5c2953`）。在維護者明確指示恢復前，**嚴禁啟動／重啟任何 n8n 實例、嚴禁手改 `C:\GitHub\n8n\*.json` 工作流匯出檔、亦嚴禁存取任何實際憑證或 Token**。本文件僅作離線工程備忘。
 
 ---
@@ -16,7 +16,7 @@
 | **`2.38.1`** | **1. Webhook 執行失敗改回 `HTTP 500`**：[`n8n@2.38.1` Release Notes](https://github.com/n8n-io/n8n/releases/tag/n8n%402.38.1)（PR `#37006`：`Respond with an error when a webhook execution ends before the Respond to Webhook node runs`）。舊版 `<=2.37.0` 中途失敗仍誤回 `HTTP 200` 空包。 | 檢查依賴 Webhook 狀態碼的上游服務（如 LINE OA、金流回調）是否假設必定收到 `200`，避免升級後觸發非預期重試風暴。 |
 | **`2.38.1`** | **2. `Gmail Trigger >= 1.4` 防單輪 >100 封漏信**：PR `#37261`（`Do not miss emails when more than 100 arrive between polls`）與 `#37263`（中途失敗不丟失佇列）。 | **極易踩坑**：n8n 升級到 `2.38.1+` 並不會自動升級已匯入 JSON 內綁定的舊節點 `typeVersion`！恢復工作流時必須手動檢查 `Gmail Trigger` 節點版本是否 `>= 1.4`。 |
 | **`2.38.1`** | **3. Expression `$json` 寫入改 copy-on-write**：PR `#37172` 與 `#37262`（`Support writes on VM expression lazy proxies via evaluation-scoped copy-on-write`），修復 `2.35–2.37.0` 對唯讀 `$json` 陣列呼叫 `.sort()`／`.push()` 靜默失效的問題。 | 仍建議在 Code 節點先淺拷貝後操作，並驗證含陣列排序的舊 Expression。 |
-| **`2.38.1`** | **4. 外部 Task Runner 鎖步升級**：`N8N_RUNNERS_MODE=external` 時，Runner Docker image（注意 `#37149` / `#37106` distroless 映象調整）**必須與主實例 tag 嚴格同步**，否則非標準錯誤會被吞成 `Unknown error`。 | `docker-compose.yml` 中 `n8nio/n8n` 與 `n8nio/runners` 必須釘選同一版本號（禁用 `latest` 混搭）。 |
+| **`2.38.1`** | **4. 外部 Task Runner 鎖步升級與錯誤解析修復**：舊版錯誤解析邏輯缺陷可能遮蔽非標準錯誤為 `Unknown error`，`2.38.1`（PR `#36820`）已修復；`N8N_RUNNERS_MODE=external` 時須依官方文件同步升級 Runner Docker image（注意 `#37149` / `#37106` distroless 映象調整），確保外部 Runner 取得修復且版本一致。 | `docker-compose.yml` 中 `n8nio/n8n` 與 `n8nio/runners` 必須釘選同一版本號（禁用 `latest` 混搭）。 |
 | **`2.45.0+`** | **Durable Scheduler 預設啟用**：[`n8n@2.45.0` Release Notes](https://github.com/n8n-io/n8n/releases/tag/n8n%402.45.0)（PR `#40891`；`#41194` 移除未用之 `N8N_SCHEDULER_MIN_INTERVAL`）。排程事前持久化進 DB，重啟不再漏跑，但 **`every N minutes/seconds` 改從工作流發布／啟用時刻起算固定間隔，不再強制對齊整點時鐘**，停用開關亦標為 Deprecated。 | 若備份工作流（如報表、定時推播）依賴整點觸發（例如每小時 `:00`），須改寫為明確 Cron 表達式（`0 * * * *`），不可只用 `every 1 hour`。 |
 | **`3.1`** | **Environments Git Promote（Enterprise Preview）**：透過 Git（HTTPS/SSH）跨環境推版時提供 Canvas Diff 與 Blockers 檢查，強制**憑證密鑰絕不進入 Git 倉庫**。 | 雖屬 Enterprise Preview 功能，其「Git 只存結構化 workflow、不存秘密」原則完全對應本機 `C:\GitHub\n8n\AGENTS.md` 與 `tools/check_workflows.py` 契約。 |
 | **`3.3`** | **Agents 非破壞性歸檔（`archive_agent`）**：跨工作流 Agents 新增 Archive/Restore，且 `n8n MCP` 以 `archive_agent` 取代 `delete_agent`（Preview）。 | 未來若使用 `3.3+` Agents 功能，優先採歸檔而非刪除，保留稽核軌跡。 |

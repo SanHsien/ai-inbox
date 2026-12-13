@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 337 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
+> 共 338 項任務：🔴 未做 3／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -47,7 +47,8 @@
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 | `T-20261212-01` | 🔴 未做 | 低 | 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md` | `C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**） | [2026-12-12-yung13yubabie-line-summary-mcp-eval](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | 2026-12-12 |
-| `T-20261213-01` | 🔴 未做 | 低 | 比對 `templates/muse-humanizer-zh-tw-prompt.md` 第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md` | `C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
+| `T-20261213-01` | 🔴 未做 | 低 | 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md` | `C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
+| `T-20261213-02` | 🔴 未做 | 低 | 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md` | `C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
 
 ### 🟢 已做（236 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -63,28 +64,28 @@
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
-| 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理《Muse 實用功能、@muse.ai 信箱全攻略與台灣繁中去 AI 味整合提示詞》：專屬信箱隔離、定價額度與 31 模式／台灣口播規範](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 1 |
+| 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
 | 2026-12-12 | 🔴 | [yung13yubabie/line-summary 評估：Windows 本機 LINE wxSQLite3 唯讀 MCP、不可變白名單與 HMAC 分頁防線](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md) | `line`, `mcp`, `windows-11` | 0 / 1 |
-| 2026-12-11 | ⚪ | ⏳ 待獨立審查｜[丁煌霖《放棄 Hermes 改用 Muse + Tailscale + 本機 OpenSSH》評估：雲端代建 SSH 金鑰風險與本地自架對照](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md) | `muse-bot`, `hermes-agent`, `tailscale` | 0 / 0 |
+| 2026-12-11 | ⚪ | [丁煌霖《放棄 Hermes 改用 Muse + Tailscale + 本機 OpenSSH》評估：雲端代建 SSH 金鑰風險與本地自架對照](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md) | `muse-bot`, `hermes-agent`, `tailscale` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代《Meta Muse 台灣新手教學與 15 個實測 Skills（93450）》評估：11 家在地夥伴、自訂連接器風險與記憶殘留提醒](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-11 | ⚪ | [數位時代／未來商務《Meta Muse 教學實測（5105／92505 雙站整併）》評估：Soul 對話約定 vs Connectors 硬邊界與 3 大玩法](./notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md) | `muse-bot`, `meta-muse`, `soul-md` | 0 / 0 |
-| 2026-12-10 | ⚪ | ⏳ 待獨立審查｜[Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](./notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
+| 2026-12-10 | ⚪ | [Hikaru（@shrak00）《Muse 台灣開放 Day 1 六件事》評估：社群邀請碼導流話術與第三方帳密授權風險](./notes/2026-12-10-shrak00-muse-taiwan-day1-referral-eval.md) | `muse-bot`, `meta-muse`, `credential-safety` | 0 / 0 |
 | 2026-12-10 | 🟢 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 1 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](./notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](./notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
-| 2026-12-09 | ⚪ | ⏳ 待獨立審查｜[PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
+| 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
 | 2026-12-09 | ⚪ | [Leo Chang《Hermes＋Gemini 4 Hydrogen 接管 Chrome 數位考古》評估：時間錨點反查推理、93.4% 快取長鏈探索與瀏覽器隔離邊界](./notes/2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval.md) | `hermes-agent`, `gemini-4-hydrogen`, `prompt-caching` | 0 / 0 |
-| 2026-12-09 | ⚪ | ⏳ 待獨立審查｜[lefthow《GTAI-1/flow-mcp 自動操作 Google Flow》評估：0 API 成本背後之 ToS 封號風險、Windows 未測狀態與不導入決議](./notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md) | `google-flow`, `mcp`, `playwright` | 0 / 0 |
+| 2026-12-09 | ⚪ | [lefthow《GTAI-1/flow-mcp 自動操作 Google Flow》評估：0 API 成本背後之 ToS 封號風險、Windows 未測狀態與不導入決議](./notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md) | `google-flow`, `mcp`, `playwright` | 0 / 0 |
 | 2026-12-08 | ⚪ | [人人都是產品經理《易安說AI：Graph Engineering 多 Agent 生產化組織架構》評估：Org/Work 雙圖分離與 HITL 邊界](./notes/2026-12-08-woshipm-yian-graph-engineering-org-work-eval.md) | `graph-engineering`, `loop-engineering`, `langgraph` | 0 / 0 |
-| 2026-12-08 | ⚪ | ⏳ 待獨立審查｜[Will 保哥《Claude 幫 Muse 按下上百次權限核可（AI-in-the-loop）》評估：審批疲勞與自動核可反模式](./notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md) | `muse-bot`, `claude-in-chrome`, `human-in-the-loop` | 0 / 0 |
+| 2026-12-08 | ⚪ | [Will 保哥《Claude 幫 Muse 按下上百次權限核可（AI-in-the-loop）》評估：審批疲勞與自動核可反模式](./notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md) | `muse-bot`, `claude-in-chrome`, `human-in-the-loop` | 0 / 0 |
 | 2026-12-08 | 🟢 | [Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 1 / 1 |
-| 2026-12-08 | ⚪ | ⏳ 待獨立審查｜[iThome 評估：《mjmirza/app-store-compliance》用 JSON 規則庫＋Skill＋PreToolUse Hook 把關 App 上架合規](./notes/2026-12-08-ithome-app-store-compliance-skill-hook-eval.md) | `app-store-compliance`, `agent-skills`, `pre-tool-use-hook` | 0 / 0 |
+| 2026-12-08 | ⚪ | [iThome 評估：《mjmirza/app-store-compliance》用 JSON 規則庫＋Skill＋PreToolUse Hook 把關 App 上架合規](./notes/2026-12-08-ithome-app-store-compliance-skill-hook-eval.md) | `app-store-compliance`, `agent-skills`, `pre-tool-use-hook` | 0 / 0 |
 | 2026-12-08 | 🟢 | [InfoQ 評估：Hugging Face《Harness 適配器（Qwen3.8-27B LoRA）》與《safeagents》工具呼叫安全代理層](./notes/2026-12-08-infoq-hf-harness-adapters-safeagents-eval.md) | `huggingface`, `agent-harness`, `lora` | 1 / 1 |
 | 2026-12-08 | 🟢 | [Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 1 / 1 |
 | 2026-12-08 | ⚪ | [徐享《Google AI Pro 每月 200 個 Colab 運算單元 × ComfyUI × AI Agent》評估：CU 費率試算、Colab CLI 與斷點續跑架構](./notes/2026-12-08-es2idea-google-ai-pro-colab-comfyui-eval.md) | `google-colab`, `google-colab-cli`, `google-ai-pro` | 0 / 0 |
 | 2026-12-08 | ⚪ | [就享知 DigiKnow 評估：九黎月《用 Google Colab 雲端 GPU 製作 3 分 25 秒 AI 演唱影片》實務經驗與驗收清單](./notes/2026-12-08-digiknow-colab-cloud-gpu-ai-video-eval.md) | `google-colab`, `google-ai-plan`, `a100` | 0 / 0 |
-| 2026-12-08 | ⚪ | ⏳ 待獨立審查｜[小眾軟體評估：《OpenSSH 新增 ML-DSA-87 + ECDSA P-384 複合後量子簽章》與本機 10.6p1 實測](./notes/2026-12-08-appinn-openssh-post-quantum-mldsa87-eval.md) | `openssh`, `post-quantum-cryptography`, `ml-dsa` | 0 / 0 |
-| 2026-12-06 | ⚪ | ⏳ 待獨立審查｜[人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
+| 2026-12-08 | ⚪ | [小眾軟體評估：《OpenSSH 新增 ML-DSA-87 + ECDSA P-384 複合後量子簽章》與本機 10.6p1 實測](./notes/2026-12-08-appinn-openssh-post-quantum-mldsa87-eval.md) | `openssh`, `post-quantum-cryptography`, `ml-dsa` | 0 / 0 |
+| 2026-12-06 | ⚪ | [人人都是產品經理雙文合併評估（花叔／數字生命卡茲克）：AI 逆向與 Clean-Room 風潮下「軟體護城河」的拆解與個人防線（歸檔備查）](./notes/2026-12-06-woshipm-rea-adobe-cleanroom-software-moats-eval.md) | `reverse-engineering`, `clean-room`, `rea` | 0 / 0 |
 | 2026-12-06 | ⚪ | [人人都是產品經理（轉載騰訊技術工程 daryl）《Jev 工程實踐與 fast-jev-compaction》拆解評析（歸檔備查，銜接 T-20261122-05）](./notes/2026-12-06-woshipm-jev-fast-compaction-engineering-eval.md) | `jev`, `system-one`, `fast-jev-compaction` | 0 / 0 |
 | 2026-12-06 | ⚪ | [Loop × Graph 工程三文合併評估（關鍵應用／冲量AI／叶小钗）：ReAct 防空轉、五層工程棧與 Graph 分工邊界（歸檔備查）](./notes/2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) | `graph-engineering`, `loop-engineering`, `agent-loop` | 0 / 0（+1 不做） |
 | 2026-12-06 | ⚪ | [人人都是產品經理《Agent 時代產品經理的三重轉變》評估：意圖交互、能力編排與按任務成果定價（歸檔備查）](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md) | `product-management`, `ai-agent`, `business-model` | 0 / 0 |
@@ -180,7 +181,7 @@
 - Muse連接器與技能：[Muse連接器與15技能清單](./notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md)
 - Muse+SSH遠控評估：[放棄Hermes改Muse+SSH評估](./notes/2026-12-11-ting-huang-lin-muse-tailscale-ssh-vs-hermes-eval.md)
 - LINE本機唯讀MCP：[LINE本機唯讀摘要MCP](./notes/2026-12-12-yung13yubabie-line-summary-mcp-eval.md)
-- Muse攻略與提示詞：[Muse信箱攻略與去AI味提示](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md)
+- Muse攻略與雙技能：[Muse攻略與換路去AI味](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)

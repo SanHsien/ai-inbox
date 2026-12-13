@@ -8,7 +8,7 @@ github_repo: "https://github.com/ChadChenYu/ComfyUI-ZIT-V7-Colab"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-13"
 source_review: partial
 source_reviewed_at: "2026-12-06"
 source_images: 3
@@ -71,7 +71,7 @@ tags:
 ```text
 [Colab VM 本地高速 SSD (/content/)]             [Google Drive (/content/drive/MyDrive/)]
   ├── ComfyUI (v0.46.4) + 5 個外掛節點            ├── ComfyUI_Cloud/loras/ ◀──── ln -s
-  ├── uv install (grep 排除 torch 家族護原版CUDA)  ├── ComfyUI_Cloud/workflows/ ◀─ ln -s
+  ├── uv install (僅濾直接 torch，仍須鎖版防間接改版) ├── ComfyUI_Cloud/workflows/ ◀─ ln -s
   ├── 模型 (aria2c x16 + mask + >=1MB 檢查)       └── (可選) custom_nodes/
   └── ComfyUI :8188 ──cloudflared --protocol http2──▶ https://<random>.trycloudflare.com
 ```
@@ -84,15 +84,15 @@ tags:
 ## 2. 落差核對與資安風險稽核
 
 - **值得肯定與參考的工程作法**：
-  1. **Colab 儲存分層設計（SSD 跑主程式／模型 ＋ `ln -s` 掛 Drive 冷資料）**：比把整個 ComfyUI 裝進 Google Drive 快上數倍，也確保中斷後 `loras` 與 `workflows`（含新版路徑 `user/default/workflows`）不遺失。
-  2. **`uv` + PyTorch 濾除保護（`CELL 12`）**：透過 `grep -vE "^(torch|torchvision|torchaudio)([=<>!~]|$)"` 跳過重裝 PyTorch，直接沿用 Colab 預編譯 CUDA PyTorch，大幅縮短啟動時間並降低相依性衝突。
-  3. **`cloudflared --protocol http2` + Token 遮蔽（`CELL 14`, `CELL 16`）**：解決 Colab 容器內預設 QUIC UDP 易被阻斷造成大圖載入卡死的問題；`aria2c` 輸出以 `mask()` 替換 `$CIVITAI_TOKEN` 並配合 Colab Secrets (`userdata.get`) 避免金鑰寫死於輸出紀錄。
+  1. **Colab 儲存分層設計（SSD 跑主程式／模型 ＋ `ln -s` 掛 Drive 冷資料）**：作者實測相較將整個 ComfyUI 裝進 Google Drive 載入明顯較快（未見受控基準，列為預期加速效果），亦確保中斷後 `loras` 與 `workflows`（含新版路徑 `user/default/workflows`）不遺失。
+  2. **`uv` + 直接 PyTorch 濾除（`CELL 12`）**：透過 `grep -vE "^(torch|torchvision|torchaudio)([=<>!~]|$)"` 濾除直接需求並執行 `uv pip install`，可**降低直接重裝 PyTorch 的機率**並縮短啟動時間；但此法未鎖定預裝版本，且 ComfyUI 需求仍含 `torchsde` 等會間接要求 `torch` 的套件，故**不能保證預載 CUDA PyTorch 不因依賴衝突被更換**。正式規範須補上預載套件版本限制（constraints）、依賴衝突即停，以及安裝前後檢查 `torch.__version__` 與 CUDA 可用性。
+  3. **`cloudflared --protocol http2` + Token 遮蔽（`CELL 14`, `CELL 16`）**：依作者經驗改用 `--protocol http2` 可緩解 Colab 容器內預設 QUIC UDP 受限造成的載圖問題（因果效果未經受控實測驗證）；`aria2c` 輸出以 `mask()` 替換 `$CIVITAI_TOKEN` 並配合 Colab Secrets (`userdata.get`) 避免金鑰寫死於輸出紀錄。
 - **實碼稽核發現的重大資安與供應鏈盲點（不可直接照搬上線）**：
   1. **高風險：未經身分驗證的公網 Quick Tunnel 暴露已掛載的整個 Google Drive**：
      - `CELL 6` 先執行 `drive.mount('/content/drive')` 掛載整個個人 Google Drive（不限單一資料夾），`CELL 16` 再以 `cloudflared tunnel --url http://127.0.0.1:8188` 搭配 **`--enable-cors-header`**（放寬跨域來源）對公網開放 **毫無密碼、無 Access Token 的 ComfyUI + `ComfyUI-Manager`**。任何取得網址的人（作者自己於圖 3 截圖中亦直接露出完整 `*.trycloudflare.com` 子網域）理論上都能透過網頁或 Manager 操作該 VM 並間接接觸已掛載的 Drive 路徑。
-     - **正確替代方案**：若僅供本人瀏覽器使用，應優先改用 Colab 內建受 Google 帳號 OAuth 保護的 Port Proxy（`google.colab.output.serve_kernel_port_as_window`／`proxyPort`）或透過 `google-colab-cli` 走受驗證通道，避免開無驗證公網隧道並暴露全盤 `MyDrive`。
+     - **正確替代方案**：若僅供本人瀏覽器使用，Google 官方 `colabtools` 原始碼已明載 `google.colab.output.serve_kernel_port_as_window` 因瀏覽器安全更新失效棄用，應移除視窗 API 優先推薦，改列官方建議的 `google.colab.output.serve_kernel_port_as_iframe`（或 Colab `proxyPort`）及透過 `google-colab-cli` 走受 Google OAuth 驗證通道，避免開無驗證公網隧道並暴露全盤 `MyDrive`（註：ComfyUI 於 iframe 下的登入、WebSocket 與實際互動相容性本次未實測，須另行驗證）。
   2. **供應鏈與完整性缺口**：
-     - `CELL 10` 五個第三方 `custom_nodes` 皆採 `git clone --depth 1` 未鎖定 commit hash 或 tag，每次啟動以 `--system` 權限執行最新遠端 `HEAD` 與未知 `requirements.txt`；`CELL 16` 亦直接下載 `cloudflared/releases/latest` 且無校驗。
+     - `CELL 10` 五個第三方 `custom_nodes` 皆採 `git clone --depth 1` 未鎖定 commit hash 或 tag，每次啟動均以 `--system`（安裝至系統 Python 環境，非提升作業系統權限）執行最新遠端 `HEAD` 與未知 `requirements.txt`；`CELL 16` 亦直接下載 `cloudflared/releases/latest` 且無校驗。
      - `CELL 14` 模型下載僅檢驗檔案大小 `>= 1,000,000` bytes（僅能排除短 HTML 錯誤頁），未驗證 SHA-256 雜湊。
   3. **ToS 與實務可取得性邊界**：
      - 雖如文章所言「Google AI Pro 正餘額帳號可解除免費版部分限制、且不可把隧道網址分享給他人當生圖站」，但留言區多名實測顯示尖峰時段 L4 經常排隊數十分鐘仍降級為標準版 `T4`，排隊成本仍受限於 Google 區域算力池。
@@ -105,7 +105,7 @@ tags:
   - **狀態**：⚪ 不做（已併入 `T-20261205-07` 統一撰寫 `docs/google-colab-cli-gpu-workflow.md`）
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\google-colab-cli-gpu-workflow.md`（收錄於集群 3；與 `T-20261205-07` 同檔案分工，先確認或併同 `T-20261205-07` 完成；**禁止於規範中推薦在掛載完整 `MyDrive` 的 Colab VM 上使用無身分驗證之 `*.trycloudflare.com` + `--enable-cors-header` 公網暴露組合**）
   - **具體做法**：
-    1. 在 `docs/google-colab-cli-gpu-workflow.md` 補入「遠端執行／推論環境建置規範」小節，整合本案經實碼驗證的三項工程模式：`Colab SSD (/content/) + Drive ln -s 冷資料分層`、`uv pip install --system` 配合 `grep -vE "^(torch|torchvision|torchaudio)"` 保護預載 PyTorch、以及 `Colab Secrets + 輸出 Token mask` 機制。
-    2. 針對「如何安全存取 Colab Web UI（如 ComfyUI）」建立風險防線對照表：禁止未加驗證的公開 `trycloudflare.com` 搭配全盤 `drive.mount` 與 `ComfyUI-Manager` 暴露；優先規範採用受 Google 帳號保護的 Colab `proxyPort` 或受驗證通道，並要求固定 `custom_nodes` commit hash 與核對模型 SHA-256。
+    1. 在 `docs/google-colab-cli-gpu-workflow.md` 補入「遠端執行／推論環境建置規範」小節，整合本案之工程模式：`Colab SSD (/content/) + Drive ln -s 冷資料分層`、`uv pip install --system` 配合濾除直接 PyTorch 需求及**預載版本 constraints 釘選、衝突即停、安裝前後版本與 CUDA 檢查**、以及 `Colab Secrets + 輸出 Token mask` 機制。
+    2. 針對「如何安全存取 Colab Web UI（如 ComfyUI）」建立風險防線對照表：禁止未加驗證的公開 `trycloudflare.com` 搭配全盤 `drive.mount` 與 `ComfyUI-Manager` 暴露；優先規範採用受 Google 帳號保護的 Colab `serve_kernel_port_as_iframe`（移除已棄用之 `serve_kernel_port_as_window`，註明 ComfyUI iframe 相容性待實測）或 `google-colab-cli` 受驗證通道，並要求固定 `custom_nodes` commit hash 與核對模型 SHA-256。
     3. 記錄 Google AI Pro `200` 運算單元在尖峰時段 L4/A100 遭降階為 `12.7 GB` 標準 T4 時的前置資源檢核點（啟動推論前先檢視 RAM 門檻再決定是否保留或釋放執行階段，避免空燒額度）。
-  - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 包含完整 SSD／Drive 分層與 PyTorch `uv` 防護條款、Web UI 無驗證公網隧道禁止邊界與替代受保護存取方式、以及開跑前 RAM 降階檢核條件，且 `python tools/verify_inbox.py` 驗證通過。
+  - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 包含完整 SSD／Drive 分層與 PyTorch `uv` 版本限制檢查條款、Web UI 無驗證公網隧道禁止邊界與替代受保護存取方式、以及開跑前 RAM 降階檢核條件，且 `python tools/verify_inbox.py` 驗證通過。

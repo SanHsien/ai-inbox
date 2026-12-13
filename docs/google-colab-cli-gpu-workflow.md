@@ -1,7 +1,7 @@
 # Google Colab CLI GPU 工作流與遠端推論安全規範
 
-> **狀態**：**未實測，僅唯讀檢閱**（本文件於原生 Windows 11 環境彙整，基於安全與平台限制規範，**未在本機或 WSL2 安裝與執行 `google-colab-cli`**；所有指令、選項與限制均核對官方 [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) `README.md`、`pyproject.toml` 與 [Google Colab FAQ](https://research.google.com/colaboratory/faq.html) 一手文件，不含任何捏造之執行期輸出）。  
-> **定位**：收錄於知識圖譜集群 3，整合 [`2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md`](../notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md)（`T-20261205-07`）與 [`2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`](../notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md)（原 `T-20261206-01` 合併範圍）。
+> **狀態**：**未實測，僅唯讀檢閱**（本文件於原生 Windows 11 環境彙整，基於安全與平台限制規範，**未在本機或 WSL2 安裝與執行 `google-colab-cli`**；所有指令、選項與限制均核對官方 [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) `README.md`、`pyproject.toml` 與 [Google Colab FAQ](https://research.google.com/colaboratory/faq.html) 一手文件，不含任何捏造之執行期輸出。另 `T-20261205-07` 原 DoD 要求之 WSL2／Linux／macOS GPU 實機執行輸出，因環境限制目前尚有驗收缺口，仍待後續於對應環境補測驗證）。  
+> **定位**：收錄於知識圖譜集群 3，整合 `notes/2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md`（`T-20261205-07`）與 `notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`（原 `T-20261206-01` 合併範圍）。
 
 ---
 
@@ -92,24 +92,28 @@
 | **檔案託管、媒體串流、網頁託管服務、Torrent/P2P、連遠端 Proxy** | **嚴禁** | **嚴禁** | 一手（Colab FAQ 明文） |
 | **SSH 遠端操作（含 `colab ssh`）與遠端桌面** | **嚴禁**（可能無預警終止執行期） | 具正額度時解除該限制（仍受一般濫用條款約束） | 一手（Colab FAQ 明文） |
 | **繞過 Notebook UI 改用外部 Web UI 互動** | **嚴禁**（可能無預警終止執行期） | 具正額度時解除該限制（仍不可對外開放為公開網頁服務） | 一手（Colab FAQ 明文） |
-| **Google AI Pro 配發 ~200 Compute Units／月** | 不適用 | 社群回報部分訂閱帳號每月配發約 `200` 單元；L4/A100 尖峰時段仍可能排隊或降階為 `T4` | **二手（官方定價頁未核）** |
+| **Google AI Pro 配發 ~200 Compute Units／月** | 不適用 | 方案權益具[Google 官方方案頁](https://one.google.com/about/google-ai-plans/)記載每月 `200` Colab 運算單元；L4/A100 尖峰時段仍可能排隊或降階為 `T4`（社群實測觀察） | 一手方案頁＋二手社群實測 |
 | **隨機彈出 CAPTCHA 與 T4 單元消耗（~1.15 units/hr）** | 社群回報重複連線易觸發 | 社群估算參考值；實際以 Colab 儀表板扣除為準 | **二手（社群實測觀察）** |
 
 ---
 
 ## 5. 遠端執行／推論環境建置與安全規範（承接原 `T-20261206-01`）
 
-參照 [`2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`](../notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) 實碼稽核結果，任何在 Colab GPU 執行 ComfyUI 或大型模型推論的工作流必須遵守以下規範：
+參照 `notes/2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md` 實碼稽核結果，任何在 Colab GPU 執行 ComfyUI 或大型模型推論的工作流必須遵守以下規範：
 
-### 5.1 儲存分層與 PyTorch `uv` 防護
+### 5.1 儲存分層與 PyTorch `uv` 版本限制防護
 - **SSD 跑主程式＋Drive `ln -s` 存冷資料**：
   - 主程式（如 `ComfyUI`）、模型權重與暫存檔一律放在 Colab 本機高速 SSD（`/content/`），避免 Google Drive I/O 拖慢載入。
   - 需跨執行期保留的資產（如 `loras/`、`workflows/`、`user/default/workflows`）存放於 `/content/drive/MyDrive/<專用工作子目錄>/` 並以符號連結 `ln -s` 掛回 `/content/`。
-- **`uv` 套件安裝過濾 PyTorch 家族**：
-  - 安裝第三方節點依賴時，使用 `uv pip install --system` 前先濾除 `torch`、`torchvision`、`torchaudio`，避免覆寫 Colab 預編譯好的 CUDA 版 PyTorch 導致重編譯或版本衝突：
+- **`uv` 套件安裝過濾與預載 PyTorch 版本鎖定**：
+  - 僅以 `grep -vE "^(torch|torchvision|torchaudio)([=<>!~]|$)"` 濾除直接需求只會降低直接重裝機率；由於 `ComfyUI` 需求仍含 `torchsde` 等會間接依賴 `torch` 的套件，一般 `uv pip install` 仍可能因依賴解析而更換版本。
+  - 正式做法必須同時**鎖定預裝版本限制（`-c` constraints）**、設定依賴衝突即停，並在安裝前後核對 `torch.__version__` 與 `torch.cuda.is_available()`：
     ```bash
+    python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+    python -m pip freeze | grep -iE "^(torch|torchvision|torchaudio)==" > /tmp/torch-constraints.txt
     grep -vE "^(torch|torchvision|torchaudio)([=<>!~]|$)" requirements.txt > /tmp/req_filtered.txt
-    uv pip install --system -r /tmp/req_filtered.txt
+    uv pip install --system -c /tmp/torch-constraints.txt -r /tmp/req_filtered.txt
+    python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
     ```
 
 ### 5.2 憑證遮蔽、供應鏈釘選與 RAM 降階檢核
@@ -125,5 +129,5 @@
 | 存取方式 | 安全性評估 | 規範判定 |
 | --- | --- | --- |
 | `*.trycloudflare.com` Quick Tunnel + `--enable-cors-header` + 全盤 `drive.mount('/content/drive')` + `ComfyUI-Manager` | **極高風險**：無密碼、無 Access Token，任何取得隨機域名者（或因瀏覽器截圖外洩 URL）皆可操作 Web UI / Manager 並間接觸及整個個人 Google Drive。 | **嚴格禁止** |
-| Colab 內建 `proxyPort`（`google.colab.output.serve_kernel_port_as_window` / `proxyPort`） | **受 Google 帳號 OAuth 保護**：僅限登入同一 Google 帳號的瀏覽器會話存取，不對公網裸露無驗證介面。 | **優先採用**（付費正額度合規情境） |
+| Colab 內建 `serve_kernel_port_as_iframe`／`proxyPort`（已移除棄用之 `serve_kernel_port_as_window`） | **受 Google 帳號 OAuth 保護**：僅限登入同一 Google 帳號的瀏覽器會話存取，不對公網裸露無驗證介面（註：`googlecolab/colabtools` 官方原始碼已將 `serve_kernel_port_as_window` 標示失效棄用並改薦 `iframe`；ComfyUI 於 `iframe` 下之登入、WebSocket 與實際操作相容性本次未實測，須另行驗證）。 | **建議優先評估**（付費正額度合規情境） |
 | 透過本機 `colab exec` / `colab download` 無頭批次執行，不開 Web UI | **最小攻擊面**：完全無須對外開埠或掛載全盤 Drive。 | **最推薦路線**（純自動化推論） |

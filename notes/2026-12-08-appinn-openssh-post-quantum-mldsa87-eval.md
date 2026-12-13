@@ -11,6 +11,7 @@ author: "青小蛙"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-13"
 source_review: partial
 source_reviewed_at: "2026-12-08"
 source_images: 4
@@ -45,14 +46,14 @@ tags:
   - 說明 SSH 的三道安全防線：**密鑰交換（ML-KEM，已先支援）**、**伺服器身份認證（ML-DSA）**、**用戶身份認證（ML-DSA）**；前篇聚焦密鑰交換，本篇聚焦數位簽章與身分認證金鑰。
   - 介紹 OpenSSH 於 `2026-12-05` 在開發版合入更高安全等級的後量子複合簽章方案 **`ML-DSA-87 + ECDSA P-384`**（NIST 等級 `5`、傳統部分約 `192` 位強度），相較此前已在開發代碼中的 **`ML-DSA-44 + Ed25519`**（NIST 等級 `2`、約 `128` 位強度），代價是公鑰與簽章體積更大。
   - 未來生成指令為 `ssh-keygen -t mldsa87-p384`；驗證本機支援演算法的指令為 `ssh -Q key | Select-String mldsa`（PowerShell）或 `ssh -Q key | grep mldsa`（macOS/Linux）。
-  - 整理 OpenSSH 新演算法進入 Ubuntu LTS 週期：`Ed25519`（3 個月、但近 10 年後才成預設）、`sntrup761`（13 個月）、`ML-KEM-768`（19 個月），預期 `ML-DSA-87` 至少要到 `Ubuntu 28.04 LTS` 才可能普及，且後量子簽章同樣需要**雙邊（客戶端與伺服器）共同支援**。
-  - 補充 `ML-DSA` 矩陣命名（`44`→`4×4`、`65`→`6×5`、`87`→`8×7`）與 [`ecdlp.live`](https://ecdlp.live/) 挑戰時間對比（生產級 `Ed25519`/`P-256`/`P-384` 仍無已驗證破解）。
+  - 整理 OpenSSH 新演算法進入 Ubuntu LTS 週期：`Ed25519`（3 個月、但近 10 年後才成預設）、`sntrup761`（13 個月）、`ML-KEM-768`（19 個月），原文章作者推估 `ML-DSA-87` 至少要到 `Ubuntu 28.04 LTS` 才可能普及（屬媒體預估，非官方發布承諾），且後量子簽章同樣需要**雙邊（客戶端與伺服器）共同支援**。
+  - 補充 `ML-DSA` 矩陣命名（`44`→`4×4`、`65`→`6×5`、`87`→`8×7`）與 [`ecdlp.live`](https://ecdlp.live/) 挑戰時間對比（尚無提交解答且網站本身明示該狀態不代表不存在解法；生產級線性對數演算法仍維持傳統安全邊界）。
 - **4 張配圖盤點**：封面指令示意圖（`ssh-keygen -t mldsa87-p384`）、SSH 三道防線圖、ECDLP 挑戰平台截圖（`2026-12-07`）、終端機 `ssh -Q key | grep mldsa` 輸出圖（顯示 `ssh-mldsa44-ed25519@openssh.com` 與 `cert-v01`）。
 - **上游 Commit 一手查證（`gh api`）**：
   - 提交訊息明確註記：`Add support for composite ML-DSA 87 / ECDSA p384 signatures based on draft-ietf-sshm-composite-sigs-01 as "ssh-mldsa87-p384" with the corresponding "ssh-mldsa87-p384-cert" certificate type`，並明確標示 **`Not yet enabled by default.`**，橫跨 19 個核心原始碼檔案（含 `libcrux-mlkem-mldsa.c`、`ssh-mldsa-eddsa.c`、`ssh-keygen.c`、`sshkey.c`）。
-- **本機 Windows 11 唯讀實測（`2026-12-08`）**：
+- **本機 Windows 11 唯讀實測（`2026-12-08` 初測，經 `2026-12-13` 重測更正）**：
   - 系統內建 `ssh.exe`（`OpenSSH_for_Windows_9.5p2`）：`ssh -Q key | Select-String mldsa` **無任何結果**。
-  - Git for Windows 內附 `C:\Program Files\Git\usr\bin\ssh.exe`（`OpenSSH_10.6p1`）：`ssh -Q key | Select-String mldsa` 列出 **4 筆**：`ssh-mldsa44-ed25519`、`ssh-mldsa44-ed25519-cert`、`ssh-mldsa44-ed25519@openssh.com`、`ssh-mldsa44-ed25519-cert-v01@openssh.com`（尚未含 `ssh-mldsa87-p384`，因該提交於 `10.6p1` 之後才合入主幹）。
+  - Git for Windows 隨附套件 `C:\Program Files\Git\usr\bin\ssh.exe`（`& "C:\Program Files\Git\usr\bin\ssh.exe" -V` 實測輸出：`OpenSSH_10.6p1, OpenSSL 3.5.9 29 Sep 2026`）：`& "C:\Program Files\Git\usr\bin\ssh.exe" -Q key | Select-String mldsa` 實測實際輸出為 **2 筆**：`ssh-mldsa44-ed25519`、`ssh-mldsa44-ed25519-cert`（符合 [OpenSSH 10.6 官方發布說明](https://www.openssh.org/txt/release-10.6) 已移除舊 `@openssh.com` 後綴之變更；前版誤將文章配圖中的舊版 `@openssh.com` 名稱併入本機紀錄，予以更正。另 `ssh-mldsa87-p384` 於 `10.6p1` 之後才合入上游開發版，故此版尚未收錄）。註：本機歷史檢測結果僅屬實測快照。
 
 ---
 

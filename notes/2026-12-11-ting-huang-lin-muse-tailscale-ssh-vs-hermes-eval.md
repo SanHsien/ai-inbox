@@ -9,6 +9,7 @@ author: "丁煌霖"
 analyzed_at: "2026-12-11"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-13"
 source_review: partial
 source_reviewed_at: "2026-12-11"
 source_images: 1
@@ -31,7 +32,7 @@ tags:
 
 - **來源貼文**：[台灣 Grok Taiwan 社團貼文（丁煌霖）](https://www.facebook.com/groups/1004632619386221/permalink/1018763611306455/)（相對時間 `2 天`，推算約 `2026-12-09` 發表；`107–112` 讚、`25` 留言、`46` 分享）
 - **分析日期**：`2026-12-11`
-- **當前狀態**：`⚫ 已歸檔 (Archived)`（個人工作流取捨分享，具明顯 SSH 全權暴露風險且本機已有本地 Hermes 方案，不予採納）
+- **當前狀態**：`⚫ 已歸檔 (Archived)`（個人工作流取捨分享，向閉源雲端開放本機互動 SSH 具高風險權限暴露疑慮，且本機已有本地 Hermes 等可控方案，不予採納）
 - **相關交叉參照**：
   - [`notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md`](2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md)（`Muse + Tailscale + Agentic Windows MCP` 整機權限暴露評估）
   - [`docs/windows-ssh-pqc-assessment.md`](../docs/windows-ssh-pqc-assessment.md)（Windows 11 OpenSSH 安全與 `C:\ProgramData\ssh` ACL 邊界）
@@ -51,9 +52,10 @@ tags:
 
 ## 1. 安全與架構評估（不採納決議）
 
-1. **「由雲端閉源 Agent 代建公鑰＋寫入主力機 `authorized_keys`」之安全紅線**
-   - 與 [`2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md`](2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) 的 Windows MCP 橋接同屬高風險模式：將無限制 Shell 存取（且若為 Windows 管理員帳號還涉及 `administrators_authorized_keys`）開放給閉源雲端 SaaS，一旦雲端提示詞遭注入或誤操作，即可讀取本機全數 SSH 金鑰、瀏覽器資料與憑證。
+1. **「由雲端閉源 Agent 代建公鑰＋寫入主力機 `authorized_keys`」之權限過寬風險**
+   - 與 [`2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md`](2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) 的 Windows MCP 橋接同屬高風險暴露模式：OpenSSH 會以登入之作業系統帳號權限執行（見 [OpenSSH `sshd(8)` LOGIN_PROCESS](https://man.openbsd.org/sshd.8#LOGIN_PROCESS)；須區分標準帳號與使用 `administrators_authorized_keys` 之 Windows 管理員帳號）。一旦雲端提示詞遭注入或誤操作，遠端指令**可能存取該登入帳號權限可讀的敏感檔案**；至於能否進一步解密或濫用受保護的瀏覽器 Cookie（例如 Chrome 採應用程式綁定加密，見 [Chrome 安全說明](https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html)）、具密語保護的私鑰或跨帳號資料，仍取決於額外加密保護與系統權限條件。對主力工作機而言，直接放行互動 Shell 仍屬過寬攻擊面。
    - 若真需跨機遠端執行，必須配合 **獨立低權限隔離帳號／隔離 VM＋Tailscale ACL 限制僅連指定埠／指令白名單**，而非以主力使用者帳號直接開通完整 SSH 並放行雲端金鑰。
-2. **本機原生自架並無繞回雲端的必要**
-   - 本機開發環境直接於 Windows 11 原生執行 **Hermes / Antigravity / Claude Code / Codex**，已能直接調用本機 GPU（如 Whisper 轉寫、影片渲染）與受限專案目錄，不需經由「Meta 雲端 → Tailscale → 本機 OpenSSH」多跳繞路且同時承受不可換模型與資料上雲之限制。
+2. **本機執行能力 vs 隔離與模型端點邊界**
+   - 在 Windows 11 原生執行 **Hermes / Antigravity / Claude Code / Codex** 等本機工具，可直接調用本機 GPU（如 Whisper 轉寫、影片渲染），並免去「Meta 雲端 → Tailscale → 本機 OpenSSH」多跳開放連入埠的遠端通道，同時保留模型端點選擇與控制權。
+   - 但須明確區分：**本機安裝執行並不等於自動具備完整作業系統目錄隔離或資料不出境**。以 [Hermes 官方安全文件](https://hermesagent.com/docs/user-guide/security)與 [模型設定文件](https://hermesagent.com/docs/user-guide/configuring-models)為例，檔案寫入防護不等於完整沙盒，終端仍以同一作業系統帳號執行，且若設定使用雲端模型端點，上下文仍會送往對應供應商。受限工作區與本地模型隔離須另行配置與實機驗證，未驗證前不當作既成安全保證。
 - **歸檔結論**：維持 `archived` 存檔備查，不建立待辦任務。

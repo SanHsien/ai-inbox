@@ -11,6 +11,7 @@ author: "Will 保哥的技術交流中心"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-13"
 source_review: full
 source_reviewed_at: "2026-12-08"
 source_images: 1
@@ -58,14 +59,13 @@ tags:
 
 ## 1. 技術與安全評估（審批疲勞 vs. AI-in-the-loop 反模式）
 
-1. **問題根源：工具粒度與批次預授權缺失（Approval Fatigue）**
-   - 截圖中的真實需求是將 8,221 個檔案批次備份至 Google Drive，但閉源雲端託管 Agent（Muse）缺乏**目錄／任務級的範圍化預授權（Scoped Pre-approval）**，導致每筆上傳都觸發「建立可能可分享的檔案」人工確認，產生上百次無意義的中斷。
-2. **「AI-in-the-loop 無差別點擊」的安全反模式**
-   - 用外層瀏覽器 Agent（Claude in Chrome）執行「全部按建立，全部批准」雖解決了眼前手動點擊的麻煩，但在安全模型上等同於**繞過所有 Human-in-the-loop（HITL）邊界**：
-     - 外層點擊 Agent 並未驗證每個上傳目標路徑、檔名、共享權限是否異常，只做盲目確認；若受控 Agent 遭 Prompt Injection 或誤操作，外層 Agent 會一併放行。
-     - 對本庫治理規範而言，**不可採用「另一個 AI 自動核可高風險權限提示」作為自動化手段**。
+1. **案例現象與權限觸發原因（尚未確認）**：審批疲勞（Approval Fatigue）
+   - 截圖中的需求是將 8,221 個檔案備份至 Google Drive，畫面顯示上傳權限卡片反覆跳出。依 [Muse 官方授權說明](https://www.meta.com/gu-in/help/superintelligence/1385290430137537/)與 [連接器權限規範](https://platform.muse.ai/docs)，Muse 已定義單次、整個任務、網站及連接器等授權選項，惟敏感寫入動作仍可能要求逐次確認。單憑貼文單張畫面**不足以證明產品缺乏任務級預授權**，本案例反覆跳出提示的具體原因（當下權限設定、動作分類或連接器限制）尚未確認。
+2. **「AI-in-the-loop 無差別批次核可」的條件式風險與反模式**
+   - Anthropic 官方文件列有 [Claude in Chrome 權限機制](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)與 [安全及提示注入防護說明](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely)，且本案只有操作指令與單張截圖、未附完整執行紀錄，因此**無法確認外層 Claude 實際執行了哪些檢查，亦不能斷言所有安全防護在該次操作中必然失效**。
+   - 然而在治理設計上構成明確的條件式風險：**若**外層瀏覽器代理未逐筆核對上傳目標路徑、檔名與共享屬性，便依「全部按建立，全部批准」指令批次點擊，將實質削弱逐筆人工審查（HITL）把關作用。對本庫治理規範而言，**不可採用「另一個 AI 無差別自動點擊高風險權限提示」作為自動化手段**。
 3. **正確替代架構**
-   - 大量批次同步／備份（如上千個媒體檔歸檔至 Google Drive）應透過**範圍受限的 CLI / API 管線**（例如 `rclone` 或限定特定目標資料夾 ID 的 OAuth 腳本）執行，在啟動前由人類一次性確認目標目錄與權限範圍（`drive.file` 最小權限），而非依賴 UI 彈窗逐筆審批或套娃式 AI 點擊。
+   - 大量批次同步／備份（如上千個媒體檔歸檔至 Google Drive）應透過**範圍受限的 CLI / API 管線**（例如 `rclone` 搭配限定權限）執行，在啟動前由人類一次性確認目標路徑與權限（注意：目標資料夾 ID 僅為操作參數而非獨立授權邊界，且 Google Drive 的 `drive.file` 僅授權存取由該應用程式自身建立／開啟之檔案，並不等於任意既有資料夾的全面存取權），而非依賴 UI 彈窗逐筆審批或套娃式 AI 點擊。
 
 ---
 

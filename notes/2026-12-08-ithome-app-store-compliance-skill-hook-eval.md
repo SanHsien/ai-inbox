@@ -11,6 +11,7 @@ author: "王若樸（iThome）／ mjmirza（GitHub）"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-13"
 source_review: full
 source_reviewed_at: "2026-12-08"
 source_images: 3
@@ -51,12 +52,12 @@ tags:
      - `validate.py`、`release-audit.py`、`validate-privacy-manifest.py`、`metadata-audit.py`、`deadline-checker.py`（Guard 執行時自動檢查未來 `90 天`內法規期限）。
      - 政策追蹤腳本：`monitor.py`（`25` 個 Apple 規範領域 RSS）、`monitor-android.py`、`monitor-ai-policy.py`、`monitor-privacy.py`、`monitor-regulatory.py`、`monitor-security.py`，部分支援 JSON 輸出接入 CI/CD。
   3. **Agent Skill（`skills/app-store-audit`、`skills/app-store-compliance`）**：提供 `SKILL.md` 教導 AI 如何解讀掃描結果並依程式上下文給出修正方案，避免每次讓 LLM 重讀冗長政策文件。
-  4. **PreToolUse Hook（Guard 防護閘門）**：在 Claude Code（`settings.json`）或 Codex（含 `.claude-plugin`、`.codex-plugin`）準備執行 `fastlane`、`eas submit`、`gradle bundleRelease` 等建置／發布指令前自動掃描，風險過高即輸出 `BLOCKED` 阻擋原指令並回饋修復方向，通過則 `CLEAR` 放行。
+  4. **PreToolUse Hook（Guard 防護閘門，區分 Claude Code 與 Codex 安裝差異）**：依據指定版本 [`README.md#install-as-an-agent-plugin`](https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/README.md#install-as-an-agent-plugin)，Claude Code 外掛與 `install.sh` 可連同 Guard Hook 攔截 `fastlane`、`eas submit`、`gradle bundleRelease` 等發布指令（風險過高輸出 `BLOCKED`，通過則 `CLEAR`）；**但 Codex plugin（`.codex-plugin`）僅提供上述兩個 Skill，不含 Guard Hook（單裝 plugin 不具備自動發布阻擋功能）**，要在 Codex 啟用 Guard Hook 依上游設計須執行 `bash scripts/install.sh --tool codex` 並於 `/hooks` 核准新 Hook（依本庫零信任規範，採納前仍須先靜態檢閱腳本，不直接執行安裝器）。
 - **新聞 3 張主圖盤點**：
   - 首圖為 GitHub README 截圖（標明 `It does not guarantee approval.`、`Apple App Store`、`Google Play`、`Claude Code ready`、`openroots ORA 2.3`、`CI passing`）。
   - 圖表一呈現「商店審核規範 → 退件模式與修正指引 → JSON 結構化規則 → 本機掃描腳本 → 合規檢查結果」線性轉換管線。
   - 圖表二呈現 `Agent Skill` 輔助 `Coding Agent`，於執行發布指令時觸發 `Hook → Guard`（`BLOCKED` / `CLEAR`）分流，並強調仍須人工確認測試帳號、後端運作與後臺隱私申報一致性。
-- **一手 GitHub 授權查證**：`LICENSE` 為 **OpenRoots Agent License 2.3（`LicenseRef-OpenRoots-ORA-2.3`）**，屬帶有商業營收門檻的非標準 OSI 授權（個人、非營利、學校、政府與年營收 `USD 20,000,000` 以下免費；超過門檻需就超額部分按 `0.5%` 支付授權費，年上限 `USD 250,000`）。
+- **一手 GitHub 授權查證**：`LICENSE` 為 **OpenRoots Agent License 2.3（`LicenseRef-OpenRoots-ORA-2.3`）**，屬帶有商業營收門檻的非標準 OSI 授權（個人、非營利、學校、政府與年可歸屬營收不超過 `USD 20,000,000` 免費；超過門檻須就超額可歸屬營收按 `0.5%` 支付授權費，年上限 `USD 250,000`，且用於 AI 模型訓練另需授權）。
 
 ---
 

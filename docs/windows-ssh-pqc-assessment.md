@@ -41,5 +41,5 @@
 
 1. **混合式 KEX 定位（防 SNDL）**：OpenSSH 僅提供混合式 KEX（`mlkem768x25519-sha256`、`sntrup761x25519-sha512`），防禦「現在側錄、未來量子解密（Store/Harvest Now, Decrypt Later）」，即使後量子部分被攻破仍保有傳統 `x25519` 強度。
 2. **雙邊支援與 `WarnWeakCrypto`**：遠端伺服器 `sshd` 亦須支援並啟用相同演算法名稱才會生效；OpenSSH `10.1+` 遇到非混合式 KEX 連線會預設顯示 `WarnWeakCrypto` 警告。
-3. **金鑰交換 ≠ 身分簽章**：啟用 PQC KEX 不會替換現有 `Ed25519` / `ECDSA` / `RSA` 身分金鑰；複合後量子簽章（如 `ssh-mldsa44-ed25519`、開發版 `ssh-mldsa87-p384`）仍處於早期／預設未啟用階段，待伺服器與託管平台普及後再規劃更換。
+3. **金鑰交換 ≠ 身分簽章**：啟用 PQC KEX 不會替換現有 `Ed25519` / `ECDSA` / `RSA` 身分金鑰；在複合後量子簽章方面，[`OpenSSH 10.6` 官方發布說明](https://www.openssh.org/txt/release-10.6)已正式支援並預設啟用 `ssh-mldsa44-ed25519`，而更高安全等級的 `ssh-mldsa87-p384` 則屬 `10.6p1` 之後才合入上游開發版且預設未啟用（`Not yet enabled by default`）。實務上兩者皆仍待遠端託管平台（如 GitHub）與伺服器普及支援後再規劃金鑰遷移。
 4. **若未來涉及 `OpenSSH Server` 升級**：動手前必先備份 `C:\ProgramData\ssh`（含 `sshd_config`、`administrators_authorized_keys`、主機私鑰與 NTFS ACL 權限）並準備斷線復原通道。
