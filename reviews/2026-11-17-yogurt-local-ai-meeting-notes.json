@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-17-yogurt-local-ai-meeting-notes",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a273ed-e47d-70b3-a1e4-a7d5e8b0050e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5cb750a4c609681439b416fd4531ca9082bf42f10e169fe423c9b4ae9924b1aa",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-17-yogurt-local-ai-meeting-notes/2026-12-14-01-review-codex.md"
+  }
+ ]
+}

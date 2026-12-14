@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-16-jack-liu-windows-reboot-restore-vibe-coding",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a2740c-cf3b-7143-bd4b-f01aad592197",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f3a1b503fd11d2ba6ae63e5d886a3433f59cc7d32f164f80341f0c9970b40943",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-16-jack-liu-windows-reboot-restore-vibe-coding/2026-12-14-01-review-codex.md"
+  }
+ ]
+}

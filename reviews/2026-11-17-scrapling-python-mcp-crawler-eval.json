@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-17-scrapling-python-mcp-crawler-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-14",
+   "reviewer": "codex/gpt-6.1-sol@01a27409-f538-7982-ba89-6fe440d9fd53",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "72ea3cccfde3e16bc528a119cfcaeab3cb947353ccbb1913b6b5170461903829",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-17-scrapling-python-mcp-crawler-eval/2026-12-14-01-review-codex.md"
+  }
+ ]
+}
