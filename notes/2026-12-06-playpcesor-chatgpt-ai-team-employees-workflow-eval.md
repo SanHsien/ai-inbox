@@ -35,7 +35,7 @@ tags:
   - 原創長文（`2026-06-14` 發布，含 `2026/09/27`、`2026/11/01`、`2026/12/04` 更新）：[電腦玩物《一般人也能用 ChatGPT 打造你的 AI 團隊：管理多個 AI 員工的實戰流程》](https://www.playpcesor.com/2026/06/chatgpt-ai-ai.html)
   - 嵌入解說影片：[`E1sFTEtn05g`](https://www.youtube.com/watch?v=E1sFTEtn05g)（`09:09`，`973` 次觀看）
 - **分析日期**：`2026-12-06`
-- **當前狀態**：`⚪ 歸檔備查 (Archived)`（其核心機制「隔離反向思維上下文」、「知識源 vs 必遵指令分層」、「復盤回寫規則」已與 [`docs/agent-memory-and-prompting-best-practices.md`](../docs/agent-memory-and-prompting-best-practices.md) 及 [`2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts`](./2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts.md) 對接，作為一般非 CLI 使用者介面操作範例歸檔，不重複開任務）
+- **當前狀態**：`⚪ 歸檔備查 (Archived)`（其角色分工做法「分支討論反向觀點」、「知識源 vs 必遵指令分層」、「復盤回寫規則」已與 [`docs/agent-memory-and-prompting-best-practices.md`](../docs/agent-memory-and-prompting-best-practices.md) 及 [`2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts`](./2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts.md) 對接，作為一般非 CLI 使用者介面操作範例歸檔，不重複開任務）
 
 ---
 
@@ -65,15 +65,15 @@ tags:
 4. 跑完 1–2 輪後由 PM 總結成功做法與踩坑 → 寫入【專案指令】（Instructions v2）
    └─ 每 5–6 輪再請 PM 做「自我盲點分析」＋ Deep Research 補齊資料
    │
-5. 開獨立分支當「唱反調反思者」（繼承知識但隔離評論）
-   └─ 建議好就升級為正式員工；無用就直接刪除聊天串，不污染主線
+5. 開新聊天分支當「唱反調反思者」（分開角色討論，不保證記憶隔離）
+   └─ 作者經驗：分開討論可減少干擾；建議好就納入流程，無用可刪除聊天串
 ```
 
 ---
 
 ## 2. 對本專案既有規範的呼應（不另建任務）
 
-- Esor 以一般使用者 ChatGPT Projects UI 實踐的三個原則，與本庫 [`docs/agent-memory-and-prompting-best-practices.md`](../docs/agent-memory-and-prompting-best-practices.md) 工程原則完全一致：
+- Esor 以一般使用者 ChatGPT Projects UI 實踐的三個原則，與本庫 [`docs/agent-memory-and-prompting-best-practices.md`](../docs/agent-memory-and-prompting-best-practices.md) 部分原則相呼應，但分支不等於工程上的隔離機制：
   1. **不塞一次性資料進共享來源**：只把跨任務通用知識放進「資料來源」、把磨合後的必遵準則升格進「專案指令」，對應本庫「存策略不存易過時狀態」原則。
-  2. **隔離審查者上下文（「唱反調員工」獨立分支可隨時刪除）**：避免同一個 Session 自我討好（Sycophancy）並污染主工作流，與本庫多模型／獨立審查機制精神相同。
+  2. **分開角色討論（「唱反調員工」另開聊天分支）**：減少干擾屬作者經驗，不是記憶隔離保證。[官方專案記憶文件](https://help.openai.com/en/articles/10169521-projects-in-chatgpt#memory-in-projects)指出同專案聊天可互相參考；分支仍在同一專案，因此不能視為本庫的獨立審查。
   3. **磨合 1–2 輪才固化成規則**：不空想開局規則，先實戰再復盤提煉成指令。

@@ -14,7 +14,7 @@ source_review: full
 source_reviewed_at: "2026-12-13"
 source_images: 0
 source_replies: 0
-source_review_note: "2026-12-13 透過 GitHub API 與隔離淺層 clone 完整檢閱 Sung-tsan/line-desktop-mcp（HEAD 73a32cc1f1f331088989bb9bbc596a518d70e1b0，2026-07-10，MIT 授權，1 star、1 fork，fork 自 dtwang/line-desktop-mcp v1.2.0-ax.1），讀取 README.md、package.json、scripts/postinstall.js、scripts/scan-once.js、src/scan/scan-engine.js、src/server.js 與 src/automation/windows-line-automation.js，並執行 verify_agent_skill_pack_safety.py --pack 完成靜態安檢（EXIT=1，FAIL 1 為 postinstall.js:111 印出 Homebrew 安裝指令字串、REVIEW 2、2 個大於 5MB GIF 未掃描）。全程未安裝依賴或觸及本機真實 LINE 視窗。"
+source_review_note: "2026-12-13 透過 GitHub API 與隔離淺層 clone 完整檢閱 Sung-tsan/line-desktop-mcp（HEAD 73a32cc1f1f331088989bb9bbc596a518d70e1b0，2026-07-10，MIT 授權，1 star、1 fork，fork 自 dtwang/line-desktop-mcp；本 fork 套件版本為 1.2.0-ax.1），讀取 README.md、package.json、scripts/postinstall.js、scripts/scan-once.js、src/scan/scan-engine.js、src/server.js 與 src/automation/windows-line-automation.js，並執行 verify_agent_skill_pack_safety.py --pack 完成靜態安檢（EXIT=1，FAIL 1 為 postinstall.js:111 印出 Homebrew 安裝指令字串、REVIEW 2、2 個大於 5MB GIF 未掃描）。全程未安裝依賴或觸及本機真實 LINE 視窗。"
 status: archived
 cluster: 1
 cluster_role: "LINE桌面OCR分支"
@@ -31,7 +31,7 @@ tags:
 
 # Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照
 
-- **開源倉庫**：[`Sung-tsan/line-desktop-mcp`](https://github.com/Sung-tsan/line-desktop-mcp)（fork 自 [`dtwang/line-desktop-mcp`](https://github.com/dtwang/line-desktop-mcp) `v1.2.0-ax.1`；HEAD `73a32cc1f1f331088989bb9bbc596a518d70e1b0`、`2026-07-10`、`1` star、`1` fork、**`MIT` 授權**）
+- **開源倉庫**：[`Sung-tsan/line-desktop-mcp`](https://github.com/Sung-tsan/line-desktop-mcp)（fork 自 [`dtwang/line-desktop-mcp`](https://github.com/dtwang/line-desktop-mcp)；本 fork 套件版本為 `1.2.0-ax.1`；HEAD `73a32cc1f1f331088989bb9bbc596a518d70e1b0`、`2026-07-10`、`1` star、`1` fork、**`MIT` 授權**）
 - **分析日期**：`2026-12-13`
 - **當前狀態**：`⚫ 已歸檔 (Archived)`（本機為 Windows 11 原生環境，此分支新增之 OCR／閒置排程 CLI 僅支援 macOS，Windows 路徑沿用上游 AutoHotkey v2 鍵鼠自動化；本庫既有 Windows 方案評估由 `T-20261212-01` 承接，不另開重複待辦）
 - **相關交叉參照**：

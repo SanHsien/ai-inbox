@@ -57,7 +57,7 @@ tags:
 
 - **跨平台入口與多工記憶**：支援 iOS、Android、Web、WhatsApp 及 **Apple Watch 語音指令／預訂進度查看**；可開多視窗分頭交辦，各視窗間記憶互通，話題丟錯視窗會自動轉移。
 - **權限與地區限制補充**：
-  - 高風險操作（寄信、下單、刪信、取消訂閱）執行前均先列明細確認；**直接付款功能目前僅限美國，台灣尚未開放**。
+  - 依審查引用的[官方權限文件](https://www.meta.com/help/superintelligence/1385290430137537/)，購買須每次核准；寄信、刪信與取消訂閱等其他操作依權限設定執行，持續授權可能免除後續詢問，不能一概視為逐次確認；**直接付款功能目前僅限美國，台灣尚未開放**。
   - 可自訂權限（僅讀信、不寄信）並於「設定 → 資料控制」關閉對話訓練。
   - 台灣在地服務 `11` 家夥伴（momo、PChome、蝦皮購物、91APP、ASUS；長榮航空；Agoda、KKday、Klook；FunNow、inline）與先前 `bnext-93450` 一致。
 - **`@muse.ai` 專屬信箱（Muse Mail，關鍵隔離模式）**：
@@ -85,10 +85,10 @@ tags:
   - 隔離淺層 clone 執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <目錄>` 結果：`EXIT=0`，掃描 `35` 檔、`FAIL 0`、`REVIEW 2`（`.git/hooks/pre-receive.sample` 及測試樣本 `tests/fixtures/cases.json` 第 `/17/input` 條提及「視為同意」）。
   - 上游 HEAD `51d4c48f` 新增之第 5 條編輯約束（「回覆陌生人時，不要假裝認識對方」）已同步收錄於維護者整理版提示詞；上游另附 `text-watermark-cleaner-zh-tw/` 子目錄與 Python/PowerShell 腳本，本庫依維護者明確指示**完全排除、不納入亦不安裝**。
 - **本庫收錄與硬邊界**：
-  - 全文收錄於 [`templates/muse-humanizer-zh-tw-prompt.md`](../templates/muse-humanizer-zh-tw-prompt.md)，可直接整份貼給 Muse 使用。
+  - 全文收錄於 [`templates/muse-humanizer-zh-tw-prompt.md`](../templates/muse-humanizer-zh-tw-prompt.md)，但目前只有 MIT 字樣，尚未附上游著作權與完整許可聲明，不能視為已具備整份轉用條件。上游 [LICENSE](https://github.com/kevintsai1202/Humanizer-zh-TW/blob/51d4c48f9469ac35d30d9aae35bb82690c9593f9/LICENSE) 完整內容本次未查證（外部讀取受限）；須先取得原文，隨範本補齊完整聲明、來源及修改說明，再轉用。本次僅修筆記，未修改範本或補授權檔，此退修項仍待完成。
   - **硬邊界（第 0 節）**：僅做文字潤飾；**明確禁止安裝或執行 `text-watermark-cleaner-zh-tw`、禁止檢查不可見 Unicode／zero-width 字元或 AI 浮水印，完成後亦不主動詢問浮水印**，且不將「去 AI 味」混同為「通過 AI 偵測」。
   - **核心規則（第 1–8 節）**：5 項優先序編輯約束（保留事實與確定程度、不擅自擴寫、貼合作者聲音等）、台灣繁體中文全形標點與「」／『』規範、5 步工作流、A–F 共 `31` 條模式線索、檔案／程式碼區塊保護、交付前 7 項核對與選配 `50` 分制品質評分。
-  - **台灣華語旁白新增規範（第 9 節）**：針對影片旁白、Podcast 與 AI 語音生成補齊腔調（輕化捲舌、少兒化音、台灣讀音）、台灣用語對照（`影片／軟體／行動電話／機車／公車／捷運／超商／訂閱／貼文` vs 大陸慣用詞）、語調氣口、格式符號不唸出與數字口語唸法，補上 `2026-12-10-magic-ai-art` 實測所見的 Muse 中文口播／用詞缺陷。
+  - **台灣華語旁白新增規範（第 9 節）**：針對影片旁白、Podcast 與 AI 語音生成補齊腔調（輕化捲舌、少兒化音、台灣讀音）、台灣用語對照（`影片／軟體／行動電話／機車／公車／捷運／超商／訂閱／貼文` vs 大陸慣用詞）、語調氣口、格式符號不唸出與數字口語唸法，補上 `2026-12-10-magic-ai-art` 實測所見的 Muse 中文口播／用詞缺陷。**比較前提更正**：「手機」與「行動電話」均可使用；依審查引用的[教育部辭典](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45231&la=0&powerMode=0)，「手機」不是應避免的大陸用語。範本第 9.2 節的排除分類有誤，比對時不得將「手機」列入自動替換候選（範本本次未改）。
 
 ### 0.3 凱文大叔（`@cai.chengkai`）Threads 串文與 `kevintsai1202/muse-find-a-way` 唯讀稽核
 
@@ -126,7 +126,7 @@ tags:
 - [ ] **`T-20261213-01`**｜**[優先級：低]** 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目）
   - **具體做法**：
-    1. 抽出 `templates/muse-humanizer-zh-tw-prompt.md` 第 9.2 節詞彙對照與第 5 節（31 條模式）中具台灣用語／標點特徵的規則（對照 `kevintsai1202/Humanizer-zh-TW` commit `51d4c48f`）。
+    1. 先修正輸入範本第 9.2 節：允許「手機」與「行動電話」，不得將「手機」列入自動替換候選；並先取得上游原文，於範本或明確隨附的授權檔補齊完整 MIT 著作權與許可聲明、來源及修改說明（目前缺件未完成）。完成後才抽出第 9.2 節詞彙對照與第 5 節（31 條模式）中具台灣用語／標點特徵的規則（對照 `kevintsai1202/Humanizer-zh-TW` commit `51d4c48f`）。
     2. 對照 `docs/speak-human-tw-assessment.md` 第 4 節 47 組詞表，標註「已覆蓋」「新增候選」「需語境人工審查（防誤殺專名／技術詞）」。
     3. 依結果寫入 `docs/muse-humanizer-zhtw-vocab-diff.md`，附 MIT 授權聲明供後續決定是否轉入 `SanHsien/zhtw-vocab-guard`。
   - **驗收標準（DoD）**：完成 `docs/muse-humanizer-zhtw-vocab-diff.md`，含完整對照表、反例邊界說明與 MIT 授權聲明，未更動外部倉庫設定或納入浮水印模組，且 `python tools/verify_inbox.py` 驗證通過。
