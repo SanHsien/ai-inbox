@@ -6,7 +6,8 @@ source_platform: "Threads / GitHub"
 author: "goldfishbrainmarketing / Bilibili IndexTeam"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
-written_by: "hermes/gemini-4-hydrogen@20261205-indextts"
+written_by: "hermes/gemini-4-hydrogen@20261205-indextts; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
+revised_at: "2026-12-14"
 status: archived
 cluster: 2
 cluster_role: "零樣本語音合成參考"
@@ -57,8 +58,8 @@ tags:
 - **Who**：Bilibili（嗶哩嗶哩）IndexTeam 語音團隊開源，由社群帳號 `goldfishbrainmarketing` 轉介。
 - **What**：可控且高效的工業級零樣本 TTS 系統（目前演進至 IndexTTS-2.5）。
 - **Why**：解決傳統配音／有聲書／多語音訊製作需自行錄音或支付高昂商用授權費，以及早期開源 TTS 無法精準控制時長與情緒的問題。
-- **How**：輸入單段數秒參考音訊與目標文本（可選填拼音／音素與情緒提示、指定 `duration_factor`），在無須微調（zero-shot）下透過自回歸＋音色情緒解耦架構生成語音，並支援 `vLLM` 推論加速。
-- **When & Where**：適用於有聲書、多語影片配音或需精準對齊時長的本地/私有雲語音合成工作流（須先確認合規與授權）。
+- **How**：輸入單段數秒參考音訊與目標文本（可選填拼音／音素與情緒提示、指定 `duration_factor`），在無須微調（zero-shot）下透過自回歸＋音色情緒解耦架構生成語音，並支援 `vLLM` 推論加速。依既有審查報告，論文的精準時長控制設計須與已發布介面分開：`duration_factor` 依生成序列長度作相對倍率調整，不能據此保證輸出指定秒數。本次外部來源未查證。
+- **When & Where**：可評估用於有聲書、多語影片配音與需要調整相對語速／時長的本地/私有雲語音合成工作流（須先確認合規與授權）；指定秒數與嚴格影音同步能力仍待驗證。
 - **Key Metrics / Numbers**：GitHub `25,431` stars、`2,968` forks；語速控制範圍 `0.5x`～`2.0x`；支援 `5` 種語言。貼文宣稱「比多數開源方案好」，但原文未附 MOS／WER 基準對照數據。
 
 ---

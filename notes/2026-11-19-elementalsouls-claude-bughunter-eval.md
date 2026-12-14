@@ -7,6 +7,8 @@ author: "@easyanythinghk (dev) / elementalsouls"
 github_repo: "https://github.com/elementalsouls/Claude-BugHunter"
 analyzed_at: "2026-11-19"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
+revised_at: "2026-12-14"
 source_review: full
 source_images: 1
 source_replies: 2
@@ -27,7 +29,7 @@ tags:
 # Threads 情報評估：Claude-BugHunter（elementalsouls/Claude-BugHunter）82 款資安技能包與 681 條漏洞模式庫
 
 - **來源貼文**：[Threads 原貼文（`@easyanythinghk`）](https://www.threads.com/@easyanythinghk/post/Df4B2UgAGw2)（原分享連結 `https://www.threads.com/share/_iJglRl2P`）
-- **官方 GitHub**：[`elementalsouls/Claude-BugHunter`](https://github.com/elementalsouls/Claude-BugHunter)（MIT License，Python，登頂 GitHub Trending Top 1，近 1 萬星）
+- **官方 GitHub**：[`elementalsouls/Claude-BugHunter`](https://github.com/elementalsouls/Claude-BugHunter)（程式碼採 MIT；文件與技能內容採 CC BY 4.0，借用內容須保留來源、授權及修改標示；Python，登頂 GitHub Trending Top 1，近 1 萬星）。授權依既有審查報告修正，參見 [LICENSE-CONTENT（固定版本）](https://github.com/elementalsouls/Claude-BugHunter/blob/0e70a021e59d6875004e7a563f8511aca2ba3bc1/LICENSE-CONTENT)；本次外部來源未查證。
 - **發布平台 / 作者**：`Threads` / `@easyanythinghk`（`2026-11-18`）
 - **分析日期**：`2026-11-19`
 - **當前狀態**：`🟢 已完成 (Done)`

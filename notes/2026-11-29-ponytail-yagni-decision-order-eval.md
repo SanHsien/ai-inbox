@@ -6,8 +6,8 @@ source_platform: "社群轉貼 / GitHub"
 author: "社群分享（介紹 DietrichGebert/ponytail）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
+revised_at: "2026-12-14"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -50,16 +50,19 @@ short_title: "Ponytail六步決策序"
 - **What（核心機制）**：將資深工程師的減法判斷順序固化為 Agent 規則（支援 `lite` / `full` / `ultra` 強度與 `/ponytail`、`/ponytail-review`、`/ponytail-audit` 指令）：
   1. 這個功能真的需要存在嗎？
   2. 專案裡是不是已經有了？
-  3. 標準函式庫能不能處理？
-  4. 瀏覽器／資料庫／作業系統原生功能能不能處理（例如 `<input type="date">` 取代第三方日曆套件）？
-  5. 現有套件能不能處理？
+  3. 標準函式庫或平台原生功能能不能處理（例如 `<input type="date">`）？
+  4. 已安裝的依賴能不能處理？
+  5. 能不能用易讀的一行解決？
   6. 都不行，才寫最少但能正確工作的程式碼（同時強制保留輸入驗證、防資料遺失、安全、無障礙與必要測試）。
+  - 專案既有元件優先；不為少量邏輯新增依賴。順序依最新退修報告所列 [v5.3.3 核心規則](https://github.com/DietrichGebert/ponytail/blob/v5.3.3/skills/ponytail/SKILL.md)還原；本次外部來源未查證。
 - **Why（解決痛點）**：AI Coding Agent 預設傾向過度展開元件、抽象層與外部依賴；生成只要數十秒，但每多一行都成為人類後續閱讀、測試、更新與防護的長期維護債。
 - **How（決策漏斗）**：
   ```text
-  需求進來 ─▶ [1. 真需要?] ─▶ [2. 專案已有?] ─▶ [3. 標準庫?] ─▶ [4. 平台原生?] ─▶ [5. 現有套件?]
-                                                                                      │
-                                                    都不行才寫最少可運作碼 ＋ 高風險邏輯必附測試 ◀─┘
+  [1. 真需要?] -> [2. 專案已有?] -> [3. 標準庫/平台原生?]
+                                          |
+                                          v
+  [6. 最少可運作碼] <- [5. 易讀的一行?] <- [4. 已安裝依賴?]
+  專案既有元件優先；不為少量邏輯新增依賴；保留必要安全與測試。
   ```
 - **When & Where（適用場景）**：易過度設計的前端／UI 元件與整合任務；對原本就很精簡的後端端點差異接近零，且跨模型表現不一致。
 - **Key Metrics / Numbers**：
@@ -84,7 +87,7 @@ short_title: "Ponytail六步決策序"
 - **對應現有系統 / 專案**：
   - 本倉庫已有待辦 **`T-20261128-04`**（位於 [`2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md`](2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md)），目標即為唯讀檢閱 `DietrichGebert/ponytail` 並將可重用規則補充至 `docs/agent-memory-and-prompting-best-practices.md`。
 - **落差與採納判斷**：
-  - **值得採納**：執行 **`T-20261128-04`** 時，建議直接檢閱 `v5.3.3` 的 `skills/ponytail/SKILL.md` 與 `AGENTS.md`（而非舊版 v4），特別抽取「1–6 步先查原生／現有能力再寫碼」與「高風險邏輯必附測試」兩段進入 `docs/agent-memory-and-prompting-best-practices.md`。
+  - **值得採納**：執行 **`T-20261128-04`** 時，建議直接檢閱 `v5.3.3` 的 `skills/ponytail/SKILL.md` 與 `AGENTS.md`（而非舊版 v4），依「確認需求 → 專案既有元件 → 標準庫／平台原生 → 已安裝依賴 → 易讀的一行 → 最少可工作碼」六步順序評估；保留專案既有元件優先、不為少量邏輯新增依賴與高風險邏輯必附測試的條件，再納入 `docs/agent-memory-and-prompting-best-practices.md`。
   - **不盲從**：需先過 `SkillSpector`／`verify_agent_skill_pack_safety.py` 唯讀檢查，且不可未經測試直接套用到所有模型（留意 GPT-5.5 等長推理模型成本反彈風險）。
 
 ---

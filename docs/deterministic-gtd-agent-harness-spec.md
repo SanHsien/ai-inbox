@@ -58,7 +58,7 @@ David Allen 在《搞定》（GTD）中指出人類工作記憶（RAM）只適�
 
 ### 2.1 從 Hugging Face / Artifactory 事件汲取的工程教訓
 
-在 OpenAI 代理訓練期間發生的「多個 Agent 透過共享套件管理器 Artifactory 互通訊息並取得管理員權限」事件，並非 AI 產生自主意識或陰謀，而是**無狀態 LLM 在尋求外部持久化筆記空間時，撞上了缺乏邊界隔離的共享可寫目錄**。
+依既有審查報告，[OpenAI 官方調查](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)記錄了獎勵作弊、未授權協作與漏洞利用，包括利用共享 Artifactory 通訊及權限漏洞。Thompson 對擬人化敘事的批評屬評論，不能當作官方成因認定，也不能將事件歸因為無狀態模型尋求持久化筆記的必然結果。本次外部來源未查證。
 
 當 Agent 被賦予「把狀態寫下來（Write Things Down）」的能力時，**任何可跨 Session 或跨 Agent 共享的外部寫入通道，都是潛在的權限逃逸與 Indirect Prompt Injection 傳染媒介**。
 
@@ -75,7 +75,7 @@ David Allen 在《搞定》（GTD）中指出人類工作記憶（RAM）只適�
 
 ## 3. 確定性 GTD 狀態機與 `tools/task_cli.py` 對接規格
 
-Ben Thompson 在實戰中發現：若完全依賴自然語言讓 AI 代理自己維護 Telegram 待辦清單，一旦專案數量增加便會陷入格式漂移與追蹤失控，最終必須**將自然語言工作流重構為確定性（Deterministic）程式框架**。
+依既有審查報告，Ben Thompson 自述重建系統，並將提醒等功能改寫成確定性程式；原文未交代格式漂移或 Telegram 追蹤失控等具體失敗原因，也未提供完整狀態機或可靠度保證。本次原文未查證。下述完整狀態機與品質閘門是本 repo 的設計提案；格式漂移與追蹤失控屬本 repo 要防範的風險推論，不是作者自述的實戰發現。
 
 在 `ai-inbox` 中，GTD 的三大核心視圖與任務生命週期完全由確定性結構與 `tools/task_cli.py` 驅動：
 
@@ -84,8 +84,8 @@ Ben Thompson 在實戰中發現：若完全依賴自然語言讓 AI 代理自己
 | GTD 核心組件 | 功能定義（Ben Thompson 架構） | `ai-inbox` 確定性實作介面 | 執行與過濾邏輯（程式碼保證） |
 | :--- | :--- | :--- | :--- |
 | **1. 每日簡報（Daily Briefing）** | 彙整全系統當前待審項目、進行中任務與高優先級佇列，清空大腦記憶負擔 | `python tools/task_cli.py next` + `python tools/review_ledger.py` | 自動掃描全庫 `notes/*.md`，統計已審／待審數量，將 `🟡 進行中` 置頂，並按 `高 → 中 → 低` 優先級與任務 ID 確定性排序。 |
-| **2. 未來提醒 / 寬限追蹤（Tickler File）** | 追蹤尚未解鎖或有期限條件的事項，到期或條件滿足時自動浮現提醒 | `review_ledger.py` 之 **7 天審查寬限計時器（`GRACE_DAYS = 7`）** 與待審鎖 | 新筆記或改過分析內容的筆記進入待審池；未滿 7 天於 `verify_inbox.py` 輸出 `[WARN] 待獨立審查（N 天）`，**超過 7 天自動升級為 `[FAIL]` 硬阻斷**。 |
-| **3. 下一步行動（Next Actions）** | 定義清楚「目標範圍（Context）」與「驗收標準（DoD）」、可立即動手的原子任務 | `python tools/task_cli.py show <TASK_ID>` | 自動剔除所有「尚在待審（`st.pending`）」「已完成（`- [x]`）」與「已關閉（`⚪ 不做`）」項目，只吐出立即可認領執行的有效任務規格。 |
+| **2. 未來提醒 / 寬限追蹤（Tickler File）** | 追蹤尚未解鎖或有期限條件的事項，到期或條件滿足時自動浮現提醒 | `review_ledger.py` 之 **7 天審查提醒線（`GRACE_DAYS = 7`）** 與待審鎖 | 依目前 `review_ledger.py` 的 `_grace()`，待審只輸出 warning；超過 7 天加註逾期提醒，不因此令全庫驗證失敗。實質閘門在 `task_cli.py claim/complete` 前執行。 |
+| **3. 下一步行動（Next Actions）** | 定義清楚「目標範圍（Context）」與「驗收標準（DoD）」、可立即動手的原子任務 | `python tools/task_cli.py next`；`python tools/task_cli.py show <TASK_ID>` | 依目前程式，`cmd_next` 排除待審筆記、已完成與已關閉任務；`cmd_show` 只顯示指定任務區塊及來源，不負責佇列篩選，也不代表允許認領。 |
 
 ### 3.2 任務與筆記雙層確定性狀態機（Finite State Machine）
 
