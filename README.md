@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 340 項任務：🔴 未做 5／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
+> 共 341 項任務：🔴 未做 6／🟡 進行中 0／🟢 已做 236／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -51,6 +51,7 @@
 | `T-20261213-01` | 🔴 未做 | 低 | 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md` | `C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
 | `T-20261213-02` | 🔴 未做 | 低 | 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md` | `C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
 | `T-20261214-01` | 🔴 未做 | 低 | 撰寫「Gemini 網頁版 Custom Apps 透過 `gemini-local-mcp`＋Tailscale Funnel 作為 Antigravity 額度備援之安全評估」至 `docs/gemini-web-custom-mcp-tailscale-eval.md` | `C:\GitHub\ai-inbox\docs\gemini-web-custom-mcp-tailscale-eval.md`（收錄於集群 3；純唯讀規格與安全邊界評估，不在本機安裝背景排程或開啟常駐 Tailscale Funnel） | [2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | 2026-12-14 |
+| `T-20261214-02` | 🔴 未做 | 低 | 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md` | `C:\GitHub\ai-inbox\docs\openab-switchboard-vs-local-bridge-eval.md`（收錄於集群 3；純唯讀架構評估，不在本機安裝 `openab-sb` 或 `@cairn-ink/memory`） | [2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | 2026-12-14 |
 
 ### 🟢 已做（236 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -62,7 +63,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 284 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 285 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -71,6 +72,7 @@
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](./notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](./notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](./notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
+| 2026-12-14 | 🔴 | ⏳ 待獨立審查｜[Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 0 / 1 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | ⏳ 待獨立審查｜[Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | ⏳ 待獨立審查｜[維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
@@ -95,7 +97,6 @@
 | 2026-12-08 | 🟢 | [InfoQ 評估：Hugging Face《Harness 適配器（Qwen3.8-27B LoRA）》與《safeagents》工具呼叫安全代理層](./notes/2026-12-08-infoq-hf-harness-adapters-safeagents-eval.md) | `huggingface`, `agent-harness`, `lora` | 1 / 1 |
 | 2026-12-08 | 🟢 | [Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 1 / 1 |
 | 2026-12-08 | ⚪ | [徐享《Google AI Pro 每月 200 個 Colab 運算單元 × ComfyUI × AI Agent》評估：CU 費率試算、Colab CLI 與斷點續跑架構](./notes/2026-12-08-es2idea-google-ai-pro-colab-comfyui-eval.md) | `google-colab`, `google-colab-cli`, `google-ai-pro` | 0 / 0 |
-| 2026-12-08 | ⚪ | [就享知 DigiKnow 評估：九黎月《用 Google Colab 雲端 GPU 製作 3 分 25 秒 AI 演唱影片》實務經驗與驗收清單](./notes/2026-12-08-digiknow-colab-cloud-gpu-ai-video-eval.md) | `google-colab`, `google-ai-plan`, `a100` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -313,6 +314,7 @@
 - Flow自動化MCP：[flow-mcp與GoogleFlow評估](./notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md)
 - 隱藏DOM注入防線：[GitLab隱藏指令注入評估](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md)
 - Lean形式化法規評估：[Lean4驗證IRS會計評估](./notes/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval.md)
+- OpenAB共腦室：[Cairn記憶與OpenAB多代理室](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md)
 - Gemini自訂MCP：[Gemini網頁MCP與gemini-local-mcp](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
