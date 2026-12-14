@@ -1,6 +1,6 @@
 ---
 id: "2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval"
-title: "momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界"
+title: "momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：場景分鏡模式與雲端 SaaS 匯出邊界"
 source_url: "https://www.threads.com/@momo.wong.hk/post/DgiNyYVEVj3"
 source_platform: "Threads / ChatGPT Apps"
 author: "momo.wong.hk (CapyFrame)"
@@ -24,7 +24,7 @@ tags:
   - saas
 ---
 
-# momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：SVG 場景分鏡模式與雲端 SaaS 匯出邊界
+# momo.wong.hk《CapyFrame 免費 ChatGPT 2D 動畫影片外掛》評估：場景分鏡模式與雲端 SaaS 匯出邊界
 
 - **來源連結**：[momo.wong.hk Threads 貼文（@momo.wong.hk/post/DgiNyYVEVj3）](https://www.threads.com/@momo.wong.hk/post/DgiNyYVEVj3)（短網址 `https://www.threads.com/share/BAV5xj9wfC`）
 - **官方產品與外掛頁面**：[`capyframe.com/chatgpt`](https://capyframe.com/chatgpt) ｜ [ChatGPT Plugin 頁](https://chatgpt.com/plugins/plugin_asdk_app_6ada3e2d0a688191901a4760371fd1b6?search=capyframe)
@@ -53,7 +53,7 @@ tags:
 - **Who**：`momo.wong.hk`（CapyFrame 開發者）。
 - **What**：上架於 ChatGPT Apps 的 2D 動畫與短影音合成外掛 `CapyFrame`。
 - **Why**：解決純文字 ChatGPT 無法直接輸出帶時間軸與卡拉 OK 字幕的 2D 教學短片，且一般 AI 影片工具按秒收費昂貴的問題。
-- **How**：ChatGPT 生成結構化分鏡計畫與場景向量／插畫 ──▶ CapyFrame 面板即時組裝多軌時間軸與動態字幕 ──▶ 登入 CapyFrame 網頁編輯器微調並匯出 MP4（支援 9:16、16:9、1:1）。
+- **How**：ChatGPT 生成分鏡計畫與場景圖形 ──▶ CapyFrame 面板組裝多軌時間軸與動態字幕 ──▶ 登入 CapyFrame 網頁編輯器微調並匯出 MP4（支援 9:16、16:9、1:1）；內部是否採用 JSON／SVG 與確定性渲染未查證。
 - **When & Where**：適合非工程背景的社群小編或行銷人員，在 ChatGPT 對話框內快速產出 2D 插畫解說短片初稿。
 - **Key Metrics / Numbers**：示範 20 秒直式短片於 ChatGPT 內生成耗時 `1m 38s`；無開源碼或基準測試。
 
@@ -64,4 +64,5 @@ tags:
 - **對應現有系統 / 專案**：
   - 維護者已擁有獨立專案 `code-as-video-studio`（程式化動畫、Remotion / Motion Canvas / FFmpeg / Edge-TTS 管線），可完全本機離線執行、Git 版控且零雲端匯出限制。
 - **落差與處置結論**：
-  - **設計模式可借鏡，工具本身不採納（`status: archived`）**：CapyFrame 驗證了「讓 LLM 專注產分鏡 JSON + 輕量向量圖，再交給確定性渲染引擎組裝時間軸」能大幅降低生片成本；但該產品屬封閉商業雲端 SaaS、需登入外部平台匯出 MP4，無法與本機工作流整合，故僅歸檔備查，不開新任務。
+  - **生成分工與成本假設**：官方說明支持 ChatGPT 產生分鏡計畫與場景圖形、CapyFrame 組裝動畫，以及對話內起草、預覽與修改不扣 CapyFrame AI credits；「分鏡 JSON＋SVG＋確定性渲染」僅為可借鏡的設計推論，產品內部實作未查證。降低總生片成本亦為待驗證假設，尚無包含模型、配音、匯出與訂閱費用的同條件比較。
+  - **整合邊界與處置（`status: archived`）**：依 2026-12-13 審查所引[官方 MCP 文件](https://capyframe.com/mcp)，目前可透過遠端 MCP 整合 Codex／Claude Code，建立影片、配音並取得 MP4；仍依賴帳號、網路與方案額度，無法完全離線渲染。2026-12-05 分析當日是否已提供 MCP 未查證，本次亦未實測整合。基於雲端依賴與成本不確定性，維持歸檔，不開新任務。

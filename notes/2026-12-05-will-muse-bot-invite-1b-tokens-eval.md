@@ -45,6 +45,6 @@ tags:
 ## 1. 落差核對與歸檔結論
 
 - **對應現有系統 / 專案**：
-  - 本機已具備 **Hermes Agent + `agent-relay` + Claude Code / Codex** 本地可控多 Agent 體系（可接本機檔案系統、瀏覽器、排程與 Git worktree，且金鑰與資料完全留在本地）。
+  - 本機已具備 **Hermes Agent + `agent-relay` + Claude Code / Codex** 多 Agent 體系，可在本機執行並接本機檔案系統、瀏覽器、排程與 Git worktree；資料是否外傳取決於模型供應商、外部工具與設定。依 2026-12-13 審查所引 [Claude Code 資料流文件](https://code.claude.com/docs/en/data-usage#local-claude-code-data-flow-and-dependencies)，本機執行仍會透過網路傳送提示與模型輸出；本筆記未查證完整部署資料流及金鑰保存方式，不保證金鑰或資料完全留在本機。
   - **不導入原因**：(1) `Muse Bot` 屬閉源雲端託管商業服務，註冊與區域風控不透明；(2) 所謂「10 億 Tokens」受限於平台指定模型與活動條款（已有用戶反映兌換入口不明或註冊受限）；(3) 本機任務自動化與跨裝置執行需求已由現有架構完整覆蓋。
 - **歸檔結論**：維持 `archived` 作為產業動態存檔，不建立待辦任務。

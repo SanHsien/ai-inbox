@@ -30,7 +30,7 @@ tags:
 - **文中列出 5 個網址核對**：
   1. `supply.madebyoversight.com/sections`（70+ 互動網頁區塊 — **自家商業站**）
   2. `getshipframe.com`（App Store & Play Store 截圖外框工具）
-  3. `supply.madebyoversight.com/?collection=all`（170+ Claude 網站模板 — **自家商業站**）
+  3. [`supply.madebyoversight.com/?collection=all`](https://supply.madebyoversight.com/?collection=all)（商業網站模板庫 — **自家商業站**；僅部分標示 AI-ready 並提供 AI 提示詞，不能把模板總數當作 Claude 可用數量。依 2026-12-13 審查所引[方案說明](https://supply.madebyoversight.com/pricing)修正；分析日總數與 AI-ready 數量未查證，不保留「170+ Claude 網站模板」之說法）
   4. `supply.madebyoversight.com/components`（300 個單檔 `.tsx` React 元件 — **僅 30 個免費且需註冊帳號，完整解鎖 `$39/mo`**）
   5. [`lucide.dev`](https://lucide.dev/)（1,500+ 開源 SVG 圖示，ISC 授權 — 業界標準開源庫）
 - **分析日期**：`2026-12-05`
