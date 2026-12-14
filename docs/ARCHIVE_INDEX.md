@@ -2,12 +2,13 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 281 篇，最新在前）
+## 1. 全庫分析筆記索引（共 282 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](../notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](../notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
+| 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](../notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](../notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](../notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🔴 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](../notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 2 |
