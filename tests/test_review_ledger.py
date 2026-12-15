@@ -1649,7 +1649,7 @@ class RepoLevelTest(Base):
         # R1：用今天的日期，並且只斷言「審查紀錄本身」的錯誤（訊息以 reviews/ 開頭）。筆記待審逾期、缺 written_by、
         # analyzed_at 晚於寫死的日期等，是 verify_inbox 的事；寫死日期會讓合併後第一篇新筆記就把 CI 弄紅。
         notes = bi.load_notes()
-        states, errors = rl.evaluate_all(notes, dt.date.today())
+        states, errors = rl.evaluate_all(notes, bi.repo_today())
         ledgers = [p for p in (bi.REPO_ROOT / "reviews").glob("*.json")
                    if p.name not in (rl.LEGACY_BASELINE_NAME, rl.REMOVED_NAME)]
         for p in ledgers:
@@ -1678,3 +1678,27 @@ class RepoLevelTest(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoRunnerTimezoneTodayTest(unittest.TestCase):
+    """CI 跑在 UTC：判斷「今天」一律用 bi.repo_today()（台灣日期）。f27e79b 漏改一處讓 CI 凌晨變紅（2026-12-15）。"""
+
+    # 只拿來命名檔案、不做日期比較的地方
+    ALLOWED = {
+        ("tools", "review_pipeline.py"): "log 檔名的月份",
+        ("tools", "public_apis_indexer.py"): "產生檔的標示日期",
+        ("tools", "build_index.py"): "repo_today 的說明文字",
+    }
+
+    def test_no_bare_date_today(self):
+        import re
+        pat = re.compile(r"\bdate\.today\(\)")
+        bad = []
+        for folder in ("tools", "tests"):
+            for p in sorted((bi.REPO_ROOT / folder).glob("*.py")):
+                if (folder, p.name) in self.ALLOWED:
+                    continue
+                for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                    if pat.search(line):
+                        bad.append(f"{folder}/{p.name}:{i}")
+        self.assertEqual([], bad, "改用 bi.repo_today()，或把只用來命名的地方加進 ALLOWED")
