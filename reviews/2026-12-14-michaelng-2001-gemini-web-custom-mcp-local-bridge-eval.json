@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-15",
+   "reviewer": "antigravity/gemini-4-carbon-high@e15f188d-a876-4897-b871-dcdcb7959713",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "0dd24f8017aeeed4cc1b5759e5484d0b364e3aee321ee7cf078fccaf4e778989",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval/2026-12-15-01-review-antigravity.md"
+  }
+ ]
+}

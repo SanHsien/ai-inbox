@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-15",
+   "reviewer": "antigravity/gemini-4-carbon-high@e15f188d-a876-4897-b871-dcdcb7959713",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d3983124b7616b6799023961bcd512f31597724436b2b3d0669795933b116966",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval/2026-12-15-01-review-antigravity.md"
+  }
+ ]
+}

@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 3,
    "report": "reviews/reports/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-15",
+   "reviewer": "antigravity/gemini-4-carbon-high@e15f188d-a876-4897-b871-dcdcb7959713",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1cea4bb701f00def17332713f7bc90c285d25429c0cc8642184e7ca946531e92",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval/2026-12-15-02-review-antigravity.md"
   }
  ]
 }
