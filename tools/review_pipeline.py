@@ -38,6 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_index as bi  # noqa: E402
+import antigravity_lane as ag
 import review_ledger as rl  # noqa: E402
 
 SOP = "docs/source-review-sop.md"
@@ -148,6 +149,10 @@ def build_prompt(note: bi.Note, order: WorkOrder, root: Path | None = None) -> s
     if order.lane == "chrome":
         parts += ["", "## 瀏覽器（用 Claude in Chrome，維護者的 Chrome 已登入；先 tabs_create_mcp 開自己的分頁，不碰別人的分頁）", "",
                   sop_section("BROWSER-PRACTICE", root)]
+    elif order.lane == "antigravity":
+        parts += ["", "## 工具", "",
+                  "- 用網頁搜尋與瀏覽器查證；**不要修改 repo 的任何檔案、不要 commit 或 push**，報告只寫在回信裡。",
+                  "- Threads／Facebook／X／Instagram 的留言讀不到就照實寫；範圍不含 `source` 時不必讀留言，只查證核心事實與任務前提。"]
     else:
         parts += ["", "## 工具", "",
                   "- 你在唯讀沙箱，用網頁搜尋與讀取查證；Reddit 可限定 reddit.com 搜尋並讀貼文 JSON。",
@@ -366,6 +371,8 @@ def ingest(slug: str, report_text: str, reviewer: str, lane: str, role: str, sco
     if ident.runtime not in rl.REVIEWER_RUNTIMES:
         raise PipelineError(f"reviewer 的 runtime 只接受 {'/'.join(rl.REVIEWER_RUNTIMES)}，{ident.runtime} 不行"
                             "（維護者本人審查不走這套紀錄：直接改筆記，再由管線審）")
+    if ident.runtime == "antigravity" and not rl.UUID.match(ident.session):
+        raise PipelineError("antigravity 審查者的 session 要是 relay 投遞收據裡完整的 conversation UUID（只能由 ingest-antigravity 入帳）")
     note = bi.parse_note(note_path)
     author_claim = str(note.meta.get("source_review", "")).strip()
     if author_claim not in rl.SOURCE_REVIEW_VALUES:
@@ -757,6 +764,12 @@ def cmd_queue(args) -> int:
 
 def _order(slug: str, lane: str, role: str | None) -> tuple[bi.Note, WorkOrder]:
     note = bi.parse_note(bi.NOTES_DIR / f"{slug}.md")
+    if lane == "antigravity":  # Antigravity 有網頁與瀏覽器工具，接 codex 道的工作
+        matches = [replace(o, lane="antigravity") for o in queue([note], legacy=1)
+                   if o.lane == "codex" and (not role or o.role == role)]
+        if not matches:
+            raise PipelineError(f"{slug} 沒有可交給 antigravity 道的待派工作（只接 codex 道的工作）")
+        return note, matches[0]
     matches = [o for o in queue([note], legacy=1) if o.lane == lane and (not role or o.role == role)]
     if not matches and role == "audit":
         # 覆核要涵蓋全部範圍：原派的那一道讀不到來源時，允許改派另一道（例如 codex 讀不到的非社群來源改走 chrome）
@@ -775,7 +788,7 @@ def check_cli_reviewer(reviewer: str) -> None:
         raise PipelineError("ingest 不接受 codex 身分：Codex 審查只能由 run 從事件取得 thread id 入帳（身分不靠自報）")
     if ident.runtime != "claude":
         raise PipelineError(f"ingest 的 reviewer 只接受 claude/<model>@<CLAUDE_CODE_SESSION_ID>，{ident.runtime} 不行"
-                            "（human、hermes、antigravity、legacy 都不是審查來源；維護者本人審查不走這套紀錄：直接改筆記，再由管線審）")
+                            "（antigravity 只能用 ingest-antigravity 入帳；human、hermes、legacy 都不是審查來源；維護者本人審查不走這套紀錄：直接改筆記，再由管線審）")
     env = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
     if not env:
         raise PipelineError("reviewer 為 claude 時要在 Claude Code 工作階段內執行：環境變數 CLAUDE_CODE_SESSION_ID 沒設")
@@ -829,6 +842,79 @@ def cmd_ingest(args) -> int:
         print(f"[*] 未加 --commit，只寫了檔。驗證通過後自行提交：\n"
               f"    python tools/verify_inbox.py && git add {' '.join(files)} README.md && git commit -m \"chore(review): {entry['verdict']} {args.slug}\" && git push")
     return 0
+
+
+def cmd_antigravity_task(args) -> int:
+    """印出派給 Antigravity 的工單內文（每篇一段審查指示，段首是派工標記）。派工用 agent-relay，見 docs。"""
+    if args.slug:
+        orders = [_order(s, "antigravity", None)[1] for s in args.slug]
+    else:
+        orders = [replace(o, lane="antigravity") for o in queue(lane="codex", legacy=args.legacy)][: args.max]
+    if not orders:
+        print("[*] 沒有可交給 antigravity 道的待審工作", file=sys.stderr)
+        return 1
+    parts = [
+        f"# ai-inbox 獨立審查（{len(orders)} 篇）",
+        "",
+        "下面每一段是一篇筆記的審查指示，彼此獨立，逐篇照做。你只審查，不修改 repo 的任何檔案。",
+        "",
+        "## 回信格式（入帳程式照這個解析，格式不對整篇作廢）",
+        "",
+        "- 回信內文依序放每篇的報告；每篇報告**第一行**單獨寫 `<!-- review: <slug> -->`（slug 照各段標記），下一行起是該篇報告。",
+        "- 每篇報告照該段「交付格式」寫，最後是該篇的 ```json 區塊。",
+        "- 某篇做不完就不要放它的標記，在回信最後說明原因；不要交半份報告。",
+        "",
+    ]
+    for o in orders:
+        note = bi.parse_note(bi.NOTES_DIR / f"{o.slug}.md")
+        parts += ["---", "", ag.order_mark(o.slug, o.sha), f"slug: `{o.slug}`", "", build_prompt(note, o), ""]
+    print("\n".join(parts))
+    return 0
+
+
+def _main_clone(root: Path) -> Path | None:
+    proc = subprocess.run(["git", "-C", str(root), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                          capture_output=True, text=True, check=False, creationflags=rl.NO_WINDOW)
+    return Path(proc.stdout.strip()).parent if proc.returncode == 0 and proc.stdout.strip() else None
+
+
+def cmd_ingest_antigravity(args) -> int:
+    """Antigravity 道入帳：身分（對話 UUID 與實際模型）取自 relay 收據與 App，不接受自報。"""
+    root = bi.REPO_ROOT
+    base: set[str] = set()
+    if args.commit:
+        require_dedicated_worktree(root)
+        base = verify_errors(root)
+    task = ag.find_task(args.task, ag.relay_home())
+    slugs = args.slug or [m.group(1) for m in re.finditer(r"^<!-- order: ([a-z0-9][a-z0-9-]*) [0-9a-f]{64} -->$",
+                                                        str(task.get("body", "")), re.MULTILINE)]
+    snap = Snapshot(root)
+    snap.track("README.md")
+    done, failed, files, jobs = [], [], [], []
+    main = _main_clone(root)
+    for slug in slugs:
+        try:
+            _, o = _order(slug, "antigravity", None)
+            ev = ag.collect(args.task, slug, o.sha, root, main_root=main)
+            entry = ingest(slug, ev.report, ev.reviewer, o.lane, o.role, o.scopes, o.sha,
+                           source_ref=ev.source_ref, snapshot=snap)
+            done.append(f"{slug}:{entry['verdict']}")
+            files.extend(entry_files(slug, entry))
+            jobs.append(dict(slug=slug, report=ev.report, reviewer=ev.reviewer, lane=o.lane, role=o.role,
+                             scopes=o.scopes, sha=o.sha, source_ref=ev.source_ref))
+        except (PipelineError, ag.LaneError) as e:
+            failed.append(f"{slug}: {e}")
+    if done and args.commit:
+        msg = "chore(review): antigravity reviews " + ", ".join(done)
+        print(f"[*] 提交：{commit_and_push(root, msg, list(dict.fromkeys(files)), base, snap, redo=make_redo(root, jobs))}")
+    elif done:
+        bi_main(root)
+        print(f"[*] 未加 --commit，只寫了檔：{' '.join(dict.fromkeys(files))} README.md")
+    for d in done:
+        print(f"[OK] {d}")
+    for f in failed:
+        print(f"[FAIL] {f}")
+    return 1 if failed or not done else 0
 
 
 def cmd_run(args) -> int:
@@ -952,6 +1038,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sha", required=True, help="prompt 印出的派工雜湊")
     p.add_argument("--source-ref", help="審查來源（session、thread）")
     p.add_argument("--commit", action="store_true", help="只准在專用工作樹：驗證沒有新錯誤後，只提交這次寫入的檔案與 README.md 並推送")
+    p = sub.add_parser("antigravity-task", help="印出派給 Antigravity 的審查工單內文")
+    p.add_argument("--slug", action="append", help="指定篇（可重複）；不指定就從 codex 道佇列取")
+    p.add_argument("--max", type=int, default=3)
+    p.add_argument("--legacy", type=int, default=0)
+    p = sub.add_parser("ingest-antigravity", help="核對 relay 收據與 App 紀錄後，把 Antigravity 的審查入帳")
+    p.add_argument("--task", required=True, help="agent-relay 工單 id")
+    p.add_argument("--slug", action="append", help="只入帳這幾篇；不指定就入帳工單裡全部")
+    p.add_argument("--commit", action="store_true", help="只准在專用工作樹：驗證沒有新錯誤後提交並推送")
     p = sub.add_parser("run", help="自動跑 codex 道")
     p.add_argument("--lane", choices=("codex",), default="codex")
     p.add_argument("--max", type=int, default=2)
@@ -966,7 +1060,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--legacy", type=int, default=0)
     args = ap.parse_args(argv)
     try:
-        return {"queue": cmd_queue, "prompt": cmd_prompt, "ingest": cmd_ingest, "run": cmd_run, "cron": cmd_cron}[args.cmd](args)
+        return {"queue": cmd_queue, "prompt": cmd_prompt, "ingest": cmd_ingest, "run": cmd_run, "cron": cmd_cron,
+                "antigravity-task": cmd_antigravity_task, "ingest-antigravity": cmd_ingest_antigravity}[args.cmd](args)
     except PipelineError as e:
         print(f"[FAIL] {e}", file=sys.stderr)
         return 2

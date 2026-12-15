@@ -537,7 +537,7 @@ class IdentityEnforcementTest(Base):
         self.assertTrue(any("覆核要換人" in e for e in self.state().errors))
 
     def test_reviewer_runtime_must_be_claude_or_codex(self):
-        """N1：human、hermes、antigravity 都不能當審查者（也不能 audit）；它們可以當作者。"""
+        """N1：human、hermes 不能當審查者（也不能 audit）；antigravity 只能用 relay 收據裡的完整對話 UUID。它們都可以當作者。"""
         for reviewer in ("human/maintainer@2026-11-22", "hermes/opus-5@whatever-1234", "antigravity/opus-5@whatever-1234"):
             for role in ("review", "audit"):
                 self.setUp()
@@ -545,7 +545,8 @@ class IdentityEnforcementTest(Base):
                 self.add_review(reviewer=reviewer, role=role)
                 st = self.state()
                 self.assertFalse(st.reviewed, (reviewer, role))
-                self.assertTrue(any("runtime 只接受" in e for e in st.errors), (reviewer, role, st.errors))
+                expected = "完整的 conversation UUID" if reviewer.startswith("antigravity/") else "runtime 只接受"
+                self.assertTrue(any(expected in e for e in st.errors), (reviewer, role, st.errors))
 
     def test_forged_human_maintainer_pair_cannot_release_a_note(self):
         """N1 重現：human/maintainer 的 review 加 audit 兩筆放行的做法，現在每一筆都報錯。"""

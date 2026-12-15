@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
-SKIP = {"_judge_common.py"}  # 共用模組，不是指令
+SKIP = {"_judge_common.py", "antigravity_lane.py"}  # 共用模組，不是指令
 
 
 class CliHelpEncodingTest(unittest.TestCase):

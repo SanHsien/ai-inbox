@@ -49,7 +49,7 @@ review_pipeline.py queue ── 依來源平台分派 ──┬─ codex 道：�
 | 日期 | `analyzed_at`／`revised_at` 晚於今天，或 `revised_at` 早於 `analyzed_at` |
 | 審查者獨立 | 審查者的 session 出現在 `written_by`；audit 的 session 與同輪審查者相同（session 比對：小寫後相等，或一方是另一方的前綴，防縮寫） |
 | 紀錄完整 | 欄位缺漏、值不合法、身分格式不符 runtime 規定、報告不存在、日期倒退、紀錄指向不存在的筆記；缺 `hash_version` 或不等於現行版本 |
-| 審查者身分來源 | reviewer 的 runtime 不是 `claude` 或 `codex`（human、hermes、antigravity、legacy 都不行）；audit 的模型不是強模型（強模型綁 runtime） |
+| 審查者身分來源 | reviewer 的 runtime 不是 `claude`、`codex` 或 `antigravity`（human、hermes、legacy 都不行；antigravity 的 session 要是完整 UUID）；audit 的模型不是強模型（強模型綁 runtime） |
 | 紀錄與報告一致 | 報告 header 的身分／雜湊／角色與紀錄不同；結果區塊的 verdict、corrections、scope 與紀錄不同；解析不到結果區塊 |
 | 只追加 | 對每個比對基準（`HEAD`、`AI_INBOX_REVIEW_BASE`、`merge-base HEAD origin/main`，見 2.1）：已提交的紀錄被改、刪、重排；已提交的報告被改或刪；`reviews/removed.json` 被改或刪。`AI_INBOX_REVIEW_BASE` 有設卻抓不到或不是 `HEAD` 的祖先也報錯（可能是 force-push）。已登記移出且筆記已不在的 slug 例外（見 2.6） |
 | 移出清單 | `reviews/removed.json` 格式錯、日期不合法或晚於今天；已登記移出的 slug 又有同名筆記 |
@@ -83,6 +83,11 @@ review_pipeline.py queue ── 依來源平台分派 ──┬─ codex 道：�
 - Codex 道由 Windows 工作排程器每天跑一次 `cron --lane codex`（在專用工作樹同步 `origin/main` 後執行 `run --lane codex --commit`），提交「這次的審查紀錄、報告與 `README.md`」。專用工作樹有上次殘留的改動時，`cron` 先 `reset --hard`＋`clean -fd`（動手前確認路徑確實是 `STATE_DIR/repo` 且在 `git worktree list` 裡；那是管線自己的工作樹，不是任何人的工作目錄）再同步，不會永久卡住。Windows 三問：排程器與被審的 repo／agent 不同生共死；既有的 agent-relay codex 工人關閉網路、做不了網頁查證，所以不重用它；Windows 原生可跑。
 - Chrome 道：只有登入的 Claude in Chrome 讀得到留言。用 Claude Desktop 的排程工作（既有機制）每天跑一次 `cron --lane chrome`：它同步專用工作樹並印出工作樹路徑與待審清單，Claude in Chrome 工作階段把報告草稿存到 `STATE_DIR/drafts/`（工作樹外，cron 建立並印出路徑；cron 的 reset／clean 只動專用工作樹，不會刪它），再 `cd` 進專用工作樹執行 `prompt`／`ingest --commit`。Pro 額度小，只做 Chrome 才能做的「原始資料讀完度」範圍，事實查核留給 Codex。
 - Codex 對話自動出現在派工儀表板（127.0.0.1:8765 讀 Codex 的 state 資料庫），不另做儀表板。
+- **Antigravity 道**（2026-12-15 加，Codex 額度用完時分擔）：接 codex 道的工作，模型用 Carbon 或 Neon（例如 `gemini-4-neon-high`）。
+  1. `antigravity-task --max N`（或 `--slug`）印出工單內文：每篇一段審查指示，段首是 `<!-- order: <slug> <sha> -->`。
+  2. 用 agent-relay 寄給 antigravity，`--ref antigravity-session:new`、`--model <模型>`、`--project` 指向本 repo 的主 clone；sidecar 開新對話並寫投遞收據。
+  3. Antigravity 回信，每篇報告段首 `<!-- review: <slug> -->`。
+  4. `ingest-antigravity --task <工單 id>` 逐篇核對後入帳（`tools/antigravity_lane.py`）：工單是 commander 寄出、簽章有效、專案是本 repo、含這篇目前雜湊的派工標記；投遞收據是成功開新對話（不是續寫、沒被判中斷）；回信是 antigravity 寄出、簽章有效、回覆這張工單、不是中斷通知；模型向 App 查對話實際用的 planModel，再用 App 的模型清單換成名稱，而且要等於收據記錄的指定模型（`model`、`model_applied`）。App 在指定的模型不可用時會默默退回預設模型（實測），所以只採用 App 記錄的模型；查到的不是 Carbon／Neon 就不收。
 
 ### 2.5 審查被驗收
 
@@ -119,7 +124,7 @@ audit 的 session 不能是作者，也不能是同輪審查者；audit 的範�
 - 防的是**疏忽與自我放行**（自己標 full、沒人看、改完不重審），不是惡意偽造：能推 main 的 agent 都能改驗證器或寫假報告。偽造要同時寫出一致的報告與紀錄，會在 diff 裡留下痕跡；REVIEW.md 記錄這個邊界。
 - **偽造的難度照實寫**：`ingest` 會代寫報告格式，所以「會用 CLI」不構成防線；現在靠這幾道提高門檻——session 依 runtime 規定格式（claude／codex 要完整 UUID，不能縮寫來躲比對）、`claude` 身分要等於 `CLAUDE_CODE_SESSION_ID`、Codex 審查只能由 `run` 從事件取 thread id 入帳、紀錄與報告逐項一致、已提交的紀錄與報告只追加。仍然**不防蓄意偽造**：能直接改檔的 agent 可以同時寫出一致的假報告與假紀錄、或設環境變數，只是會在 diff 與 git 歷史裡留下痕跡。
 - 身分是自報的 session id；Codex 道由 `run` 從 Codex 的 JSON 事件取得 thread id，不靠審查者自報。
-- **審查者身分的來源只剩兩種**：`claude`（`ingest` 要求 session 等於 `CLAUDE_CODE_SESSION_ID`）與 `codex`（只能由 `run` 從事件取 thread id 入帳）。human、hermes、antigravity 不能當審查者：早先它們沒有任何身分檢查，兩行指令就能自寫報告、自審放行。**已知極限**：Claude 的模型名是自報的（Sonnet 工作階段可以自稱 opus，驗證器分辨不出來），也能自設環境變數；強模型清單防的是疏忽，不是蓄意。維護者本人審查不走這套紀錄：直接改筆記，再由管線審。
+- **審查者身分的來源有三種**：`claude`（`ingest` 要求 session 等於 `CLAUDE_CODE_SESSION_ID`）、`codex`（只能由 `run` 從事件取 thread id 入帳）與 `antigravity`（只能由 `ingest-antigravity` 從 relay 投遞收據取對話 UUID、向 App 查實際模型，見 2.4）。human、hermes 不能當審查者：它們沒有身分檢查，兩行指令就能自寫報告、自審放行；antigravity 早先也因此被排除，2026-12-15 補上身分來源後才開放。antigravity 道的已知極限：能改本機檔案的 agent 可以偽造收據檔；sidecar 與 Antigravity 共用簽章金鑰。**已知極限**：Claude 的模型名是自報的（Sonnet 工作階段可以自稱 opus，驗證器分辨不出來），也能自設環境變數；強模型清單防的是疏忽，不是蓄意。維護者本人審查不走這套紀錄：直接改筆記，再由管線審。
 - **雜湊算法定版**：見 2.1。雜湊算法改版曾讓唯一一筆真實審查紀錄（5 處更正）靜默失效，因為紀錄綁在舊算法的雜湊上。現在 `HASH_VERSION` 加 golden 測試擋住悄悄改動；真的要改，必須同時遷移基準與紀錄。
 - 雜湊不含的任務欄位只剩 `task_cli` 會寫的樣子（見 2.1）。**實際剩下的窗口**只有兩處：任務的**關閉理由**（`⚪ 不做（…）` 括號裡的文字）與**已完成任務的單行證據**（`實作紀錄 / 證據` 與 `完成日期` 的值）；這兩處的文字不受審查保護，那是任務證據，不是分析內容。要分析內容受保護就別寫進這裡。未完成任務的 `完成日期`／`實作紀錄 / 證據` 只有空值或固定的範本佔位字串（`review_ledger.PLACEHOLDER_VALUES` 白名單，來源是範本與現有筆記實際用過的寫法）才略過，其他 `*（` 開頭的任意文字算進雜湊；重複的欄位行、不同縮排、續行、非標準值也都算進雜湊。
 - **待審逾期是強制機制**：任何一篇待審超過 7 天，所有人的 `verify_inbox` 都會失敗，流程 A／B 的提交閘門跟著被擋。若 Codex 道停擺超過 7 天，處理方式是修好 Codex 道，或由整合者改派 Chrome 道把它審完。

@@ -176,7 +176,8 @@ class IngestTest(PipelineBase):
             for role in ("review", "audit"):
                 with self.assertRaises(rp.PipelineError, msg=reviewer) as ctx:
                     self.ingest(report(), reviewer=reviewer, role=role)
-                self.assertIn("runtime 只接受", str(ctx.exception))
+                expected = "完整的 conversation UUID" if reviewer.startswith("antigravity/") else "runtime 只接受"
+                self.assertIn(expected, str(ctx.exception))
         self.assertFalse((self.root / "reviews" / f"{self.slug}.json").exists())
 
     def test_reviewer_is_normalized_before_it_is_recorded(self):

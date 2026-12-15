@@ -46,7 +46,7 @@ ROLES = ("review", "audit")
 VERDICTS = ("pass", "changes_requested")
 SOURCE_REVIEW_VALUES = ("full", "partial", "unavailable")
 RUNTIMES = ("claude", "codex", "antigravity", "hermes", "human", "legacy")  # written_by（作者）可用全部
-REVIEWER_RUNTIMES = ("claude", "codex")  # 審查者只有這兩種：管線只有 codex 道（run）與 chrome 道（Claude in Chrome）
+REVIEWER_RUNTIMES = ("claude", "codex", "antigravity")  # antigravity 只能由 ingest-antigravity 從 relay 投遞收據取身分（2026-12-15）
 # 雜湊算法版本。analysis_text 的任何改動都會讓 main 上所有審查紀錄與 legacy 基準失效，所以定版：
 # 要改就必須寫遷移（重算基準、把仍對應現行內容的紀錄重新派審）並遞增這個值；tests 有 golden 測試擋住悄悄改動。
 HASH_VERSION = 1
@@ -60,6 +60,9 @@ CORRECTIONS_TRIGGER = 0  # 已停用「歷史更正數觸發 audit」（2026-12-
 STRONG_MODEL = {
     "claude": re.compile(r"^opus-\d+(?:\.\d+)?$", re.IGNORECASE),
     "codex": re.compile(r"^gpt-6(?:\.\d+)?-(?:sol|astra)$", re.IGNORECASE),
+    # antigravity 的模型由 ingest-antigravity 向 App 查對話實際用的模型（不是派工時指定的、也不是自報），
+    # 只有 Carbon／Neon 的 high、xhigh 算強模型。
+    "antigravity": re.compile(r"^gemini-\d+(?:\.\d+)?-(?:carbon|neon)-(?:high|xhigh)$", re.IGNORECASE),
 }
 
 IDENTITY = re.compile(r"^(?P<runtime>[a-z][a-z0-9-]*)/(?P<model>[A-Za-z0-9._-]+)@(?P<session>[A-Za-z0-9._:-]+)$")
@@ -370,6 +373,8 @@ def _validate_entry(name: str, idx: int, r, slug: str, root: Path, today: dt.dat
     elif ident and ident.runtime not in REVIEWER_RUNTIMES:
         errs.append(f"{where}: reviewer 的 runtime 只接受 {'/'.join(REVIEWER_RUNTIMES)}（管線只有 codex 道與 chrome 道；"
                     f"{ident.runtime} 可以當作者，不能當審查者；維護者本人審查不走這套紀錄：直接改筆記，再由管線審）")
+    elif ident and ident.runtime == "antigravity" and not UUID.match(ident.session):
+        errs.append(f"{where}: antigravity 審查者的 session 要是 relay 投遞收據裡完整的 conversation UUID")
     if not ident:
         errs.append(f"{where}: reviewer 需為 <runtime>/<model>@<session>，runtime 為 {'/'.join(REVIEWER_RUNTIMES)}，session 要完整 UUID")
     if r.get("hash_version") != HASH_VERSION:

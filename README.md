@@ -420,12 +420,13 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 這些 repo 都保留了搬移檔案原本的 git 歷史；搬走的筆記與任務不再列入本 repo 的任務總表。
 
 <!-- BEGIN GENERATED: catalog -->
-### 1. CLI 工具與驗證器（`tools/`，共 31 支）
+### 1. CLI 工具與驗證器（`tools/`，共 32 支）
 | 腳本 | 用途 | 對應測試 |
 | :--- | :--- | :--- |
 | [`tools/task_cli.py`](./tools/task_cli.py) | AI 與維護者共用的任務佇列查詢、認領、結案與狀態同步 CLI | [`tests/test_inbox.py`](./tests/test_inbox.py) |
 | [`tools/build_index.py`](./tools/build_index.py) | 從 notes/*.md（唯一資料來源）產生 README.md 內的任務總表、文章索引與知識圖譜 | [`tests/test_inbox.py`](./tests/test_inbox.py) |
 | [`tools/verify_inbox.py`](./tools/verify_inbox.py) | 驗證 ai-inbox 的契約完整性（CI 與本地共用） | [`tests/test_inbox.py`](./tests/test_inbox.py) |
+| [`tools/antigravity_lane.py`](./tools/antigravity_lane.py) | Antigravity 審查道：審查者身分只取自 relay 的派工紀錄與 Antigravity App 自己的對話紀錄，不靠審查者自報 | [`tests/test_antigravity_lane.py`](./tests/test_antigravity_lane.py) |
 | [`tools/audit_fullstack_security.py`](./tools/audit_fullstack_security.py) | 全端商業網站上線前資安與架構自檢工具 | [`tests/test_audit_fullstack_security.py`](./tests/test_audit_fullstack_security.py) |
 | [`tools/audit_skills_context_budget.py`](./tools/audit_skills_context_budget.py) | Agent Skills 上下文預算稽核工具 | [`tests/test_audit_skills_context_budget.py`](./tests/test_audit_skills_context_budget.py) |
 | [`tools/audit_surgical_diff.py`](./tools/audit_surgical_diff.py) | 外科手術式修改（Surgical Changes）的 Git 變更範圍審查。唯讀，不改任何檔案、不改 git 狀態 | [`tests/test_audit_surgical_diff.py`](./tests/test_audit_surgical_diff.py) |
