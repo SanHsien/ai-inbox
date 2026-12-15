@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-11-19-elementalsouls-claude-bughunter-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-15",
+   "reviewer": "antigravity/gemini-4-neon-high@69000823-c78b-40ab-9650-e3c13312e26e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a350888dd7fb9bf5ad1a4f7eb48daa605f1e0a211668b58a370d30090ab2c8b9",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-19-elementalsouls-claude-bughunter-eval/2026-12-15-02-review-antigravity.md"
   }
  ]
 }

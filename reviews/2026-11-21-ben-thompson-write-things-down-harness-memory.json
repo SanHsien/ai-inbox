@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 3,
    "report": "reviews/reports/2026-11-21-ben-thompson-write-things-down-harness-memory/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-15",
+   "reviewer": "antigravity/gemini-4-neon-high@69000823-c78b-40ab-9650-e3c13312e26e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "bda90f7448365a1d0ddd7aff1043ab802eca178f58b3719722b75a982abfa212",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-21-ben-thompson-write-things-down-harness-memory/2026-12-15-02-review-antigravity.md"
   }
  ]
 }
