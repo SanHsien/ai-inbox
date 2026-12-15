@@ -140,6 +140,33 @@ def _ls_endpoints() -> list[tuple[str, str]]:
         raise LaneError(f"找不到執行中的 Antigravity App（{type(exc).__name__}）；開著 App 再入帳") from None
 
 
+def model_cache_path() -> Path:
+    """App 回報過的 planModel → 模型名稱對照。模型額度用完時 App 會把各強度收成一項「停用」，清單裡就查不到原本的 id。"""
+    state = os.environ.get("AI_INBOX_REVIEW_STATE") or Path.home() / "codex-work" / "ai-inbox-review"
+    return Path(state) / "antigravity-models.json"
+
+
+def _remember_models(configs: list, cache: Path) -> dict:
+    """把這次 App 清單裡的 Carbon／Neon 對照併進快取並寫回；回傳合併後的對照。"""
+    try:
+        known = json.loads(cache.read_text(encoding="utf-8"))
+        if not isinstance(known, dict):
+            known = {}
+    except (OSError, ValueError):
+        known = {}
+    for c in configs:
+        placeholder = (c.get("modelOrAlias") or {}).get("model")
+        model = model_from_label(str(c.get("label", "")))
+        if isinstance(placeholder, str) and model:
+            known[placeholder] = model
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    except OSError:
+        pass
+    return known
+
+
 def _agentapi_argv() -> list[str]:
     cfg = _load(antigravity_home() / "config.json")
     argv = (cfg.get("antigravity") or {}).get("agentapi_argv")
@@ -148,8 +175,11 @@ def _agentapi_argv() -> list[str]:
     return [str(a) for a in argv]
 
 
-def app_model(conversation: str) -> str:
-    """向 App 查對話實際的 planModel，再用 App 的模型清單換成 gemini-<版本>-<名稱>-<強度>。"""
+def app_model(conversation: str, cache: Path | None = None) -> str:
+    """向 App 查對話實際的 planModel，再用 App 的模型清單換成 gemini-<版本>-<名稱>-<強度>。
+
+    清單裡查不到時（額度用完，App 暫時不列各強度），改用先前從 App 清單記下的對照。"""
+    cache = cache or model_cache_path()
     argv = _agentapi_argv()
     errors = []
     for base, token in _ls_endpoints():
@@ -168,12 +198,15 @@ def app_model(conversation: str) -> str:
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             errors.append(type(exc).__name__)
             continue
+        known = _remember_models(configs, cache)
         for c in configs:
             if (c.get("modelOrAlias") or {}).get("model") == placeholder:
                 model = model_from_label(str(c.get("label", "")))
                 if not model:
                     raise LaneError(f"對話 {conversation} 實際用的是「{c.get('label')}」，不是 Carbon／Neon，不收")
                 return model
+        if placeholder in known:
+            return known[placeholder]
         raise LaneError(f"對話 {conversation} 的模型 {placeholder} 不在 App 的模型清單裡（多半是指定的模型不可用、退回預設模型）")
     raise LaneError(f"查不到對話 {conversation} 的模型（{', '.join(errors) or '沒有可用的 App'}）")
 

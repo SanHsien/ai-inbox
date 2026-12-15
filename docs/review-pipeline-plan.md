@@ -87,7 +87,7 @@ review_pipeline.py queue ── 依來源平台分派 ──┬─ codex 道：�
   1. `antigravity-task --max N`（或 `--slug`）印出工單內文：每篇一段審查指示，段首是 `<!-- order: <slug> <sha> -->`。
   2. 用 agent-relay 寄給 antigravity，`--ref antigravity-session:new`、`--model <模型>`、`--project` 指向本 repo 的主 clone；sidecar 開新對話並寫投遞收據。
   3. Antigravity 回信，每篇報告段首 `<!-- review: <slug> -->`。
-  4. `ingest-antigravity --task <工單 id>` 逐篇核對後入帳（`tools/antigravity_lane.py`）：工單是 commander 寄出、簽章有效、專案是本 repo、含這篇目前雜湊的派工標記；投遞收據是成功開新對話（不是續寫、沒被判中斷）；回信是 antigravity 寄出、簽章有效、回覆這張工單、不是中斷通知；模型向 App 查對話實際用的 planModel，再用 App 的模型清單換成名稱，而且要等於收據記錄的指定模型（`model`、`model_applied`）。App 在指定的模型不可用時會默默退回預設模型（實測），所以只採用 App 記錄的模型；查到的不是 Carbon／Neon 就不收。
+  4. `ingest-antigravity --task <工單 id>` 逐篇核對後入帳（`tools/antigravity_lane.py`）：工單是 commander 寄出、簽章有效、專案是本 repo、含這篇目前雜湊的派工標記；投遞收據是成功開新對話（不是續寫、沒被判中斷）；回信是 antigravity 寄出、簽章有效、回覆這張工單、不是中斷通知；模型向 App 查對話實際用的 planModel，再用 App 的模型清單換成名稱，而且要等於收據記錄的指定模型（`model`、`model_applied`）。模型額度用完時，App 會把 Carbon／Neon 的各強度收成一項停用的模型，清單裡就查不到對話用的 id；所以每次查詢都把 App 清單裡的對照記到 `STATE_DIR/antigravity-models.json`，清單查不到時改用這份對照（對照仍來自 App，不是人工填寫）。App 在指定的模型不可用時會默默退回預設模型（實測），所以只採用 App 記錄的模型；查到的不是 Carbon／Neon 就不收。
 
 ### 2.5 審查被驗收
 

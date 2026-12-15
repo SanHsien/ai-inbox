@@ -171,3 +171,22 @@ class MainCloneTest(unittest.TestCase):
         main = rp._main_clone(repo)
         self.assertIsNotNone(main)
         self.assertTrue((main / ".git").exists(), main)
+
+
+class ModelCacheTest(unittest.TestCase):
+    def test_cache_keeps_ids_seen_while_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d) / "m.json"
+            listed = [{"label": "Gemini 4 Carbon (High)", "modelOrAlias": {"model": "MODEL_PLACEHOLDER_M427"}},
+                      {"label": "Gemini 4 Hydrogen (High)", "modelOrAlias": {"model": "MODEL_PLACEHOLDER_M525"}}]
+            self.assertEqual({"MODEL_PLACEHOLDER_M427": "gemini-4-carbon-high"}, ag._remember_models(listed, cache))
+            exhausted = [{"label": "Gemini 4 Carbon", "modelOrAlias": {"model": "MODEL_PLACEHOLDER_M670"}}]
+            known = ag._remember_models(exhausted, cache)
+            self.assertEqual("gemini-4-carbon-high", known["MODEL_PLACEHOLDER_M427"])
+            self.assertNotIn("MODEL_PLACEHOLDER_M670", known)  # 沒有強度的標籤不算可識別的模型
+
+    def test_corrupt_cache_is_ignored(self):
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d) / "m.json"
+            cache.write_text("not json", encoding="utf-8")
+            self.assertEqual({}, ag._remember_models([], cache))

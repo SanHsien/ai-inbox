@@ -864,6 +864,14 @@ def cmd_antigravity_task(args) -> int:
         "- 每篇報告照該段「交付格式」寫，最後是該篇的 ```json 區塊。",
         "- 某篇做不完就不要放它的標記，在回信最後說明原因；不要交半份報告。",
         "",
+        "## 交件步驟（照順序一次做完，中間不要停下來等）",
+        "",
+        "1. 把回信內文存成你 scratch 資料夾裡的一個 .md 檔。",
+        "2. 照收信通知裡的指令回信：`--from antigravity --to commander --kind result --reply-to <這封工單的 ID>`，"
+        "`--home` 用通知裡同一個，內文用 `--body-file` 指向第 1 步的檔案。",
+        "3. ack 這封工單（同一個 `--home`，`--agent antigravity`）。",
+        "- 指令遇到 `Access is denied` 這類終端機錯誤，換一個新的終端機重試；第二次還失敗，就把錯誤原文寫在對話裡。",
+        "",
     ]
     for o in orders:
         note = bi.parse_note(bi.NOTES_DIR / f"{o.slug}.md")
