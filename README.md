@@ -63,11 +63,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 286 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 287 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
+| 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](./notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | 🔴 | ⏳ 待獨立審查｜[Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 0 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](./notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
@@ -96,7 +97,6 @@
 | 2026-12-08 | 🟢 | [Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 1 / 1 |
 | 2026-12-08 | ⚪ | [iThome 評估：《mjmirza/app-store-compliance》用 JSON 規則庫＋Skill＋PreToolUse Hook 把關 App 上架合規](./notes/2026-12-08-ithome-app-store-compliance-skill-hook-eval.md) | `app-store-compliance`, `agent-skills`, `pre-tool-use-hook` | 0 / 0 |
 | 2026-12-08 | 🟢 | [InfoQ 評估：Hugging Face《Harness 適配器（Qwen3.8-27B LoRA）》與《safeagents》工具呼叫安全代理層](./notes/2026-12-08-infoq-hf-harness-adapters-safeagents-eval.md) | `huggingface`, `agent-harness`, `lora` | 1 / 1 |
-| 2026-12-08 | 🟢 | [Facebook 駱君昊（Hao0321）開源工程 Skill《claude-skill-code-cleanup》v0.25.0 評估：唯讀技術債稽核、變異測試與精確 Token 上限路由](./notes/2026-12-08-hao0321-claude-skill-code-cleanup-rd-eval.md) | `code-cleanup`, `mutation-testing`, `context-budget` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -317,6 +317,7 @@
 - Lean形式化法規評估：[Lean4驗證IRS會計評估](./notes/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval.md)
 - OpenAB共腦室：[Cairn記憶與OpenAB多代理室](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md)
 - Gemini自訂MCP：[Gemini網頁MCP與gemini-local-mcp](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md)
+- 6AI異質喚醒實測：[6AI異質喚醒與DO持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)

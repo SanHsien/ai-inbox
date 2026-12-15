@@ -2,11 +2,12 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 286 篇，最新在前）
+## 1. 全庫分析筆記索引（共 287 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](../notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
+| 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](../notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](../notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | 🔴 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](../notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 0 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](../notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
