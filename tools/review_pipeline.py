@@ -488,7 +488,7 @@ def notify_codex_limit(what: str, line: str) -> bool:
     bash = shutil.which("bash")
     if not sender.is_file() or not bash:
         return False
-    text = f"Codex 額度用完（ai-inbox 審查排程）：{what}\n{line}\n換好帳號後排程每 4 小時會自動接續。"
+    text = f"Codex 額度用完（ai-inbox 審查排程）：{what}\n{line}\n換好帳號後，排程下一輪會自動接續。"
     try:
         r = subprocess.run([bash, str(sender), text], capture_output=True, timeout=60, creationflags=rl.NO_WINDOW)
     except (OSError, subprocess.TimeoutExpired):
