@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-28-grok-oauth-subscription-proxy-api-bypass",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280ec-9452-7173-b73f-f1594e44718c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "01f0881811ae731dc880a92b8712c70a83f9f467a035e83157c93fa69ccf8969",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 5,
+   "report": "reviews/reports/2026-10-28-grok-oauth-subscription-proxy-api-bypass/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

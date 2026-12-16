@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-28-thorsten-ball-how-i-work-with-agents-2026",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280e5-4c73-7a40-a2d0-8285e9a2ab1e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3e2cc3ae03db30fcc04311ec2d16b94f0b8f366f6d4b422263f22c2e682c86e0",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-28-thorsten-ball-how-i-work-with-agents-2026/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

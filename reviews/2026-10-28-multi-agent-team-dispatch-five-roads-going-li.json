@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-28-multi-agent-team-dispatch-five-roads-going-li",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280e7-c485-7982-9024-d2c80855b597",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "21f2a887adbab5e9814a0a8517549bc102de4272bcd1b63bd3d150d65411d7d2",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-28-multi-agent-team-dispatch-five-roads-going-li/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

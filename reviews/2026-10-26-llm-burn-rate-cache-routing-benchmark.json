@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-llm-burn-rate-cache-routing-benchmark",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280f3-3c2a-7153-bad6-c73b1545f850",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b536075f3ba730cd6ed64a51d550e7700034d3077938f80b719053729c066a5f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-26-llm-burn-rate-cache-routing-benchmark/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

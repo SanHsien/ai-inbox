@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-dvk-lab-70-webgl-shader-hero-sections",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280d6-60b6-78d1-a195-2748751ede04",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e434213dd01434a718047d464471efb286a4edfd88be98c39fcfdfeac8c8b83e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-31-dvk-lab-70-webgl-shader-hero-sections/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-claude-code-hierarchical-multi-model-orchestration",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280e2-91a2-77d1-ba93-7b15032dfb0f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ad649f35e40e59aa1e993f1ce4bd7b9cb3b422f8b2959a2e0f42a13ebb816571",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-31-claude-code-hierarchical-multi-model-orchestration/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

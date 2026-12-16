@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-cloudflare-agents-sdk-browser-run-verification-loop",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a280dc-52e7-79f2-83f8-ef81da700a05",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "8d17740d1093997ca013b0f6c058a497de294a40dbbab88081a6c097cad79d8d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-10-31-cloudflare-agents-sdk-browser-run-verification-loop/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
