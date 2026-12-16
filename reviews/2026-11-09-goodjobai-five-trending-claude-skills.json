@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-09-goodjobai-five-trending-claude-skills",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a27ffc-3c87-77e1-a14c-94c18e48dd81",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "cbb4af0680467f654220d1e1f10f590d08797c9f0847d7cb202dbbaad9e56d35",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-09-goodjobai-five-trending-claude-skills/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

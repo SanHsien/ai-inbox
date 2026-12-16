@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28005-6c9c-7123-bbf3-a3130ea46d73",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e005c21db2daed73100c4dfac0d21366b0ab941ff58f09328afb46be5d32162a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 5,
+   "report": "reviews/reports/2026-11-08-jackiechin073-claude-youtube-8-prompts-vs-agent-skills/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

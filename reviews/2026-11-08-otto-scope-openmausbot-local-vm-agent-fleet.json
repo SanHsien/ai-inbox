@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a27ffe-aced-7ff0-b0e7-6604d5b8631c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "00102caffed0facff85c5f23c769c4975e4e7664a8a630c444dea35d98a7f832",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

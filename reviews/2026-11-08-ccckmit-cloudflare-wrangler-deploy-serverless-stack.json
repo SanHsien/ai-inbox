@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28011-92a4-7460-9157-c34bbdde8d24",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1b6069b7a93b106e2fb9f538cd52685c915d156bbcd8a84b38f42e782dd2ed49",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

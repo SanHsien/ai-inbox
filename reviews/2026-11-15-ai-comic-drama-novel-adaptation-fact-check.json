@@ -16,6 +16,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-15-ai-comic-drama-novel-adaptation-fact-check/2026-12-16-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a27ff3-45fe-7352-93e2-f4fdb71873db",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "e465fcc36a876aa67453a955d691c7ffa5400003028e97a8a22313e6f3cfc897",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-ai-comic-drama-novel-adaptation-fact-check/2026-12-17-02-review-codex.md"
   }
  ]
 }

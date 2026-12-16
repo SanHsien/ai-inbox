@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-10-asha-muse-registration-vpn-referral-evaluation",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a27ff9-cdfb-78d3-af55-2c24ea05bd98",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e27e915f59d6c47e232dfa8a584d7db5f5655782aef3c6cd4d15cf7053058d85",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-10-asha-muse-registration-vpn-referral-evaluation/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

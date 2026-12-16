@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-10-darkschen-claude-code-5-hour-limit-self-wakeup-loop",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a27ff7-b47b-72e3-8b9b-4718ef0c1112",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1f9ec9576459a8c81c29d69ce1876cf6984237221d082afafc3c5d4af3895646",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-10-darkschen-claude-code-5-hour-limit-self-wakeup-loop/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

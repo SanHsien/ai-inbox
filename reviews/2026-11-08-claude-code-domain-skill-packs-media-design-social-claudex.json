@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-08-claude-code-domain-skill-packs-media-design-social-claudex",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2800e-66ad-7052-9cd9-08d1689fdff2",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5a07b31e35ef84b0eca83c8b810f1726709b735db4a06f99e97525ca1ec60088",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-08-claude-code-domain-skill-packs-media-design-social-claudex/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-07-willh-doggy8088-answer-me-with-html-zhtw-fork",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28016-8a65-7a43-b1af-f89e1afc7678",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "81bc744eb98aaa50cf691901cba358c940b84395c2f9dfe069b81399dc33d80a",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-07-willh-doggy8088-answer-me-with-html-zhtw-fork/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
