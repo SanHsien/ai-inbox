@@ -31,6 +31,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval/2026-12-13-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@875ed8a9-cd9c-4133-aa4f-6ed59b4e6576",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fb1cc53425ae36d065880e2da4a84d38c75447d054db497cd2c1cc7f207caa5a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-momo-wong-hk-capyframe-chatgpt-video-plugin-eval/2026-12-16-03-review-antigravity.md"
   }
  ]
 }

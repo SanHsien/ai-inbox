@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@875ed8a9-cd9c-4133-aa4f-6ed59b4e6576",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c1d8f1e5fc622b184c9986c79a53e195ae82278a621c7204171de9628125987d",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-laeshaai-8-repos-long-video-to-shorts-eval/2026-12-16-02-review-antigravity.md"
   }
  ]
 }

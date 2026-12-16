@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval/2026-12-13-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@875ed8a9-cd9c-4133-aa4f-6ed59b4e6576",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2ad84cb272a151b3510be6356ad62e9b40ab86ef9e1bd1bec398c4026d7997a8",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval/2026-12-16-02-review-antigravity.md"
   }
  ]
 }
