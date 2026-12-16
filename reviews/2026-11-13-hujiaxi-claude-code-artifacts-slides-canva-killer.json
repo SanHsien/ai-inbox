@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f8c-a6b2-7833-bd6c-ee86e617ffa4",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "1dd28046bf82b9cccfa9c1d4637802292b144ddce2444bd7f3c6a8398d07664e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

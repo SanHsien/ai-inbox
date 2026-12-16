@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-amazon-associates-shopee-affiliate-fact-check",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f85-69d3-7ce3-87bb-14463eb5be4b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "468c7d3a95f2e1afa24d08c6a90b01b2bbcb14d3ee6c4457ec42e198479ad980",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-15-amazon-associates-shopee-affiliate-fact-check/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

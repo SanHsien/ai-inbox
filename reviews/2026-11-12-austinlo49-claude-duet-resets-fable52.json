@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-12-austinlo49-claude-duet-resets-fable52",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f8e-de3b-7361-a992-20e91983db70",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a4998d4774ff4824bc80458233e53c59e81f670d62d4b16adcab197e40dd3c4a",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-12-austinlo49-claude-duet-resets-fable52/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

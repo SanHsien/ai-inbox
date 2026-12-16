@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-11-aiposthub-meta-astryx-open-source-design-system-agent-ready",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f90-dd76-7540-ab52-a261d7d2d6cc",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6caeac963ffca46c59096454c524b3d7322e6e6e85990a4cf63d772c54ee2acc",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-11-aiposthub-meta-astryx-open-source-design-system-agent-ready/2026-12-16-01-review-codex.md"
+  }
+ ]
+}
