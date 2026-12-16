@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-14-gpt-6-1-terra-codex-work-quota-fast-mode-routing",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f38-54ee-7b23-b496-69518dfd7cd0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ff02e4444c3f18cab7908db760a8541409c3a62df6ed959c38d7eae584d1fdf8",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-14-gpt-6-1-terra-codex-work-quota-fast-mode-routing/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

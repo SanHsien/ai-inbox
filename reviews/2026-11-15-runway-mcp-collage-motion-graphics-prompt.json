@@ -17,6 +17,23 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-15-runway-mcp-collage-motion-graphics-prompt/2026-12-16-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f17-eb3a-7b81-92cf-f10812214208",
+   "role": "audit",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a273a88e1e3d055c5b83a85dab8415822a554dad8e9c3102e030b34ba5a9f431",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-runway-mcp-collage-motion-graphics-prompt/2026-12-16-02-audit-codex.md"
   }
  ]
 }

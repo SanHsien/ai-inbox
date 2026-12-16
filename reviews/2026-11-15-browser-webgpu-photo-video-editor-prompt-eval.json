@@ -1,0 +1,21 @@
+{
+ "note": "2026-11-15-browser-webgpu-photo-video-editor-prompt-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f30-574d-7081-876d-d914048a1efa",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "43a42569732800fb3cf182b5b7624fee5db1ce81a4f8e68a2d1924ba557252da",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-15-browser-webgpu-photo-video-editor-prompt-eval/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f25-675c-77c2-9af3-36d1c5e1439d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2d06aee629900bb246fdc9cd026530687896aa33a0ba3e300a18e20196e60c4c",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-claude-opus-5-5-prompt-audit-and-api-migration/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

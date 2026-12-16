@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-chatgpt-dots-custom-permissions-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f29-f1c2-7001-acdd-5e898daac7cf",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "40015771b5b9779b0fe1640a546e9d0a7aedb35f0acaabf918b3837973136645",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-15-chatgpt-dots-custom-permissions-eval/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

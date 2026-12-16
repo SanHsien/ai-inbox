@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-cross-agent-pr-demo-video-delivery-workflow",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f1e-c6cc-7090-912c-abbf3e6c5467",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3dffbe03bf23f34215ceb638b10fd79426e47010468bccf1dfa23b5aee2d4dce",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-cross-agent-pr-demo-video-delivery-workflow/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

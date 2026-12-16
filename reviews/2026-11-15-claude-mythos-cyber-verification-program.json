@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-claude-mythos-cyber-verification-program",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f27-b806-7b61-a42a-b2f37a27ae9d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d577c71be7ffdaa9de4b123bcea9fa8d2d2f26fa64329590ea20e5872ea52510",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-claude-mythos-cyber-verification-program/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

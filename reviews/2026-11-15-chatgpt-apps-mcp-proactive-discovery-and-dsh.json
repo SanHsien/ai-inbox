@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f2c-267f-7200-8345-3bb594464f0d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "585a316bfa960e836b502014f68ecf526854ab49587f1b241ed447bcb900f106",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

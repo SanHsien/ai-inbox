@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-14-jackle-chen-claude-code-super-pm-and-claude-inbox",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27f36-206c-7f20-9a38-1ae6ad2c0839",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b3420db1271acd87ce9294d73ff414d6ede92fdb35d582832caf81c23663966d",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-14-jackle-chen-claude-code-super-pm-and-claude-inbox/2026-12-16-01-review-codex.md"
+  }
+ ]
+}
