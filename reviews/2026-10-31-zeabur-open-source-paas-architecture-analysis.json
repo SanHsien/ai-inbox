@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-zeabur-open-source-paas-architecture-analysis",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2807f-9383-73d2-8526-193889128116",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d7f55e3b9a14de2b9af733687d3183b672b735ccf77ba2dfb374be169f840d98",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-31-zeabur-open-source-paas-architecture-analysis/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

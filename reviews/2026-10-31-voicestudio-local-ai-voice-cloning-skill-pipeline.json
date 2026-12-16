@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-voicestudio-local-ai-voice-cloning-skill-pipeline",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28082-79ec-7bf2-ae99-9b15f637564e",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "54fcd975b5cbaa5378f99511de0c60408f73ef66b30439ac0ba31a6d87fb1fda",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 4,
+   "report": "reviews/reports/2026-10-31-voicestudio-local-ai-voice-cloning-skill-pipeline/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

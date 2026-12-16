@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-07-rohitg00-ai-engineering-from-scratch-curriculum-evaluation",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28065-70b9-7701-b98b-6f48a7ad9dbb",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "114adf11f63956d3a279c38d921c42faf3dce874b067c51692732eb9e3cf1c42",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-07-rohitg00-ai-engineering-from-scratch-curriculum-evaluation/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

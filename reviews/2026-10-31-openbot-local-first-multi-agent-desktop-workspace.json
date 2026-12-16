@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-openbot-local-first-multi-agent-desktop-workspace",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28085-3d89-7b70-bfa5-1439133a87e8",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "e53bb59aef2b39c91e76713b457c2f11ccd3d9df91e9b1d9bc81a2d0ec5b1c0e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-31-openbot-local-first-multi-agent-desktop-workspace/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

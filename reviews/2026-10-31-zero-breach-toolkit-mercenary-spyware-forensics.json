@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-31-zero-breach-toolkit-mercenary-spyware-forensics",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2807c-4d5d-7180-bdac-fa4213ff6cf3",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5527ad71158d44d5910ed8210b173ae1936fed81625bb05ddce8a412ccbac001",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-31-zero-breach-toolkit-mercenary-spyware-forensics/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-01-vercel-labs-agent-desktop-accessibility-tree-computer-use",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28079-25fe-7f42-b337-b68c89320b26",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "42583ddd240258708d9b75cd02f32d33641169f1045f6d71058875a978f900b7",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-01-vercel-labs-agent-desktop-accessibility-tree-computer-use/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28076-245c-7d01-b285-f7adec60a9a3",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "bc178529130fc48c564a585d58f8773e1e1bcbac33e93aa6648c070af49be845",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-07-github-copilot-fusion-model-routing-cascade-critique",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28069-3ab0-7460-9cb0-d4d208e85c8b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f1369bff7a55915f478266aeadb69c33ae57e81b69aa8b75bdaf0e41ba75a1c9",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-07-github-copilot-fusion-model-routing-cascade-critique/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -16,6 +16,21 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28063-cad6-7bd1-9418-16aae5ee3ee1",
+   "role": "review",
+   "scope": [
+    "facts"
+   ],
+   "content_sha256": "d068255c683ead907add7f61b4a89e3f93f00a12e5bca9a8497ea0ffe093d242",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts/2026-12-17-02-review-codex.md"
   }
  ]
 }

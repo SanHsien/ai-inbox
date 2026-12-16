@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-07-gemini-notebook-official-api-mcp-preview",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2806b-6783-77a0-ae48-176d490e1545",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7cb4ff84feb890932513739475bdc49395563c48350b87394ccc459d1e8225d6",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-11-07-gemini-notebook-official-api-mcp-preview/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-02-opencut-open-source-capcut-alternative-video-editor",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28073-0c90-7d01-8c8f-7612bc3da0a0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f5903df88aa94b960597f606823cb9fc04316b05e157630e03da1f65fec1719e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-02-opencut-open-source-capcut-alternative-video-editor/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
