@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@a168c59a-b41e-4b92-8e70-916803875927",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3b05140c678c6a32dc49bb48bae2ae50283800ccce3c5a2a854a2d5902dd6234",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

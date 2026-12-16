@@ -190,3 +190,25 @@ class ModelCacheTest(unittest.TestCase):
             cache = Path(d) / "m.json"
             cache.write_text("not json", encoding="utf-8")
             self.assertEqual({}, ag._remember_models([], cache))
+
+
+class ModelAvailableTest(unittest.TestCase):
+    PAID = [{"label": "Gemini 4 Carbon (High)", "modelOrAlias": {"model": "MODEL_PLACEHOLDER_M427"},
+             "quotaInfo": {"remainingFraction": 1}}]
+
+    def test_listed_model_passes(self):
+        ag.check_model_available("gemini-4-carbon-high", self.PAID)
+
+    def test_free_plan_collapsed_entry_refused(self):
+        free = [{"label": "Gemini 4 Carbon", "modelOrAlias": {"model": "MODEL_PLACEHOLDER_M670"}, "disabled": True,
+                 "tagDescription": "Not included with your current plan."}]
+        with self.assertRaisesRegex(ag.LaneError, "沒有 gemini-4-carbon-high"):
+            ag.check_model_available("gemini-4-carbon-high", free)
+
+    def test_disabled_or_exhausted_refused(self):
+        disabled = [{**self.PAID[0], "disabled": True}]
+        with self.assertRaisesRegex(ag.LaneError, "停用"):
+            ag.check_model_available("gemini-4-carbon-high", disabled)
+        empty = [{**self.PAID[0], "quotaInfo": {"remainingFraction": 0, "resetTime": "2026-12-16T00:00:00Z"}}]
+        with self.assertRaisesRegex(ag.LaneError, "額度用完"):
+            ag.check_model_available("gemini-4-carbon-high", empty)

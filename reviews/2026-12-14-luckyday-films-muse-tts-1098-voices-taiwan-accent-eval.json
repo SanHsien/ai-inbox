@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@a168c59a-b41e-4b92-8e70-916803875927",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2335c9c080b97d2d1b6686ef2e6cd152da890de2fd9b11fb3818fff7a6471cb7",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

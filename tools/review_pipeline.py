@@ -846,6 +846,11 @@ def cmd_ingest(args) -> int:
 
 def cmd_antigravity_task(args) -> int:
     """印出派給 Antigravity 的工單內文（每篇一段審查指示，段首是派工標記）。派工用 agent-relay，見 docs。"""
+    if not args.no_check:
+        try:
+            ag.check_model_available(args.model)
+        except ag.LaneError as e:
+            raise PipelineError(f"不派工：{e}") from None
     if args.slug:
         orders = [_order(s, "antigravity", None)[1] for s in args.slug]
     else:
@@ -1050,6 +1055,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--slug", action="append", help="指定篇（可重複）；不指定就從 codex 道佇列取")
     p.add_argument("--max", type=int, default=3)
     p.add_argument("--legacy", type=int, default=0)
+    p.add_argument("--model", default="gemini-4-carbon-high", help="派工要用的模型（relay send 也要帶同一個 --model）；先確認 App 現在可用")
+    p.add_argument("--no-check", action="store_true", help="不向 App 確認模型（例如 App 沒開時只想看工單內文）")
     p = sub.add_parser("ingest-antigravity", help="核對 relay 收據與 App 紀錄後，把 Antigravity 的審查入帳")
     p.add_argument("--task", required=True, help="agent-relay 工單 id")
     p.add_argument("--slug", action="append", help="只入帳這幾篇；不指定就入帳工單裡全部")

@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@a168c59a-b41e-4b92-8e70-916803875927",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "7476c0f580684e1bfe9aa18841e8f9a55342e5a4908667209cf1d2000ad5af5f",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

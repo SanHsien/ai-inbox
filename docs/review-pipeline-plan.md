@@ -84,7 +84,7 @@ review_pipeline.py queue ── 依來源平台分派 ──┬─ codex 道：�
 - Chrome 道：只有登入的 Claude in Chrome 讀得到留言。用 Claude Desktop 的排程工作（既有機制）每天跑一次 `cron --lane chrome`：它同步專用工作樹並印出工作樹路徑與待審清單，Claude in Chrome 工作階段把報告草稿存到 `STATE_DIR/drafts/`（工作樹外，cron 建立並印出路徑；cron 的 reset／clean 只動專用工作樹，不會刪它），再 `cd` 進專用工作樹執行 `prompt`／`ingest --commit`。Pro 額度小，只做 Chrome 才能做的「原始資料讀完度」範圍，事實查核留給 Codex。
 - Codex 對話自動出現在派工儀表板（127.0.0.1:8765 讀 Codex 的 state 資料庫），不另做儀表板。
 - **Antigravity 道**（2026-12-15 加，Codex 額度用完時分擔）：接 codex 道的工作，模型用 Carbon 或 Neon（例如 `gemini-4-neon-high`）。
-  1. `antigravity-task --max N`（或 `--slug`）印出工單內文：每篇一段審查指示，段首是 `<!-- order: <slug> <sha> -->`。
+  1. `antigravity-task --max N --model <模型>`（或 `--slug`）先向 App 確認這個模型現在可用（Antigravity Tools 會把帳號自動切到免費版，Carbon／Neon 就會停用），不可用就不印、不派；再印出工單內文：每篇一段審查指示，段首是 `<!-- order: <slug> <sha> -->`。
   2. 用 agent-relay 寄給 antigravity，`--ref antigravity-session:new`、`--model <模型>`、`--project` 指向本 repo 的主 clone；sidecar 開新對話並寫投遞收據。
   3. Antigravity 回信，每篇報告段首 `<!-- review: <slug> -->`。
   4. `ingest-antigravity --task <工單 id>` 逐篇核對後入帳（`tools/antigravity_lane.py`）：工單是 commander 寄出、簽章有效、專案是本 repo、含這篇目前雜湊的派工標記；投遞收據是成功開新對話（不是續寫、沒被判中斷）；回信是 antigravity 寄出、簽章有效、回覆這張工單、不是中斷通知；模型向 App 查對話實際用的 planModel，再用 App 的模型清單換成名稱，而且要等於收據記錄的指定模型（`model`、`model_applied`）。模型額度用完時，App 會把 Carbon／Neon 的各強度收成一項停用的模型，清單裡就查不到對話用的 id；所以每次查詢都把 App 清單裡的對照記到 `STATE_DIR/antigravity-models.json`，清單查不到時改用這份對照（對照仍來自 App，不是人工填寫）。App 在指定的模型不可用時會默默退回預設模型（實測），所以只採用 App 記錄的模型；查到的不是 Carbon／Neon 就不收。

@@ -175,6 +175,34 @@ def _agentapi_argv() -> list[str]:
     return [str(a) for a in argv]
 
 
+def _app_configs() -> list:
+    errors = []
+    for base, token in _ls_endpoints():
+        try:
+            req = urllib.request.Request(base + MODEL_RPC, data=b"{}", method="POST",
+                                         headers={"Content-Type": "application/json", "X-Codeium-Csrf-Token": token})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read()).get("clientModelConfigs", [])
+        except (OSError, ValueError) as exc:
+            errors.append(type(exc).__name__)
+    raise LaneError(f"查不到 App 的模型清單（{', '.join(errors) or '沒有可用的 App'}）")
+
+
+def check_model_available(model: str, configs: list | None = None) -> None:
+    """派工前檢查：App 現在列著這個模型而且可用。帳號被自動切到免費版時 Carbon／Neon 會變成停用，派出去只會退回預設模型。"""
+    configs = _app_configs() if configs is None else configs
+    for c in configs:
+        if model_from_label(str(c.get("label", ""))) == model:
+            if c.get("disabled"):
+                raise LaneError(f"App 裡 {model} 是停用狀態（{c.get('tagDescription') or '沒有說明'}）；先確認登入的是付費帳號")
+            remaining = (c.get("quotaInfo") or {}).get("remainingFraction")
+            if isinstance(remaining, (int, float)) and remaining <= 0:
+                raise LaneError(f"{model} 額度用完（重置時間 {(c.get('quotaInfo') or {}).get('resetTime')}）")
+            return
+    names = sorted({c.get("label") for c in configs if c.get("label")})
+    raise LaneError(f"App 的模型清單沒有 {model}（帳號可能被切到免費版）；現在有：{', '.join(names)[:300]}")
+
+
 def app_model(conversation: str, cache: Path | None = None) -> str:
     """向 App 查對話實際的 planModel，再用 App 的模型清單換成 gemini-<版本>-<名稱>-<強度>。
 
