@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-photo-riso-poster-evidence-abstraction-skill",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ebb-fc23-7dc3-8e54-1f47175572fb",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "01a21dcb9bef16e41283d4d484c1138b3857b640072729b1b69dc672de290ab6",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-photo-riso-poster-evidence-abstraction-skill/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

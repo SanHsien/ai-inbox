@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-keyframe-grid-sheet-dance-video-prompt",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ec8-5c44-7c90-b5c6-c2ba4ee412cd",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fce4cb9655a3cfc617d7314499412bc0c23369334ff04436543ade490e89ce74",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-15-keyframe-grid-sheet-dance-video-prompt/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-rei-four-ai-work-modes-claude-codex-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27eb2-9880-75b1-a13b-5e413c61f0fe",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "bab781e5e5d4e105855b38ef12978df4ce6055b699231a9127d045277d4f0b16",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-rei-four-ai-work-modes-claude-codex-eval/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

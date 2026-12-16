@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-raymondhou-speak-human-tw-and-cc-resources-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27eb5-031c-7320-8eea-b45d2ab82893",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "dafca4bcc3cf6f54b67a19ecf9741764df9d2f73bff97282a5b5601d670f7016",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-15-raymondhou-speak-human-tw-and-cc-resources-eval/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

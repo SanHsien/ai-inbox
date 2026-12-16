@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-openai-codex-plugin-cc-collaboration",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ec1-535c-70d0-ba35-c17fc6595f7f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d8e67d88bd8612553ff25957a6ff297a8ed3e7291a5582217130cdaf53261155",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-openai-codex-plugin-cc-collaboration/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

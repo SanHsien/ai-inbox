@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-higgsfield-mcp-opus55-video-review-report",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ecd-a6c6-79c3-9c22-ea9e0ccff4bf",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "0f2318ce828bfb2356dd01e75f28e367c4b92209582b2054fbc84a4ef7ed96c3",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-higgsfield-mcp-opus55-video-review-report/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

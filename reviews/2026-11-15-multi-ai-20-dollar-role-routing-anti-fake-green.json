@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ec3-d277-7e32-96f1-a2cee6262613",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9f8f4c4ff65c785c7eb213c1693a97793d573bc35e052832b43d11cf9268bd04",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 2,
+   "report": "reviews/reports/2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green/2026-12-16-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "note": "2026-11-15-danyuchn-pii-guard-claude-mod-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "codex/gpt-6.1-sol@01a27ed0-3c39-7151-ac53-8271966a81e0",
+   "role": "review",
+   "scope": [
+    "task_impact"
+   ],
+   "content_sha256": "d6ce7bb700f68e520de1c9323ff33f828a935bfd0b81aa4cb117a414f1a4cff7",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-danyuchn-pii-guard-claude-mod-eval/2026-12-16-01-review-codex.md"
+  }
+ ]
+}
