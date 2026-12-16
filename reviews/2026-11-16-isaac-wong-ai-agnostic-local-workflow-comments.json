@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-16-isaac-wong-ai-agnostic-local-workflow-comments",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@653f56fa-cba5-4164-b760-746d5877f159",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "cc3710b69482ba5468245d159f44fb6fae6607ff13ac4fffb5834a41a04c30c9",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-16-isaac-wong-ai-agnostic-local-workflow-comments/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

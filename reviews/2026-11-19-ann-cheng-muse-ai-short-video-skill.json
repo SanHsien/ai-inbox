@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-19-ann-cheng-muse-ai-short-video-skill",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@653f56fa-cba5-4164-b760-746d5877f159",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "f0ba6777207a5caaf1a72873f7674d9e448b6641e716b2235538b8e4b19243e5",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-19-ann-cheng-muse-ai-short-video-skill/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

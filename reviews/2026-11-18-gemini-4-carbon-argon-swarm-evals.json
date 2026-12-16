@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-18-gemini-4-carbon-argon-swarm-evals",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@653f56fa-cba5-4164-b760-746d5877f159",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4766cb6917c93aacd4de189513d5fcf73ead78287ac0dc1c99f7abbaad69c875",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-18-gemini-4-carbon-argon-swarm-evals/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}

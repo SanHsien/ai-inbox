@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-11-17-yogurt-local-ai-meeting-notes/2026-12-14-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@653f56fa-cba5-4164-b760-746d5877f159",
+   "role": "audit",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5cb750a4c609681439b416fd4531ca9082bf42f10e169fe423c9b4ae9924b1aa",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-17-yogurt-local-ai-meeting-notes/2026-12-16-02-audit-antigravity.md"
   }
  ]
 }

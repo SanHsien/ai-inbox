@@ -1,0 +1,22 @@
+{
+ "note": "2026-11-18-claude-ai-council-prompt-fact-check",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-16",
+   "reviewer": "antigravity/gemini-4-carbon-high@653f56fa-cba5-4164-b760-746d5877f159",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "4f6999939de91d7e6902033f3f906a4aa5c1ec229cc2fe7bc08a033168ccaa8b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-18-claude-ai-council-prompt-fact-check/2026-12-16-01-review-antigravity.md"
+  }
+ ]
+}
