@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/share/BAULONe9ZF"
 source_platform: "Threads (@jackiechin073) / GitHub"
 author: "jackie (@jackiechin073)（疑為轉譯海外貼文，原串未標出處，未查證）"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "2"
@@ -30,7 +32,7 @@ tags:
 - **來源貼文**：[Threads 貼文 `@jackiechin073`（初次分析時 177K 觀看、1.4K 讚；2026-11-16 重看為 24 萬次瀏覽、1,850 讚、142 則回覆）](https://www.threads.com/share/BAULONe9ZF)（短網址 `BAULONe9ZF`，真實 URL `https://www.threads.com/@jackiechin073/post/DfdhtfLlElV`）
 - **關聯官方與開源專案（主動深挖對照）**：
   - [`Jakeschincariol/youtube-agent-skill`](https://github.com/Jakeschincariol/youtube-agent-skill)（4,992 Stars，MIT，11 個專用 Skills 與 6 支確定性 Python 評估工具）
-  - [`AgriciDaniel/youtuber`](https://github.com/AgriciDaniel/youtuber)（YouTube Brain：156 個官方規範出處的知識庫與 Agent Skill 層）
+  - [`AgriciDaniel/youtuber`](https://github.com/AgriciDaniel/youtuber)（YouTube Brain：67 篇附來源筆記、156 筆來源與 Agent Skill 層；2026-12-17 核對 README）
 - **分析日期**：`2026-11-08`
 - **分析者**：`Antigravity`
 - **當前狀態**：`📁 歸檔備查 (Archived)`
@@ -83,7 +85,7 @@ Threads 作者 `@jackiechin073` 發布引流貼文：
 
 ## 2. 大模型工程視角：泛用大角色提示詞（Mega-prompts）的三大技術缺陷
 
-這類在社群上廣泛流傳的「神級提示詞」看似包羅萬象，但在實際 AI 實作中存在顯著缺陷：
+以下是筆記作者提出的風險假說；未進行固定模型、相同輸入與評分標準的提示詞對照實驗，不能證明泛用提示詞必然失敗或 Skill 整體較優。工具對照僅限程式碼可確認的功能差異：
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -91,20 +93,20 @@ Threads 作者 `@jackiechin073` 發布引流貼文：
 +-----------------------------------------------------------------------------------+
 | 泛用提示詞 (Mega-prompt):                                                         |
 |   「你是世界級專家... 給我 100 個選題、完整腳本、封面思路、算法策略」            |
-|   -> 結果: 單次上下文塞入過多廣度要求，觸發模型的「表面平庸覆蓋 (AI Slop)」      |
-|   -> 致命傷: 缺乏客觀數據輸入，無法自審 (自己寫自己誇)，容易違反平台審核政策     |
+|   -> 風險假說: 一次要求過多選題可能降低深度；本筆記未做對照實驗                   |
+|   -> 可見限制: 貼文未提供頻道數據、成效實驗或營利政策驗證                         |
 +-----------------------------------------------------------------------------------+
 | 工業級 Agent Skill (如 Jakeschincariol/youtube-agent-skill):                      |
-|   1. 確定性腳本守門: hookscore.py (嚴格要求 Specificity，無名詞/數字扣分)         |
-|   2. 聯合包裝檢查: title.py (比對 21 種公式，模擬手機 42 字元截斷，防標題封面重複)|
-|   3. 真實數據導入: retention.py / deadair.py (直接吃 YouTube Studio 每秒留存 CSV) |
-|   4. 原創語氣防線: voice.md (約束個人經驗與禁忌詞，防 YPP 判定為重複自動化內容)  |
+|   1. 開場評分: hookscore.py + hooks.json（21 種開場公式與啟發式評分）              |
+|   2. 包裝檢查: title.py（手機 40 字元估計截斷、標題封面重複檢查）                 |
+|   3. 資料分析: retention.py 讀留存 CSV；deadair.py 讀有時間戳的逐字稿              |
+|   4. 語氣設定: voice.md 協助維持個人口吻、避免無根據宣稱，沒有 YPP 合規驗證       |
 +-----------------------------------------------------------------------------------+
 ```
 
 ### 2.1 缺陷一：單一 Context 負載過載導致「表面平庸覆蓋（AI Slop）」
 - 提示詞要求單次輸出「前 100 個選題」或「涵蓋賽道到執行的完整方案」。
-- 大模型在有限的生成 Token 空間與注意力分散下，產出的選題必然是《5 個讓你效率倍增的工具》、《如何從零學會 Python》這類高度重疊、無任何競爭壁壘的「垃圾內容（Slop）」。
+- 筆記作者推測：一次要求大量選題，可能出現重疊、缺乏定位或深度不足；未指定模型版本、展示對照輸出或進行評估，因此這是待測風險，不能宣稱必然產生低品質內容。短影音開頭評分的測試也不能證明整套提示詞或 Skill 的優劣。
 
 ### 2.2 缺陷二：缺乏真實數據反饋迴路（Data Blindness）
 - 貼文中的第 4 條（算法）與第 7 條（復盤）僅要求模型「教我看懂數據」或「給出復盤框架」，本質仍是空中樓閣。
@@ -119,15 +121,16 @@ Threads 作者 `@jackiechin073` 發布引流貼文：
 
 ## 3. 與開源工業級工具鏈的實證對照
 
-將社群推文中的 8 大方向，與開源社群經過代碼與數據驗證的專業工具進行對照：
+將社群推文中的 8 大方向，與可由原始碼確認的開源功能進行對照；未實測整體效果或營利合規。2026-12-17 核對：[title.py](https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/main/skills/yt-package/title.py)、[hookscore.py](https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/main/skills/yt-script/hookscore.py)、[deadair.py](https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/main/skills/yt-edit/deadair.py)、[retention.py](https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/main/skills/yt-retention/retention.py)、[voice.md](https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/main/templates/voice.md)。語氣設定無法保證營利審核通過，仍須按成片與頻道內容檢查 [YPP 政策](https://support.google.com/youtube/answer/1311392)。
 
 | 營運環節 | Threads 泛用提示詞做法 | 工業級開源方案（`youtube-agent-skill` / `youtuber`） | 關鍵架構差異 |
 | :--- | :--- | :--- | :--- |
 | **開場鉤子 (Hook)** | 「給我讓人忍不住點開的開頭」 | `yt-script` + `hookscore.py` | IG 庫 README 的實證（AUC 0.83／0.56，語料為 74 筆 YouTube Shorts 開頭，作者自述，未重現）顯示五大評分維度中只有 **`SPECIFICITY`（具體數字與名詞）** 能區分表現；YouTube 庫本身僅宣告 `hookscore.py` 為啟發式、未提供自己的 AUC；未達標直接要求改寫，杜絕「嗨大家好」無效廢話。 |
-| **點擊包裝 (Packaging)** | 「給我標題和封面思路」 | `yt-package` + `title.py` | 將標題與封面視為「單一點擊面」聯合 lint；強制檢查是否重複同一句文案，並模擬行動端 42–50 字元截斷。 |
+| **點擊包裝 (Packaging)** | 「給我標題和封面思路」 | `yt-package` + `title.py` | 檢查標題與封面文字重複；以 40 字元模擬手機截斷（工具估計值），另有桌面 60、硬上限 100 字元設定；不負責分類 21 種公式。 |
 | **爆款挖掘 (Outlier)** | 「給我 100 個選題」 | `yt-viral` + `swipe.py` | 不看對手頻道的絕對觀看數，而是計算**超越該頻道自身中位數的倍數（Outlier Multiple）**，精準抓出破圈選題。 |
-| **留存與剪輯 (Retention)** | 「給我敘事結構與留人技巧」 | `yt-edit` + `deadair.py` | 直接解析 `.srt` 逐字稿與時間戳，標註停滯超過 3 秒的廢話點，自動生成剪輯決策清單（EDL）。 |
-| **知識與政策 (Compliance)** | 空泛要求遵守算法 | [`AgriciDaniel/youtuber`](https://github.com/AgriciDaniel/youtuber) (YouTube Brain) | 建立 156 篇官方規範出處的 Obsidian 知識庫，嚴格對齊 YPP 政策、YouTube Data/Analytics API 限制與 Google Ads Demand Gen。 |
+| **留存分析** | 「給我留人技巧」 | `yt-retention` + `retention.py` | 讀取留存 CSV，與逐字稿剪輯工具分工。 |
+| **逐字稿剪輯** | 「給我敘事結構」 | `yt-edit` + `deadair.py` | 讀取 SRT、VTT 或 Whisper JSON；預設標記超過 0.45 秒的字幕間隔，可用 `--floor` 調整，另依規則標記填充詞與重講。只輸出剪輯建議清單，不直接剪片；停頓是否該刪仍須人工判讀。 |
+| **知識與政策 (Compliance)** | 空泛要求遵守算法 | [`AgriciDaniel/youtuber`](https://github.com/AgriciDaniel/youtuber) (YouTube Brain) | README 列 67 篇附來源筆記、156 筆來源（2026-12-17 核對），涵蓋 YPP、YouTube API 與 Google Ads；收錄政策不代表自動驗證合規。 |
 
 ---
 

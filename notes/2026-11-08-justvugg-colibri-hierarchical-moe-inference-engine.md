@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/share/_791NkszU"
 source_platform: "Threads (@shipped_ai) / GitHub (JustVugg/colibri)"
 author: "shipped_ai (@shipped_ai) / Vincenzo Fornaro (JustVugg)"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "1"
@@ -107,7 +109,7 @@ tags:
 ### 2.1 `POST /v1/systemone`：零 Token 生成的確定性決策端點（直接相容 TypeSafe Jev API）
 - 在本庫先前分析的 [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md) 中，曾提及四級模型分工的第 4 層 **JEV（只回答是／否、選哪個的決策 API）**。
 - `colibri` 內建了完全相容 TypeSafe Jev API 的本地端點 **`POST /v1/systemone`**（僅需將 `TYPESAFE_BASE_URL=http://127.0.0.1:8000` 指向本機 `coli serve`）：
-  - **零生成（Zero-Token Generation）**：只做 1 次 Forward Pass 讀取輸入狀態（`state`），直接讀取各允許選項的機率分布與信心值（`confidence` 0~1），**完全不跑自迴歸文字生成**，因此絕對不會跳出允許清單之外，且同一份文件問 4 個問題比生成答案快 **5.7 倍**。
+  - **零生成（Zero-Token Generation）**：一般聊天模型以逐題提示、逐選項 logprob 評分；Laya、GLiNER2.5-Decide 等專用決策模型才走單次前向運算的原生路徑。兩者都回傳允許選項的機率與 `confidence`，不自由生成答案文字；零生成不等於一次前向運算，也不保證決策正確。同份文件四題快 **5.7 倍**是專案特定配置的比較，不能推廣到所有模型。來源：[v2.1.0 決策引擎說明](https://github.com/JustVugg/colibri/blob/v2.1.0/docs/systemone.md#decision-engines)（2026-12-17 核對）。
   - **三種決策題型**：`choice`（多選一＋各選項機率＋信心度）、`noul`（二元是／否機率）、`score`（期望評分等級）。
   - **兩款輕量專用決策模型（Laya、GLiNER2.5-Decide，僅需 1.7–1.9 GB RAM）；Clef 為 27B，RAM 19–55 GB**（README 第 263 行）：
     1. **`Laya`**（下載 `0.85 GB`，RAM `1.7 GB`）：CPU 單題 `219 ms`，CUDA 12 題僅 `0.69s`。
@@ -130,7 +132,7 @@ tags:
 | 檢驗維度 | 社群貼文 / 專案宣稱 (Claim) | 官方基準實測證據 (Evidence) | 工程推理與實用性判定 (Reasoning) |
 | :--- | :--- | :--- | :--- |
 | **1. 744B 模型在普通電腦的可用性** | 「在家裡的普通電腦上跑 7,440 億參數的 GLM-5.2，常駐記憶體只有 9.9 GB」 | - 磁碟佔用需 **429 GB**（`int4-g64`）。<br>- 25 GB RAM 筆電冷啟動解碼僅 **0.05–0.1 tok/s**（生 1 個字要 10–20 秒）。<br>- 128 GB RAM（Ryzen AI Max+ 395）暖機後為 **1.83 tok/s**。<br>- 6 張 RTX 5090 全常駐為 **9.0–9.2 tok/s**。 | **「能跑通（Runs）」不等於「能日常互動（Usable）」**。當大多數路由專家都不在 RAM 時，每個 token 都要從 SSD 讀數 GB 權重，受限於 PCIe/NVMe 頻寬，0.1 tok/s 無法用於即時對話或 Coding Agent。 |
-| **2. 消費級硬體真正實用的甜區（Sweet Spot）** | 「比較實際的玩法是先從 30B–40B MoE 或輕量決策模型開始」 | - **Qwen3.6-35B-A3B**（下載 23 GB，RAM 10/20 GB）：CPU 6.0 tok/s、內顯 780M Vulkan 9.9 tok/s、**RTX 3070 8GB CUDA 達 30.0 tok/s**（開啟 `Q36_DN_GPU=1` 將 30 個 DeltaNet 層放進 VRAM）。<br>- **Flint 40B-A2.5B**（UD-Q4_K_XL）：CUDA **77.4 tok/s**、Vulkan **77.7 tok/s**、CPU **15.8 tok/s**。<br>- **OLMoE 7B-A1B**：CUDA **354.6 tok/s**、CPU **22–47 tok/s**。 | 對於 16–32 GB RAM 搭配 8–12 GB 獨顯的桌面機，**30B–40B 稀疏 MoE（每 token 僅啟用 2.5B–3B）才是黃金甜區**——稠密層與 DeltaNet 塞進 VRAM、全數專家塞進系統 RAM，完全不碰硬碟 I/O，即可跑出 30–77 tok/s 的流暢速度。 |
+| **2. 消費級硬體的候選模型** | 「比較實際的玩法是先從 30B–40B MoE 或輕量決策模型開始」 | - **Qwen3.6-35B-A3B**（下載 23 GB，RAM 10/20 GB）：官方 RTX 3070 8GB CUDA 報告 30.0 tok/s（`Q36_DN_GPU=1`）。<br>- **Flint 40B-A2.5B UD-Q4_K_XL**：25.1 GB；官方在 RTX PRO 4000 24GB、62GB RAM 報告 CUDA 77.4、Vulkan 77.7、CPU 15.8 tok/s。<br>- **OLMoE 7B-A1B**：官方報告 CUDA 354.6、CPU 22–47 tok/s。 | 各列硬體與配置不同，不能據此保證 8–12GB GPU 可達 30–77 tok/s。Flint 為注意力架構，不能套用 Qwen DeltaNet 前提；是否避開硬碟讀取須按量化檔與可用記憶體實測。 |
 
 ---
 
@@ -146,13 +148,16 @@ tags:
 | 模型檔位 | 模型 ID (`--model`) | 下載大小 | RAM 需求 (最低/理想) | 本機 `msi-P50` (32GB RAM + RTX 3060 12GB) 適配判定與預估表現 |
 | :--- | :--- | :---: | :---: | :--- |
 | **Tier S：極速決策 API (`System One`)** | `laya` / `gliner_decide` | `0.85 GB` / `1.95 GB` | `1.7–1.9 GB` | **極佳（首選）**：VRAM/RAM 佔用極微，官方基準（非 3060）約 **13–57 ms/題**（CUDA 12 題 0.16–0.69 s 換算；RTX 3060 未實測）可完成二元或枚舉分類，可作為零成本本地 JEV 決策器。 |
-| **Tier A：本地 Coding / 工具呼叫甜區** | `qwen3-coder-30b` / `qwen36-35b` / `Flint-40B` | `19–23 GB` | `8–10 GB` / `18–20 GB` | **預估可執行（30–60+ tok/s，預估，未實測）**：RTX 3060 12GB VRAM 比官方基準機 C（RTX 3070 8GB，實測 30 tok/s）多出 4GB VRAM，開啟 `CUDA` + `Q36_DN_GPU=1` 可將稠密層、DeltaNet 與熱點專家放入 12GB VRAM，其餘專家放 32GB RAM。 |
+| **Tier A：Qwen 本地 Coding 候選** | `qwen3-coder-30b` / `qwen36-35b` | `19–23 GB` | `8–10 GB` / `18–20 GB` | 須先釋放 RAM；歷史可用量僅 6.6–12GB，低於理想需求。`Q36_DN_GPU=1` 僅適用相應 Qwen DeltaNet 路徑；RTX 3060 未實測，VRAM 較大不能直接換算吞吐量。 |
+| **Tier A：Flint（另行匯入）** | 無 `Flint-40B` 下載 ID；以 `coli import flint-UD-Q4_K_XL.gguf` 匯入 GGUF，或自行轉換 | **25.1 GB**（UD-Q4_K_XL） | 本機最低需求未測；官方測速機為 62GB RAM + 24GB VRAM | 25.1GB 權重超過 12GB VRAM；按當時可用 RAM 6.6–12GB，加上 VRAM 也不足以全部常駐，尚需執行緩衝與 KV 空間。須釋放 RAM、調整配置再測；不保證 77.4 tok/s。Flint 沒有 DeltaNet，不能套用 `Q36_DN_GPU=1`。 |
 | **Tier B：中型硬碟串流 MoE** | `deepseek-v4-flash-reap` (150B) / `deepseek-v4-flash` (284B) | `85 GB` / `167 GB` | `16 / 32 GB` | **勉強可跑但慢（~1 tok/s）**：167 GB 會吃掉 `C:\` 71% 剩餘空間，僅適合外接高速 NVMe 實驗。 |
 | **Tier C：超巨型 MoE** | `glm-5.2` (744B) / `kimi-k3` (2.8T) | `429 GB` / `1.56 TB` | `16–64 GB` | **不適用**：`C:\` 可用空間（233.5 GB）放不下 429 GB 權重檔。 |
 
 > 兩個前提（2026-11-16 依 GitHub issue #1405 補）：(1) 表中所有 CUDA 數字都假設 Windows 上拿得到 `coli_cuda.dll`；該 issue 顯示發行檔曾經不含這個 DLL、自行建置也有人失敗，啟用前先確認。(2) Tier B、Tier C 靠硬碟串流，同一則 issue 有人把模型放在 SATA SSD 上實測約 12 秒一個字，非 NVMe 不必考慮。
 >
 > 更新（2026-11-17）：以 GitHub API 查發行檔，v2.0.0 與 v2.1.0 都有獨立的 Windows CUDA 壓縮檔（`colibri-v2.1.0-windows-x86_64-cuda.zip`），前提 (1) 的缺口在發行面已補上；壓縮檔內是否就是 `coli_cuda.dll`、在本機能否載入，仍未實測。
+>
+> 2026-12-17 修正 Flint 適配：依 [v2.1.0 下載目錄](https://github.com/JustVugg/colibri/blob/v2.1.0/c/setup_catalog.py)與 [Flint 架構、匯入及測速](https://github.com/JustVugg/colibri/blob/v2.1.0/docs/qwen36.md#flint)分列；容量與官方測速不代表本機實測。
 
 ### 評估結論（歸檔備查，不自動下載大檔或衍生新任務）
 
