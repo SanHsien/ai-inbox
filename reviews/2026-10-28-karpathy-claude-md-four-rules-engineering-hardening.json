@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 4,
    "report": "reviews/reports/2026-10-28-karpathy-claude-md-four-rules-engineering-hardening/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2822e-4d94-7690-95c8-28347b0d63b5",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "150cc88c39c4a62cfed8dba72d34cbe6cf267a43006b0e49fea6e11deb28c7f6",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-28-karpathy-claude-md-four-rules-engineering-hardening/2026-12-17-02-review-codex.md"
   }
  ]
 }

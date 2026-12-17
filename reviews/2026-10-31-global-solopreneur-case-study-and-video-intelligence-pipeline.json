@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-10-31-global-solopreneur-case-study-and-video-intelligence-pipeline/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28236-238c-7a70-aec8-5459d92d57e7",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "71594b02519d693ed2ab3a42c9b4bdee2a2435fe5edbc9bfecac8c0dd80ddf65",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-31-global-solopreneur-case-study-and-video-intelligence-pipeline/2026-12-17-02-review-codex.md"
   }
  ]
 }

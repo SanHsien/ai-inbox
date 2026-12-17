@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 3,
    "report": "reviews/reports/2026-10-31-github-apps-server-to-server-copilot-agent-workload-identity/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28233-d4b7-7083-b523-08e2000d8126",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "38b4ae06519470b15bbb17aa90a2956eeb58fd7cb539d78be042d9d64825d75b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-31-github-apps-server-to-server-copilot-agent-workload-identity/2026-12-17-02-review-codex.md"
   }
  ]
 }
