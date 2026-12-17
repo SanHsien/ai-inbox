@@ -6,6 +6,8 @@ source_platform: "facebook"
 author: "Jackle Chen"
 analyzed_at: "2026-11-14"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: done
 cluster: 1
 cluster_role: "多session管理"
@@ -26,7 +28,9 @@ tags:
   - windows-unsupported
 ---
 
-# Claude Code 開越多越累：總 PM 派工 + claude-inbox 決定收件匣（Windows 原生不支援）
+# Claude Code 開越多越累：總 PM 派工 + claude-inbox 決定收件匣（現行官方已支援原生 Windows）
+
+> 2026-12-17 補正：索引標題與 `windows-unsupported` 標籤依本批限制保留舊值，不代表現況。官方現已支援原生 Windows；本次只讀文件與原始碼，未安裝實測。
 
 - **來源連結**：[Facebook 貼文：Jackle Chen](https://www.facebook.com/share/p/19youqwPEF/)
 - **發布平台 / 作者**：`facebook` / `Jackle Chen`
@@ -74,7 +78,7 @@ tags:
 - **What**：常駐「總 PM」session 派工，需人決定的事集中到網頁收件匣，答案經 hook 回到對應 agent。
 - **Why**：同時開 20 多條 Claude Code session 時，人被各處提問打斷。
 - **How**：`inbox.py` 起本機服務、hook 注入答案（見下方技術架構）。
-- **When & Where**：macOS／Linux／WSL（README 載明原生 Windows 不支援）。
+- **When & Where**：macOS／Linux／WSL／原生 Windows（2026-12-17 查[官方 README](https://github.com/chenjackle45/claude-inbox#原生-windows)；未安裝實測）。
 - **Key Metrics / Numbers**：16 stars、6 forks；作者自述 21 條 session、20 天常駐（未重現）。
 
 ### 摘要原文
@@ -83,7 +87,7 @@ tags:
 
 資料來源說明：早期透過純文字爬蟲被導向登入頁與 CAPTCHA 擋住；2026-11-14 改由瀏覽器（無登入狀態、關閉登入彈窗後）實際讀取確認 Facebook 貼文全文與前 10 則公開留言完全可見（無需繞過 CAPTCHA），內文與作者公開部落格 `jackle.pro/articles/claude-inbox` 一致。留言區另有兩項實用討論：Atticus Wu 提醒「一個專案／待辦對應到哪些 session」的追蹤關聯性；Leo Tong 指出常駐 Fable PM 的 Token 燃燒成本過高。
 
-**對本機最重要的結論：`inbox.py` 使用 `fcntl`，README 明載「不支援原生 Windows」，本機（Windows 11 原生）無法直接使用，只有 WSL 可行。**
+**現況補正（2026-12-17）：官方已支援原生 Windows，不能再以平台不相容作為不採用的理由。** 原稿 2026-11-14 記錄 `fcntl` 與不支援 Windows 的觀察，但未保存查核 commit；本次歷史提交 API 未能取得，因此不把舊觀察當成已重建的版本事實，也不推定分析當日就錯。[現行 README](https://github.com/chenjackle45/claude-inbox#原生-windows)及[原始碼](https://raw.githubusercontent.com/chenjackle45/claude-inbox/main/inbox/inbox.py)已有 Windows 分支，是否採用另依功能需求與安全審計決定。
 
 ---
 
@@ -119,7 +123,7 @@ tags:
 | session 命名 | 名稱前加角色標籤（收件匣、測試、合併、進度員、知識庫等）；同一改版專案拆成十多條實作線 |
 | 未解 | 常駐 session 停在舊版 Claude Code；每晚 9 點 build 上版仍須回 Claude Code 手動按允許 |
 
-### `claude-inbox` 倉庫結構（實讀）
+### `claude-inbox` 倉庫結構（2026-11-14 歷史讀檔紀錄，未保存 commit）
 
 ```
 claude-inbox/
@@ -160,11 +164,11 @@ agent 處理完 ──inbox close <題號>──▶ 收起
 | 資料外送 | 無；但題目與答案為明文，不應放密碼或金鑰 |
 | 殘留風險 | token 同時出現在 `inbox url` 的 `?t=` query（會進瀏覽器歷史）；改設定後須重啟服務，舊 token 在重啟前仍有效 |
 
-### 平台相容性（對本機決定性）
+### 平台相容性（2026-12-17 補正）
 
-- 程式 `import fcntl`（POSIX 專有），README「需求」寫明支援 macOS、Linux、WSL，**原生 Windows 不支援**。
-- hook 指令寫死 `python3`，Windows 上通常只有 `python`/`py`。
-- 結論：在 Windows 11 原生環境直接安裝會失敗；須在 WSL 內跑 Claude Code，或自行改寫鎖檔邏輯。
+- [現行原始碼](https://raw.githubusercontent.com/chenjackle45/claude-inbox/main/inbox/inbox.py)在 `fcntl` 不可用時使用 `msvcrt.locking`，已有 Windows 鎖檔與背景服務分支。
+- [官方 Windows 說明](https://github.com/chenjackle45/claude-inbox#原生-windows)：Claude Code hook 經 Git Bash 執行 `bin/inbox`，入口會依序嘗試 `python3`、`python`、`py -3`；PowerShell／cmd 使用 `bin\inbox.cmd`。預設埠可能受 Windows 保留埠影響，須依文件查核。
+- 歷史限制：原稿記錄 2026-11-14 不支援，未保存 commit，歷史 API 本次未能讀取，無法核定變更分界；不再把舊紀錄套用到現行版本。本次未安裝或實測 Windows 行為。
 
 ---
 
@@ -172,7 +176,7 @@ agent 處理完 ──inbox close <題號>──▶ 收起
 
 - **Claim**：總 PM + 決定收件匣可同時帶 20 多條 Claude Code session。
 - **Evidence**：作者部落格與倉庫原始碼；21 條 session、20 天常駐為作者自述，未重現。
-- **Reasoning**：方法論有實戰描述但缺用量數字；Windows 原生不可用，限縮了對本機的適用性。
+- **Reasoning**：方法論有實戰描述但缺用量數字；現行官方已支援 Windows，本機適用性仍須另做功能與安全驗證。
 
 ---
 
@@ -182,7 +186,7 @@ agent 處理完 ──inbox close <題號>──▶ 收起
 
 | 評估維度 | 結論 |
 |---------|------|
-| **採用可行性** | 低：本機為 Windows 11 原生，`inbox.py` 用 `fcntl`（POSIX 專有）、hook 寫死 `python3`（2026-11-14 以 GitHub API 查證） |
+| **採用可行性** | 現行官方已支援原生 Windows，平台不再構成排除條件；本次未安裝實測，仍須評估需求與安全 |
 | **對比 `agent-relay`（核心強項）** | 本機 `agent-relay` + `agentdeck` + `harness-guard` + `ai-quality-gates` 在跨 CLI 派工、SSH 簽章、worktree 隔離、`dispatch.verify` 驗收閘門、`/recap` 期間摘要皆已遠勝 `claude-inbox` 單一插件，無需重造輪子 |
 | **對比 `agent-relay`（唯一真實缺口）** | 實查 `agent_relay/envelope.py:17` 僅有 `KINDS = ("task", "reply", "note", "result")`。當 Worker 施工中遇到需人類「二選一／拍板」但不想中斷整條線時，尚缺類似 `claude-inbox` 的**結構化待決策問題格式與統一篩選／批次回覆介面** |
 | **安全性** | 良好：loopback 預設、token、Host/Origin 檢查、純文字顯示；唯一外部輸入是人本人的答案 |
@@ -196,9 +200,9 @@ agent 處理完 ──inbox close <題號>──▶ 收起
 
 **評分：⭐⭐⭐（3/5）**
 
-方法論有實戰數據（21 條 session、20 天常駐），且作者主動坦承限制（未實測 Codex、常駐版本停滯、每晚仍須人工允許），開源範圍也交代清楚（儀表板、撈 log、進度頁不在 repo 內）。扣分：Windows 原生不可用且不安裝；「決定做就當作完成」的心法在無實查時有漏洞。
+方法論有實戰數據（21 條 session、20 天常駐），且作者主動坦承限制（未實測 Codex、常駐版本停滯、每晚仍須人工允許），開源範圍也交代清楚（儀表板、撈 log、進度頁不在 repo 內）。扣分：尚未完成本機實測與第三方安全審計；「決定做就當作完成」的心法在無實查時有漏洞。
 
-**處置**：不安裝 `claude-inbox`（Windows 原生不可用）。對比本機派工系統後，確認無需引入總 PM 常駐對話或 `/leave`（已有 `agent-relay` + `agentdeck` + `/recap`），僅將「結構化非同步決策問答（`ask`／待拍板佇列篩選與回傳）」列為 `SanHsien/agent-relay` 的近期優先事項（已同步更新至 `agent-relay/ROADMAP.md` 與本篇 `T-20261114-05`）。
+**處置**（2026-12-17 更新）：暫不安裝 `claude-inbox`，理由為既有系統已覆蓋需求且第三方安全審計未完成；撤回原生 Windows 不可用的理由。對比本機派工系統後，確認無需引入總 PM 常駐對話或 `/leave`（已有 `agent-relay` + `agentdeck` + `/recap`），僅將「結構化非同步決策問答（`ask`／待拍板佇列篩選與回傳）」列為 `SanHsien/agent-relay` 的近期優先事項（已同步更新至 `agent-relay/ROADMAP.md` 與本篇 `T-20261114-05`）。
 
 **參考連結**：
 - 部落格原文：https://jackle.pro/articles/claude-inbox

@@ -6,6 +6,8 @@ source_platform: "threads"
 author: "@aiposthub"
 analyzed_at: "2026-11-11"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: archived
 cluster: 2
 cluster_role: "AI工具整合"
@@ -103,13 +105,15 @@ https://github.com/meta/astryx
 │   │   └── host/           # CLI Host 伺服器
 │   ├── charts/             # 圖表元件
 │   ├── lab/                # 實驗性元件
-│   ├── native/             # React Native 版
+│   ├── native/             # 原生平台實驗；React Native 綁定尚未建立
 │   ├── richtext/           # 富文本元件
 │   ├── themes/             # 主題包（@astryxdesign/theme-neutral 等）
 │   └── vega/               # 資料視覺化
 ├── plugins/astryx/         # Astryx CLI plugin 定義
 └── apps/                   # 文件網站與 Storybook
 ```
+
+2026-12-17 查核：[native README](https://github.com/meta/astryx/blob/main/packages/native/README.md) 明載 React Native 與 Android 綁定尚未建立；[套件設定](https://github.com/meta/astryx/blob/main/packages/native/package.json) 標示實驗性、僅限 Canary。不能把此目錄當作可採用的 React Native 版本；未重建 2026-11-11 的歷史版本。
 
 ### 四大設計原則
 

@@ -6,6 +6,8 @@ source_platform: "threads"
 author: "@soveryai9319"
 analyzed_at: "2026-11-13"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: archived
 cluster: 3
 cluster_role: "免費算力整合"
@@ -53,7 +55,7 @@ tags:
 - **對分析的影響**：
   - **這篇更像導流貼文，不是實作分享**：沒有圖、沒有作者補充、沒有實測回報，留言區大半是邀請碼互換。原稿「概念紮實、可複製的低成本架構」的評語缺乏依據——貼文只有工具清單與三步驟口號，沒有任何一步的設定方法。評估結論已補上這點，評分維持 2/5。
   - 各服務的免費額度數字（Kaggle 每週 30 小時、Workers 每日 10 萬次等）不是貼文寫的，是建檔時另外查的；原稿表頭寫「工具清單（貼文原文）」會讓人誤以為額度出自貼文，已改表頭說明。貼文原文對每個工具只有一句用途。
-  - Cloady 仍查不到；留言也沒有人說明。
+  - 2026-11-16 當輪未查到 Cloady，留言也未說明；2026-12-17 已找到[官方文件](https://cloady.com/docs)與[服務條款](https://cloady.com/terms)，確認為 NeptoLab LLC 營運的託管平台，撤回名稱筆誤推測及據此扣分的理由。
   - **2026-11-17 登入補讀後，「導流貼文」的判斷更確定**：留言區約九成是 Muse 邀請碼互換，貼文的實際效果是替 Muse 拉新用戶（邀請雙方都拿代幣）。沒有新的技術資訊，評分與處置不變。
   - 結論與處置不變（歸檔、不採用 token 集中給第三方 Agent 的做法、不衍生任務）。
 
@@ -66,7 +68,7 @@ tags:
 - **Why**：以免費額度拼出算力、資料庫、部署與排程。
 - **How**：Muse 規劃部署與排程，各服務帳號授權交給 Muse（見下方架構圖）。
 - **When & Where**：個人實驗與低流量專案；各服務額度以官方定價頁為準。
-- **Key Metrics / Numbers**：額度數字多為貼文自述；Simular 首頁僅寫 box 免費，credits 數字未查證。
+- **Key Metrics / Numbers**：工具用途出自貼文，額度另查；2026-12-17 補正 Simular、Supabase 與 Cloady，歷史方案未重建。
 
 ### 摘要原文
 
@@ -79,9 +81,9 @@ tags:
 |---|------|------|------------|
 | 1 | Kaggle | GPU 算力 | 雙 T4 GPU，每週 30 小時 |
 | 2 | GitHub Actions | 自動任務排程 | 2,000 分鐘/月（公開 repo 無限） |
-| 3 | Simular Box | AI 雲端電腦 | 首頁僅寫 box 免費；每日 1,000 credits（貼文自述，credits 數字未查證），4vCPU/8GB RAM |
-| 4 | Cloady | 免費容器 | 資訊有限（見下方說明） |
-| 5 | Supabase | 資料庫 | 500MB PostgreSQL，50MB 儲存 |
+| 3 | Simular Box | AI 雲端電腦 | 一次性共 5,000 credits、各批有效 90 天，4vCPU/8GB RAM；免費方案運作扣點，非每日補充（[官方計費](https://box.simular.ai/docs/pricing.md)，2026-12-17） |
+| 4 | Cloady | 免費容器 | 限定地區的免費層或一個月試用；有資源與月用量限制（見下方官方來源） |
+| 5 | Supabase | 資料庫 | 2 個活躍專案、500MB PostgreSQL、1GB 檔案儲存；50MB 為單檔上傳限制（2026-12-17） |
 | 6 | OpenRouter | 模型 API | `:free` 模型 50 req/day（付 $10 升至 1,000） |
 | 7 | Cloudflare Workers | 輕量服務部署 | 100,000 req/day，10ms CPU |
 | 8 | Google Colab | GPU 算力 | T4 GPU 免費（有使用時間上限） |
@@ -92,7 +94,7 @@ tags:
 
 ## 技術架構深挖
 
-### 整體架構圖
+### 整體架構圖（貼文構想，未驗證十項服務整合）
 
 ```
 Muse Agent（統一指揮）
@@ -109,7 +111,7 @@ Muse Agent（統一指揮）
        │     └── OpenRouter（:free 模型路由，零成本 LLM 調用）
        │
        ├── 後端服務層
-       │     ├── Cloady（容器，細節不明）
+       │     ├── Cloady（應用程式與容器託管，免費有條件）
        │     └── Cloudflare Workers（邊緣計算，輕量 API）
        │
        ├── 資料層
@@ -135,17 +137,17 @@ Muse Agent（統一指揮）
 **Simular Box（AI 雲端電腦）**
 - 官網：https://box.simular.ai
 - 規格：4 vCPU / 8GB RAM / 40GB disk，Ubuntu + 瀏覽器 + terminal
-- 免費：首頁僅寫 box 免費；每日 1,000 credits 為貼文自述，未查證（無需信用卡、workspace 持久化亦未查證）
+- 免費（2026-12-17）：[官方計費文件](https://box.simular.ai/docs/pricing.md)列一次性先給 3,000 credits、首次 AI 呼叫再給 2,000，各批有效 90 天；不是每日補充。免費方案電腦運作會扣點，耗盡須儲值或選付費方案，不能由初始額度推論長期零成本。未取得 2026-11-13 的歷史方案；無需信用卡與 workspace 保存條件未另查。
 - 兼容：Claude / ChatGPT / Cursor / Codex（MCP 相容）
 - **Muse 整合重點**：Simular Box 是 Muse 的「身體」，Agent 在此自主執行任務
 
-**Cloady（免費容器）**
-- 公開資訊極少，無法找到官方 GitHub 或文件站
-- 推測：可能為小眾/封測服務，或作者筆誤（近似 Koyeb/Render/Cloud Run）
-- **建議替代**：Google Cloud Run（scale-to-zero，每月數百萬 req 免費）或 Render（750h/月）
+**Cloady（應用程式與容器託管）**
+- 歷史紀錄：2026-11-13 建檔及 11-16 補讀時未找到資料；這不是名稱有誤或服務不可信的證據，撤回筆誤推測及據此替換服務的建議。
+- 2026-12-17 查核：[官方文件](https://cloady.com/docs)及[服務條款](https://cloady.com/terms)確認營運者為 NeptoLab LLC。
+- [免費層與試用](https://cloady.com/docs/free-tier)限指定地區；免費層有資源、每月用量及閒置限制，試用為一個月。應以部署頁顯示的方案判斷，不能概括為無條件免費。未重建筆記日期的方案。
 
 **Supabase（資料庫）**
-- 免費層：1 個專案，500MB PostgreSQL，50MB 檔案儲存，50,000 月活用戶
+- 免費層（2026-12-17 查[官方定價](https://supabase.com/pricing)）：2 個活躍專案，500MB PostgreSQL 資料庫、1GB 檔案儲存總量、單檔上傳上限 50MB，50,000 月活用戶。50MB 並非檔案儲存總量；未取得筆記當日的歷史方案。
 - 特色：Realtime 訂閱、Vector 擴展（pgvector，適合 RAG）
 - Muse 整合點：Agent 寫入結構化資料與向量嵌入
 
@@ -173,7 +175,7 @@ Muse Agent（統一指揮）
 - 免費：30 天可更新預覽；付費長期保留（約 ¥200/網站/月）
 - 特色：**無需帳號**，credentials 存本地 `~/.sakupa/credentials/`
 
-### Muse 工作流（三步驟）
+### Muse 工作流（三步驟；貼文構想，未實測）
 
 ```
 ① 把 10 個工具的帳號 token 交給 Muse
@@ -190,32 +192,34 @@ Muse Agent（統一指揮）
    → Cloudflare Workers（邊緣 API）
    → Sakupa（前端發布）
 
-人工介入點：帳號授權確認（僅此一項）
+貼文主張人工只需授權；整合、排錯及費用控制是否仍需人工，未驗證
 ```
 
 ---
 
-## 實際成本試算（月）
+## 條件式成本估算（未實測）
+
+只有使用量在各服務免費額度內，且一次性額度尚未到期或耗盡時，才可能暫無支出；這不是持續每月零成本的證據。以下亦未計 Muse 訂閱、外部模型方案與人工成本。
 
 | 層級 | 工具 | 月費 |
 |------|------|------|
 | GPU | Kaggle + Colab | \$0 |
-| VM | Simular Box（免費；credits 數字未查證） | \$0 |
+| VM | Simular Box（一次性共 5,000 credits、各批 90 天） | 初始額度內可零支出；耗盡須儲值或付費 |
 | 自動化 | GitHub Actions（公開 repo） | \$0 |
 | 模型 | OpenRouter :free | \$0（50 req/day）|
 | DB | Supabase | \$0 |
 | 儲存 | Cloudflare R2 | \$0（≤10GB）|
 | 邊緣 | Cloudflare Workers | \$0（≤100k/day）|
 | 前端 | Sakupa | \$0（30 天，更新可延）|
-| **合計** | | **\$0** |
+| **合計** | | **無法確認固定月費；不能保證長期零成本** |
 
 ---
 
 ## 2. CQR 深入論證檢驗（選填）
 
 - **Claim**：一個 Agent 指揮 10 個免費工具即可零成本運作 AI 工作室。
-- **Evidence**：額度數字為貼文自述，僅部分對照官方定價頁；Simular credits、Cloady 皆未查證。
-- **Reasoning**：免費額度會變動、Cloady 不可驗證；token 集中交給單一 Agent 與零機密原則衝突，風險大於貼文給的好處。
+- **Evidence**：工具清單來自貼文，額度另查；2026-12-17 已補 Simular、Supabase 與 Cloady 官方來源。沒有十項服務串接成功或持續月成本的實測。
+- **Reasoning**：一次性 credits 不能當作每月免費額度，各服務亦有限額與期限，故零成本主張未成立；token 集中給第三方的安全疑慮仍在，不能再以找不到 Cloady 為理由扣分。
 
 ---
 
@@ -226,11 +230,11 @@ Muse Agent（統一指揮）
 | 評估維度 | 結論 |
 |---------|------|
 | **安全性** | 把多服務 token 集中給 Muse 是最大風險點；需確認 Muse 的 token 儲存是否加密 |
-| **Cloady 可信度** | 無法驗證，建議替換為 Google Cloud Run 或 Render |
+| **Cloady 狀態** | 官方來源可確認平台與營運者；免費方案限地區及用量，未做整合或安全實測 |
 | **OpenRouter 陷阱** | 付費 credit 低於 0 時 :free 模型也停用，需監控餘額 |
-| **Simular Box** | 每日 credits 有限，長時間 Agent 任務可能超出 |
+| **Simular Box** | 初始 credits 一次性且有期限；長期任務須估算扣點與付費成本 |
 | **Sakupa** | MCP 路線有趣，30 天需手動更新，長期需付費或替換 Cloudflare Pages |
-| **整體評估** | 架構可行，但 Cloady 存疑、token 集中管理有安全風險 |
+| **整體評估** | 為待實測構想，長期零成本未證實；token 集中管理有安全風險 |
 
 ---
 
@@ -242,7 +246,7 @@ Muse Agent（統一指揮）
 Simular Box（VM） + OpenRouter（模型） + Supabase（DB） + Cloudflare（邊緣+儲存） + GitHub Actions（排程）這五件是核心骨幹，組合可行性高。
 Sakupa 的 MCP 部署流程是亮點（AI 聊天直接發布靜態站）。
 
-**扣分點**：Cloady 無可查資訊；token 集中管理安全風險未提及；Kaggle/Colab 不支援持久後台；貼文無任何實作證據，留言區大半是邀請碼互換。
+**扣分點**（撤回 Cloady 無可查資訊這一理由；2/5 評分仍依其餘風險與缺乏實作證據保留）：token 集中管理安全風險未提及；Kaggle/Colab 不支援持久後台；貼文無任何實作證據，留言區大半是邀請碼互換。
 
 **處置**：僅歸檔備查；不採用 token 集中給第三方 Agent 的作法，不衍生待辦（原核取清單因無可驗收 DoD 已刪除）。
 
