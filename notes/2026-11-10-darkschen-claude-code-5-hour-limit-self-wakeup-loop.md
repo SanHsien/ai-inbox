@@ -6,6 +6,8 @@ source_platform: "Facebook (陳盟升 @darkschen) / Claude Code & Agent Ecosyste
 author: "陳盟升 (@darkschen, Darks)"
 analyzed_at: 2026-11-10
 analyzed_by: "Antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: archived
 cluster: "1"
 cluster_role: "Agent排程與額度管理"
@@ -99,10 +101,14 @@ AI 自動化專家陳盟升（Darks）在 Facebook 分享其使用 Claude Code �
 - **限制**：session 要開著；電腦睡眠超過約 30 分鐘且額度在睡眠中重置時，要按 Enter 才繼續。`-p`／背景 session 是否適用，官方文件該節只講互動式 session，留言者轉述為「不適用」（未另行查證）。
 - **含意**：下列範式 A～D 只在「非互動式執行」或「非 Claude Code 的工具」才需要。
 
-### 2.1 範式 A：原生排程器與響應式喚醒（Native Reactive Timer）
-- **代表系統**：Antigravity `schedule` 工具 / LangGraph Pause-Resume。
-- **機制**：Agent 在撞牆或任務間隔時，呼叫原生定時器工具（如設定 `DurationSeconds: 12600` 或 Cron），任務在宿主環境的背景守護行程中計時，時間一到直接將 Prompt 作為 High-priority notification 注入模型喚醒會話。
-- **優勢**：嚴格禁止在 Shell 中裸跑 `sleep 18000`（避免 Tool Call 逾時被殺死），完全不佔用前台通訊通道。
+### 2.1 範式 A：排程器與狀態恢復元件串接
+- **排程能力**：原稿列舉 Antigravity `schedule` 作為宿主定時器示例；到期通知如何送入會話取決於宿主工具，並非 LangGraph 內建能力。此處為工程串接提案，未實測。
+- **LangGraph 的角色**：`interrupt()` 配合 checkpointer（狀態保存器）與 `thread_id` 保存並暫停流程；恢復時須由外部呼叫端以相同 `thread_id` 傳入 `Command(resume=...)`。它本身不提供此處所需的定時喚醒或高優先通知注入。來源：[LangGraph 官方 interrupts 文件](https://docs.langchain.com/oss/python/langgraph/interrupts)（2026-12-17 查核）。
+- **必要串接**：
+  ```text
+  外部排程器到期 -> 恢復呼叫端 -> Command(resume=...) -> LangGraph 接續
+  ```
+- **執行方式**：讓外部排程器計時，避免以長時間阻塞的工具呼叫等待；另須處理呼叫端存活、重試與持久狀態。
 
 ### 2.2 範式 B：外部外殼監控迴圈（External Wrapper Sentinel）
 - **代表做法**：透過外層 Shell / Python 監控 Daemon 包裹 Claude Code CLI。

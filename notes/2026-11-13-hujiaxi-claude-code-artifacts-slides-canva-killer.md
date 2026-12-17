@@ -6,6 +6,8 @@ source_platform: "facebook"
 author: "胡嘉璽"
 analyzed_at: "2026-11-13"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: done
 cluster: 1
 cluster_role: "簡報工作流"
@@ -52,10 +54,10 @@ tags:
   - **陳秀環**：稱 Canva 裁員 22%（未查證，不採用）。
   - 其餘是對產業衝擊的感嘆，以及兩則討論貼文中校名寫法的離題留言。
 - **對分析的影響**：
-  - **「PPTX／PDF 匯出只有第三方摘要佐證」已被作者圖 1 推翻**：下載選單清楚列出 PDF、HTML、PNG 與兩種 PPTX。原稿「未驗證：Canva 式編輯器與 PPTX 匯出」一節已改寫為「已有截圖佐證」，5W1H、CQR、路線對照表同步更正。匯出檔的品質（版面是否跑掉、字型替換）仍未實測。
+  - **「PPTX／PDF 匯出只有第三方摘要佐證」已被作者圖 1 推翻**：下載選單清楚列出 PDF、HTML、PNG 與兩種 PPTX。原稿「未驗證：Canva 式編輯器與 PPTX 匯出」一節已改寫為「已有截圖佐證」，5W1H、CQR、路線對照表同步更正。當時尚未實測匯出品質；2026-11-24 已完成 5 頁樣本測試，見[實測報告](../docs/claude-artifact-slides-export-test.md)，結果不能概括為所有簡報的品質保證。
   - **「觸發條件不明、無法複製」已被作者圖 2 推翻**：不是 Canva MCP、也不是 `pptx` skill 造成的。Claude Code 內建的 `Artifact` 工具有一步 quickstart，意圖是 slides 時會從 claude.ai 上現成的「簡報類型」建立 Artifact；作者只是說「開始做簡報」。原稿對 Canva MCP 與措辭的推測已刪除，改寫為圖上看到的流程。
   - **網址形式補正**：圖上是 `claude.ai/artifact/<id>`，原稿架構圖只寫 `claude.ai/code/artifact/<uuid>`，已並列。
-  - **「可用性：beta，Team／Enterprise」這一列未能從貼文印證或推翻**：作者沒說自己的方案，保留原文並標明來源是官方 plugin 文件。
+  - **方案補正（2026-12-17）**：舊 plugin 文件的 Team／Enterprise 說明不能代表現行資格。[官方可用性文件](https://code.claude.com/docs/en/artifacts#availability)列 Pro、Max、Ultra、Team、Enterprise；本 repo 2026-11-24 [實測](../docs/claude-artifact-slides-export-test.md)確認 Claude Pro 可用 Slides。
   - **處置改變**：原稿因「無法複製」而歸檔、不衍生任務。現在觸發方式與匯出選項都有畫面佐證，值得在本機實測一次再決定簡報路線，新增 `T-20261113-01`，狀態由 archived 改為 pending。
 
 ---
@@ -63,10 +65,10 @@ tags:
 ## 1. 核心內容摘要（5W1H 初篩）
 
 - **Who**：作者胡嘉璽（貼文）；功能出自 Anthropic 官方 Claude Code。
-- **What**：Claude Code 做投影片時產出可分享、可在瀏覽器直接編輯的 Artifact 簡報，可下載 PDF／HTML／PNG／PPTX（作者截圖佐證，匯出品質未實測）。
+- **What**：Claude Code 做投影片時產出可分享、可在瀏覽器直接編輯的 Artifact 簡報，可下載 PDF／HTML／PNG／PPTX（作者截圖佐證；2026-11-24 已有本 repo 5 頁實測，見下方報告）。
 - **Why**：作者以此取代 Canva；本筆記要釐清是新功能還是誤解。
 - **How**：內建 `Artifact` tool 先跑 quickstart（意圖 slides），從 claude.ai 上的簡報類型建立 Artifact 再填內容（作者圖 2；見下方技術架構）。
-- **When & Where**：需 claude.ai 登入的互動 session；官方文件寫 beta、Team／Enterprise。
+- **When & Where**：需 claude.ai 登入並符合[官方可用性條件](https://code.claude.com/docs/en/artifacts#availability)；2026-12-17 文件列 Pro、Max、Ultra、Team、Enterprise，不能限定為企業方案。
 - **Key Metrics / Numbers**：貼文 262 reactions、76 shares；無實測數據。
 
 ### 摘要原文
@@ -83,31 +85,26 @@ tags:
 
 ## 技術架構深挖
 
-### 已驗證：Claude Code 內建 `Artifact` tool
+### 分開看：`project-artifact` 狀態頁與 Slides 類型
 
-來源：`anthropics/claude-plugins-official`（`plugins/project-artifact`，Anthropic 官方，README 與 SKILL.md 實讀）。
+[官方 project-artifact skill](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/project-artifact/skills/project-artifact/SKILL.md)描述的是專案狀態頁，不是 Slides 規格。Slides 的檔案結構依據本 repo 2026-11-24 [實測報告](../docs/claude-artifact-slides-export-test.md)；現行方案與外部資源限制依據 [Artifacts 官方文件](https://code.claude.com/docs/en/artifacts)（2026-12-17 查核）。
 
 ```
-Claude Code session
-   │  內建 Artifact tool（需 claude.ai 登入）
-   ▼
-單檔自包含 HTML（CSP 禁止所有外部 host → 資源必須內嵌，僅允許極少 script）
-   │ publish
-   ▼
-https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網址是 claude.ai/artifact/<id>）
-   ├─ owner 有版本選擇器（version picker）
-   └─ 可從 claude.ai viewer 分享給 teammates
+Claude Code session -> Artifact tool（需 claude.ai 登入）
+   +-> project-artifact -> 單檔 HTML 專案狀態頁
+   +-> Slides -> deck.json + deck.css + slides/*.html（本 repo 實測樣本）
+              -> publish -> claude.ai 檢視、分享與匯出
 ```
 
 | 項目 | 實況（官方文件） |
 |------|------|
-| 可用性 | beta，Team / Enterprise 方案 |
+| 可用性 | 現行官方列 Pro / Max / Ultra / Team / Enterprise；本 repo 已測 Pro |
 | 登入限制 | 需 claude.ai 登入；API key、Bedrock、Vertex 工作階段沒有此 tool |
 | 自動化限制 | 無頭 `claude -p` 沒有 Artifact tool，發布步驟必須在互動 session |
-| 更新 | 重新發布可沿用同一 URL（project-artifact 以設定檔記住 URL） |
+| 更新 | project-artifact 狀態頁以設定檔記住 URL 以便重新發布；不以此推定 Slides 的檔案結構 |
 | 分享 | 預設私有，owner 於 viewer 手動分享 |
 
-這修正了貼文中「Claude Code 的 Artifacts 是不能分享的」的舊認知：新版可分享。
+現行 [Page constraints](https://code.claude.com/docs/en/artifacts#page-constraints) 所列 CSP（頁面資源限制）允許 Google Fonts 與指定的公開 CDN 載入腳本，其餘外部資源仍受限；「禁止所有外部 host」只是舊狀態頁文件的描述，不能概括套用到全部 Artifact。可分享的結論仍成立。
 
 ### 傳統路線：`anthropics/skills` 的 `pptx` skill
 
@@ -124,7 +121,7 @@ https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網
 
 作者圖 1 是實際畫面：編輯工具列（文字、圖片、表格、形狀）、投影片縮圖列、留言與分享按鈕，下載選單有 PDF、Web page（.html）、目前這頁存成 PNG、PowerPoint（current fonts）、PowerPoint（basic fonts）。作者也在留言確認可直接在瀏覽器修改。
 
-仍未確認的部分：匯出 PPTX 在 PowerPoint 開啟後的版面與字型是否正確、Google Slides 匯出（第三方摘要提到，圖上沒有）、這個簡報類型在哪些方案可用。
+2026-11-24 [實測報告](../docs/claude-artifact-slides-export-test.md)已確認 Pro 可用，並檢查 PPTX 版面、字型與 PDF。樣本中 PDF 為點陣畫面、PPTX 有字型替換及圖片圖表等限制；Google Slides 等未測項目仍未確認。本次只讀報告，未重跑匯出。
 
 ### 作者背景脈絡：HTML 作為中間產物
 
@@ -138,9 +135,9 @@ https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網
 需求：做簡報
    ├─ A. pptx skill（pptxgenjs / OOXML）
    │     輸出 .pptx → 本機 PowerPoint 可編輯、可離線、可版控
-   └─ B. Artifact（單檔 HTML，發布到 claude.ai）
+   └─ B. Slides Artifact（實測為 JSON + CSS + 多份 HTML，發布到 claude.ai）
          輸出網頁 → 可分享連結、版本管理；可下載 PDF／HTML／PNG／PPTX（截圖佐證）；
-         受 CSP 限制、需登入、beta、非無頭
+         受 CSP 限制（允許指定外部字型與 CDN）、需登入、非無頭
 ```
 
 | 面向 | pptx skill | Artifact |
@@ -156,8 +153,8 @@ https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網
 ## 2. CQR 深入論證檢驗（選填）
 
 - **Claim**：Claude Code 做簡報會開啟 Canva 式編輯網頁並可匯出 PPTX／PDF。
-- **Evidence**：官方 `project-artifact` plugin 佐證 Artifact 發布與分享；作者圖 1（下載選單、編輯工具列）與圖 2（`Artifact(quickstart slides)` 呼叫紀錄）佐證編輯器、匯出與觸發方式。
-- **Reasoning**：功能存在與觸發方式有畫面可證；匯出品質未實測，單一用戶經驗不足以支撐「Canva 殺手」結論。
+- **Evidence**：作者圖 1、2 佐證 Slides 編輯器、匯出與觸發；本 repo 2026-11-24 [實測](../docs/claude-artifact-slides-export-test.md)記錄 Pro、多檔 Slides 結構與匯出結果。`project-artifact` 僅作狀態頁發布與分享的參考，不作 Slides 結構證據。
+- **Reasoning**：功能與觸發有畫面及 5 頁實測支持；樣本有限且匯出有字型、圖表限制，不能支撐「Canva 殺手」結論。
 
 ---
 
@@ -166,9 +163,9 @@ https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網
 ### 與本機防線對照
 
 - **隱私**：發布 Artifact 等於把簡報內容上傳到 claude.ai 託管；含客戶或內部資料者不應使用，預設私有但分享後即外流。
-- **方案限制**：Team/Enterprise beta，個人方案可能沒有此功能（需 Team／Enterprise）；本機若無 claude.ai 登入的互動 session 也無法使用。
-- **「Canva 被斬殺」是情緒化結論**：沒有實測匯出品質，單一用戶經驗不足以推論產業判斷。
-- 本機若要穩定產簡報，在 `T-20261113-01` 實測完成前仍以 `pptx` skill 路線為主。
+- **方案限制**：2026-12-17 [官方文件](https://code.claude.com/docs/en/artifacts#availability)列 Pro、Max、Ultra、Team、Enterprise；Team／Enterprise 是舊 plugin 文件資訊。本 repo 2026-11-24 已測 Pro 可用；仍須 claude.ai 登入及符合官方其他條件。
+- **「Canva 被斬殺」是情緒化結論**：已有 5 頁實測但樣本有限，且發現字型與圖表限制，仍不足以推論產業判斷。
+- `T-20261113-01` 已於 2026-11-24 完成；本機簡報路線依[實測建議](../docs/claude-artifact-slides-export-test.md)按需求選擇，不能再以「尚未實測」作判斷。
 
 ---
 
@@ -176,7 +173,7 @@ https://claude.ai/code/artifact/<uuid>   預設私有（作者圖上的簡報網
 
 **評分：⭐⭐⭐（3/5）**
 
-提供了有用的線索：Claude Code 已有可發布分享的內建 Artifact tool，且 `pptx` skill 與 Artifact 是兩條不同路線。扣分：貼文文字沒說清楚觸發方式（要看圖 2 才知道）；匯出品質沒有實測；標題帶有誇張成分。
+提供了有用的線索：Claude Code 已有可發布分享的內建 Artifact tool，且 `pptx` skill 與 Artifact 是兩條不同路線。扣分：貼文文字沒說清楚觸發方式（要看圖 2 才知道）；早期缺匯出實測，現已補測且樣本仍有限；標題帶有誇張成分。
 
 **處置**（2026-11-16 更新）：原稿因「無法複製」歸檔。重看作者圖片後觸發方式與匯出選項都已明確，改為新增一項實測任務。含敏感內容者仍不要發布到 Artifact。
 

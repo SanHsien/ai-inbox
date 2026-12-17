@@ -6,6 +6,8 @@ source_platform: "Social / OpenAI"
 author: "匿名社群分享"
 analyzed_at: "2026-11-15"
 analyzed_by: "antigravity"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28202-a19e-7d60-872d-90a245d135aa"
+revised_at: 2026-12-17
 status: archived
 cluster: 3
 cluster_role: "Dots權限規則評估"
@@ -53,7 +55,7 @@ tags:
     - **本人親辦紅線**：刪除、付款、帳號權限、密碼、安全設定與不可逆操作不得代為執行；風險不明一律先問。
 - **官方機制實況查證**：
   - ChatGPT 桌面版與網頁版確實提供 **Dots**（可跨對話背景運作並依授權存取雲端應用或單一桌面本機的個人代理），並在 `Settings > Personalization > Permissions` 提供自然語言 `Custom Rules`。
-  - 官方另設有無法關閉的系統層 **`Auto-review`** 安全網與三層權限分界（自動執行／需明確確認／僅限手動），且**預設不開放存取本機檔案**（須手動在電腦設定開啟 `Allow access`），遇到密碼登入畫面時會暫停畫面擷取交由人工接管。
+  - 官方另設有無法關閉的系統層 **`Auto-review`** 安全網與三層權限分界（自動執行／需明確確認／僅限手動），且**預設不開放存取本機檔案**（須手動在電腦設定開啟 `Allow access`）。依[官方安全 FAQ](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs)（2026-12-17 查核），僅在**支援的登入流程**中，dot 會暫停，讓使用者透過安全表單輸入憑證；憑證直接送到瀏覽器環境，不暴露給模型。安全檢查可能仍須人工接管。不可假設任意登入畫面都會自動停止擷取，也不要在對話、文件或透過 plugin 提供密碼。
 
 ---
 
