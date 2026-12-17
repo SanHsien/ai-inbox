@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-23-claude-plugin-security-guidance",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2815c-695e-75f2-99ba-6360630464d5",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "a9b0691d89c5ab3ecdda1abee092bcee7fbd5ee5fd6c3e214be1dd5203afd579",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-10-23-claude-plugin-security-guidance/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

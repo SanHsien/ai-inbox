@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-codync-open-source-agent-relay-fallback",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2813d-409d-78a0-b878-070d0ffa3c54",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "176f0e7f9d2ad9193b74b19d118bc2949d31e6bfe9960876156ac8c60d7c143f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-26-codync-open-source-agent-relay-fallback/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

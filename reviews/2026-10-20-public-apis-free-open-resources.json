@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-20-public-apis-free-open-resources",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28168-d80b-7170-87a3-1353d9fcb71f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "57ec8098770228d2a9eb3547b9b7e80eefc5a43f64f1f390e5bafb6046e8611f",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-20-public-apis-free-open-resources/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

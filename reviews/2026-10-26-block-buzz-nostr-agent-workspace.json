@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-block-buzz-nostr-agent-workspace",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28142-eb86-7da0-9cd4-a28bc4410492",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b493b8c426241cfc7313741b25d7189f1cbf4694e6d71ca150182a1d07814b06",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-26-block-buzz-nostr-agent-workspace/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

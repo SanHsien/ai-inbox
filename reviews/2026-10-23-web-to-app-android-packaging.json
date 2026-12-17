@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-23-web-to-app-android-packaging",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28158-658a-7520-825a-b64cbbe81e43",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "770acdcbbb4b54d03bcb9edc70a26856e8b50a1c4a2873008956b5cebef2f618",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-23-web-to-app-android-packaging/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

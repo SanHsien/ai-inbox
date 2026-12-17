@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-24-felix-rieseberg-how-to-be-more-ambitious",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28150-0306-78a1-8304-7605f7a8b680",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "fea90e5c1a1bb6facecb4f03a310c5e5143bf1a6ca722f69b4279eae89c0b211",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-24-felix-rieseberg-how-to-be-more-ambitious/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-answer-me-with-html-visual-agent-artifacts",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28146-a263-7442-b376-7638ae7d2f81",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b5538e6edbbc6d50fe362f2bb6a51d6b639169f3f09b36ef29551f4d56a3e82c",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-26-answer-me-with-html-visual-agent-artifacts/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

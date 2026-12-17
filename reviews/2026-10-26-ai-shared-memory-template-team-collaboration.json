@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-ai-shared-memory-template-team-collaboration",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28148-eca7-7192-a4ff-88f4bcb159b3",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2d5019d09394c7db28c64ddafff84ca19aabeb2a177d8d9ab58c6447a8a3e57e",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-26-ai-shared-memory-template-team-collaboration/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

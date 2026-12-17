@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-26-3d-model-anything-iphone-lidar-threejs",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a2814c-456c-7b60-994d-77d975e1cc25",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "b46b9df11242e09d559de3e0d87ecd05eadf9d991085537c187b5529b8d83188",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-10-26-3d-model-anything-iphone-lidar-threejs/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

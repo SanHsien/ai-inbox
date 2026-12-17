@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-23-zeabur-october-2026-security-incident",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28155-7505-70f1-8158-65732651fa2b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6dc3a87bacde0162c45395cb2d823c7535bdc55a0fecfe3c07717e9d45ad03bf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-23-zeabur-october-2026-security-incident/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-21-0x-alpha-glm-5-3-flash-1m-context",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28165-8b93-7470-a655-5b9e25780d8f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "8a6549ef2672c077aafd87a611afa5861a5d664a67231006ee9680ceac532a19",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-21-0x-alpha-glm-5-3-flash-1m-context/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
