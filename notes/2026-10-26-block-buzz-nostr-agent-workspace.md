@@ -4,6 +4,8 @@ title: "Block Buzz 深度解析：基於 Nostr 協議的去中心化人機協同
 source_url: "https://github.com/block/buzz"
 source_platform: "GitHub (Block, Inc.)"
 author: "Block, Inc."
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -28,7 +30,7 @@ tags:
 - **官方開源倉庫**：[`block/buzz`](https://github.com/block/buzz) ｜ Apache-2.0
 - **個人維護 Fork**：[`SanHsien/buzz`](https://github.com/SanHsien/buzz)
 - **本地專案路徑**：`C:\GitHub\buzz`
-- **分析主題**：Nostr 協議中繼（Relay）、人機同室協同（Human-Agent Collaboration）、ACP/MCP 雙協議解耦、Windows Job Object 進程防線與不可篡改審計日誌
+- **分析主題**：Nostr 協議中繼（Relay）、人機同室協同（Human-Agent Collaboration）、ACP/MCP 雙協議解耦、Windows Job Object 進程防線與可偵測竄改的審計日誌
 - **分析日期**：`2026-10-26`
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
@@ -84,7 +86,7 @@ tags:
 - 畫布與白板（Miro / Notion）
 - 監控與審查日誌（Datadog / Audit logs）
 
-Buzz 提出的根本解決方案是：**一個社群（Community）、一個身分模型（Identity Model）、一條不可篡改的事件日誌（Event Log）**。在 Buzz 中，AI 代理人不是受限的定時任務或機器人（Bots），而是具備同等權利與審計軌跡的「頻道成員（Channel Members）」。
+Buzz 提出的解決方案是：**一個社群（Community）、一個身分模型（Identity Model）、可驗證的事件與審計紀錄**。事件由 Nostr 金鑰簽章；relay 端的 SHA-256 雜湊鏈用於偵測竄改，並非不可修改或保證完整記錄，限制見第 2.1.D 節。在 Buzz 中，AI 代理人是具備身分與審計軌跡的「頻道成員（Channel Members）」。
 
 ---
 
@@ -139,7 +141,7 @@ Buzz 在代理人層面實現了極為乾淨的解耦設計：
 [ 實體操作系統 / Windows Job Object ]
 ```
 1. **`buzz-agent`（ACP 代理核心）**：
-   - 僅透過標準 stdio ACP 協議接收任務，支援多達 8 個並行 Session。
+   - 透過標準 stdio ACP 協議接收任務；Session 上限可設定，`max_sessions` 預設為 `usize::MAX`，未設固定數量上限，仍受實際資源限制。`max_parallel_tools` 預設 8，指單輪並行工具數，不是 Session 數。出處：[官方設定原始碼](https://github.com/block/buzz/blob/main/crates/buzz-agent/src/config.rs)。
    - 每個 Session 具備獨立的 MCP 連線、上下文與對話歷史。
    - Context 即將耗盡時，自動對歷史進行總結並發起自我交接（Self-handoff）。
 2. **`buzz-dev-mcp`（加固型 MCP 伺服器）**：
@@ -152,11 +154,11 @@ Buzz 在代理人層面實現了極為乾淨的解耦設計：
 - **Windows 端**：`buzz-dev-mcp` 直接呼叫 Windows 原生 Win32 API：
   - `CreateJobObjectW` 建立 Windows Job Object。
   - 將子行程加入 Job Object，並設定 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`。
-  - 當超時中斷觸發時，Windows 核心層級強制連帶終止所有 MSYS、cmd.exe 與編譯器子子行程，提供最頂級的沙盒回收保證。
+  - 成功設定並指派 Job Object 後，可在超時時終止納入其中的行程樹。[原始碼](https://github.com/block/buzz/blob/main/crates/buzz-dev-mcp/src/shell.rs)先啟動行程再指派，存在指派前派生後代的競態，且未檢查 `SetInformationJobObject` 與 `AssignProcessToJobObject` 回傳值；API 失敗時不能保證回收全部後代，也不能視為完整沙盒。
 
 #### D. Nostr-Signed Git 與雜湊鏈審計日誌（Signed Audit Trail）
 - **`git-sign-nostr`**：Git 提交紀錄不再依賴外部 GPG 金鑰伺服器或平台帳號，而是由 Agent 或工程師的 Nostr 金鑰對直接簽章。
-- **Hash-Chain Audit Log**：工作區內的每一次指令執行、PR 審批與代碼合併，均寫入防篡改的鏈式審計日誌，具備可驗證憑據（Receipts），可隨時溯源六個月內的所有決策。
+- **Hash-Chain Audit Log**：relay 端以可驗證的 SHA-256 雜湊鏈偵測竄改，與 Nostr 事件簽章是不同機制。審計採非同步寫入，寫入失敗不會使事件提交失敗，短暫事件也不入鏈，因此不能保證每次命令、審批與合併都留下紀錄；README 的六個月追溯例子不是保存期限或完整性保證。出處：[官方審計模組](https://github.com/block/buzz/blob/main/crates/buzz-audit/src/lib.rs)、[架構文件](https://github.com/block/buzz/blob/main/ARCHITECTURE.md)。
 
 ---
 
@@ -207,7 +209,7 @@ Buzz 在代理人層面實現了極為乾淨的解耦設計：
     1. 詳解 Buzz 的 Nostr Relay 設計哲學、Kind 系統與 Postgres FTS 全文檢索結構。
     2. 拆解 ACP（Agent Client Protocol）與 MCP（Model Context Protocol）在 `buzz-agent` 中的雙協議解耦管線。
     3. 解析 Windows Job Object 在防止子進程洩漏上的 Win32 API 實作細節。
-    4. 探討 Nostr 簽名在 Agent 身分識別與不可篡改審計鏈（Hash-Chain Log）的工程落地方法。
+    4. 區分 Nostr 事件簽章的身分驗證與 relay 端可偵測竄改的審計鏈（Hash-Chain Log），說明非同步寫入與紀錄完整性的限制。
   - **驗收標準（DoD）**：產出 `docs/buzz-nostr-agent-architecture.md`，內含系統拓撲圖、協議序列圖、Windows Job Object API 實作解析與本地調度啟發；以 `Test-Path docs/buzz-nostr-agent-architecture.md` 驗證存在。
   - **完成日期**：2026-10-26
   - **實作紀錄 / 證據**：docs/buzz-nostr-agent-architecture.md（264 行）：系統拓撲圖、Nostr＋ACP 協議序列圖、buzz-dev-mcp 的 Windows Job Object 實作解析（附原始碼行號，buzz commit 9e8c9fc）、本地調度啟發。獨立驗收（fresh-context 審查員，2026-10-26）通過：抽查 10 處行號，git-sign-nostr 行號已由 :9 更正為 :6。

@@ -4,6 +4,8 @@ title: "Codync 深度解析：Grok Bot / Dots / Muse 開源平替、ACP 多代�
 source_url: "https://github.com/leepokai/Codync"
 source_platform: "GitHub (leepokai/Codync) / Threads"
 author: "Kevin (leepokai) / it.oppa.twhk (@it.oppa.twhk)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -73,10 +75,7 @@ tags:
 社群作者「it.oppa.twhk」引介了目前在開源社群迅速竄紅的專案 **`Codync`（`leepokai/Codync`）**，該專案主打作為 **xAI Grok Bot、OpenAI Dots 與 Meta Muse 的完全開源平替**。引介者在留言承認自己還沒用它跑過完整專案，貼文亮點是 README 的整理，不是實測（見第 0 節）。
 
 ### 1.1 商業遠端 Agent 軟體的痛點與 Codync 的顛覆
-商業 Agent 工具（如 Grok Bot、Dots、Muse）雖然支援手機遠端操控 AI 開發，但存在三大致命缺陷：
-1. **二次收費剝皮**：除了開發者自有的模型訂閱外，商業平台還強制收取昂貴的席位月費。
-2. **廠商鎖定（Vendor Lock-in）**：綁定單一平台 API，無法自由混合調度 Claude Code、Codex、Gemini CLI 與開源模型。
-3. **金鑰與代碼洩漏風險**：商業中繼伺服器直接經手程式碼與認證憑據，不符合企業資安規範。
+Grok Bot、Dots、Muse 等工具的收費、支援後端與資料處理方式須逐款核對官方方案及架構。本篇未備齊三款比較資料，因此撤回「一律強制額外收費、綁定單一 API、皆不符合企業資安規範」的判定。是否符合企業規範仍取決於具體條款、部署、資料流與適用要求，不能只由雲端運行推定。
 
 Codync 提出 **BYOA（Bring Your Own Agent）** 與 **BYOS（Bring Your Own Subscription）** 哲學：
 直接在開發者自己的電腦上運行 Rust 守護進程，沿用本地已登入的 Claude Code、Codex、Gemini CLI 或 Cursor 訂閱方案，並透過端到端加密（E2EE）支援 iPhone、Mac、Windows、Linux 與 Terminal 遠端安全遙控。
@@ -121,15 +120,17 @@ Codync 提出 **BYOA（Bring Your Own Agent）** 與 **BYOS（Bring Your Own Sub
 
 #### B. 額度用盡自動 Fallback 容錯降級（Auto-Fallback Engine）
 - 長程自主編程最常見的痛點是觸發 `429 Too Many Requests` 或模型每週配額用盡（如先前實測的 Sol 6.1 額度耗盡）。
-- Codync 內建智慧監控與熔斷機制：當檢測到 Claude Code 遭遇 Rate Limit 或配額告警時，系統自動將未完成的任務上下文與狀態，無縫切換降級至第二順位模型（如 Gemini 2.5 Flash 或 GPT-4o），確保無人看守的夜間任務不中斷。
+- Codync 使用預先配置的 Agent 備援鏈；Agent 自行重試後回傳可切換類型的錯誤（如限流或過載），才由下一個可用 Agent 接手。各步需配置後端、登入與模型；這不是保證直接降級到特定模型。
+- 接手依會話狀態攜帶摘要、近期訊息與前次工作紀錄；備援未配置、不可用或耗盡時仍會失敗，不能保證夜間任務不中斷。出處：[官方 Fallback 文件](https://github.com/leepokai/Codync/blob/main/docs/features/agent-fallback.md)。
 
 #### C. 多 Agent 群組協同（Multi-Agent Group Chats）
 - 打破單一 Agent 的孤島限制，支援在同一個聊天室中建立多 Agent 群組。
 - 例如：建立一個專門寫代碼的「Coder Bot（Claude Code）」與專門做對抗審查的「Reviewer Bot（Codex CLI）」，兩者可在群組中互相 `@` 參照前文、交叉驗證代碼。
 
 #### D. 本機運行 ＋ 端到端加密（Local First & E2EE）
-- 本地區域網（Wi-Fi 或 Tailscale）內，手機 App 直接對本機 Rust Daemon 通訊，無任何外網封包。
-- 跨外網時，流量經過零知識的加密中繼通道（Cloudflare Worker / Node private-relay），傳輸內容全部端到端加密，代碼與金鑰永不落地於任何第三方伺服器。
+- 手機可直接連線本機 Rust Daemon；直連只描述客戶端到 host 的路徑，不代表整個系統沒有外網流量，Tailscale 連線也不等同純區域網。
+- 指定的 device–host channel／mailbox 內容由端到端加密保護；這項保證不能擴及所有資料流。模型服務仍可能收到提示與程式碼，推播服務與中繼站仍涉及通知資料或連線中繼資料，須各別核對設定。
+- 公開 routine webhook 是明確例外：Cloudflare 會解開 HTTPS、看到明文並保存驗證用 key，並非該端到端加密通道。出處：[官方通道與信任邊界規格第 6、7.8 節](https://github.com/leepokai/Codync/blob/main/docs/reference/remote-relay.md)。
 
 #### E. 人機協同審核卡（Human-in-the-Loop Approval Cards）
 - 當 Agent 即將執行危險命令（如 `rm -rf`、推送代碼、執行未授權網路請求）時，手機會收到推播與 Live Activity 互動卡。
@@ -157,6 +158,8 @@ Codync 提出 **BYOA（Bring Your Own Agent）** 與 **BYOS（Bring Your Own Sub
 ---
 
 ## 4. 拆解待辦事項（Action Items）
+
+> **2026-12-17 結案範圍更正（T-20261026-21）**：下列「既有實作已滿足」只涵蓋限流辨識、改派與避免來回切換，並非全部具體做法完成。[工程指引第 3.2 節 G1](../docs/codync-agent-fallback-and-mobile-relay-spec.md)明載改派沿用原 prompt，未攜帶前次工作摘要；該缺口仍未完成，歷史 52 項測試不證明摘要接力。本批保留原完成證據與狀態供追溯，交整合者釐清結案範圍。
 
 > ⚠️ 本節是任務的唯一資料來源：改完執行 `python tools/build_index.py` 重產 [`README.md`](../README.md) 總表。
 

@@ -4,6 +4,8 @@ title: "ChatGPT-6.1 生態系全景評測：GPT Work、Codex 與 Skills 的進�
 source_url: "https://youtu.be/6n14rKV6oJc"
 source_platform: "YouTube (孔老師AI研習社)"
 author: "孔老師AI研習社 (@Teacher_Kong)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -94,13 +96,13 @@ tags:
    - 支援呼叫電腦環境工具，具備自主除錯與多檔案修改閉環。
 3. **Skills（可複用標準作業程序）**：
    - 使用者將日常固定模式（如知乎長帖撰寫、週報提取、代碼安全審計）封裝為獨立 Skill。
-   - 透過提及（如 `@Skill` 或 `$Skill`）即時掛載特定指令與知識範本，避免反覆輸入冗長 Prompt。
+   - 可明確呼叫（如 `$Skill`），也可依任務與技能描述隱含選用；實際語法與可用性依產品及設定而定，避免反覆輸入冗長 Prompt。
 
 ### 1.2 大眾化教學的工程落差與觀眾實務痛點
 
 影片雖然對入門新手極具吸引力，但在實際落地至進階工程與複雜生產力場景時，仍有五個落差。其中只有第 1 點出自影片留言，第 2 至 5 點是本筆記依維護者的使用經驗延伸，影片與留言都沒有提到（2026-11-16 更正）：
 1. **外部專業軟體操控障礙**：如觀眾 `@payson1998` 提問：「請問 3D 的部份是要安裝外掛程式嗎？還是進工作模式跟他聊天就可以了？因為我請他操作 3D 軟體他表示無法直接操作。」——作者回覆「不用安裝外掛，聊天就可以」；影片示範的其實是請模型直接生成可互動的 3D 場景，不是操控 3D 軟體，觀眾理解成後者才會被拒。
-2. **技能呼叫繁瑣與專案失憶**：一般人依賴手動 `@Skill`，換到不同專案或不同對話就必須重新交代環境背景與架構規範。
+2. **專案規範與技能分工**：Skills 支援明確與隱含呼叫；跨對話的專案規範仍須另由 `AGENTS.md` 等入口提供，不能把隱含選用當成專案環境已載入的證據。
 3. **單機桌面端的額度撞牆與已讀不回**：官方桌面端在高強度任務中極易觸發 Rate Limit，一旦額度耗盡便直接中斷或無回應。（2026-11-17 補：影片的 Codex 示範畫面上就有「已達使用上限」的提示，作者沒有講；「已讀不回」仍是本筆記的延伸。）
 4. **二進位逆向與敏感工程審查攔截**：一般使用者直接要求 AI 進行代碼修補或反組譯時，容易被對齊過濾器判定違規而拒答。
 5. **天價 Token 燃燒率**：新手若未掌握模型選型與 Context Cache 機制，盲目開啟頂級旗艦模型，數小時內即會燒乾一週額度。
@@ -117,7 +119,7 @@ tags:
 ├───────────────────────────────┬────────────────────────────────────────────────────────┤
 │ 孔老師教學模式 (大眾入門)     │ 本 Session 實戰工具鏈 (資深架構升級)                   │
 ├───────────────────────────────┼────────────────────────────────────────────────────────┤
-│ 1. 聊天手動呼叫 @Skill        │ ➔ 專案根目錄 AGENTS.md 規範驅動起步 (Grok/Herdr 派工)  │
+│ 1. Skills 明確或隱含選用      │ ➔ AGENTS.md 提供專案規範；Skills 提供任務流程            │
 │ 2. 詢問 3D 軟體遭拒答卡關     │ ➔ Three.js Generative UI 確定性工件 + CLI-Anything/MCP │
 │ 3. 官方桌面端 RateLimit 中斷  │ ➔ Buzz Nostr 類 Slack 私有常駐 (NAS) + Quota 心跳退場  │
 │ 4. 逆向工程與二進位審查拒答   │ ➔ Clean Room 合規宣告 + 雲地雙軌管線 (GPT+本地未審查)  │
@@ -125,8 +127,8 @@ tags:
 └───────────────────────────────┴────────────────────────────────────────────────────────┘
 ```
 
-### 2.1 升級一：以 `AGENTS.md` 規範驅動起步，徹底解放手動 `@Skill`
-- **問題**：官方 Skills 需要手動 `@`，且無法解決跨專案規範繼承問題。
+### 2.1 升級一：以 `AGENTS.md` 提供專案規範，搭配按需選用 Skills
+- **分工**：[官方 Skills 文件](https://learn.chatgpt.com/docs/build-skills)支援明確呼叫與隱含選用；`AGENTS.md` 用於專案規範，Skills 用於任務流程，不以「必須手動呼叫」作為導入理由。
 - **Session 解法**：
   - 借鏡 **「Grok Bot + Herdr 統一進入點」** 實戰心法：統一所有 Agent 對專案目錄的進入點感知。
   - 將專案專屬規範、禁區、驗收標準（DoD）沉澱在各專案根目錄的 `AGENTS.md`。
@@ -138,12 +140,13 @@ tags:
   - **路徑 A（Generative UI 視覺工件）**：運用我們在 `3d-model-anything-iphone-lidar-threejs` 與 `answer-me-with-html` 的技術，讓 Agent 輸出標準 **Three.js WebGL 互動 HTML 工件**，在瀏覽器中即時渲染 3D 模型、光影與網格，無需依賴外部 3D 軟體。
   - **路徑 B（Agent-Native CLI / MCP 橋接）**：若必須操控本機軟體，則透過 **CLI-Anything** 將 GUI 封裝為 Agent-Native CLI，或撰寫專屬 MCP Server（如 Blender Python API MCP），讓 Agent 透過標準 RPC 控制軟體內核，而非天真地進行桌面視覺點擊。
 
-### 2.3 升級三：以 Buzz Nostr 私有化常駐打破桌面端 Rate Limit 與單兵侷限
-- **問題**：官方桌面端僅支援單一工作機，遇到限流或斷線直接中斷。
+### 2.3 升級三：以 Buzz Nostr 常駐通訊提供額度通知與恢復流程
+- **問題**：模型限流或斷線時，需要可見的狀態通知與恢復流程；自架訊息中繼不會取消供應商額度。
 - **Session 解法**：
   - 運用 **Block Buzz** 的開源 Nostr Relay，將協同平台部署在**本地或私有 NAS**，打造 24/7 常駐的類 Slack 協同工作空間。
   - 利用不同 Channel 隔離專案上下文；多個 Agent（地端與雲端）按職能進駐群組。
   - 引入 **Quota Heartbeat 心跳機制**：當某個 Agent 額度用盡時，主動在聊天室廣播退場，消除「已讀不回」的等待盲區。
+  - 上述心跳是設計方案；模型呼叫仍受供應商帳號與方案限制，須待可用後依授權恢復，不能保證 24/7 模型運算。出處：[Buzz README](https://github.com/block/buzz)、[Codex 用量說明](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)。
 
 ### 2.4 升級四：以 Clean Room 合規宣告與「雲地雙軌」跨越逆向工程審查
 - **問題**：大模型內建強烈的安全對齊，遇到二進位分析、記憶體修補或逆向會直接拒絕。
@@ -154,8 +157,8 @@ tags:
 ### 2.5 升級五：以燃燒率矩陣與 Cache 命中構築個人護城河
 - **問題**：新手容易在簡單工單上濫用高算力模型，導致配額迅速見底。
 - **Session 解法**：
-  - 嚴格落實實測基準：高階架構規劃使用 **Sol 6.1 High**（24H 持續跑 5~6 個專案僅燒 50% 額度）；嚴格避開 **Astra 6 High**（4 小時即燒完一週額度）；日常施工選用 **Luna 6 Max ~ High**（搭配合適 Goal 可 24H 穩定推進）。
-  - 最大化利用 **Prompt Caching** 機制，將靜態 SSOT 規範與系統指令放在最前方，降低 80% 以上的重複 Token 成本。
+  - [關聯筆記第 0 節](./2026-10-26-llm-burn-rate-cache-routing-benchmark.md)已確認 Sol／Astra／Luna 耗額說法屬單一來源、出處與量測紀錄未留存，無法複核；撤除固定耗額與持續運行保證。應先補齊方案、版本、任務、輸入／輸出量與量測時間，再依實際可用模型制定路由。
+  - **Prompt Caching** 只在前綴相符等條件成立時降低快取輸入成本。成本須分別計算快取輸入、未快取輸入、輸出，以及供應商若有收取的快取寫入費；沒有命中率與實測不能宣稱固定節省比例，也不能換算成訂閱額度節省。出處：[官方快取文件](https://developers.openai.com/api/docs/guides/prompt-caching)。
 
 ---
 
@@ -178,7 +181,7 @@ tags:
 - [x] **`T-20261026-29`**｜**[優先級：高]** 撰寫「GPT Work / Codex 之 AGENTS.md 規範驅動起步與 Skill 預算控制手冊」收錄於 `docs/codex-skills-agents-bootstrap-guide.md`
   - **目標範圍**：`docs/codex-skills-agents-bootstrap-guide.md`（規範文檔；不修改其他專案程式）
   - **具體做法**：
-    1. 詳解專案根目錄 `AGENTS.md` 作為單一進入點的設計原理，徹底解決手動 `@Skill` 換專案失憶問題。
+    1. 詳解專案根目錄 `AGENTS.md` 提供環境規範的設計，區分 Skills 的明確／隱含呼叫與專案規範載入。
     2. 制定 Skills 載入的 8KB 上下文預算上限與 JIT 按需載入規則，防止多 Skill 同時掛載造成注意力稀釋。
     3. 提供相容於 Codex、Claude Code 與 Antigravity 的標準啟步協議範本。
   - **驗收標準（DoD）**：產出 `docs/codex-skills-agents-bootstrap-guide.md`，內含起步序列圖、目錄範例與預算檢驗標準；以 `Test-Path docs/codex-skills-agents-bootstrap-guide.md` 驗證存在。
@@ -200,7 +203,7 @@ tags:
   - **目標範圍**：`docs/desktop-agent-burn-rate-and-buzz-guide.md`
   - **具體做法**：
     1. 整合 Buzz Nostr 類 Slack 聊天室在 NAS 私有長程常駐之最佳實踐，制定多頻道任務切片架構。
-    2. 整合 Sol 6.1 vs Astra 6 燃燒率基準，提供月預算下的模型路由選擇策略與 Cache 命中配置手冊。
+    2. 將 Sol／Astra／Luna 耗額說法標為未能複核的單一來源觀察；待有量測條件與紀錄後，再提供預算路由及 Cache 命中配置建議。
     3. 定義 Agent 額度耗盡（已讀不回）之自動心跳偵測與退場廣播機制。
   - **驗收標準（DoD）**：產出 `docs/desktop-agent-burn-rate-and-buzz-guide.md`，包含部署拓撲、預算路由矩陣與心跳協議；以 `Test-Path docs/desktop-agent-burn-rate-and-buzz-guide.md` 驗證存在。
   - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*

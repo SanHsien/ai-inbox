@@ -4,6 +4,8 @@ title: "Agent Autoloop 架構深挖：約 2,000 行零依賴事件溯源內核�
 source_url: "https://www.threads.com/share/BBhKdG9xii"
 source_platform: "Threads (@leeunhn) / GitHub (KKKKhazix/agent-autoloop)"
 author: "李昀翰 (@leeunhn) / Khazix (@KKKKhazix)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-11-08
 analyzed_by: "Antigravity"
 status: done
@@ -47,14 +49,14 @@ tags:
 - **網友留言重點**（Threads 共 1 則，已讀）：
   - `linlin496781`：問會不會自動做一堆不相干的事、浪費 token。沒有人回答；本筆記 2.1 第 4 點的跳數熔斷就是對應機制。
 - **上游 issue 重點**（GitHub API，2026-11-16）：
-  - Issue #17「希望有 Windows 版本」（20 則留言，已關閉）：專案作者 11 月 4 日先說沒有原生 Windows 計畫、建議用 WSL2；11 月 5 日改口要做；**11 月 6 日發布原生 Windows 版（v1.6.1）**，安裝腳本是 `install.ps1`，背景服務是目前帳號自己的登入工作，不需要管理員權限。有使用者回報在 Windows 10 非管理員帳號、含中文的路徑下跑通兩輪閉環。WSL2 路線另有人回報 `VmmemWSL` 佔約 1.1 GB 記憶體。
+  - Issue #17「希望有 Windows 版本」（20 則留言，已關閉）：專案作者 11 月 4 日先說沒有原生 Windows 計畫、建議用 WSL2；11 月 5 日改口要做；**11 月 6 日的 [v1.6.0](https://github.com/KKKKhazix/agent-autoloop/releases/tag/v1.6.0) 首次加入原生 Windows 支援，[v1.6.1](https://github.com/KKKKhazix/agent-autoloop/releases/tag/v1.6.1) 後續修正中文路徑與背景服務等問題**。安裝腳本是 `install.ps1`，背景服務是目前帳號自己的登入工作，不需要管理員權限。有使用者回報在 Windows 10 非管理員帳號、含中文的路徑下跑通兩輪閉環。WSL2 路線另有人回報 `VmmemWSL` 佔約 1.1 GB 記憶體。
   - Issue #285（已關閉）：Antigravity 的命令列 `agy` 自帶 ACP 伺服器，用內建的 ACP 外掛就能接，設定寫 `["agy", "acp"]`；作者確認 agy 1.5.5 在 Windows 上跑通多輪問答與會話續接，並已寫進 README（#298）。
 - **對分析的影響**：
   - 星數有三個時間點：Threads 貼文寫 1,796（2026-11-04）、本筆記撰寫時 3,929、重審時 5,649（1,045 Forks）。已在分析主題補註。
-  - 第 1 節 Who 與 Where 原本只提社群移植版 `yangfan27/agent-autoloop-win`，沒寫官方已在 v1.6.1 支援原生 Windows；已更正。這對 Windows 原生環境是關鍵差異：不必走 WSL2，也不必用第三方移植版。
+  - 第 1 節 Who 與 Where 原本只提社群移植版 `yangfan27/agent-autoloop-win`；官方首次原生 Windows 支援應為 v1.6.0，v1.6.1 是後續修正版。這對 Windows 原生環境是關鍵差異：不必走 WSL2，也不必用第三方移植版。
   - 官方 Windows 安裝指令是把遠端腳本直接交給 PowerShell 執行的寫法，與本機「不直接執行遠端安裝腳本」的規則衝突；若要試裝，應先把 `install.ps1` 下載成檔案讀過再跑。已補進第 1 節。
   - 補上 Antigravity 可經 ACP 接入（第 1 節 What）。
-  - 四大機制、三道資安防線與既有任務 `T-20261108-02` 的內容不受影響；不新增任務。
+  - Windows 版本更正不影響三道資安防線；跳數契約另於 2026-12-17 更正，既有任務 `T-20261108-02` 的規格、檢驗器與測試仍須同步修正（見第 4 節），不新增任務。
 
 ---
 
@@ -62,10 +64,10 @@ tags:
 
 | 維度 | 核心內容 |
 | :--- | :--- |
-| **Who（主體）** | 開源專案 **`KKKKhazix/agent-autoloop`**（MIT License，3,929 Stars）。官方自 v1.6.1（2026-11-06）起支援原生 Windows；在那之前有社群移植版 `yangfan27/agent-autoloop-win`。 |
+| **Who（主體）** | 開源專案 **`KKKKhazix/agent-autoloop`**（MIT License，3,929 Stars）。官方自 v1.6.0（2026-11-06）起支援原生 Windows，v1.6.1 修正中文路徑與背景服務等問題；在那之前有社群移植版 `yangfan27/agent-autoloop-win`。 |
 | **What（核心定位）** | 專為命令列 Coding Agent（Claude Code、Codex、ACP 協定代理、DeepSeek Harness、Hermes、Gemini CLI 等；Antigravity 的 `agy` 可經內建 ACP 外掛接入，見上游 Issue #285）設計的本機背景事件調度中台。 |
 | **Why（解決痛點）** | 1. 傳統 CLI Agent 需人工盯著終端機等待下一步，視窗關閉或斷線即中斷。<br>2. 常駐等待人類確認時佔用行程與記憶體，若靠輪詢還會白燒 Token。<br>3. 接上外部事件（如 GitHub Issue / Webhook）後，面臨 Prompt Injection、無限派工迴圈與 Agent 自行核准高風險操作的失控風險。 |
-| **Where（部署環境）** | Windows / macOS / Linux 本機（原生 Windows 自 v1.6.1 起由 `install.ps1` 安裝，不需管理員權限；官方範例是遠端腳本直接執行，試裝前應先下載讀過；Node 24+，無須公網伺服器，透過飛書、釘釘、企微、Slack、Discord 或桌面通知推送拍板卡片）。 |
+| **Where（部署環境）** | Windows / macOS / Linux 本機（原生 Windows 自 v1.6.0 起由 `install.ps1` 安裝，不需管理員權限；官方範例是遠端腳本直接執行，試裝前應先下載讀過；Node 24+，無須公網伺服器，透過飛書、釘釘、企微、Slack、Discord 或桌面通知推送拍板卡片）。 |
 | **When（觸發場景）** | 每日定時早報、GitHub Issue 自動跟進、線上告警排查、使用者回饋修復、網站巡檢與 `deliver` 標籤驅動的 PR 自動審查合併流水線。 |
 | **How（運作契約）** | Agent 不需接入 SDK 或修改原始碼，只需在最後一條回覆末尾附帶 ```` ```agent-autoloop {"ask": [...]} ``` ```` JSON 回執區塊，行程隨即退出；人類拍板後中台自動以 `--resume` 接續原會話 ID 完成剩餘工作。 |
 
@@ -93,6 +95,7 @@ tags:
 4. **跳數熔斷（TTL Hop Limit = 8）**：
    - 針對 Threads 留言區提問「*會不會自動做一大堆不相干的事情然後浪費 token？*」：Agent 回執產生的派生事件若再次觸發 Agent，跳數（hop count）會一路累加。
    - **不可清零鐵律**：即使中間經過人工 `ask` 提問或 `later` 預約複查，跳數也**絕不清零**，且 Agent 無法自行修改；一旦超過 **8 層**，內核只記錄不再派活，並發送告警卡片通知人類。
+   - **不清零不等於每次加一**：回執衍生新事件為 `n -> n+1`；人工 `ask` 回答與 `later` 定時複查續接保留 `n -> n`。出處：[上游內核](https://github.com/KKKKhazix/agent-autoloop/blob/main/kernel/decide.ts)。
 
 ### 2.2 `SECURITY.md` 揭露的三大實戰資安防線
 
@@ -116,6 +119,8 @@ tags:
 ---
 
 ## 4. 拆解待辦事項（Action Items）
+
+> **2026-12-17 契約更正（T-20261108-02）**：下列歷史紀錄的「hop 須為 parent+1」是本庫實作的錯誤泛化，並非上游契約，也不是已授權的額外政策。上游僅回執衍生事件加一，人工 `ask` 回答與 `later` 定時複查保留原跳數（[v1.6.1 內核](https://github.com/KKKKhazix/agent-autoloop/blob/5627573/kernel/decide.ts)、[目前內核](https://github.com/KKKKhazix/agent-autoloop/blob/main/kernel/decide.ts)）。現有規格、檢驗器與測試會誤拒合法續接；歷史測試通過不代表上游相容。本批保留原完成證據與狀態供追溯，相關產出仍待整合者同步處理。
 
 - [x] **`T-20261108-02`**｜**[優先級：高]** 撰寫 Agent Autoloop 事件溯源與四層安全防線規格，並實作 `tools/verify_autoloop_dispatch_guard.py` 派工安全檢驗器
   - **目標範圍**：`docs/agent-autoloop-event-sourcing-and-ttl-spec.md`、`tools/verify_autoloop_dispatch_guard.py`、`tests/test_verify_autoloop_dispatch_guard.py`

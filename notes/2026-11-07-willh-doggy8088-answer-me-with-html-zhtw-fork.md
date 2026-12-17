@@ -4,6 +4,8 @@ title: "Will 保哥推薦 answer-me-with-html 繁中分支（doggy8088/answer-me
 source_url: "https://www.facebook.com/100064322940906/posts/1590827443071339/"
 source_platform: "Facebook (Will 保哥的技術交流中心)"
 author: "Will 保哥 (@will.fans / @doggy8088)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-11-07
 analyzed_by: "Antigravity"
 status: done
@@ -28,7 +30,7 @@ tags:
 - **保哥繁中 Fork 倉庫**：[`doggy8088/answer-me-with-html`](https://github.com/doggy8088/answer-me-with-html/tree/zh-tw)（預設分支 `zh-tw`，110 Stars、11 Forks，快照日 2026-11-07；2026-11-16 重審時 194 Stars、24 Forks，未開放 Issues；上游為 [`QingYunA/answer-me-with-html`](https://github.com/QingYunA/answer-me-with-html)）
 - **發布時間**：2026-11-07 08:34 (UTC+8)（2026-11-16 重審時：760 個心情、10 則留言、182 次分享）
 - **歸屬集群**：集群 2：Code-as-Video、視覺特效與 Generative UI（角色：`上游追蹤與繁體中文化管線`）
-- **評估結論**：`🟢 answer-me-with-html 渲染器已落地；保哥 zh-tw 分支的「零漂移自動同步 + OpenCC 二次退化修補詞庫」極具工程價值，已轉化為本機檢查工具與同步規範`
+- **評估結論**：answer-me-with-html 渲染器、詞庫檢查與同步規範已交付；「零漂移」限於指定生成內容的轉換一致性，不代表任意 Fork 改動皆可保留，亦未驗收完整 OpenCC 同步管線。
 - **相關交叉參照**：
   - [`notes/2026-10-26-answer-me-with-html-visual-agent-artifacts.md`](./2026-10-26-answer-me-with-html-visual-agent-artifacts.md)（本機已於 2026-10-26 完成 `answer-me-with-html` 深度分析，並交付 `docs/visual-agent-artifacts-engineering-spec.md` 與 `tools/render_artifact_html.py`，任務 `T-20261026-06`、`T-20261026-07` 已結案）
 
@@ -72,7 +74,7 @@ tags:
 
 ## 2. 真正值得深挖的亮點：保哥如何維護「零漂移」的繁體中文 Fork
 
-透過 GitHub API 比對 `doggy8088/answer-me-with-html` 的 `main...zh-tw`（快照日 2026-11-07 筆記記為 `ahead_by=2, behind_by=0`；2026-11-14 複查為 1，該值隨推送變動），發現保哥沒有手動改檔，而是寫了一套 `scripts/zh-tw/` 自動化繁中再生管線，非常乾淨且具冪等性（Idempotent）：
+透過 GitHub API 比對 `doggy8088/answer-me-with-html` 的 `main...zh-tw`（快照日 2026-11-07 筆記記為 `ahead_by=2, behind_by=0`；2026-11-14 複查為 1，該值隨推送變動），筆記記錄了 `scripts/zh-tw/` 自動化繁中再生管線。此策略從上游重建生成分支，只檢查指定內容轉換後的一致性；任意 Fork 自訂改動須另行保存、重套與驗證，不能保證全面消除衝突或誤轉。本機工具只套用內建詞庫，不執行 OpenCC，通過詞庫檢查不等於完整同步管線已驗收。範圍見[已交付同步規範第 1～3 節](https://github.com/SanHsien/zhtw-vocab-guard/blob/main/docs/zhtw-fork-idempotent-sync-spec.md)。
 
 ```text
 upstream/main (QingYunA)
@@ -81,7 +83,7 @@ upstream/main (QingYunA)
    ├─► 2. git checkout -B zh-tw upstream/main（每次都從上游全新重建，不留 merge 髒歷史）
    ├─► 3. 保留 scripts/zh-tw/ 與 4 張繁中重產生的示範圖 (regen-images.mjs)
    ├─► 4. convert.mjs：呼叫 @willh/opencc-cli (cn -> tw2) + 套用 vocab.mjs 修補字典
-   ├─► 5. npm run build + check.mjs（驗證再跑一次轉換完全無 diff，確保冪等）+ npm test
+   ├─► 5. npm run build + check.mjs（僅比對指定白名單內容的重複轉換）+ npm test
    └─► 6. git push --force-with-lease origin zh-tw
 ```
 
@@ -124,7 +126,7 @@ OpenCC 的 `cn -> tw2` 在技術文件與二次轉換（second-pass）時有幾�
 - [x] **`T-20261107-03`**｜**[優先級：中]** 撰寫「上游簡體開源專案之零漂移繁體中文 Fork 自動同步規範（`reset from upstream + OpenCC + 冪等詞庫修補`）」收錄於 docs/zhtw-fork-idempotent-sync-spec.md
   - **目標範圍**：docs/zhtw-fork-idempotent-sync-spec.md（已移至 zhtw-vocab-guard）
   - **具體做法**：
-    1. 完整記錄保哥 `doggy8088/answer-me-with-html@zh-tw` 如何以 `.base-sha` 錨點、`git checkout -B zh-tw upstream/main` 強制重建、OpenCC + 兩層詞庫修補與雙重冪等檢驗閘門，徹底消除上游簡體專案 Fork 的合併衝突與二次轉換退化。
+    1. 記錄保哥 `doggy8088/answer-me-with-html@zh-tw` 以 `.base-sha` 錨點、`git checkout -B zh-tw upstream/main` 從上游重建生成分支，再執行 OpenCC 與詞庫修補的策略；只對指定內容檢查轉換後一致性，自訂改動的保存與重套另行處理。本機檢查器只驗證內建詞庫，不代表完整 OpenCC 同步管線或任意輸入已驗收。
   - **驗收標準（DoD）**：產出 docs/zhtw-fork-idempotent-sync-spec.md；以 Test-Path docs/zhtw-fork-idempotent-sync-spec.md 驗證存在。
   - **完成日期**：2026-11-14
   - **實作紀錄 / 證據**：修正（2026-11-14）：恢復被批次轉換破壞的錯誤範例；備份流程逐行對照上游 sync.sh（固定 SHA c9b003c76571b4df97407b743a057289f9b7e34c）改寫，更正原文三處與實際不符的描述（沒有備份到 $TMP、先寫 .base-sha、測試只比對白名單）。 **搬移註記（2026-11-19）**：規範已隨檢查器移至 [`SanHsien/zhtw-vocab-guard`](https://github.com/SanHsien/zhtw-vocab-guard)（保留 git 歷史），現在位置：[zhtw-fork-idempotent-sync-spec.md](https://github.com/SanHsien/zhtw-vocab-guard/blob/main/docs/zhtw-fork-idempotent-sync-spec.md)。
