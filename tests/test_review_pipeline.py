@@ -928,3 +928,41 @@ class CodexLimitNotifyTest(unittest.TestCase):
             self.assertEqual(1, rp.cmd_run(args))
         self.assertEqual(1, run.call_count)
         self.assertIn("其餘 2 篇不跑", out.getvalue())
+
+    def test_jobs_run_in_parallel_and_ingest_one_at_a_time(self):
+        """--jobs 3：codex 審查同時跑，入帳在主執行緒逐篇做；撞額度後不再開新篇。"""
+        import threading
+        orders = [rp.WorkOrder(slug=f"s{i}", lane="codex", role="review", scopes=["facts"], sha="x", reason="") for i in range(8)]
+        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, legacy=0, max=8, model="m", timeout=1, jobs=3)
+        gate, lock, live, peak, ingest_threads = threading.Barrier(3, timeout=5), threading.Lock(), [0], [0], set()
+
+        def fake_review(o, *_):
+            with lock:
+                live[0] += 1
+                peak[0] = max(peak[0], live[0])
+            if o.slug in ("s0", "s1", "s2"):
+                gate.wait()  # 前三篇必須同時在跑才放行
+            with lock:
+                live[0] -= 1
+            if o.slug == "s3":
+                raise rp.CodexLimitHit("usage limit")
+            return "report", f"thread-{o.slug}"
+
+        def fake_ingest(slug, *a, **k):
+            ingest_threads.add(threading.get_ident())
+            return {"verdict": "pass"}
+        with unittest.mock.patch.object(rp, "queue", return_value=orders), \
+                unittest.mock.patch.object(rp.bi, "parse_note", return_value=None), \
+                unittest.mock.patch.object(rp, "Snapshot"), \
+                unittest.mock.patch.object(rp, "bi_main"), \
+                unittest.mock.patch.object(rp, "entry_files", return_value=[]), \
+                unittest.mock.patch.object(rp, "ingest", side_effect=fake_ingest), \
+                unittest.mock.patch.object(rp, "run_codex", side_effect=fake_review) as run, \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(1, rp.cmd_run(args))
+        self.assertEqual(3, peak[0])
+        self.assertEqual({threading.get_ident()}, ingest_threads)
+        self.assertLessEqual(run.call_count, 6)  # s3 撞額度後只剩已在跑的收尾，s6、s7 不會開跑
+        self.assertNotIn("s7", [c.args[0].slug for c in run.call_args_list])
+        self.assertGreaterEqual(out.getvalue().count("[OK]"), 3)
+        self.assertIn("usage limit", out.getvalue())

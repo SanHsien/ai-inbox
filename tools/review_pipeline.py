@@ -24,6 +24,7 @@ tools/review_pipeline.py
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import json
 import os
@@ -945,24 +946,46 @@ def cmd_run(args) -> int:
     snap = Snapshot(root)
     snap.track("README.md")
     done, failed, files, jobs = [], [], [], []
-    for o in orders:
-        note = bi.parse_note(bi.NOTES_DIR / f"{o.slug}.md")
-        if args.dry_run:
+    if args.dry_run:
+        for o in orders:
             print(f"[dry-run] {o.slug} {o.role} {','.join(o.scopes)}")
-            continue
-        try:
-            report, thread = run_codex(o, note, root, args.model, args.timeout)
-            entry = ingest(o.slug, report, f"codex/{args.model}@{thread}", o.lane, o.role, o.scopes, o.sha,
-                           source_ref=f"codex thread {thread}", snapshot=snap)  # run 內部呼叫：身分來自 Codex 事件，不受 CLI 限制
-            done.append(f"{o.slug}:{entry['verdict']}")
-            files.extend(entry_files(o.slug, entry))
-            jobs.append(dict(slug=o.slug, report=report, reviewer=f"codex/{args.model}@{thread}", lane=o.lane, role=o.role,
-                             scopes=o.scopes, sha=o.sha, source_ref=f"codex thread {thread}"))
-        except CodexLimitHit as e:
-            failed.append(f"{o.slug}: {e}（額度用完，這批其餘 {len(orders) - orders.index(o) - 1} 篇不跑）")
-            break
-        except PipelineError as e:
-            failed.append(f"{o.slug}: {e}")
+        orders = []
+
+    def review(o):
+        return run_codex(o, bi.parse_note(bi.NOTES_DIR / f"{o.slug}.md"), root, args.model, args.timeout)
+
+    # codex 審查可以同時跑 --jobs 篇；入帳（寫 reviews/、筆記、README）一律在主執行緒逐篇做，不互相覆寫。
+    jobs_arg = getattr(args, "jobs", 1)
+    workers = max(1, jobs_arg) if isinstance(jobs_arg, int) else 1
+    pending = list(orders)
+    limit_hit = False
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        running = {}
+        while pending or running:
+            while pending and not limit_hit and len(running) < workers:
+                o = pending.pop(0)
+                running[pool.submit(review, o)] = o
+            if not running:
+                break
+            finished, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for fut in finished:
+                o = running.pop(fut)
+                try:
+                    report, thread = fut.result()
+                    entry = ingest(o.slug, report, f"codex/{args.model}@{thread}", o.lane, o.role, o.scopes, o.sha,
+                                   source_ref=f"codex thread {thread}", snapshot=snap)  # run 內部呼叫：身分來自 Codex 事件，不受 CLI 限制
+                    done.append(f"{o.slug}:{entry['verdict']}")
+                    files.extend(entry_files(o.slug, entry))
+                    jobs.append(dict(slug=o.slug, report=report, reviewer=f"codex/{args.model}@{thread}", lane=o.lane,
+                                     role=o.role, scopes=o.scopes, sha=o.sha, source_ref=f"codex thread {thread}"))
+                except CodexLimitHit as e:
+                    if not limit_hit:
+                        failed.append(f"{o.slug}: {e}（額度用完，這批其餘 {len(pending)} 篇不跑）")
+                    else:
+                        failed.append(f"{o.slug}: {e}")
+                    limit_hit = True
+                except PipelineError as e:
+                    failed.append(f"{o.slug}: {e}")
     if done and args.commit:
         msg = "chore(review): codex reviews " + ", ".join(done)
         print(f"[*] 提交：{commit_and_push(root, msg, list(dict.fromkeys(files)), base, snap, redo=make_redo(root, jobs))}")
@@ -1006,7 +1029,7 @@ def cmd_cron(args) -> int:
         script = wt / "tools" / "review_pipeline.py"
         if args.lane == "codex":
             cmd = [sys.executable, "-B", str(script), "run", "--lane", "codex", "--max", str(args.max),
-                   "--legacy", str(args.legacy), "--commit"]
+                   "--legacy", str(args.legacy), "--jobs", str(args.jobs), "--commit"]
         else:
             cmd = [sys.executable, "-B", str(script), "queue", "--lane", "chrome", "--legacy", str(args.legacy)]
         r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="replace",
@@ -1067,12 +1090,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--model", default=DEFAULT_CODEX_MODEL)
     p.add_argument("--timeout", type=int, default=40, help="每篇逾時分鐘")
     p.add_argument("--legacy", type=int, default=0, help="新筆記之外，再補審最新 N 篇舊筆記")
+    p.add_argument("--jobs", type=int, default=1, help="同時跑幾篇 codex 審查（入帳仍逐篇）")
     p.add_argument("--commit", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("cron", help="排程入口（專用工作樹）")
     p.add_argument("--lane", choices=("codex", "chrome"), required=True)
     p.add_argument("--max", type=int, default=2)
     p.add_argument("--legacy", type=int, default=0)
+    p.add_argument("--jobs", type=int, default=1, help="codex 道同時跑幾篇")
     args = ap.parse_args(argv)
     try:
         return {"queue": cmd_queue, "prompt": cmd_prompt, "ingest": cmd_ingest, "run": cmd_run, "cron": cmd_cron,
