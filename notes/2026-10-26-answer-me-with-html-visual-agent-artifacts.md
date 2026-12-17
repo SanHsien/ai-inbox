@@ -4,6 +4,8 @@ title: "answer-me-with-html 深度評估：AI Agent 視覺化工件輸出與 8x 
 source_url: "https://www.threads.com/@solution.share1025/post/De6wQbAGQl2"
 source_platform: "Threads"
 author: "solution.share (@solution.share1025)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -107,7 +109,7 @@ tags:
  │ 1. 解析 Markdown 抽象語法樹 (AST)                │
  │ 2. 確定性網格排版計算 (精準計算 Box 與箭頭座標)  │
  │ 3. 注入響應式現代 CSS 樣式系統 (深色/淺色主題)  │
- │ 4. 執行 ASD-STE100 受控語言無歧義檢查            │
+ │ 4. 檢查部分 STE 寫作規則 (預設警告)             │
  │ 5. 綁定互動式反饋迴圈 (Annotation & Options)    │
  └──────┬───────────────────────────────────────────┘
         │ 毫秒級本機編譯完成
@@ -125,7 +127,7 @@ tags:
 2. **確定性佈局引擎（Deterministic Layout Engine）**：
    節點座標、對齊網格、折線連接器（Orthogonal Connectors）全部交由確定性的演算法腳本計算，杜絕 LLM 空間推理誤差帶來的破版。
 3. **ASD-STE100 受控語言規範整合**：
-   專案在草稿處理環節融入簡化技術英文（ASD-STE100）規則，要求每個技術名詞精確一致、主謂賓結構單純，過濾掉 AI 冗贅的廢話與模糊修飾詞。
+   草稿處理只檢查部分改編自 ASD-STE100、可機械判定的規則，例如句長、冗詞與被動語態。預設只警告；嚴格模式可拒絕不合格草稿，不會自動刪改文字，也不保證術語一致或語意無歧義。出處：[官方寫作檢查說明](https://github.com/QingYunA/answer-me-with-html#the-ste-writing-check)。
 4. **互動式反饋迴圈（Interactive Artifact Feedback Loop）**：
    生成的 HTML 頁面不是死板的圖片，而是具備互動表單、開關切換與標註備忘的輕量 Web 應用。使用者可以在瀏覽器中點選架構決策或勾選選項，點擊「複製反饋」，即可將精確的決策上下文貼回 Agent 對話中。
 

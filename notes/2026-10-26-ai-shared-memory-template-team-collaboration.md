@@ -4,6 +4,8 @@ title: "AI 共用記憶系統全景分析：從 Going Li 三 Agent 同腦架構�
 source_url: "https://github.com/Leoceeport/ai-memory-template"
 source_platform: "Facebook (Claude Taiwan) / GitHub (Leoceeport/ai-memory-template)"
 author: "Going Li / Leoceeport / 社團社群"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -138,7 +140,7 @@ tags:
         ▼ 查詢跳轉 3
  ┌──────────────────────────────────────────────────┐
  │ domains/<主題>/<具體檔案>.md                     │
- │ ・結構化 frontmatter (kind / date / status)      │
+ │ ・檔頭：name / description / type / kind / date  │
  │ ・動詞開頭：implemented / fixed / decided        │
  └──────────────────────────────────────────────────┘
 ```
@@ -161,7 +163,7 @@ tags:
 - **收工安全同步（`scripts/memory_commit.sh`）**：
   自動執行 `git add -A` $\to$ 產生具備時間戳與使用者的 Commit $\to$ `git pull --rebase` $\to$ `git push`。若與遠端衝突，**立即執行 `git rebase --abort` 自動退回乾淨狀態並明講錯誤**，絕不將半成品的 Git 衝突標記留在工作區。
 - **索引健檢防腐爛（`scripts/check_index.sh`）**：
-  機械化掃描四類缺陷：(1) 未編入索引的檔案、(2) 索引指向不存在檔案的壞連結、(3) 入口 `MEMORY.md` 壞指針、(4) 索引行數超過 60 條的肥大警告。回傳非 0 即擋下 CI。
+  機械化掃描四類缺陷：(1) 未編入索引的檔案、(2) 索引指向不存在檔案的壞連結、(3) 入口 `MEMORY.md` 壞指針、(4) 索引行數超過 60 條的肥大警告。檢查失敗回傳非零；範本未附 CI 設定，須自行接入才能攔截自動檢查流程。檔頭欄位與 CI 邊界見[工程規範第 0、3.2 節](../docs/ai-shared-memory-engineering-spec.md)及[上游倉庫](https://github.com/Leoceeport/ai-memory-template)；範本沒有 `status` 欄位。
 - **金鑰防護（`scripts/scan_secrets.sh`）**：
   掛載於 `pre-commit` 鉤子，以正規表示式嚴密阻擋 AWS 金鑰、GitHub PAT、OpenAI/Anthropic sk- 憑證與私鑰，防範意外洩漏。
 - **週期性維護清單（`docs/monthly_consolidation.md`）**：
@@ -181,8 +183,8 @@ tags:
   1. **跨平台記憶索引檢查工具（移植至 Python）**：
      - 原範本的 `check_index.sh` 依賴 bash/grep/sed，在 Windows 原生環境執行不便。
      - 以 Python 3.11+ 實作跨平台的 check_memory_index.py（2026-11-02 起在 [`SanHsien/claude-context-audit`](https://github.com/SanHsien/claude-context-audit)），支援掃描壞連結、未登錄檔案與索引過長門檻（>60 條）。
-  2. **在 `SanHsien/agent-assets`（私有） 引入「糾正審查佇列（`correction-queue.jsonl`）」**：
-     - 目前多個 Agent 在記錄 `lessons.md` 時均直接寫檔。引入 jsonl 格式的審核佇列，能使各 Session 的除錯反思先非同步排隊，再由主 Session 批次精煉收錄，杜絕規則主表混亂。
+  2. **暫不在 `SanHsien/agent-assets`（私有） 引入「糾正審查佇列（`correction-queue.jsonl`）」**：
+     - [已完成評估](../docs/correction-queue-evaluation.md)決定維持現有審核流程，未實際導入佇列：倉庫內佇列與 SSOT 寫入規則衝突，缺少多人覆寫問題的證據，且已有等效審核流程。僅保留倉庫外本機私有佇列作為替代方案。第 7 節建議的重評條件為：同日多 Agent 寫入發生衝突或覆蓋、教訓更新每週逾約 10 次或檔案逾約 100 KB、審核後發現 Agent 專屬內容或個資、改為多人維護。這些門檻是評估建議，不代表已授權導入。
   3. **吸收三跳查詢協議至全域指引**：
      - 在 `SanHsien/agent-assets`（私有） 明訂索引指針與具體文檔的分層邊界，杜絕一次性載入全文造成的 Token 浪費。
 

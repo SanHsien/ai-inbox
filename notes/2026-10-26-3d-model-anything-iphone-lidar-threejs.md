@@ -4,6 +4,8 @@ title: "3D Model Anything 深度解析：iPhone LiDAR 空間掃描、Three.js �
 source_url: "https://github.com/wesbos/3d-model-anything"
 source_platform: "GitHub (wesbos/3d-model-anything) / Threads"
 author: "Wes Bos / 李昱翰 (@leeunhn)"
+written_by: "codex/gpt-6.2-sol@01a281ea-1172-7c23-9f97-9699a6410cff"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -86,7 +88,7 @@ Wes Bos 提出了一種顛覆性的工作流：**「iPhone LiDAR 空間實體證
 2. **AI Coding Agent 專屬技能（`scan-to-threejs`）**：
    Wes Bos 不追求黑盒子式的「單鍵轉模型」，而是將房間建模定義為 **AI 代理人的反覆運算式工程任務（Iterative Reconstruction Workflow）**。Agent 讀取物理測量證據，以純 JavaScript/TypeScript 編寫語意明確、幾何分層的 Three.js 程式碼，重建房間、地板、天花板與家具。
 3. **多視角網頁互動檢視器（Three.js Viewer）**：
-   在瀏覽器中直接開啟，支援第一人稱漫遊（Walking / FPV）、娃娃屋（Dollhouse）、俯視圖（Overhead）、線框模式（Wireframe）、零件平鋪（Knolling）與實景相片疊合（Overlay），流暢運行於現代 Web 端。
+   在瀏覽器中直接開啟，支援第一人稱漫遊（Walking / FPV）、娃娃屋（Dollhouse）、俯視圖（Overhead）、線框模式（Wireframe）、零件平鋪（Knolling）與重建模型／掃描參考層疊合（Overlay）。[檢視器原始碼](https://github.com/wesbos/3d-model-anything/blob/main/apps/room-viewer/src/main.ts)中的 Overlay 同時顯示模型與掃描參考層；實景照片另由 [`cmp_photo.sh`](https://github.com/wesbos/3d-model-anything/blob/main/.agents/skills/scan-to-threejs/scripts/cmp_photo.sh) 與模型渲染結果做同視角並排比對。
 
 ---
 
@@ -121,7 +123,7 @@ Wes Bos 提出了一種顛覆性的工作流：**「iPhone LiDAR 空間實體證
  │ 瀏覽器端檢視器 (Vite + Three.js Viewer)          │
  │ ・Dollhouse (娃娃屋模式)                         │
  │ ・Walking (第一人稱漫遊，WASD + 滑鼠視角)        │
- │ ・Overlay (模型與相片對齊疊合檢查)               │
+ │ ・Overlay (重建模型與掃描參考層疊合)             │
  │ ・Knolling (家具組件拆解展示)                    │
  └──────────────────────────────────────────────────┘
 ```
