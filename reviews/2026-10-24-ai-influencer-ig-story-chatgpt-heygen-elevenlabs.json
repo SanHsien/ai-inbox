@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 1,
    "report": "reviews/reports/2026-10-24-ai-influencer-ig-story-chatgpt-heygen-elevenlabs/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28258-5aeb-7da3-91c1-c8d6a0fe06e6",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2256d9aa32f9306c302424921d2424c34e0b2f8b45f3671a64ce5e0c3c026ebb",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-24-ai-influencer-ig-story-chatgpt-heygen-elevenlabs/2026-12-17-02-review-codex.md"
   }
  ]
 }

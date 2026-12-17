@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 4,
    "report": "reviews/reports/2026-10-23-claude-plugin-security-guidance/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28254-8af9-7d33-ab61-6612e56c5299",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2af6f0d4ca75d6752f2506e4752f85751eaf3bae7fd400c7c0a5e1d4434593cb",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-23-claude-plugin-security-guidance/2026-12-17-02-review-codex.md"
   }
  ]
 }
