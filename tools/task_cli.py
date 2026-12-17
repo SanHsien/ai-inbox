@@ -249,14 +249,16 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
-def _require_reviewed(notes: list[bi.Note], task: bi.Task) -> None:
+def _require_reviewed(notes: list[bi.Note], task: bi.Task, request: bool = False) -> None:
     """待獨立審查的筆記，任務不能認領或結案：任務可能建立在還沒查核的前提上（docs/review-pipeline-plan.md）。"""
     import review_ledger as rl
 
     if task.note.slug in rl.pending_slugs(notes):
+        if request:
+            rl.request_review(task.note.slug)
         raise ValueError(
             f"{task.id} 所在的筆記 {task.note.path.name} 還沒通過獨立審查，不能認領或結案；"
-            "先跑 python tools/review_pipeline.py queue 派審（關閉任務不受限）"
+            f"先跑 python tools/review_pipeline.py review {task.note.slug} --commit（關閉任務不受限）"
         )
 
 
@@ -304,7 +306,7 @@ def _require_hash_stable(notes: list[bi.Note], task: bi.Task, apply) -> None:
 def cmd_claim(args: argparse.Namespace) -> int:
     notes = bi.load_notes()
     task = find_task(notes, args.task_id)
-    _require_reviewed(notes, task)
+    _require_reviewed(notes, task, request=True)
     _require_hash_stable(notes, task, lambda work: apply_claim(work, args.task_id))
     new_status = apply_claim(task.note.path, args.task_id)
     bi.main([])

@@ -20,6 +20,13 @@ import task_cli as tc  # noqa: E402
 TODAY = dt.date(2026, 11, 25)
 
 
+def historical_sample(slug, reviewer):
+    if not reviewer or not reviewer.strip():
+        return False
+    key = (slug + "\n" + reviewer.strip()).lower()
+    return int(hashlib.sha256(key.encode()).hexdigest()[:8], 16) % 10 == 0
+
+
 def sess(n: int) -> str:
     """測試用的完整 UUID session（claude／codex 的 session 格式要求）。"""
     return f"{n:08x}-0000-4000-8000-{n:012x}"
@@ -119,7 +126,7 @@ class Base(unittest.TestCase):
         self.root = Path(self._tmp.name)
         (self.root / "notes").mkdir()
         (self.root / "reviews").mkdir()
-        self.slug = "2026-11-22-test-note-1"  # 第一筆審查者是 REVIEWER 時不會被抽查（rl.sampled）
+        self.slug = "2026-11-22-test-note-1"  # 第一筆審查者是 REVIEWER 時不會被抽查（historical_sample）
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -129,9 +136,9 @@ class Base(unittest.TestCase):
 
     def write_note(self, written_by=AUTHOR, extra_meta="", claim=None, want_sampled=False, first_reviewer=REVIEWER):
         """寫筆記；預設用「第一筆審查者是 first_reviewer 時不會被抽查」的 slug，want_sampled=True 則換成會被抽中的 slug。"""
-        if rl.sampled(self.slug, first_reviewer) != want_sampled:
+        if historical_sample(self.slug, first_reviewer) != want_sampled:
             base = self.slug
-            self.slug = next(f"{base}-{i}" for i in range(1, 400) if rl.sampled(f"{base}-{i}", first_reviewer) == want_sampled)
+            self.slug = next(f"{base}-{i}" for i in range(1, 400) if historical_sample(f"{base}-{i}", first_reviewer) == want_sampled)
         text = NOTE.format(slug=self.slug, written_by=written_by, extra_meta=extra_meta, claim=claim or "X")
         self.note_path().write_text(text, encoding="utf-8")
         return bi.parse_note(self.note_path())
@@ -218,20 +225,20 @@ class HashTest(Base):
     def test_sampling_is_not_decided_by_content(self):
         """抽查不看內容：改內容躲不掉（舊制看內容雜湊，改一個字就能換到不被抽中的雜湊）。"""
         self.write_note(want_sampled=True)
-        self.assertTrue(rl.sampled(self.slug, REVIEWER))
+        self.assertTrue(historical_sample(self.slug, REVIEWER))
         self.add_review()
         path = self.note_path()
         path.write_text(path.read_text(encoding="utf-8").replace("本文主張", "改個字再主張"), encoding="utf-8")
         self.add_review(reviewer=OTHER_CODEX)  # 第一筆審查者仍是 REVIEWER
         st = self.state()
-        self.assertTrue(any("抽查" in n for n in st.needs), st.needs)
+        self.assertFalse(any("抽查" in n for n in st.needs), st.needs)
 
     def test_sampling_depends_on_first_reviewer_which_the_author_cannot_pick(self):
         """N7：只看 slug 的話，作者自己挑 slug 就能躲；加上第一筆審查者（作者選不了）。沒有紀錄時不算抽中。"""
-        self.assertFalse(rl.sampled("any-slug", None))
-        self.assertFalse(rl.sampled("any-slug", ""))
+        self.assertFalse(historical_sample("any-slug", None))
+        self.assertFalse(historical_sample("any-slug", ""))
         slug = "2026-11-22-test-note"
-        self.assertEqual({True, False}, {rl.sampled(slug, f"codex/gpt-6.1-sol@{sess(n)}") for n in range(60, 160)})
+        self.assertEqual({True, False}, {historical_sample(slug, f"codex/gpt-6.1-sol@{sess(n)}") for n in range(60, 160)})
         self.write_note(want_sampled=True)
         self.assertFalse([n for n in self.state().needs if "抽查" in n])  # 還沒有紀錄：不觸發抽查
 
@@ -240,8 +247,8 @@ class HashTest(Base):
         slug = "2026-11-22-test-note"
         for n in range(200, 230):
             r = f"claude/opus-5.5@{sess(n)}"
-            self.assertEqual(rl.sampled(slug, r), rl.sampled(slug, r.upper()))
-            self.assertEqual(rl.sampled(slug, r), rl.sampled(slug, f" {r} \n"))
+            self.assertEqual(historical_sample(slug, r), historical_sample(slug, r.upper()))
+            self.assertEqual(historical_sample(slug, r), historical_sample(slug, f" {r} \n"))
 
     def test_golden_hash_of_a_fixed_note(self):
         """雜湊算法定版（R6 是上線前最後一次調整：此時 main 上還沒有任何審查紀錄，所以只重產基準、HASH_VERSION 維持 1）。
@@ -632,13 +639,13 @@ class GovernanceTest(Base):
         st = self.state(self.write_note(), today=dt.date(2026, 11, 29))
         self.assertTrue(st.pending)
         self.assertEqual([], st.errors)
-        self.assertTrue(st.warnings)
+        self.assertFalse(st.warnings)
 
     def test_pending_after_grace_warns_without_failing_ci(self):
         st = self.state(self.write_note(), today=dt.date(2026, 11, 30))
         self.assertEqual([], st.errors)
-        self.assertTrue(st.overdue)
-        self.assertTrue(any("提醒線" in w for w in st.warnings), st.warnings)
+        self.assertFalse(st.overdue)
+        self.assertFalse(st.warnings)
 
     def test_zero_task_note_is_exempt(self):
         path = self.note_path()
@@ -747,7 +754,7 @@ class FlaggedLegacyTest(Base):
         self.assertTrue(st.pending)
         self.assertFalse(st.reviewed)
         self.assertEqual([], st.errors)  # 不要求 written_by，寬限內只警告
-        self.assertTrue(st.warnings)
+        self.assertFalse(st.warnings)
         self.assertTrue(any(n.startswith("修正後再審") for n in st.needs), st.needs)
 
     def test_grace_counts_from_the_review_date(self):
@@ -755,9 +762,9 @@ class FlaggedLegacyTest(Base):
         self.assertEqual([], st.errors)
         self.assertFalse(st.overdue)
         st, _, _ = self.flagged(today=dt.date(2026, 12, 1))  # 第 8 天：標記 overdue 並提醒，不紅燈擋全庫
-        self.assertTrue(st.overdue)
+        self.assertFalse(st.overdue)
         self.assertEqual([], st.errors)
-        self.assertTrue(any("提醒線" in w for w in st.warnings), st.warnings)
+        self.assertFalse(st.warnings)
 
     def test_audit_pass_clears_the_flag(self):
         _, legacy, note = self.flagged()
@@ -1146,11 +1153,9 @@ class EscalationTest(Base):
         self.add_review(reviewer=AUDITOR, role="audit")
         self.assertTrue(self.state().reviewed)
 
-    def test_sampled_slug_requires_audit(self):
+    def test_historically_sampled_slug_no_longer_requires_audit(self):
         self.write_note(want_sampled=True)
         self.add_review()
-        self.assert_needs_audit()
-        self.add_review(reviewer=AUDITOR, role="audit")
         self.assertTrue(self.state().reviewed)
 
     def test_audit_by_weak_model_rejected(self):
@@ -1509,7 +1514,7 @@ class ExemptNoteReviewOutcomeTest(Base):
         self.assertTrue(st.flagged and st.pending)
         self.assertTrue(any("筆記要照審查結論改" in e for e in st.errors), st.errors)
         st = self.evaluate(note, legacy, today=dt.date(2026, 12, 2))  # 審查 11-23，第 9 天
-        self.assertTrue(st.overdue)
+        self.assertFalse(st.overdue)
 
     def test_unfinished_review_keeps_the_note_exempt(self):
         """缺範圍、需要 audit 但還沒做：不算待審，只在 queue --legacy 出現。"""

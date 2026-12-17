@@ -39,7 +39,6 @@ REMOVED_NAME = "removed.json"  # 登記移出 repo 的筆記（只追加）：�
 # 基準檔（reviews/legacy-baseline.json）位元組的 SHA-256。改這個值等於宣告「這些筆記免審」，要在 REVIEW.md 說明理由。
 LEGACY_BASELINE_SHA256 = "8a4ebca7232f9dd4b8ec03251eeabb07ebaf0e3d1c90a37d79fbf631d8cb6f69"
 
-GRACE_DAYS = 7  # 僅作提醒門檻（超過只發 warning，不再讓全庫 verify_inbox 紅燈）
 SCOPES = ("source", "facts", "evidence", "task_impact")
 REQUIRED_SCOPES = ("facts", "evidence", "task_impact")  # 預設必審範圍；source（捲社群留言）改為可選，避免雙道乒乓
 ROLES = ("review", "audit")
@@ -52,7 +51,6 @@ REVIEWER_RUNTIMES = ("claude", "codex", "antigravity")  # antigravity 只能由 
 HASH_VERSION = 1
 # 制度上線前就有的筆記不知道作者 session，補審或修改時 written_by 用這個佔位；只准基準裡的筆記使用
 LEGACY_AUTHOR = "legacy/unknown@pre-review"
-SAMPLE_MODULO = 10  # sha256(slug + 換行 + 第一筆審查者) 前 8 碼 mod 10 == 0 的筆記，才抽查覆核（約 1/10）
 CORRECTIONS_TRIGGER = 0  # 已停用「歷史更正數觸發 audit」（2026-12-05 復盤：避免初稿正常退修永久強制第三人全審）
 
 # 強模型：可以當 audit、且當審查者時不會自動觸發覆核。其他模型（Sonnet、Haiku、Gemini Flash…）當審查者都要覆核。
@@ -73,6 +71,26 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TASK_BOX = re.compile(r"^- \[[xX]\] (?=\*\*`T-)")
 JSON_BLOCK = re.compile(r"```json\s*\n(.*?)\n```", re.DOTALL)
 HEADER_FIELD = re.compile(r"^- (?P<key>reviewer|content_sha256|role): ?(?P<value>.*)$")
+
+
+def review_state_dir():
+    return Path(os.environ.get("AI_INBOX_REVIEW_STATE") or Path.home() / "codex-work" / "ai-inbox-review")
+
+
+def request_review(slug, state=None):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        raise ValueError("不合法的筆記 slug")
+    folder = (state or review_state_dir()) / "requested"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{slug}.json").write_text(json.dumps({"slug": slug}) + "\n", encoding="utf-8")
+
+
+def requested_reviews(state=None):
+    return {p.stem for p in ((state or review_state_dir()) / "requested").glob("*.json")}
+
+
+def clear_review_request(slug, state=None):
+    ((state or review_state_dir()) / "requested" / f"{slug}.json").unlink(missing_ok=True)
 
 
 def _date(value) -> dt.date | None:
@@ -135,16 +153,6 @@ def same_session(a: str, b: str) -> bool:
     """session 是否視為同一個：小寫後相等，或一方是另一方的前綴（防縮寫冒充別人）。"""
     a, b = a.lower(), b.lower()
     return bool(a) and bool(b) and (a == b or a.startswith(b) or b.startswith(a))
-
-
-def sampled(slug: str, first_reviewer: str | None) -> bool:
-    """抽查：sha256(slug + "\n" + 第一筆紀錄的 reviewer) 前 8 碼 mod SAMPLE_MODULO == 0。
-    不看內容雜湊（改內容躲不掉），也不只看 slug（作者自己挑 slug 就能躲）；第一筆審查者的 session 不是作者能選的。
-    還沒有任何紀錄時不算抽中。"""
-    if not first_reviewer or not first_reviewer.strip():
-        return False
-    key = (slug + "\n" + first_reviewer.strip()).lower()  # 小寫：審查者不能靠改大小寫換掉抽查結果
-    return int(hashlib.sha256(key.encode("utf-8")).hexdigest()[:8], 16) % SAMPLE_MODULO == 0
 
 
 STATE_FIELD_LINE = re.compile(r"^  - \*\*(?P<key>狀態|完成日期|實作紀錄 / 證據)\*\*：(?P<value>.*)$")
@@ -333,6 +341,17 @@ def _report_errors(where: str, report: str, r: dict, body: str) -> list[str]:
     if (type(corrections) is not int or corrections != r.get("corrections") or not isinstance(findings, list)
             or corrections != len(findings)):
         errs.append(f"{where}: 報告 {report} 的 corrections（{corrections!r}）、findings 筆數與紀錄的 corrections（{r.get('corrections')!r}）不一致")
+    revision = r.get("revision")
+    if revision:
+        if (not isinstance(revision, dict) or not SHA256.fullmatch(str(revision.get("before_sha256", "")))
+                or not isinstance(revision.get("diff"), str) or not revision.get("diff", "").strip()
+                or not revision.get("revised_by") == r.get("reviewer")
+                or revision.get("after_sha256") != r.get("content_sha256")):
+            errs.append(f"{where}: 審修 revision 身分、雜湊或 diff 不合法")
+        elif revision["diff"] not in body:
+            errs.append(f"{where}: 報告缺少同筆審修 diff")
+        if r.get("verdict") == "pass" and (not isinstance(findings, list) or any(not isinstance(f, dict) or f.get("fixed") is not True for f in findings)):
+            errs.append(f"{where}: 審修 pass 的 findings 必須全部 fixed: true")
     res_scope, entry_scope = _scope_set(res.get("scope")), _scope_set(r.get("scope"))
     if res_scope is None or res_scope != entry_scope:
         errs.append(f"{where}: 報告 {report} 的 scope（{res.get('scope')!r}）與紀錄（{r.get('scope')!r}）不同")
@@ -403,7 +422,7 @@ def _validate_entry(name: str, idx: int, r, slug: str, root: Path, today: dt.dat
     corrections = r.get("corrections")
     if not isinstance(corrections, int) or isinstance(corrections, bool) or corrections < 0:
         errs.append(f"{where}: corrections 需為非負整數")
-    elif r.get("verdict") == "pass" and corrections > 0:
+    elif r.get("verdict") == "pass" and corrections > 0 and not r.get("revision"):
         errs.append(f"{where}: verdict 為 pass 卻有 {corrections} 處更正；有更正就是 changes_requested，修完再審")
     if r.get("role") == "audit" and ident and not ident.strong:
         errs.append(f"{where}: audit 要由強模型執行（{ident.model} 不在強模型清單）")
@@ -568,6 +587,9 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
     for idx, r in enumerate(reviews):
         ident, errs = _validate_entry(f"reviews/{slug}.json", idx, r, slug, root, today, sha, note_sr)
         st.errors.extend(errs)
+        if isinstance(r, dict) and r.get("revision") and r.get("content_sha256") == sha:
+            if note.meta.get("revised_by") != r.get("reviewer") or str(note.meta.get("revised_at")) != r.get("reviewed_at"):
+                st.errors.append(f"reviews/{slug}.json 第 {idx + 1} 筆: 審修 revised_by／revised_at 與同筆紀錄不符")
         idents.append(ident)
         d = _date(r.get("reviewed_at")) if isinstance(r, dict) else None
         if d and prev_date and d < prev_date:
@@ -630,9 +652,6 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
             continue
         if ident and not ident.strong:
             triggers.append(f"第 {i + 1} 筆審查者 {ident.model} 不是強模型")
-    first_reviewer = reviews[0].get("reviewer") if reviews and isinstance(reviews[0], dict) else None
-    if sampled(slug, first_reviewer) and not audit_pass_idx:
-        triggers.append("抽查（slug 與第一筆審查者抽中 1/10）")
     if triggers:
         st.needs.append("強模型覆核 audit（" + "；".join(triggers) + "）")
     st.errors = list(dict.fromkeys(st.errors))
@@ -679,15 +698,7 @@ def _evaluate_exempt(note: bi.Note, st: ReviewState, reviews: list, idents: list
 
 
 def _grace(st: ReviewState, note: bi.Note, today: dt.date) -> ReviewState:
-    """2026-12-05：待審逾期不再觸發全庫 CI 紅燈，只記為 warning；實際閘門改由 task_cli claim/complete 前卡關。"""
-    if st.reviewed or not st.pending:
-        return st
-    waited = (today - st.since).days if st.since else 0
-    msg = f"{note.path.name}: 待獨立審查（{waited} 天）：{'；'.join(st.needs) or '—'}"
-    if waited > GRACE_DAYS:
-        st.overdue = True
-        msg += f"（已超過 {GRACE_DAYS} 天提醒線；要在實作任務前跑 python tools/review_pipeline.py queue 派審）"
-    st.warnings.append(msg)
+    """開工前才審；不因等待時間發出警告。"""
     return st
 
 

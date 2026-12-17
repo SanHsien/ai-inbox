@@ -383,6 +383,7 @@ class LenientResultTest(PipelineBase):
         self.assertEqual(body, rp.report_from_events(events))
 
     def test_format_failure_with_limit_in_events_stops_the_batch(self):
+        self.write_note()
         order = rp.WorkOrder(slug=self.slug, lane="codex", role="review", scopes=self.NO_SOURCE, sha="x", reason="")
         events = "\n".join(json.dumps(e) for e in [
             {"type": "thread.started", "thread_id": "t-1"},
@@ -919,8 +920,10 @@ class CodexLimitNotifyTest(unittest.TestCase):
 
     def test_batch_stops_after_limit_hit(self):
         orders = [rp.WorkOrder(slug=f"s{i}", lane="codex", role="review", scopes=["facts"], sha="x", reason="") for i in range(3)]
-        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, legacy=0, max=3, model="m", timeout=1)
-        with unittest.mock.patch.object(rp, "queue", return_value=orders), \
+        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, slug=None, all=False, max=3, model="m", timeout=1)
+        with unittest.mock.patch.object(rp, "require_dedicated_worktree"), \
+                unittest.mock.patch.object(rp, "verify_errors", return_value=set()), \
+                unittest.mock.patch.object(rp, "queue", return_value=orders), \
                 unittest.mock.patch.object(rp.bi, "parse_note", return_value=None), \
                 unittest.mock.patch.object(rp, "Snapshot"), \
                 unittest.mock.patch.object(rp, "run_codex", side_effect=rp.CodexLimitHit("usage limit")) as run, \
@@ -933,7 +936,7 @@ class CodexLimitNotifyTest(unittest.TestCase):
         """--jobs 3：codex 審查同時跑，入帳在主執行緒逐篇做；撞額度後不再開新篇。"""
         import threading
         orders = [rp.WorkOrder(slug=f"s{i}", lane="codex", role="review", scopes=["facts"], sha="x", reason="") for i in range(8)]
-        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, legacy=0, max=8, model="m", timeout=1, jobs=3)
+        args = unittest.mock.Mock(lane="codex", commit=False, dry_run=False, slug=None, all=False, max=8, model="m", timeout=1, jobs=3)
         gate, lock, live, peak, ingest_threads = threading.Barrier(3, timeout=5), threading.Lock(), [0], [0], set()
 
         def fake_review(o, *_):
@@ -951,12 +954,15 @@ class CodexLimitNotifyTest(unittest.TestCase):
         def fake_ingest(slug, *a, **k):
             ingest_threads.add(threading.get_ident())
             return {"verdict": "pass"}
-        with unittest.mock.patch.object(rp, "queue", return_value=orders), \
+        with unittest.mock.patch.object(rp, "require_dedicated_worktree"), \
+                unittest.mock.patch.object(rp, "verify_errors", return_value=set()), \
+                unittest.mock.patch.object(rp, "queue", return_value=orders), \
                 unittest.mock.patch.object(rp.bi, "parse_note", return_value=None), \
                 unittest.mock.patch.object(rp, "Snapshot"), \
                 unittest.mock.patch.object(rp, "bi_main"), \
                 unittest.mock.patch.object(rp, "entry_files", return_value=[]), \
-                unittest.mock.patch.object(rp, "ingest", side_effect=fake_ingest), \
+                unittest.mock.patch.object(rp, "retire_review_request"), \
+                unittest.mock.patch.object(rp, "accept_review", side_effect=lambda o, *a: fake_ingest(o.slug)), \
                 unittest.mock.patch.object(rp, "run_codex", side_effect=fake_review) as run, \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(1, rp.cmd_run(args))

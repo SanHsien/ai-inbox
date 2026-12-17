@@ -1,0 +1,170 @@
+"""開工前要求、審修交易與舊紀錄相容。"""
+import argparse
+import contextlib
+import datetime as dt
+import io
+import json
+import os
+import subprocess
+import unittest
+from unittest.mock import patch
+
+from test_review_pipeline import PipelineBase, report
+from test_review_ledger import AUTHOR, FINDING, REVIEWER, WEAK
+import build_index as bi
+import review_ledger as rl
+import review_pipeline as rp
+import task_cli as tc
+
+
+class OnDemandTest(PipelineBase):
+    def setUp(self):
+        super().setUp()
+        self.note = self.write_note()
+        self.state_dir = self.root / "state"
+        self.order = rp.WorkOrder(self.slug, "codex", "review", list(rl.REQUIRED_SCOPES), self.sha(), "test")
+
+    def accept(self, findings=(), revised=True, verify=None, reviewer=REVIEWER):
+        text = self.note_path().read_text(encoding="utf-8").replace("本文主張 X", "本文主張 Y（一手來源：https://example.com）")
+        with patch.object(rp, "bi_main"), patch.object(rp, "verify_errors", return_value=verify or set()), \
+                patch.object(bi, "repo_today", return_value=dt.date(2026, 11, 23)):
+            return rp.accept_review(self.order, report(findings=findings, verdict="changes_requested" if findings else "pass",
+                                                      scope=rl.REQUIRED_SCOPES), reviewer,
+                                    text.encode() if revised else None, self.root, rp.Snapshot(self.root))
+
+    def test_claim_records_request_and_prints_review_command(self):
+        original = self.note_path().read_bytes()
+        with patch.object(bi, "load_notes", return_value=[self.note]), \
+                patch.object(rl, "pending_slugs", return_value={self.slug}), \
+                patch.dict(os.environ, {"AI_INBOX_REVIEW_STATE": str(self.state_dir)}):
+            with self.assertRaisesRegex(ValueError, f"review {self.slug} --commit"):
+                tc.cmd_claim(argparse.Namespace(task_id="T-20261122-01"))
+        self.assertEqual({self.slug}, rl.requested_reviews(self.state_dir))
+        self.assertEqual(original, self.note_path().read_bytes())
+
+    def test_queue_defaults_to_requests_and_all_lists_every_pending_note(self):
+        state = self.state(self.note)
+        with patch.object(rp, "STATE_DIR", self.state_dir), \
+                patch.object(rl, "evaluate_all", return_value=({self.slug: state}, [])):
+            self.assertEqual([], rp.queue([self.note]))
+            self.assertEqual([self.slug], [o.slug for o in rp.queue([self.note], all_pending=True)])
+            rl.request_review(self.slug, self.state_dir)
+            self.assertEqual([self.slug], [o.slug for o in rp.queue([self.note])])
+
+    def test_run_forwards_all_flag_and_never_requests_legacy(self):
+        for all_pending in (False, True):
+            with self.subTest(all_pending=all_pending), patch.object(rp, "queue", return_value=[]) as queue, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                rp.cmd_run(argparse.Namespace(lane="codex", commit=False, dry_run=True,
+                                             slug=None, all=all_pending, max=2))
+            queue.assert_called_once_with(lane="codex", all_pending=all_pending)
+
+    def test_review_commit_from_main_routes_through_cron(self):
+        args = argparse.Namespace(slug=self.slug, commit=True, model="m", timeout=5)
+        with patch.object(bi, "REPO_ROOT", self.root), patch.object(rp, "STATE_DIR", self.state_dir), \
+                patch.object(rp, "is_dedicated_worktree", return_value=False), \
+                patch.object(rp, "cmd_cron", return_value=0) as cron:
+            self.assertEqual(0, rp.cmd_review(args))
+        self.assertEqual(self.slug, cron.call_args.args[0].slug)
+
+    def test_fixed_findings_pass_and_bind_post_revision_hash(self):
+        before = self.sha()
+        entry = self.accept([{**FINDING, "fixed": True}])
+        self.assertEqual("pass", entry["verdict"])
+        self.assertNotEqual(before, entry["content_sha256"])
+        self.assertEqual(self.sha(), entry["content_sha256"])
+        self.assertEqual(before, entry["revision"]["before_sha256"])
+        self.assertIn("本文主張", entry["revision"]["diff"])
+        self.assertIn(entry["revision"]["diff"], (self.root / entry["report"]).read_text(encoding="utf-8"))
+        note = bi.parse_note(self.note_path())
+        self.assertEqual(AUTHOR, note.meta["written_by"])
+        self.assertEqual(REVIEWER, note.meta["revised_by"])
+        self.assertTrue(self.state(today=dt.date(2026, 11, 23)).reviewed)
+        self.note_path().write_text(self.note_path().read_text(encoding="utf-8") + "\n下一次修改\n", encoding="utf-8")
+        self.assertFalse(self.state().reviewed)
+
+    def test_unfixed_findings_remain_changes_requested(self):
+        entry = self.accept([{**FINDING, "fixed": False}])
+        self.assertEqual("changes_requested", entry["verdict"])
+        self.assertFalse(self.state().reviewed)
+        result = rp.parse_result(report(findings=[{**FINDING, "fixed": False}]), list(rl.SCOPES))
+        self.assertEqual("changes_requested", result["verdict"])
+
+    def test_author_cannot_use_revision_to_approve_own_note(self):
+        original = self.note_path().read_bytes()
+        with self.assertRaisesRegex(rp.PipelineError, "不能審自己"):
+            self.accept([{**FINDING, "fixed": True}], reviewer=AUTHOR)
+        self.assertEqual(original, self.note_path().read_bytes())
+
+    def test_missing_diff_or_mismatched_revision_identity_is_rejected(self):
+        entry = self.accept([{**FINDING, "fixed": True}])
+        path = self.root / "reviews" / f"{self.slug}.json"
+        original = path.read_text(encoding="utf-8")
+        data = json.loads(original)
+        data["reviews"][0]["revision"]["revised_by"] = AUTHOR
+        path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertTrue(self.state().errors)
+        path.write_text(original, encoding="utf-8")
+        report_path = self.root / entry["report"]
+        report_path.write_text(report_path.read_text(encoding="utf-8").replace(entry["revision"]["diff"], ""), encoding="utf-8")
+        self.assertTrue(any("diff" in e for e in self.state().errors))
+
+    def test_verify_failure_restores_note_and_does_not_record_review(self):
+        original = self.note_path().read_bytes()
+        with self.assertRaisesRegex(rp.PipelineError, "verify_inbox"):
+            self.accept([{**FINDING, "fixed": True}], verify={"invalid note"})
+        self.assertEqual(original, self.note_path().read_bytes())
+        self.assertFalse((self.root / "reviews" / f"{self.slug}.json").exists())
+        self.assertFalse((self.root / "reviews" / "reports" / self.slug).exists())
+
+    def test_old_record_without_revision_fields_still_valid(self):
+        entry = self.accept(revised=False)
+        self.assertNotIn("revision", entry)
+        self.assertTrue(self.state().reviewed)
+
+    def test_weak_reviewer_still_needs_audit_after_fixing(self):
+        self.accept([{**FINDING, "fixed": True}], reviewer=WEAK)
+        self.assertTrue(any("強模型覆核" in n for n in self.state().needs))
+
+    def test_forged_fixed_pass_without_revision_fails_validation(self):
+        with self.assertRaises(rp.PipelineError):
+            self.accept([{**FINDING, "fixed": True}], revised=False)
+
+    def test_run_and_cron_reject_legacy_flag(self):
+        for command in ("run", "cron"):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                rp.main([command, "--lane", "codex", "--legacy", "2"])
+
+    def test_waiting_note_has_no_overdue_warning(self):
+        state = self.state(today=dt.date(2026, 12, 17))
+        self.assertFalse(state.overdue)
+        self.assertFalse(state.warnings)
+
+    def test_codex_workspace_write_only_returns_target_note(self):
+        for extra_file in (False, True):
+            def fake_run(argv, input, stdout, **kw):
+                from pathlib import Path
+                workspace = Path(argv[argv.index("-C") + 1])
+                self.assertTrue(workspace.is_relative_to(self.root))
+                self.assertEqual("workspace-write", argv[argv.index("-s") + 1])
+                path = workspace / "notes" / f"{self.slug}.md"
+                path.write_text(path.read_text(encoding="utf-8") + "\n更正\n", encoding="utf-8")
+                if extra_file:
+                    (workspace / "other.md").write_text("越界", encoding="utf-8")
+                events = [dict(type="thread.started", thread_id="thread"),
+                          dict(type="item.completed", item=dict(type="agent_message", text=report(scope=rl.REQUIRED_SCOPES)))]
+                stdout.write("\n".join(json.dumps(e) for e in events).encode())
+                return subprocess.CompletedProcess(argv, 0)
+
+            original = self.note_path().read_bytes()
+            with self.subTest(extra_file=extra_file), patch.object(rp, "STATE_DIR", self.state_dir), \
+                    patch.object(rp, "codex_ready", return_value=(True, "codex")), \
+                    patch.object(rp.subprocess, "run", side_effect=fake_run):
+                if extra_file:
+                    with self.assertRaisesRegex(rp.PipelineError, "指定筆記以外"):
+                        rp.run_codex(self.order, self.note, self.root, "m", 1)
+                else:
+                    result = rp.run_codex(self.order, self.note, self.root, "m", 1)
+                    self.assertIn("更正".encode(), result[2])
+            self.assertEqual(original, self.note_path().read_bytes())
+            self.assertEqual([], list((self.root / ".scratch" / "review-workspaces").glob("*")))  # 副本審完就刪

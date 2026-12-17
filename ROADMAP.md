@@ -5,13 +5,13 @@
 
 ## 現況
 
+2026-12-17：審查改為開工前要求、審＋修合一；取消隨機抽查、逾期警告與自動補審，只保留非強模型 audit。
+
 public、非 fork 的個人 AI 情報筆記與跨 Agent 任務總管（2026-12-09 依 `main` `347c9d3` 快照：`notes/` 262 篇、`tools/` 32 支 Python 工具、`docs/` 121 份、`templates/` 25 份、`assets/` 7 組、`tests/` 39 支測試檔；任務數與狀態以 README 任務總表為準，現行 334 項任務：未做 9／進行中 1／已做 225／不做 99），維護者持續直推 main 新增筆記與任務。健康：open issue 0、open PR 0、Dependabot 告警 0、Code scanning 告警 0（皆 2026-12-09 以 `gh` 查），`CI Contract Verification`、`CodeQL` 最近一次皆 success（`a62986a`）；沒有 release。`main` 已有分支保護（必要檢查：`Verify Notes & Task Dashboard Contract (windows-latest)`、`Analyze (python)`），但 `allow_force_pushes` 仍為 true，見中期表。獨立審查管線（2026-12-09 `python tools/review_pipeline.py queue`）：Chrome 道沒有待派；Codex 道非 legacy 13 項待審，legacy 約 170 項待補審（兩者合計 `queue --legacy 200` 列出 183 項）。`README.md` 的任務總表、文章索引、四大知識圖譜與全庫產出物導覽皆由 `tools/build_index.py` 自動生成並由 `tools/verify_inbox.py` 執行契約與覆蓋率校驗。沒有依賴宣告檔，freshness 以 `.github/dependabot.yml:3` 的 `fleet-waiver` 登記為刻意不適用。
 
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 舊筆記逐步補審 | 審查制度上線時既有筆記以內容雜湊凍結免審，但其中仍有沒被第二人看過的；Codex 額度常有剩 | 每天排程 `python tools/review_pipeline.py cron --lane codex --legacy 2` 補審最新的免審筆記；`python tools/review_pipeline.py queue --legacy 200` 不再列出 codex 道的 review 工作（若有退回由整合者改完再審） | Codex | [規劃](docs/review-pipeline-plan.md) 2.3 節 |
-| 完成待審筆記之獨立審查與強模型覆核（Codex 道；Chrome 道已清空，若新筆記再出現需登入的來源再補一列） | 2026-11-21 起新增與修正的筆記尚有未完成獨立審查或觸發強模型覆核者，逾期 7 天 `verify_inbox.py` 會失敗，且其任務無法認領／結案 | 執行 `python tools/review_pipeline.py run --lane codex --commit` 完成 `codex` 道所有非 legacy 的 `review` 與 `audit` 項目；`python tools/review_pipeline.py queue --lane codex --legacy 0` 為空 | Codex | [規劃](docs/review-pipeline-plan.md) 2.4～2.5 節、`tools/review_pipeline.py` |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
