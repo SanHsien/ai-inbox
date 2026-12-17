@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/share/_gD_V1h27"
 source_platform: "Threads (@dustin_gmat) / GitHub (danyuchn/claude-work-mode)"
 author: "Dustin GMAT (@dustin_gmat) / danyuchn"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "1"
@@ -77,7 +79,7 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 
 其解決了重度使用 Coding Agent 時的三大核心痛點：
 1. **注意力碎片化（Attention Fragmentation）**：傳統模式下，Agent 每進行一次檔案修改、本地 commit 或測試，都中途暫停等待人類授權，迫使工程師頻繁切換注意力。
-2. **Token 與上下文膨脹（Context Bloat）**：在 System Prompt 塞入冗長的「不要問我、自動執行」指令，每輪對話都會重複計費；若主線模型直接讀取數萬字元的日誌或搜尋結果，會迅速擠爆高成本模型（Opus / Sonnet）的上下文。
+2. **Token 與上下文膨脹（Context Bloat）**：冗長規則與工具輸出會佔用上下文；每次請求的實際成本還受歷史內容、快取及方案影響，不能僅按規則注入次數計算，更不能直接換算訂閱週額度。
 3. **收尾無限發散（Scope Creep）**：任務即將完成時，模型往往自作主張提出額外的架構重構或分支優化，難以乾淨結案。
 
 ---
@@ -93,7 +95,7 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 |  /work-mode auto (自主推進 + 批次確認)                                            |
 |    - 可逆操作放行: 本地改檔、本地 commit、執行測試不中途停頓                      |
 |    - 批次詢問集中: 會觸發確認提示的外部動作留到最後一口氣跑完，打斷次數降為 1 次 |
-|    - 硬閘門安全網: 真正不可逆動作 (對外發訊、套件安裝、金流、刪除) 記錄為待決事項 |
+|    - 模型提示規則: 高風險操作列為待決；真正阻擋仍需外部權限與確認機制             |
 |                                                                                   |
 |  /work-mode out (外派節流 + 額度分流)                                             |
 |    - 批次任務外派: 抽取、分類、審核工作下放至背景子代理或外部 CLI (codex/gemini)   |
@@ -113,9 +115,9 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 
 經查證原始碼（`tempo.ts`、`nudge.ts`、`config.ts`），其具備以下關鍵工程設計：
 
-### 3.1 零 Token 膨脹注入（Single-Shot Prompt Injection）
-- **傳統做法缺點**：若將工作模式規則寫進全域提示詞，每輪請求都會消耗數百至上千 Tokens。
-- **本專案解法**：`claude-work-mode` 將指令文本僅隨「下一則工具結果」或「下一則使用者提示」**送給模型一次**（透過 `takePending`）；隨後在對話過程中保持靜默，只有在經歷 Context Compaction（上下文壓縮）或 Resume（會話重啟）可能遺失記憶時，才再次重新注入。
+### 3.1 減少完整規則的重複注入
+- **注入與歷史不同**：`takePending` 清空待送佇列，避免每回合重新追加完整規則；已送出的文字仍留在對話歷史，沒有因此消失或變成零成本。
+- **重新提示與計費**：壓縮或重啟後可重送，現行程式另有定期提醒。API 快取讀取仍有費用，訂閱額度不能直接套用 API 費率；本筆記未量測實際節省。來源：[tempo.ts](https://github.com/danyuchn/claude-work-mode/blob/main/plugins/work-mode/hooks/tempo.ts)、[快取計價](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching)（2026-12-17 核對；非歷史版本快照）。
 
 ### 3.2 智慧型閘門拒絕與導正（Gate Deny as Guidance）
 配合可選安裝的 `work-mode-gates`（外掛 Shell 攔截層），它將狀態寫入 `~/.claude/state/tempo/<session_id>`：
@@ -123,7 +125,7 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 - **`auto` 模式下的 Gate**：利用 `tempo_deny "<理由>"` **直接拒絕並附帶修正建議**。例如：
   - `scratch-doc-guard.sh`：偵測到模型意圖新建多餘的 `SUMMARY*.md` 時，直接拒絕並要求「更新既有文件或在回覆中作答」。
   - `git-safe-commit-gate.sh`：偵測到帶路徑的 `git commit` 或未 stage 文件的 `git add` 時，拒絕並指示「改用 `git add -p` 再執行 commit」。
-  - 模型接收到明確的拒絕原因後，會自動修正做法繼續推進，**完全不需要人類介入**。
+  - 拒絕原因可引導模型修正，但不能保證自行恢復。這些選裝 gates 檢查文件、Git 與回覆格式，並未通用攔截金流、不可復原刪除或對外操作；真正硬停仍需獨立確認，不能用 ask 轉 deny 取代。來源：[閘門註冊](https://github.com/danyuchn/claude-work-mode/blob/main/plugins/work-mode-gates/hooks/hooks.json)、[安全邊界](https://github.com/danyuchn/claude-work-mode/blob/main/plugins/work-mode-gates/hooks/lib/tempo-auto.sh)。
 
 ### 3.3 額度分流與字元計量（Quota & Character Throttling）
 - 監控單回合工具返回的字元數，當超過閾值（README 設定表載明 `dispatch.nudgeThresholdChars` 預設 `20000`，2026-11-14 查證）時發出 Nudge，提醒模型不要在昂貴的主力模型主線消耗過多上下文，引導其外派給背景 Worker 或獨立 CLI。
@@ -135,9 +137,9 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 依維護者規則，授權模式（auto）不應靠 Prompt 強行禁止模型的思考停頓，模型在重大疑慮時仍應保留主動向使用者確認的判斷力。
 
 `claude-work-mode` 的設計與此規則方向一致（以 README 描述為據，未實測）：
-1. **不是無腦放行**：它並未在 Prompt 中強令「禁止暫停」，而是嚴格區分「可逆本機操作（放行）」與「不可逆破壞/外部操作（後置批次確認）」。
-2. **利用 Gate 回傳反饋促進自癒**：當模型踩到邊界時，透過 Gate 拒絕並給出處方，由模型自主修復，而非雙重煞車失效。
-3. **收斂階段強制決策標籤**：`wrap` 模式要求所有待決事項必須標註標籤與具體得失取捨，保證使用者在最終驗收時享有完整的透明度。
+1. **模型提示層**：`autonomousText` 要求把高風險操作列為待決，屬於模型應遵循的文字規則，不能視為安全攔截保證。
+2. **選裝閘門層**：gates 能拒絕特定文件與 Git 操作並附修正建議，適用範圍取決於已註冊規則。
+3. **外部權限層**：金流、不可復原刪除、對外發訊仍需獨立權限與執行前確認；`wrap` 的決策標籤只協助呈現待辦，不能保證所有風險都被列出。
 
 ---
 
@@ -147,6 +149,6 @@ Threads 作者 Dustin（`@dustin_gmat`）分享其開源專案 `claude-work-mode
 
 1. **實用性判定**：
    - 專案程式碼簡潔扎實（TypeScript + Shell Hooks），README 載有 plugin 測試、decision-label self-test 與 gate 測試（本筆記未實跑）及中英展示，展現了專業級的 Claude Code 外掛水準。
-   - 其「批次集中確認」、「Gate Deny 引導自癒」與「單次注入防 Token 膨脹」機制，對本地四大 Agent（Antigravity / Claude / Codex / Hermes）的互動節奏調校極具啟發。
+   - 其批次待決清單、Gate 拒絕回饋與減少重複追加規則的機制，可供本地四大 Agent（Antigravity / Claude / Codex / Hermes）參考；安全性與節省幅度仍需另行驗證。
 2. **處置決策**：
    - 本分析建檔為 **`status: archived` 歸檔備查**，作為本庫開發調度策略與 Prompt/Hook 設計的高價值標竿範本，不衍生額外代碼維護任務。

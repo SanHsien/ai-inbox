@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/share/_p8KCq3Fp"
 source_platform: "Threads (@otto.scope) / GitHub (milind-soni/OpenMausBot)"
 author: "Otto Scope (@otto.scope) / Milind Soni (@milind-soni)"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "1"
@@ -63,7 +65,7 @@ tags:
     - 圖 8（設定頁的 Connections）：金鑰區說明「所有 bot 共用，存在本機、不會再顯示」，有三把選填金鑰：Composio 專案金鑰、Box API 金鑰（截圖中顯示已連線）、OpenCode Go API 金鑰。左側分頁另有 General、Local VM、Voice。
 - **對分析的影響**：
   1. **「資料不用擔心傳到外面」說得太滿**：README 寫的是 harness 伺服器跑在 `127.0.0.1`、對話紀錄與金鑰存在本機。但圖 3 顯示 bot 的電腦可以是雲端 Linux 桌面（Cloud box），README 也寫可經 Composio 連 500 多個外部服務，而模型本身是呼叫 Claude、Grok 等雲端供應商。所以「本地優先」指的是控制面與資料存放，不是整條資料路徑都不出機器。已在第 1 節引文下方加註。
-  2. **「Local VM」只是三種執行位置之一**：README 原文是每個 bot 可用雲端 Linux 桌面、隔離的 Local VM，或在平台安全邊界已認證時用使用者自己的電腦；直接操作宿主機目前只開放 macOS 與 Ubuntu Xorg，且要明確開啟。Windows 不在宿主機控制的支援清單內。已補進 2.2 節開頭與第 4 節處置。
+  2. **「Local VM」只是執行位置選項之一**：另有雲端桌面與本機桌面。先前僅依 README 簡介判斷 Windows 不支援宿主機控制並不完整；v0.1.155 專門文件已列 Windows x64 本機控制，詳見第 2.3、4 節。
   3. **補一則使用者負評**：留言有人用過後認為能力與 Grok Bot 差很多。原筆記第 4 節稱它「生產級」，那是依 README 與原始碼結構下的判斷，沒有使用實證；已在第 4 節加註。
   4. 貼文沒有任何實測內容（圖 1 是自動產生的 Trending 卡片），本筆記的技術細節全部來自 README 與原筆記的原始碼調研，與貼文無關。
   5. 維持歸檔、不開任務。
@@ -105,35 +107,36 @@ OpenMausBot 徹底分離了「使用者介面」與「Agent 執行載體」：
 |                                       │                                           |
 |             +-------------------------+-------------------------+                 |
 |             ▼                                                   ▼                 |
-|  [Local VM / Bot Box]                                 [外部整合]                  |
-|    - bubblewrap 容器隔離                               - Boat API (雲端 Linux)   |
-|    - 唯讀系統目錄 / 私有 PID 與網路 Namespace           - Composio (500+ SaaS 連接)|
-|    - Egress Gate 阻絕 Localhost/Metadata SSRF                                     |
+|  [執行環境：分別配置]                                 [外部整合]                  |
+|    - Local VM：容器桌面                               - Boat API (雲端 Linux)   |
+|    - Bot Box：bubblewrap 行程沙盒                     - Composio (500+ SaaS 連接)|
+|    - Bot Box 網路：Egress Gate + Harness Gate；與 Local VM 互斥                    |
 +-----------------------------------------------------------------------------------+
 ```
 
 ### 2.2 Local VM 與 Bot Box 沙盒隔離細節（`server/bot-box/`）
 
-依 README，每個 bot 的執行位置有三種：雲端 Linux 桌面、隔離的 Local VM、或使用者自己的電腦（僅 macOS 與 Ubuntu Xorg，需明確開啟；Ubuntu Wayland 暫時停用；Windows 不在清單內）。貼文強調的「Local VM / 虛擬機受控環境」，在 Linux / 容器環境下係透過 **`bubblewrap`（bwrap）** 實現的輕量進程級沙盒（稱為 **Bot Box**）：
+以 v0.1.155 為範圍：**Local VM 是容器桌面，Bot Box 是另加的 bubblewrap 行程沙盒**。Bot Box 主要預設用於 Cloud home，並非所有桌面環境都預設啟用；該版在 Bot Box 啟用時拒絕 Local VM，不能把兩者當成同一機制。來源：[Local VM](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/server/local-vm-box.ts)（容器與互斥行為依審查報告修正，本次來源頁未能重新取得）、[Bot Box 啟用條件](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/server/bot-box/detect.ts)（本次已核對）。以下描述 Bot Box，不代表 Local VM 的安全邊界。
 
 1. **檔案系統邊界**：
    - `/usr`、`/etc`、`/opt` 以及伺服器自身的程式碼目錄皆以**唯讀（Read-Only）**方式掛載。
-   - 核心資料庫 `~/.openmausbot`（存放 `messages.db`、`runtime.db`、API Token、伺服器 Unix Socket）在沙盒內部被重置為**全新的私有空白目錄**，沙盒內的 Agent 完全無法嗅探宿主機與其他 Bot 的記憶或金鑰。
-   - 僅將該 Turn 真正需要的專案工作目錄（`workspaces/<bot>`）以讀寫權限掛載。
+   - 應用資料目錄 `~/.openmausbot` 以私有空白目錄遮蔽，這不等於隔離宿主機所有憑證。
+   - 除工作目錄外，仍保留可讀寫的引擎 HOME 與引擎登入資料，也可掛回額外指定路徑；不能宣稱只有當次工作目錄可寫。來源：[v0.1.155 掛載規劃](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/server/bot-box/plan.ts)（本次依審查報告修正；來源頁未能重新取得）。
 2. **行程與命名空間隔離**：
    - 啟用獨立的 PID Namespace，沙盒內部的 Agent 無法看見或干擾宿主機與其他 Agent 的運作行程。
    - 獨立的私有 `/tmp`、`/var/tmp`、`/run`、`/dev`、`/proc`。
-3. **兩大防線閘門（The Two Gates）**（埠號 `3128`、驅動名稱 `cua-driver` 等細節出自 README／貼文描述，未讀原始碼，未查證）：
-   - **出站代理閘門（Egress Gate）**：沙盒內部網路僅有 loopback，出網必須強制走 `127.0.0.1:3128` 上的專屬 HTTP CONNECT 代理。該代理會在伺服器端自行解析 DNS，**嚴格拒絕連線至 127.0.0.1、內網私有 IP（RFC 1918）、Link-Local（169.254.169.254 雲端元數據）與 Fly 私有網路**，徹底杜絕 Agent 透過 SSRF 竊取本機憑證或雲端 IAM 權限。
-   - **權限仲裁者（Permission Broker）**：僅對「純文字、無管道（Pipe）、無重新導向、路徑完全在 Bot 私有資料夾內」的純讀取指令（`cat`, `head`, `grep`, `ls` 等）放行；任何具備副作用的寫入、刪除或外部路徑讀取均強制阻斷並要求使用者審批。
+3. **兩道網路閘門與獨立審批機制**：
+   - **Egress Gate**：出站代理限制私有、loopback 與 link-local 等目的位址，以降低 SSRF 風險；不作全面防止憑證外洩的保證。
+   - **Harness Gate**：限制沙盒可存取的內部路由，是第二道網路閘門；不是 Permission Broker。來源：[Harness Gate](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/server/bot-box/harness-gate.ts)。
+   - **Permission Broker**：審批取決於模式與既有授權。私有檔案的簡單讀取只是自動放行條件之一；Full access 可自動批准，不能宣稱寫入、刪除或複合指令一律須人工批准。來源：[審批程式碼](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/server/auto-approve.ts#L94-L121)。此兩份程式本次未能重新取得，依審查報告更正，未做執行驗證。
 
 ### 2.3 電腦使用（Computer Use）整合方案
 
-> 本節驅動名稱與依賴說明未讀原始碼，僅依 README／貼文描述。
+> 本節依版本內整合文件核對平台支援，未實裝驅動或驗證桌面控制。
 
 在桌面端操作上，OpenMausBot 採取了嚴格的收斂策略：
 - **拒絕脆弱方案**：完全摒棄 `cliclick`、`robotjs`、`nut.js` 或 Python 臨時腳本。
-- **唯一驅動**：本機桌面控制僅採用編譯自 Rust 的官方 **`cua-driver`**（macOS Mach-O / Linux Xorg 受限二進位檔）。
+- **本機控制驅動**：v0.1.155 文件明列 macOS、Windows x64 與封裝 Ubuntu x64 的 `cua-driver`；Windows 隨附 `cua-driver.exe`、背景 helper 與配對 SDK，以私有 named pipe 連線。桌面預覽截圖與滑鼠／鍵盤控制是不同能力，不能由舊截圖只有「This Mac」就判定 Windows 不支援控制。來源：[版本內整合文件](https://github.com/milind-soni/OpenMausBot/blob/v0.1.155/docs/computer-use-integration.md)（2026-12-17 核對文件，未實裝）。
 - **瀏覽器操作**：直接利用 Electron 內建的 Chromium，透過 `WebContentsView` 搭配 `webContents.debugger`（CDP 協議）驅動，免安裝外部 Chrome 或 280MB 的 Playwright 套件。
 
 ---
@@ -144,9 +147,9 @@ OpenMausBot 的設計與我們在四大 Agent（Antigravity / Claude / Codex / H
 
 | 評估維度 | OpenMausBot 的設計 | 本機資安防線（`harness-guard` / `GLOBAL_RULES`）對照 |
 | :--- | :--- | :--- |
-| **金鑰與資料夾保護** | Bot Box 隱藏 `~/.openmausbot`，僅保留空白目錄。 | 硬閘門：嚴禁在專案目錄外讀寫或刪改，防止 Agent 存取家目錄的金鑰、憑證與瀏覽器 Cookie。 |
+| **金鑰與資料夾保護** | Bot Box 遮蔽應用資料目錄，但保留引擎 HOME、登入資料及可選掛載，並非全面憑證隔離。 | 本機授權邊界須獨立核對，不能由應用目錄隱藏推定所有金鑰皆受保護。 |
 | **網路出站與 SSRF 防禦** | Egress Gate 強制攔截 Link-Local（169.254.169.254）與本機端口。 | 外部來源零信任：嚴禁讀取本地未授權服務、攔截危險下載命令。 |
-| **指令審批防弊** | 依指令語法結構拆解，有管道/重新導向即視為複合命令阻斷。 | `danger-zone-guard`：全域攔截 `curl|bash`、`iwr|iex` 與 `--dangerously-bypass-approvals-and-sandbox`。 |
+| **指令審批防弊** | 私有檔案簡單讀取僅是一種放行條件；Full access 可自動批准，行為依模式與授權而定。 | 本機危險指令規則須另行執行，不能把 Permission Broker 視為無條件阻擋寫入的機制。 |
 | **MCP 控制面隔離** | 匯出的 MCP Server 僅開放任務下發與查詢，**嚴格關閉審批授予與金鑰導出**。 | 第三方 MCP 零信任防線：唯讀審核，嚴防惡意指令外溢。 |
 
 ---
@@ -154,7 +157,7 @@ OpenMausBot 的設計與我們在四大 Agent（Antigravity / Claude / Codex / H
 ## 4. 評估結論與處置
 
 1. **專案價值判定**：
-   - OpenMausBot 展示了一套設計完整的多 Agent 本地編排架構（依 README 與原始碼結構判斷，未實際使用；Threads 留言有一位使用者回報實際能力與 Grok Bot 差很多），其「Egress Gate 阻絕 SSRF」與「私有工作空間與核心 DB 物理隔離」的設計極具參考價值。
+   - OpenMausBot 提供多 Agent 本地編排架構（依文件判斷，未實際使用；Threads 有使用者回報能力與 Grok Bot 差很多）。Egress／Harness Gate 與掛載規劃可供參考，但須連同模式、保留憑證及額外掛載評估，不能當作全面隔離保證。
 2. **處置決策**：
-   - 該專案為完整的獨立 Electron 產品，目前我們已有成型的四大 Agent 原生調度體系與 `harness-guard` 攔截層，因此不裝；並非不能裝：官方 release（v0.1.155，2026-11-14 查證）有 Windows 安裝檔 `OpenMausBot-0.1.155-setup.exe`。但依 README，直接操作宿主機的功能目前只認證 macOS 與 Ubuntu Xorg，Windows 上裝了也只能用雲端桌面或 Local VM 這兩種執行位置（Windows 上 Local VM 的實作方式本筆記未查）。
+   - 目前已有既有 Agent 調度與攔截層，因此不安裝。v0.1.155 提供 `OpenMausBot-0.1.155-setup.exe`，且版本內文件已支援 Windows x64 本機桌面控制；雲端桌面、Local VM 與本機控制是不同選項，不能宣稱 Windows 只剩前兩種。此為文件能力核對，非本機驗收。
    - 將其架構與沙盒設計精華納入本庫知識庫，標記為 **`status: archived` 歸檔備查**，不衍生額外代碼任務。

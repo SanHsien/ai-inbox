@@ -5,6 +5,8 @@ source_url: "https://www.facebook.com/share/1H8b9odnC2/"
 source_platform: "Facebook (一股GoodJob @GoodJobAI) / GitHub"
 author: "一股GoodJob (@GoodJobAI) / Nutlope, thedotmack, Donchitos, AgriciDaniel, OpenMontage"
 analyzed_at: 2026-11-09
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "2"
@@ -110,7 +112,7 @@ Facebook 粉專「一股GoodJob」彙整了 2026 年 11 月初 GitHub Trending �
 - **重要資安與隱私防護須知**：
   - Cloud Sync 為選用（opt-in）；30 天試用屬 claude-mem observer 模型（結帳頁需付款方式）；匿名使用統計預設開啟，可用 `npx claude-mem telemetry disable` 關閉（依 README，2026-11-14 查證）。
   - 貼文另指出：安裝時會要求登入其帳號（可跳過）；30 天試用結束後，記憶功能改用使用者自己的 Claude 額度（貼文作者說法，未逐字對照 README）。
-  - **資安硬原則**：在處理企業專案、私鑰、金鑰或機密代碼時，**絕對禁止將記憶同步至其第三方雲端平台**。使用者應選擇純本機儲存，或利用其標籤過濾功能將機密目錄標記為 `private` 排除上傳。
+  - **資安硬原則**：在處理企業專案、私鑰、金鑰或機密代碼時，**絕對禁止將記憶同步至其第三方雲端平台**。`<private>...</private>` 只排除所包住文字的自動擷取，不是目錄排除設定，也不會移除目前對話中模型可見的內容；不能用它宣稱整個目錄不會上傳。現行文件另指出，本機 worker 的明確儲存操作不套用此過濾，應避免把機密送進這類操作。純本機儲存也不等於背景模型不會外傳資料，仍須核對實際供應商與設定。來源：[官方 Private Tags](https://docs.claude-mem.ai/usage/private-tags)（2026-12-17 核對）。
 
 ### 2.3 Claude Code Game Studios（`Donchitos/Claude-Code-Game-Studios`，37.3K Stars）：敏捷勝過重型文檔
 - **組織架構**：提供 49 個預設角色（創意總監、關卡設計、物理主程、資產美工、QA 測試員等）與 75 款工作流技能（README 寫 75 skills，2026-11-14 查證），支援 Godot、Unity、Unreal Engine。

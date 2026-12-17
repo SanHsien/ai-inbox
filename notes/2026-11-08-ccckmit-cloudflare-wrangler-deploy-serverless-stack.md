@@ -5,6 +5,8 @@ source_url: "https://www.facebook.com/share/1GJKuLJkSt/"
 source_platform: "Facebook (@ccckmit 陳鍾誠)"
 author: "陳鍾誠 (國立金門大學資訊工程系教授, @ccckmit)"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: done
 cluster: "4"
@@ -43,7 +45,7 @@ tags:
 
 - **作者圖片**：貼文本身沒有圖。作者在留言區連貼 6 則只有圖片的留言，前 5 張是同一份 Cloudflare 產品整理文件的截圖（文件以他的 `mini-lang-expert` 專案為例），第 6 張是成品畫面。逐張放大看過：
   - 圖 1「算與呈現」：Workers（核心）、Static Assets（和 Worker 綁在一起的靜態目錄，前端靠它）、Pages（上一代產品，**新專案建議改用 Workers + Static Assets**）、Cron Triggers、Durable Objects（單一實例、強一致、WebSocket、鎖）。
-  - 圖 2「資料」：KV（最終一致，讀取最長 60 秒延遲生效；適合設定、提示詞、額度、快取）、D1（邊緣 SQLite，有索引與交易；使用者資料與要 JOIN 的資料）、R2（相容 S3、出口流量免費）、Vectorize（向量資料庫）、Hyperdrive（外部 Postgres／MySQL 的加速層）。
+  - 圖 2「資料」：作者將 KV 標為最終一致、讀取最長 60 秒延遲生效（圖表轉述；官方更正見第 2 節，60 秒不是上限）；另列 D1（邊緣 SQLite，有索引與交易；使用者資料與要 JOIN 的資料）、R2（相容 S3、出口流量免費）、Vectorize（向量資料庫）、Hyperdrive（外部 Postgres／MySQL 的加速層）。
   - 圖 3「AI 相關」：Workers AI（內建開源模型推論）、AI Gateway（放在應用與外部模型供應商之間，統一記錄、快取、限流、重試、備援）、AutoRAG（R2 加 Vectorize 的現成管線）。
   - 圖 4「串接與安全」：Queues、Rate Limiting binding（保護公開 API）、Secrets／Variables（密鑰用 `wrangler secret put`，文件舉例他的模型 API 金鑰就是這樣放）、Web Analytics／Observability（已開 `observability.enabled = true`）。
   - 圖 5「選型速查」：靜態網頁用 Static Assets、設定值與簡單狀態用 KV、多張表要 SQL 用 D1、檔案與備份用 R2、**即時協作與強一致計數用 Durable Objects（標示需付費方案）**、背景慢工作用 Queues、定時用 Cron Triggers、呼叫模型要記錄與限流用 AI Gateway。
@@ -65,7 +67,7 @@ tags:
 - **對分析的影響**：
   - 第 1 節原文引用補上「缺點是要照 Worker 的寫法」這句，這是作者自己承認的鎖定成本；留言裡 `Jia-ming Ma` 的介面隔離做法正是對應解法，已補進第 2 節。
   - 圖 1 寫明 Pages 是上一代產品。第 2 節架構圖把 `*.pages.dev` 與 `*.workers.dev` 並列，已加註新專案以 Workers + Static Assets 為主。
-  - 圖 5 把 Durable Objects 標為需付費方案。第 2 節陷阱二建議「改用 D1 或 Durable Objects」，已加註免費方案下先用 D1，Durable Objects 的方案限制以官方定價頁為準（作者圖表的說法未另行查證）。
+  - 圖 5 把 Durable Objects 標為需付費方案；這是作者圖表的說法。官方已於 2025-04-07 開放 SQLite-backed Durable Objects 使用 Workers Free，不能僅因免費需求優先選 D1；第 2 節補上選型與額度限制。
   - 圖 4 證實作者自己的專案用 `wrangler secret put` 放模型金鑰，與陷阱一的建議一致。
   - `Jey Wang` 說的「登入授權一次後 Agent 就能自行部署」代表本機會留下可部署到整個 Cloudflare 帳號的登入憑證；這點不在既有任務 `T-20261108-05` 的檢查範圍（該任務只查設定檔與 `.dev.vars`），已在第 2 節加一條提醒，不另開任務。
   - `Hugo Wong` 指出的企業情境限制（內部資料、目錄服務、審核流程）補進第 2 節作為適用範圍說明。
@@ -108,7 +110,7 @@ tags:
 │                      │ 靜態檔案（HTML/CSS/JS/圖片）無限次數免費請求        │
 ├──────────────────────┼─────────────────────────────────────────────────────┤
 │ 3. KV (Key-Value)    │ Workers KV：每日 100,000 次讀取、1,000 次寫入、1GB  │
-│                      │ ⚠️ 限制：最終一致性（全球快取最多 60s 延遲）        │
+│                      │ 限制：最終一致性（其他地區可能需 60 秒或更久）     │
 ├──────────────────────┼─────────────────────────────────────────────────────┤
 │ 4. 資料庫 (SQL DB)   │ Cloudflare D1 (Serverless SQLite)：5GB 儲存、每日   │
 │                      │ 500 萬列讀取、10 萬列寫入，內建 Time Travel 備份    │
@@ -128,7 +130,8 @@ tags:
      ```
    - `wrangler.toml` 是要 commit 進 Git 的公開設定檔。正確做法是：**本地開發機密放 `.dev.vars`（並加入 `.gitignore`），正式環境機密用 `npx wrangler secret put <KEY>` 注入**。
 2. **陷阱二：把最終一致性的 Workers KV 當作強一致性交易資料庫**：
-   - KV 適合存設定檔、Session 快取或短網址映射；若用於課程名額扣減、購物車結帳或點數餘額，會因邊緣節點最多 60 秒的快取同步延遲產生 Race Condition（應改用 **D1** 或 **Durable Objects**）。作者在留言區的選型表把 Durable Objects 標為需付費方案（未另行查證，以官方定價頁為準）；只用免費額度時先選 D1。
+   - KV 適合存設定檔、Session 快取或短網址映射；其他地區讀到更新可能需 **60 秒或更久**，較高的 `cacheTtl` 也會延長快取時間，寫入所在地立即可見亦無保證。不能用固定同步上限設計課程名額、結帳或點數扣減，否則可能產生 Race Condition。來源：[官方 KV 一致性說明](https://developers.cloudflare.com/kv/concepts/how-kv-works/)。
+   - 作者圖表的「Durable Objects 需付費」並不適用所有後端：**SQLite-backed Durable Objects 自 2025-04-07 起可用 Workers Free**。關聯表與 SQL 查詢可考慮 D1；需要單一物件內強一致協調或原子操作可考慮 Durable Objects，交易能力須按各服務 API 核對。免費 DO 的請求、執行時間、列讀寫及儲存均有額度，超限可能失敗，並非無限免費。來源：[發布紀錄](https://developers.cloudflare.com/durable-objects/release-notes/)、[方案與額度](https://developers.cloudflare.com/durable-objects/platform/pricing/)（2026-12-17 核對）。
 
 ### 留言區補充的四個適用邊界（2026-11-16 重審新增）
 

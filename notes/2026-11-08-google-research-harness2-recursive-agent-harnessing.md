@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/share/_toE5mWj3"
 source_platform: "Threads (@wayturn_) / GitHub (google-research/harness2)"
 author: "偉騰 (@wayturn_) / Google Research (Ruiyao Xu, Tomas Pfister et al.)"
 analyzed_at: 2026-11-08
+written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
+revised_at: "2026-12-17"
 analyzed_by: "Antigravity"
 status: done
 cluster: "1"
@@ -119,10 +121,11 @@ Harness² 將包覆在基礎模型外部的執行環境拆解為 **4 大執行�
        └─ Domain-Specific (領域專用優化)
        │
        ▼
-  Candidate Probes (Probe) ──► 在同一任務上平行/序列試跑 K 個候選 Harness
+  Candidate Probes (Probe) ──► 平行模式：通用與領域兩類各試跑 K 個候選
        │
        ▼
-  Harness Composer (Compose) ─► 對比各軌跡行為差異 (Behavioral Contrasts)，合成最佳 Harness
+  Harness Composer (Compose) ─► K 個獨立合成程序，各讀完整候選池與證據
+                               產生並執行 K 份合成 Harness
 
 [Level 2: Harnessing-Level Recursion (跨任務經驗累積)]
   任務結束後執行器重置 (Executor Reset)
@@ -133,7 +136,7 @@ Harness² 將包覆在基礎模型外部的執行環境拆解為 **4 大執行�
 ```
 
 1. **平行與序列擴展模式（Scaling Modes）**：
-   - `--mode parallel --k K`：廣度探索（Breadth），同時探測 $K$ 個通用型與 $K$ 個領域型候選配置後一次合成。
+   - `--mode parallel --k K`：廣度探索（Breadth），先執行 $K$ 次基礎配置參考試跑，再探測 $K$ 個通用型與 $K$ 個領域型候選；接著執行 $K$ 個獨立合成程序，各讀完整候選池與執行證據，產生並執行 $K$ 份合成後的 Harness。不是只合成一次，成本須納入這些執行。來源：[官方實驗指南](https://github.com/google-research/harness2/blob/main/docs/EXPERIMENTS.md#recursion-modes)（2026-12-17 核對）。上圖描述平行模式；序列模式則是以下逐輪流程。
    - `--mode sequential --k K`：深度精煉（Depth），將合成後的 Harness 與累積軌跡證據連續迭代 $K$ 輪。
 2. **雙執行基底支援（Substrates）**：
    - 支援預設的 `OpenCode` 以及 `Codex`（`--substrate cx`）。
@@ -144,11 +147,12 @@ Harness² 將包覆在基礎模型外部的執行環境拆解為 **4 大執行�
 
 ### 論文基準數據核驗
 
-> 下表基準值來自論文，未逐一核對。
+> WorkBuddy 數字於 2026-12-17 對照[論文 v1 表 1、表 6](https://arxiv.org/html/2610.14224v1)修正；其餘列不代表本次重測。
 
 | 基準測試 (Benchmark) | 涵蓋領域 | 基礎配置表現 | Harness² 優化後表現 | 淨提升幅度 |
 | :--- | :--- | :--- | :--- | :--- |
-| **WorkBuddy-Bench** | `office` / `web` / `code` | Gemini 3.5 Flash (`72.4`) / GLM-5 (`64.2`) | Gemini 3.5 Flash (`80.8`) / GLM-5 (`75.7`) | **+8.4 分** / **+11.5 分**（單步 `K=1`） |
+| **WorkBuddy-Bench（OpenCode，單步 `k=1`）** | `office` / `web` / `code` | Gemini 3.5 Flash (`72.4`) / GLM-5 (`64.2`) | Gemini 3.5 Flash (`77.5`) / GLM-5 (`75.7`) | **+5.1 分** / **+11.5 分** |
+| **WorkBuddy-Bench（OpenCode，平行 `k=5`）** | `office` / `web` / `code` | Gemini 3.5 Flash (`72.4`) | Gemini 3.5 Flash (`80.8`) | **+8.4 分**；預算不同，不與單步混用 |
 | **JobBench** | 專業知識工作任務 | 基準 Harness | 雙層遞迴精煉 Harness | 最高 **+4.5 分** |
 | **LAB (Legal Agent Benchmark)** | 複雜法律條文與合約推理 | 基準 Harness | 雙層遞迴精煉 Harness | Partial pass rate 最高 **+11.8%** |
 
