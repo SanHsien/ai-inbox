@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-06-threads-facebook-post-income-claim-fact-check/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28378-a8f0-75d1-aa5d-c31d767278c0",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "2afc0a93e5ba4a5bae666718d7860dc03e2e91f5fbb40719dbbb10d41c96cfe9",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-06-threads-facebook-post-income-claim-fact-check/2026-12-17-02-review-codex.md"
   }
  ]
 }

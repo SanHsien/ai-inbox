@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28373-3e00-7b70-9fff-1a014b4ddbf1",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d2abc89ea7497ce5f3ae1e9fa997ed223603a4fde80ba088c1a8a4d32bbe60ab",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine/2026-12-17-02-review-codex.md"
   }
  ]
 }

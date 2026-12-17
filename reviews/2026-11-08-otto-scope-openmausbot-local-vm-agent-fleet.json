@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 4,
    "report": "reviews/reports/2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28371-0596-77d3-887b-475c815be067",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "9eb2e3e2ddbf51f5b7986edced5df6beee2ed053fa61249c4cde89dda6c5d9cf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet/2026-12-17-02-review-codex.md"
   }
  ]
 }
