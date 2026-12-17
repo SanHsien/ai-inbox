@@ -6,6 +6,8 @@ source_platform: "Threads (@inxtool)"
 author: "臺大玩AI (@inxtool)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: done
 cluster: "4"
 cluster_role: "開源教材與商業案例查核"
@@ -74,7 +76,7 @@ tags:
                │
                ▼ (典範轉移：一手情報採掘)
 [全球一手副業真實案例矩陣]
- ├── Starter Story (5,000+ 小型專案真實營收複盤、財務指標公開)
+ ├── Starter Story (創業者訪談案例庫，多數訪談分享營收自述；規模與完整度逐案確認)
  ├── Noah Kagan (AppSumo 創辦人 / 48 小時極速預售驗證)
  ├── Justin Welsh (頂級一人商業 IP 受眾矩陣與內容複利)
  └── Brett Malinowski (AI Agency、海外高客單產品化服務與數位遊牧)
@@ -96,9 +98,9 @@ tags:
 | 指標人物 / 平台   | 核心架構與實戰路徑                                                 |
 +-------------------+--------------------------------------------------------------------+
 | 1. Starter Story  | 專注「微型創業（Bootstrapping）」真實複盤：                        |
-|    (Pat Walls)    | - 收錄 5,000+ 微型專案從 $0 到年入百萬美元完整過程                 |
-|                   | - 100% 透明公開：起步靈感、MVP 驗證、獲客管道（Acquisition）、     |
-|                   |   月營收拆解（MRR Breakdown）與犯錯教訓                           |
+|    (Pat Walls)    | - 訪談創業者起步與成長過程，不保證每案達百萬年收                   |
+|                   | - 多數訪談分享營收自述；財務資料完整度與規模須逐案確認             |
+|                   | - 未核實特定日期案例總數，因此撤除 5,000+ 數字                   |
 |                   | - 核心啟示：極度垂直利基市場（Niche Market）遠勝過大而全的平庸產品   |
 +-------------------+--------------------------------------------------------------------+
 | 2. Noah Kagan     | 《Million Dollar Weekend》48 小時極速變現法：                      |
@@ -109,7 +111,8 @@ tags:
 | 3. Justin Welsh   | 一人商業受眾矩陣與複利飛輪（The Diversified Creator）：            |
 |                   | - 內容飛輪：頂層社群觸及（LinkedIn/X）-> 中層高信任電子報 ->       |
 |                   |   底層 $150 高毛利自託管數位資產（Build Once, Sell Twice）          |
-|                   | - 系統化流程：將日常工作成果模板化，單人維運超過 90% 營業利益率     |
+|                   | - 2025-06-07 本人自述利益率約 89%，不推定為會計上的營業利益率       |
+|                   | - 無員工，但有妻子、外包客服與伙伴協助，並非完全單人維運           |
 +-------------------+--------------------------------------------------------------------+
 | 4. Brett          | AI 產品化服務（Productized AI Services）與海外高客單價業務：       |
 |    Malinowski     | - 將 AI Agent / 自動化工作流包裝為固定月費服務（$2k~$5k/mo）       |
@@ -118,6 +121,8 @@ tags:
 ```
 
 ---
+
+以上兩項更正來源：[Starter Story 創辦人說明](https://www.starterstory.com/pat-walls)、[Justin Welsh 2025-06-07 本人文章](https://justinwelsh.me/essays/my-10m-journey)。營收與利益率屬本人自述，不是獨立財務審計。
 
 ## 3. 影音情報自動化萃取管線（Video Intelligence Pipeline）
 

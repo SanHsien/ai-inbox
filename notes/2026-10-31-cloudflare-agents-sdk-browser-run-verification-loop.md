@@ -6,6 +6,8 @@ source_platform: "Threads (@akiraxtwo) / GitHub (cloudflare/agents)"
 author: "無聊就學SI Lab (Boring Traveler, @akiraxtwo) / Cloudflare"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: archived
 cluster: "3"
 cluster_role: "螢幕感知與瀏覽器代理"
@@ -61,7 +63,7 @@ tags:
 2. **無狀態與上下文膨脹（Stateless Drift & Context Overflow）**：傳統 LLM 在進行網頁操作時通常是無狀態的，每次操作都需要重新傳遞大量 DOM 結構或原始 HTML，極易迅速燒穿 Context Window；且缺乏跨輪 Session（Cookies、登入態）的持久保存機制。
 
 Cloudflare 發布的 **Agents SDK (`cloudflare/agents`)** 與 **Browser Rendering (Browser Run)** 提供了一種全新的邊緣架構解法：
-- **Durable Objects 邊緣有狀態 Agent**：每個 Agent 是分佈於 Cloudflare 全球邊緣的獨立 Durable Object，具備獨立狀態（State）、持久儲存（Storage）與生命週期（Lifecycle），閒置時自動休眠（Hibernate，成本為零），事件觸發時按需喚醒。
+- **Durable Objects 邊緣有狀態 Agent**：每個 Agent 以 Durable Object 執行，具有持久儲存與生命週期；符合條件時可休眠並免收該段執行時長費，但請求、儲存與瀏覽器費用仍須另計。休眠不保留記憶體狀態，須從持久儲存重建。[生命週期](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/)、[計費](https://developers.cloudflare.com/durable-objects/platform/pricing/)
 - **專屬雲端瀏覽器操控（Browser Run & CDP）**：Agent 透過邊緣綁定直接啟動 Chromium 實例，藉由 Chrome DevTools Protocol (CDP) 或 Puppeteer 進行深層操控，涵蓋操作複雜 JS SPA、填表、點擊、視覺截圖、Console 日誌攔截與 Session 保持。
 - **Code Mode 代碼模式呼叫**：Agent 可撰寫獨立的 TypeScript/JS 片段在沙盒中批次組合操作瀏覽器，並過濾出純粹的判定結果返回模型，將 Context 消耗降至最低。
 - **AI Coding 自主驗證閉環**：讓 Agent 具備「自己動手操作、自己查驗畫面、自己抓報錯、自己修復代碼」的完全自閉環能力。
@@ -109,15 +111,15 @@ Cloudflare 發布的 **Agents SDK (`cloudflare/agents`)** 與 **Browser Renderin
 ### 2.1 規範一：Durable Objects 邊緣有狀態架構與 Code Mode 上下文節流
 - **持久化狀態與休眠喚醒（Hibernate & Wake on Demand）**：
   - 傳統伺服器執行 Agent 需要長時運行 Process，開銷巨大。
-  - Cloudflare Agents 將每個任務抽象為一個 Durable Object 實例。在等待網頁載入、外部 API 回應或人類審核時，DO 會自動進入休眠狀態（Hibernation），不消耗 CPU 計費；當 WebSocket 訊息或 HTTP 請求到達時毫秒級喚醒，且內部 State 與暫存檔案完整保留。
+  - Cloudflare Agents 以 Durable Object 執行。等待網頁或 API 不代表自動休眠：未完成 I/O、處理中的請求、計時器或不相容的開啟連線可能阻止休眠；WebSocket 須使用相容的 Hibernation API。符合條件後可休眠，後續事件再喚醒。記憶體與暫存檔不保證保留，重要狀態須先寫入持久儲存；免收休眠時長費不代表整體免費。[官方條件與狀態邊界](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/)、[費用項目](https://developers.cloudflare.com/durable-objects/platform/pricing/)
 - **Code Mode 節流範式（Code Mode vs. Direct Tool Calling）**：
-  - **傳統 Direct Tool Calling**：模型每進行一步操作（如點擊 $\rightarrow$ 獲取 DOM $\rightarrow$ 滾動 $\rightarrow$ 再獲取 DOM），中間完整的 HTML 片段都要反覆塞進模型 Context，2~3 次操作即造成 Token 溢出。
-  - **Code Mode 創新**：模型撰寫一段標準 TypeScript 代碼在 Agent 沙盒中執行，代碼中連續調用 5~10 個瀏覽器動作，並在沙盒內部完成資料過濾與條件判斷，最終僅回傳 `{ status: "success", errors: [] }` 或特定截圖 Base64，從根本上解決上下文膨脹難題。
+  - **傳統 Direct Tool Calling**：逐次工具回傳的中間資料會占用模型上下文；是否溢出取決於模型容量、資料大小與回傳方式，沒有固定操作次數。
+  - **Code Mode**：可在程式中組合多個工具動作、過濾中間結果，只把需要的資料交回模型，因此可能減少上下文消耗，不保證消除膨脹。官方仍標為實驗功能；本文未提供節省幅度實測。[官方文件](https://developers.cloudflare.com/agents/tools/codemode/)
 
 ### 2.2 規範二：Browser Run / CDP 雲端操控與「視覺＋控制台」雙軌自審
 - **CDP（Chrome DevTools Protocol）深度控制**：
-  - 不僅限於表面點擊，Agent 可透過 CDP 監聽 `Runtime.consoleAPICalled`、`Network.responseReceived` 與 `Page.loadEventFired`。
-  - 當前端代碼發生未捕獲異常（Uncaught TypeError）、404 資源缺失或 React Hydration Error 時，Agent 第一時間截獲精確的堆疊追蹤（Stack Trace）。
+  - 分別監聽 `Runtime.consoleAPICalled`（console 輸出）、`Runtime.exceptionThrown`（未處理 JavaScript 例外）、`Network.responseReceived`（含 HTTP 狀態）、`Network.loadingFailed`（載入失敗）；`Page.loadEventFired` 只表示載入事件。
+  - 從例外資料讀取可用的堆疊；404 是 HTTP 狀態，不等同 JavaScript 例外，也未必附堆疊。Hydration 錯誤須依實際 console／例外資料判讀，不能保證所有錯誤都會立即附精確堆疊。[Runtime 定義](https://chromedevtools.github.io/devtools-protocol/v8/Runtime/#event-exceptionThrown)、[Network 定義](https://github.com/ChromeDevTools/devtools-protocol/blob/master/pdl/domains/Network.pdl)
 - **雙軌自審協定（Dual-Track Self-Correction）**：
   1. **邏輯與控制台軌道**：頁面操作過程中 Console 必須維持零紅字報錯（Zero Console Errors）；所有 API 呼叫必須返回預期 HTTP 200/201。
   2. **視覺與佈局軌道**：透過截圖與視覺語言模型比對，驗證是否有文字溢出（Text Overflow）、按鈕被遮擋或響應式斷點破版。
@@ -127,7 +129,7 @@ Cloudflare 發布的 **Agents SDK (`cloudflare/agents`)** 與 **Browser Renderin
 ### 2.3 規範三：內網連通性邊界、Cloudflare Tunnel 穿透與安全硬閘門
 - **核心限制：雲端與本地的連通性邊界（The Connectivity Boundary）**：
   - 雲端運行的 Browser Run 無法直接存取開發者本機的 `http://localhost:3000` 或公司內網私有 IP。
-  - **解法一：Cloudflare Tunnel 穿透**：開發者在本機透過 `cloudflared tunnel --url http://localhost:3000` 建立臨時或固定的加密通道，賦予雲端 Agent 訪問本地開發伺服器的安全權限。
+  - **解法一：Cloudflare Tunnel 穿透**：`cloudflared tunnel --url http://localhost:3000` 建立公開的臨時 Quick Tunnel 網址；預設持有網址者即可存取，不會自動驗證訪客身分。固定主機名須另設 Tunnel，授權須另設 Cloudflare Access 或應用層驗證；連通與加密不等於取得存取授權。[官方 Quick Tunnels 文件](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
   - **解法二：本地 Runner 適配**：若企業有嚴格資安規範禁止內網穿透，AI Coding 驗證閉環需下沉至本地，採用 Playwright / Puppeteer 本地無頭 Chromium 模式運行。
 - **資安與憑證硬閘門（Security Guardrails）**（以下兩點是本筆記自擬的建議，貼文與官方文件沒有這樣規定）：
   - 遵循「憑證不進程式碼、不進對話」原則。Browser 執行的敏感 Session Cookies 必須透過 Cloudflare Secrets 注入，嚴禁在 Agent 日誌中明文回顯。

@@ -6,6 +6,8 @@ source_platform: "Threads (@daily_insight_10min) / Substack (Dan Koe)"
 author: "Daily Insight (育斌, @daily_insight_10min，原 @insight.log_by_yubin) / Dan Koe"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: archived
 cluster: "3"
 cluster_role: "高槓桿思維與工作流"
@@ -131,7 +133,7 @@ Dan Koe 揭示了一個關鍵真相：「沒有人能壟斷一個主題或知識
   - 傳統做產品是閉門造車 6 個月後上線卻無人問津；數位匠人則透過持續公開發布內容，把評論區與私訊當作最精準的需求探針。
 - **微型產品快速迭代路徑**：
   - **步驟 1**：針對受眾高頻痛點，撰寫解決單一問題的「單頁指南（One-Page Action Guide）」，作為免費用戶引流誘餌（Lead Magnet）。
-  - **步驟 2**：透過指南積累第一批 100~500 人的精準 Email Waitlist。
+  - **步驟 2**：透過指南收集 Email 候補名單，之後擴充產品；原文沒有設定名單人數門檻。[作者四週計畫](https://letters.thedankoe.com/p/the-influencer-is-dead-the-age-of)
   - **步驟 3**：發起輕量級的「30 天挑戰營」或小額數位工具包（Low-Ticket Digital Product），驗證受眾付費意願。
   - **步驟 4**：將所有經過市場檢驗的解決方案，沉澱為長期的核心產品與出版物，讓數位資產具備自運轉與自造血能力。
 

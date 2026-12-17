@@ -6,6 +6,8 @@ source_platform: "Threads (@jenjen69606) / VoiceStudio (debpalash/VoiceStudio)"
 author: "Jenjen (@jenjen69606) / Palash Debnath (VoiceStudio)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: archived
 cluster: "3"
 cluster_role: "語音轉錄與生成式媒體"
@@ -96,9 +98,9 @@ VoiceStudio 並非單一的模型封裝，而是一個高度模組化的**本地
                    |                  |                  |
                    v                  v                  v
 +-------------------------------------------------------------------------+
-|            虛擬環境行程隔離層 (Subprocess Environment Isolation)        |
-|  [Venv 1: PyTorch 2.4 / CUDA] [Venv 2: MLX Audio] [Venv 3: ONNX Runtime] |
-|   - 避免跨模型套件版本衝突 (Transformers / Torchvision / FlashAttention)  |
+|            依引擎選用行程內或子行程，非一律獨立虛擬環境                  |
+|  [OmniVoice: 行程內] [OmniVoice subprocess: 共用主程式 Python]           |
+|   - 部分引擎另有環境；行程隔離與相依套件隔離須分別確認                    |
 +------------------+------------------+------------------+----------------+
                    |                  |                  |
                    v                  v                  v
@@ -115,8 +117,8 @@ VoiceStudio 並非單一的模型封裝，而是一個高度模組化的**本地
 ```
 
 ### 關鍵架構突破點：
-1. **虛擬環境行程隔離（Subprocess Environment Isolation）**：
-   語音模型領域長期受苦於「相依性地獄（Dependency Hell）」——例如 CosyVoice 可能依賴特定版本的 PyTorch 與 torchaudio，而 WhisperX 則依賴不同版本的 ctranslate2。VoiceStudio 為每個語音引擎建立專屬的獨立 Python 虛擬環境，主程式透過 IPC 子行程管線進行 tensor 與音訊資料傳輸，確保任何單一引擎的升級或崩潰不影響整體系統。
+1. **行程隔離與套件環境須分開判讀**：
+   依 2026-12-17 查閱的官方 `main` 文件（未固定 release／commit，不能回推分析日版本），`omnivoice` 有行程內實作；`omnivoice-subprocess` 可重啟子行程，但共用 VoiceStudio 的 Python，目的是故障隔離而非套件隔離。IndexTTS、dots.tts、Supertonic-3 另有安裝環境；其他引擎須逐項確認，不能概括每個引擎均有專屬 venv，也不能保證任何崩潰都不影響系統。[官方說明](https://github.com/debpalash/VoiceStudio/blob/main/docs/engines/omnivoice-subprocess.md)
 2. **多硬體後端原生適配（Hardware Backends）**：
    - **NVIDIA GPU**：原生 CUDA + PyTorch 2.x 圖編譯（`torch.compile`）優化推論吞吐量。
    - **Apple Silicon**：整合 `MLX-Audio` 與 `MPS (Metal Performance Shaders)`，利用統一記憶體（Unified Memory）實現零拷貝（Zero-Copy）高頻寬運算。
@@ -127,23 +129,27 @@ VoiceStudio 並非單一的模型封裝，而是一個高度模組化的**本地
 ## 3. 零樣本聲音克隆（Zero-Shot Cloning）與音訊資產工程
 
 ### 3.1 零樣本克隆技術流程
-相較於傳統需微調（Fine-tuning）數小時的語音模型，VoiceStudio 採用以 **OmniVoice（k2-fsa）** 與語意特徵向量提取為核心的零樣本推論：
+以下依 2026-12-17 查閱的 [OmniVoice 官方實作](https://github.com/k2-fsa/OmniVoice/blob/master/omnivoice/models/omnivoice.py)（`master`，未固定 commit）描述參考音訊條件生成，不再套用固定 512 維 speaker encoder 流程：
 
 ```text
-[5~15 秒乾淨音訊] 
-       │
-       ▼
-[聲學前處理 (WhisperX / VAD)] ── 移除靜音、環境噪音濾除、正規化至 -20 dBFS
-       │
-       ▼
-[音色特徵編碼器 (Speaker Encoder)] ── 提取 512 維音色嵌入向量 (Voice Embedding)
-       │
-       ▼
-[條件式擴散/自回歸解碼 (OmniVoice Decoder)] ◄── [目標文本 + 語意控制 Prompt]
-       │
-       ▼
-[神經聲碼器 (Neural Vocoder)] ── 產生 24kHz/48kHz 高保真 WAV 波形
+[參考音訊] + [參考文字 ref_text]
+       |
+       v
+[準備克隆條件: ref_audio_tokens + ref_text + ref_rms]
+       |                          [目標文字 / 支援的控制參數]
+       +-------------------------------+
+                                       |
+                                       v
+                         [OmniVoice 生成音訊 token]
+                                       |
+                                       v
+                         [音訊 tokenizer 解碼為波形]
+                                       |
+                                       v
+                         [選用的另行裁切 / 降噪 / 格式轉換]
 ```
+
+`ref_rms` 是參考音量資訊，不代表全部音檔固定正規化至 -20 dBFS；WhisperX、VAD、降噪及輸出重取樣也不是上述模型原生流程的通用保證。
 
 ### 3.2 高還原度克隆音訊採樣規範
 為確保克隆效果達到 ElevenLabs 級別，採集樣本須遵循以下黃金標準：
@@ -156,26 +162,18 @@ VoiceStudio 並非單一的模型封裝，而是一個高度模組化的**本地
 
 ## 4. Agent Skill 整合：文字指令驅動語音管線
 
-創作者 Jenjen 實證的重大價值在於**將語音工作台封裝為 Agent Skill**。傳統語音軟體需要人工繁瑣拖拉介面，而透過 Agent Skill，LLM 代理人可自動擔任「配音導演與音效工程師」：
+以下是**分析者提出、尚未實測的 Agent Skill 整合構想**，沒有可核對的 Jenjen 實證來源。介面依 2026-12-17 查閱的[官方 Local API 文件](https://voicestudio.sh/docs/api-reference/audio)（滾動版本，未固定 release），不可回推 2026-10-31 的 API。`POST /generate` 是另一條原生生成介面；此處採 OpenAI 相容路線，參數與回應須按實際安裝版確認：
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 使用者
-    participant Agent as AI Coding Agent (Claude / Antigravity)
-    participant Skill as VoiceStudio Agent Skill
-    participant VS as VoiceStudio Local API / MCP
-    participant Audio as 本地音訊檔案庫
-
-    User->>Agent: "用我的克隆音色，將這篇科技簡報讀出來，語氣沉穩專業"
-    Agent->>Skill: 載入角色聲音設定與提示詞規範
-    Skill->>VS: 檢查本地服務狀態與可用音色列表 (GET /api/voices)
-    VS-->>Skill: 返回 Speaker ID: "user_cloned_v1"
-    Agent->>Skill: 切割文本為語意段落，注入情感標籤 [tone: serious, rate: 0.95]
-    Skill->>VS: 批次推論請求 (POST /api/tts/generate)
-    VS->>Audio: 生成分段 WAV 音訊並合併
-    VS-->>Skill: 返回音訊檔案路徑: "outputs/briefing_20261031.wav"
-    Agent->>User: 交付完整音訊檔案，提供試聽與時間戳標記
+```text
+使用者 -> Agent Skill: 以已授權音色朗讀簡報
+Agent Skill -> Local API: GET /v1/audio/voices
+Local API -> Agent Skill: 可用音色列表（依安裝版確認格式）
+Agent Skill -> Agent Skill: 選音色、分段、確認引擎支援的參數
+Agent Skill -> Local API: POST /v1/audio/speech
+                         {model, input, voice, response_format}
+Local API -> Agent Skill: 音訊回應（非保證回傳檔案路徑）
+Agent Skill -> 本地檔案: 保存；若有分段則另行合併與驗證
+Agent Skill -> 使用者: 交付可試聽音檔（時間戳須另行處理）
 ```
 
 ---

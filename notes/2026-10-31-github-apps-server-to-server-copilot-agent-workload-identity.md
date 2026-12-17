@@ -6,6 +6,8 @@ source_platform: "Threads (@it.oppa.twhk) / GitHub Changelog (github.blog)"
 author: "it.oppa.twhk (@it.oppa.twhk) / GitHub Copilot Team"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: done
 cluster: "1"
 cluster_role: "桌面操控與代理身分"
@@ -74,7 +76,7 @@ tags:
 | 個別工程師 (John Doe) | ───────────────────────────────► | 背景自主 AI Agent 腳本   |
 +-----------------------+                                   +------------+------------+
   - 離職 / 調職 ──► Token 被註銷 ──► 背景代理全面癱瘓                    |
-  - Token 外洩 ──► 駭客取得 John Doe 全部 GitHub 權限                    v
+  - Token 外洩 ──► 攻擊者取得該權杖實際授權的權限                       v
   - Audit Log  ──► 代理提交的代碼在歷史上記錄為 "John Doe"    [呼叫 GitHub Copilot API]
                    無法溯源是人類還是 AI 所為                 (缺少系統級治理與計費分離)
 
@@ -142,17 +144,19 @@ sequenceDiagram
     end
 
     App->>GHAuth: POST /repos/{owner}/{repo}/pulls (提交 Draft PR)
-    Note over Admin, GHAuth: Audit Log 標註 app_client_id，等待人類工程師 Review
+    Note over Admin, GHAuth: 人類工程師審查 Draft PR；App 用量歸屬另查 AI usage CSV 的 app_client_id
 ```
 
 ### 2.2 核心安全機制與對比矩陣
+
+PAT 外洩影響受使用者權限與實際 scope／permission 共同限制，fine-grained PAT 可再限 repo；App 另提供工作負載身分與組織用量歸屬。用量的 `app_client_id` 應查 AI usage CSV，不是 Audit Log 欄位。[PAT 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)、[App 用量歸屬](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-app-copilot-access)
 
 | 維度 | 舊機制：個人存取權杖（PAT / User Token） | 新機制：GitHub App S2S 認證（2026-10-27） |
 | :--- | :--- | :--- |
 | **身分歸屬（Identity）** | 個人工程師（Human User Seat） | 組織工作負載（Workload-Owned Identity） |
 | **生命週期（TTL）** | 長效（原筆記寫「30~90 天」，查無官方出處） | 短效動態權杖（1 小時自動過期，JWT 簽名現領） |
 | **離職／人事變動** | 人員離開或密碼輪替即全面失效 | 與個人解耦，組織持續穩定維運 |
-| **權限控制（Least-Privilege）** | 權限過寬（全庫讀寫，外洩災難高） | 細粒度分配（限定 repo、限定 `Copilot Requests`） |
+| **權限控制（Least-Privilege）** | fine-grained PAT 可限 repo 與權限；classic PAT 受授權 scope 限制；外洩影響依實際授權而定 | 可限 repo 與權限，另提供工作負載身分及組織用量歸屬 |
 | **安全審計（Auditing）** | 用量記在個人名下 | AI usage 的 CSV 報表有 `app_client_id` 欄位可辨識 App 用量（不是 Audit Log，網頁畫面上也看不到） |
 | **熔斷機制（Kill-Switch）** | 必須修改或刪除個人 Token，影響工程師本人 | 組織管理後台一鍵「Suspend/Uninstall App」，立即生效 |
 | **CI/CD 原生相容** | 必須在 Secret 中注入明文個人 Token | App 權杖由 workflow 現領；另有一條不需要 App 的路：`permissions:` 加 `copilot-requests: write` 用內建 `GITHUB_TOKEN`（需組織開啟對應政策，見指南第 5 節） |
@@ -223,7 +227,7 @@ sequenceDiagram
   - **具體做法**：
     1. 詳盡規範 Organization GitHub App 的建立步驟與最小授權原則（`Copilot Requests: Read-only`、`Pull Requests: Write`、`Issues: Write`、`Contents: Write`，排除組織管理高危權限）。
     2. 深度拆解基於 RSA Private Key 生成 JWT 並交換 1 小時短期安裝權限 Token（Installation Access Token `ghs_...`）的密鑰輪替流程。
-    3. 規範 Copilot SDK（Node.js / Python）在背景無人值守作業下的呼叫介面（`useLoggedInUser: false`、環境變數 `COPILOT_GITHUB_TOKEN` 注入）。
+    3. 規範 Copilot SDK（Node.js / Python）以 `gitHubToken`／`github_token` 明確傳入安裝權杖；`useLoggedInUser: false` 會停用包含環境變數在內的自動憑證探測。連接既有 runtime URI 時，才另在該 runtime 行程設定 `COPILOT_GITHUB_TOKEN`。[官方 SDK 認證](https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/server-to-server-tokens)
     4. 定義夜間自主 Agent PR 提交的安全防線（受保護分支不可繞過、強制真人 Review、自動化測試 Gate、一鍵撤回與 Rollback 流程）。
   - **驗收標準（DoD）**：產出 `docs/github-apps-s2s-copilot-workload-identity-guide.md`，具備標準 Markdown 結構與 S2S 認證流程圖；以 `Test-Path docs/github-apps-s2s-copilot-workload-identity-guide.md` 驗證存在。
   - **完成日期**：2026-11-02

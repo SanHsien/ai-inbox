@@ -6,6 +6,8 @@ source_platform: "Threads (@ethansavemoneydairy) / GitHub (diiviikk5/Hacktemplat
 author: "Ethan (pizza的存錢日記＆＆自我成長, @ethansavemoneydairy) / diiviikk5 (專案作者)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: done
 cluster: "2"
 cluster_role: "WebGL與3D重建"
@@ -72,18 +74,18 @@ GitHub 使用者 `diiviikk5` 開源的 **DVK Lab**（repo 名 `Hacktemplates`）
 ├─────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                 │
 │  [ DVK Lab 70 款視覺資產庫 (Zero-Build Component Library) ]                                     │
-│  ├─ 1. WebGL Shader 光影流體 (Vermilion, Relic, Currents, Seascape, Aurora)                     │
-│  ├─ 2. 3D Raymarching 著色器 (立體幾何扭曲、深度霧化、物理光折射)                                │
-│  ├─ 3. 液態金屬波動 (Liquid Metal Waves, 粘滯流體、金屬高光反射)                                │
-│  ├─ 4. 粒子星系與互動流 (Particle Swarms, 磁吸力學、滑鼠軌跡漣漪)                                │
-│  └─ 5. ASCII Art 字符矩陣 (動態字符流、灰階亮度轉化、復古終端美學)                              │
+│  ├─ Experiences: Vermilion, Ashborne                                                            │
+│  ├─ Shaders & 3D: Event Horizon, Mercury, Currents                                               │
+│  ├─ Living artwork: Desert Dragon, Starmind, Respite                                             │
+│  ├─ ASCII & print: Orbit ASCII, Vapor, Halftone                                                  │
+│  └─ Gradients & glass: Fold, Furnace, Fluted                                                    │
 │      │                                                                                          │
 │      ▼                                                                                          │
 │  [ 零構建交付架構 (Zero-Build & Self-Contained Architecture) ]                                  │
 │  ├─ 免 npm / yarn / pnpm，無需 Webpack / Vite 打包編譯                                           │
 │  ├─ 原生 HTML5 Canvas + WebGL 1.0/2.0 Context + 原生 RequestAnimationFrame                       │
 │  ├─ 自包含 GLSL 片段著色器 (Raw GLSL Strings directly in JS)                                    │
-│  └─ 具備完整的 Resize 視窗響應、事件監聽與 Context Loss 資源釋放機制                             │
+│  └─ 原作保護須逐款確認；Context Loss 恢復與 Dispose 是本 repo 額外要求                           │
 │      │                                                                                          │
 │      ▼                                                                                          │
 │  [ AI Coding Agent (Claude Code / Antigravity) 落地整合 ]                                       │
@@ -104,7 +106,8 @@ GitHub 使用者 `diiviikk5` 開源的 **DVK Lab**（repo 名 `Hacktemplates`）
 - **無構建依賴（Zero-Dependency Standard）**：
   - 傳統 WebGL 專案常引入龐大函式庫；DVK Lab 提供高度優化的微型 WebGL Harness（或純 Canvas 2D 實現）。
   - 所有著色器代碼均以 JavaScript 模板字符串（Template Literals）嵌入，直接透過 `gl.createShader()`、`gl.shaderSource()`、`gl.compileShader()` 完成載入，完全跳過 GLSL 載入器或 bundler 插件。
-- **穩健的生命週期管理（Lifecycle & Robustness）**：
+- **採用時應補強的生命週期管理（非原作通用保證）**：
+  - 原作功能依模板而異；例如 [Vermilion 原始碼](https://github.com/diiviikk5/Hacktemplates/blob/main/templates/vermilion/bg.js) 持續排程渲染，沒有 context 遺失監聽、`deleteProgram` 或 `IntersectionObserver`。下列項目是採用建議；本 repo 自製 demo 已新增 context 恢復與 Dispose，不代表原作所有模板都具備。版本與既有統計見[規範第 2、4 節](../docs/zero-build-shader-hero-sections-spec.md)。
   - **自動視窗縮放（Responsive Resize）**：透過 `window.devicePixelRatio` 配合 `canvas.width = window.innerWidth * dpr`，確保 Retina 螢幕上渲染絕對清晰而不模糊。
   - **GPU 資源回收（Resource Disposal）**：在組件卸載或視窗關閉時，主動釋放 `gl.deleteProgram()`、`gl.deleteBuffer()`，避免記憶體洩漏與 GPU 崩潰。
   - **離屏與後台節流（Performance Throttling）**：透過 `IntersectionObserver` 或 `document.hidden` 偵測，當 Hero Section 滾動出可見範圍時暫停 `requestAnimationFrame`，節省使用者電池與 GPU 資源。
@@ -132,7 +135,7 @@ DVK Lab 收錄之組件可歸納為五大標誌性視覺分類：
 ### 2.3 規範三：AI Coding Agent 與 Generative UI 整合實戰
 - **解決 AI 前端開發的「最後一哩路」**：
   - 當使用者要求 Agent「幫我做一個高端質感的 AI 新創產品官網首頁」時，Agent 通常只會寫出基本的 HTML 排版與 Tailwind CSS 按鈕，視覺效果平淡。
-  - 整合 DVK Lab 規範後，Agent 可作為「視覺編排師」，依據產品調性（AI/算力選用 Cyber Swarm 粒子流；金融/Web3 選用 Liquid Metal；設計/創意選用 Vermilion 極光流體），直接將零依賴的 WebGL Hero 注入到首頁，瞬間提升專案交付品質。
+  - 採用建議：可依產品調性評估官方確有列出的 Event Horizon、Mercury、Currents；Vermilion 是捲動體驗，另有圖片與 CDN 依賴。粒子流可列為自製效果構想，不再推薦查無依據的 Cyber Swarm。實際素材、效能與依賴須逐款驗證。[官方 README](https://github.com/diiviikk5/Hacktemplates#readme)、[本 repo 正確名單](../docs/zero-build-shader-hero-sections-spec.md)
 - **Generative UI 預覽無縫銜接**：
   - 由於組件為 Zero-Build 單檔或自包含腳本，Agent 能將完整程式碼嵌入 Generative UI（如 Antigravity sidecar、HTML 即時預覽卡片），讓使用者無需執行 `npm install` 即可在對話窗內直觀體驗與調試參數。
 
@@ -155,8 +158,8 @@ DVK Lab 收錄之組件可歸納為五大標誌性視覺分類：
 - [x] **`T-20261031-04`**｜**[優先級：高]** 撰寫「Zero-Build WebGL/Shader Hero Section 架構規範與視覺資產手冊」收錄於 `docs/zero-build-shader-hero-sections-spec.md`
   - **目標範圍**：`docs/zero-build-shader-hero-sections-spec.md`（規範文檔；不修改其他專案程式）
   - **具體做法**：
-    1. 詳細解構 Zero-Build 原生 WebGL / Canvas / Shader 封裝架構與生命週期管理（Resize, Loop, Context Loss, Dispose）。
-    2. 整理 70 款動態視覺之五大分類（Shader 光影流體、3D Raymarching、液態金屬 Liquid Metal、粒子星系、ASCII Art 字符矩陣）。
+    1. 區分原作封裝與逐款既有保護、本 repo 自製範例，以及採用時新增的生命週期要求（Resize, Loop, Context Loss, Dispose）。
+    2. 依官方 README 的五個家族整理作品（Experiences、Shaders & 3D、Living artwork、ASCII & print、Gradients & glass），不為未分類作品自訂官方歸屬。
     3. 制定 AI Coding Agent 呼叫與生成規格（Prompt 範本、自包含 HTML 片段規格、CSS 混合疊加層結構）。
     4. 提供可讀性、效能優化指標（FPS 監控、GPU 負載控制、Mobile Responsive 降級）。
   - **驗收標準（DoD）**：產出 `docs/zero-build-shader-hero-sections-spec.md`，內含完整架構規範、視覺分類表與 Agent 注入範本；以 `Test-Path docs/zero-build-shader-hero-sections-spec.md` 驗證存在。
