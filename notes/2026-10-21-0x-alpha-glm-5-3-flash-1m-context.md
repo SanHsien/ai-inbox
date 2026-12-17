@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/@0xalpha.ai/post/DeO8nihElfh"
 source_platform: "Threads / OpenRouter"
 author: "0x Alpha (@0xalpha.ai) / 智譜 AI (Z.ai)"
 github_repo: "https://github.com/zai-org/GLM-5"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-21
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -64,7 +66,7 @@ tags:
 │                                                                        │
 │ 2. 長程軟體工程優化 (Long-horizon Software Engineering)               │
 │    ├─ 整庫吞吐 (Whole Codebase Ingestion)：不靠 RAG 即可直接載入架構   │
-│    └─ 多檔案重構能力：評測介於 Claude 3.5 Sonnet 與 Opus 之間          │
+│    └─ 多檔案重構能力：尚無本筆記可支持的跨模型排名                    │
 │                                                                        │
 │ 3. 社群實戰發現與盲區 (Community Feedback & Gotchas)                   │
 │    ├─ 優點：Claude Rate Limit 期間的最佳無感替換與成本降維方案         │
@@ -75,7 +77,7 @@ tags:
 ### 1.2 關鍵技術機制
 
 1. **混合架構突破長上下文成本壁壘**：
-   - 傳統 Transformer 在 1M 上下文下的 KV Cache 與計算開銷呈現二次方爆炸；
+   - 固定架構下，KV Cache（鍵值快取）的儲存量隨序列長度線性成長；完整注意力的計算成本才隨長度呈二次方成長，不能用同一成長率估算兩者（[Transformers 官方說明](https://huggingface.co/docs/transformers/v4.35.1/llm_tutorial_optimization)，2026-12-17 查閱）；
    - GLM-5.3-Flash 結合了稀疏 MoE（320B 總參僅 18B 激活）與線性注意力機制，使得長文本在保持強大召回率的同時，推論成本大幅下降。
 2. **全流程國產硬體算力閉環驗證**：
    - 官方透露，神祕盲測期間承接的數兆 Token 巨量推論，全部在國產自主 AI 算力集群上穩定運行，展示了極高的軟硬體協同成熟度。

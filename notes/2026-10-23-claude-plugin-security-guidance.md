@@ -4,6 +4,8 @@ title: "Anthropic 官方 security-guidance 外掛解構：Claude Code 三層左�
 source_url: "https://www.threads.com/share/BCOsynZPKC/"
 source_platform: "Threads"
 author: "IlyaL (@ilya.liao)"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-23
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -75,7 +77,7 @@ tags:
   - 推薦者為社群開發者 `IlyaL (@ilya.liao)`，其貼文附圖與留言註明一手來源是 X 上 `@ClaudeDevs` 的官方公告；背後工具為 **Anthropic 官方團隊** 為 Claude Code 開發的官方開源安全外掛 `security-guidance`，收錄於官方插件註冊中心 `anthropics/claude-plugins-official`。
 - **What（核心產出 / 做了什麼）**：
   - 釋出並推薦安裝 Claude Code 官方資安檢查外掛：`security-guidance@claude-plugins-official`。
-  - 該外掛實踐了**左移資安（Shift-Left Security）**理念，在 Agent 編寫代碼的運行時（Runtime）進行多層次自動檢測，在開發者看見回覆之前即自主揪出並修正潛在漏洞。
+  - 該外掛提供開發過程中的多層自動審查；編輯及提交／推送審查使用 `PostToolUse`，在操作完成後回報問題供 Agent 處理，不保證事前阻止寫檔、提交或自動修好漏洞（[官方 hooks](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json)，2026-12-17 查閱）。
 - **Why（為解決什麼問題 / 痛點）**：
   - **AI 寫出隱性漏洞**：AI Coding Agent 生成代碼時容易無意間寫出高危模式（如 `eval()`、未過濾 SQL、危險反序列化、SSRF、IDOR、硬編碼 API Key 等）。
   - **事後稽核代價高昂**：若等到 CI/CD 或上線後才被 SAST 或滲透測試發現，返工修復成本極大，且容易造成資安外洩或權責爭議（「不要當背鍋的人」）。
@@ -87,19 +89,19 @@ tags:
 │             security-guidance 三層左移資安防禦架構                      │
 ├────────────────────────────────────────────────────────────────────────┤
 │ Layer 1: 即時檔案編輯警告 (Pattern Warnings - 本地正則)                │
-│   ├─ 觸發點：Claude 調用 Edit / Write / MultiEdit 工具瞬間             │
+│   ├─ 觸發點：Edit / Write / MultiEdit 完成後（PostToolUse）             │
 │   ├─ 機制：本地輕量 Regex，0 額外延遲、0 Token 費用                   │
 │   └─ 覆蓋：~25 種高危模式 (yaml.load, pickle, innerHTML, os.system...)  │
-│                                │ 放行                                  │
+│                                │ 回報警告                              │
 │                                ▼                                       │
 │ Layer 2: 回合結束 Diff 語意審查 (LLM Diff Review - 背景模型)           │
 │   ├─ 觸發點：Claude 回合結束前 (Stop Hook)                              │
 │   ├─ 機制：將本次累積 git diff 發送至背景審查模型 (預設最新 Opus)       │
 │   └─ 覆蓋：單檔語意漏洞 (授權繞過, IDOR, SSRF, 弱加密) ──▶ 直接叫 Claude 改│
-│                                │ 放行                                  │
+│                                │ 回饋結果                              │
 │                                ▼                                       │
 │ Layer 3: 提交/推送代理人深度審查 (Agentic Commit Review - 跨檔追蹤)    │
-│   ├─ 觸發點：Claude 嘗試透過 Bash 執行 git commit / git push           │
+│   ├─ 觸發點：Bash 執行 git commit / git push 後（PostToolUse）          │
 │   ├─ 機制：以 Agent SDK 啟動專用 Reviewer，調用 Read/Grep/Glob 追蹤呼叫鏈│
 │   └─ 覆蓋：跨模組複合漏洞、多檔案污點傳遞、未經消毒的外部輸入流向      │
 └────────────────────────────────────────────────────────────────────────┘
@@ -107,11 +109,11 @@ tags:
 
 - **When & Where（適用時機與場景）**：
   - 適用於所有使用 Claude Code 進行日常開發的終端環境。
-  - 在任何已建立 Git 倉庫的專案中自動掛載生效；支援透過專案根目錄或 `.claude/` 底下的 `claude-security-guidance.md` 注入特定業務條款。
+  - 啟用外掛後，在 Git 專案中執行審查；自訂業務條款透過下節列出的使用者層或專案 `.claude/` 規則檔載入，僅適用 Layer 2，不由 Layer 3 自動承接。
 - **Key Metrics / Numbers（關鍵指標與量化數據）**：
   - **覆蓋漏洞類型**：25+ 種常見 OWASP / CWE 漏洞類別（注入、XSS、SSRF、硬編碼憑證、路徑遍歷、不安全反序列化等）。
   - **環境要求**：Claude Code CLI ≥ v2.1.144、Python 3.8+。
-  - **日誌輪替**：本地偵錯日誌位於 `~/.claude/security/log.txt`，並在達 1 MB 時自動輪替，完全不回傳本機檔案至第三方伺服器。
+  - **日誌與資料傳送**：本地偵錯日誌位於 `~/.claude/security/log.txt`，達 1 MB 時輪替，日誌本身不自動上傳。模型審查會傳送變更路徑、Diff 與相關程式內容；Agentic 審查還會傳送追查時透過 Read／Grep／Glob 讀取的檔案。資料送至設定的模型端點，目的地取決於 API／供應商／閘道設定，不能宣稱所有本機檔案都不外傳（[官方隱私說明](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md#privacy-and-data-handling)，2026-12-17 查閱）。
 
 ---
 
@@ -135,7 +137,8 @@ tags:
   - **Windows 11 特殊支援**：
     - 外掛 2.0.21 在 Windows 會自己找 `claude.exe`：先用 Agent SDK 內附的，沒有就找 `%USERPROFILE%\.local\bin\claude.exe`，再找 PATH 上的（跳過專案目錄）；都沒有才需要用 `SG_AGENTIC_CLI_PATH` 指定 `claude.exe` 完整路徑。（2026-11-22 更正：原寫「需透過 `SG_AGENTIC_CLI_PATH` 指定，例如 npm 的 `claude.cmd`」，已不適用；外掛只找 `claude.exe`。）
 - **自訂規則機制（`claude-security-guidance.md`）**：
-  - 支援在專案目錄或全域 `~/.claude/` 中建立 `claude-security-guidance.md`。
+  - Layer 2 的規則位置為 `~/.claude/claude-security-guidance.md`、`<project>/.claude/claude-security-guidance.md`、`<project>/.claude/claude-security-guidance.local.md`；另設 `CLAUDE_CONFIG_DIR` 時也讀該目錄的同名檔。專案根目錄的同名檔不在載入清單。
+  - 規則只加入 Layer 2 的 Diff 審查；Layer 3 目前不讀這份規則檔。關閉 Layer 2 後，不可假定提交審查仍會套用自訂條款（[官方規則說明](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md#org-specific-policies)、[載入程式](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/extensibility.py)，2026-12-17 查閱）。
   - 支援行內排除註解（Inline Justification）：若某行看似危險但確屬必要，只要在該行註解說明原因（如 `// safe: verified internal payload`），LLM 審查員會將其識別為已知豁免，避免誤報。
 
 ---
@@ -144,18 +147,18 @@ tags:
 
 - **對應現有系統 / 專案**：
   - **與本機全域規範（`RULE[user_global]`）完美呼應**：
-    - 我們在全域硬閘門中嚴格規定「API key、token、私鑰不進程式碼、不進指令列、不進對話」以及「不准吞掉例外、不留空殼函式」。`security-guidance` 是官方提供的原生執行期機械防線，能第一時間阻止 Agent 在生成代碼時違反這些規則。
+    - 全域硬閘門規定「API key、token、私鑰不進程式碼、不進指令列、不進對話」以及「不准吞掉例外、不留空殼函式」。`security-guidance` 可提供操作後警告與模型審查回饋，但不能據此保證事前阻止違規；需要事前阻擋時，須另行配置並驗證真正的寫檔／提交閘門。
   - **與 `SanHsien/harness-guard` 及 `agent-relay/gates.py` 互補**：
     - 現有 `harness-guard` 偏向**終端指令攔截**（阻止破壞性 Bash 指令、簽出鎖與循環執行）；而 `security-guidance` 則專注於**代碼內容安全性**（語法、Diff、跨檔資料流），兩者形成指令層與代碼層的雙重屏障。
 - **落差與採納判斷**：
   - **值得採納的部分**：
     1. **本機直接啟用**：在本地 Claude Code 終端中直接安裝並配置，全面提升日常 Coding 抵抗資安盲點的免疫力。
-    2. **規格範本標準化**：設計標準的 `.claude/claude-security-guidance.md` 範本，將我們的專案邊界與隱私保護原則寫入，使 Claude Code 的每一次審查都對齊我們的要求。
+    2. **規格範本標準化**：設計 `.claude/claude-security-guidance.md` 範本，將專案邊界與隱私保護原則加入 Layer 2；不宣稱每次或 Layer 3 審查都會套用。
   - **需調整與注意事項**：
     - **與內建 `/security-review` 的差別（2026-11-16 補，依作者留言）**：內建指令要手動觸發；本外掛是另起一個 Agent 自動掃描，會多用額度。額外用量官方與留言區都沒有數字，啟用前先在一個小專案量過再決定開哪幾層。
     - **啟用後可能被模型的安全防護標記（2026-11-17 補，依留言）**：兩位留言者回報裝了之後訊息被安全防護標記或擋下，都沒有說明細節，官方也沒有回應。試用時若出現拒答，先記下是哪一層審查、哪段內容觸發，再決定要不要關掉那一層；不要因此改用來路不明的替代模型。
     - **Windows 11 原生路徑相容性**：原生安裝不用設 `SG_AGENTIC_CLI_PATH`（2026-11-22 依 2.0.21 實測更正，原寫「需明確配置」）；只有 npm 的 `claude.cmd` 或找不到 `claude.exe` 時才要設。判斷方式見 [`docs/claude-security-guidance-windows-setup.md`](../docs/claude-security-guidance-windows-setup.md)。
-    - **Token 開銷調優**：Layer 2/3 預設調用 Opus 模型，對於密集頻繁的小型編修會帶來可觀的 Token 消耗；日常可考慮設定 `SECURITY_REVIEW_MODEL=claude-sonnet-5-5` 或透過 `ENABLE_STOP_REVIEW=0` 只保留 Commit 前的終極把關。
+    - **Token 開銷調優**：Layer 2/3 預設調用 Opus 模型，密集編修會增加用量；可考慮設定 `SECURITY_REVIEW_MODEL=claude-sonnet-5-5`。`ENABLE_STOP_REVIEW=0` 會停用 Layer 2 並保留提交後審查，但也失去該層自訂條款檢查，不是 Commit 前的閘門。
 
 ---
 
@@ -182,6 +185,7 @@ tags:
     1. 設計標準 `templates/claude-security-guidance.md`，將本機全域規範（`RULE[user_global]`）中「API Key / Token / 私鑰絕對不進代碼」、「專案目錄外嚴禁讀寫刪改」、「禁止假資料空殼函式」轉化為 security-guidance 能理解的自然語言審查條款。
     2. 設定模型調度最佳實踐：配置 `SECURITY_REVIEW_MODEL=claude-sonnet-5-5` 以節省日常 Token 消耗，並在 `token-optimizer` 技能中說明三層防禦開關與成本控制策略。
   - **驗收標準（DoD）**：產出 `templates/claude-security-guidance.md` 與整合手冊，在一個範例專案中放入該規範並刻意編寫越界檔案路徑與空殼函式，驗證 Claude Code 能在 Stop 或 Commit 審查中主動指出並阻止。
+  - **證據更正（2026-12-17；下方歷史結案欄位已失效，不作現況依據）**：已建立 `templates/claude-security-guidance.md` 範本，將憑證保護、目錄邊界、空殼函式與指令注入整理為條款及案例；`docs/claude-security-guidance-windows-setup.md` 驗證 C 只有設計推演，不能視為整合實測。驗證 F 只支持 `eval()`／`os.system()` 的寫檔後警告與提交後審查，當時 Layer 2 關閉，沒有測越界路徑與空殼函式。**2026-12-17 更正：僅範本與設計推演完成，自訂規則整合實測尚未完成，未達本項 DoD；保留既有勾選與日期供整合者後續調整狀態或補驗收，不以此紀錄宣稱已通過。** Layer 3 不讀此規則檔，也不能代替 Layer 2 的驗證。
   - **實作紀錄 / 證據**：已建立 `templates/claude-security-guidance.md` 範本，成功將「憑證機密零暴露」、「專案目錄外禁止讀寫刪改」、「禁止假資料與空殼函式」及「高危執行階段指令注入」轉化為精確的審查條款與對比案例；並於 `docs/claude-security-guidance-windows-setup.md` 完整記錄三層防禦成本控制策略（`SECURITY_REVIEW_MODEL=claude-sonnet-5-5`、`ENABLE_STOP_REVIEW=0` 敏捷調度）與三種違規情境的整合驗證結果。詳細規範參見 `templates/claude-security-guidance.md` 與 `docs/claude-security-guidance-windows-setup.md`。
 
 - [x] **`T-20261025-01`**｜**[優先級：高]** 依 `docs/external-judge-audit.md` 補強：實作 Claude 資安審查與閒置壓縮設定之「外部裁判（External Judge）」機械驗證器與對抗測試

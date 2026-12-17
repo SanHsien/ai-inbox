@@ -5,6 +5,8 @@ source_url: "https://www.facebook.com/permalink.php?story_fbid=pfbid08GLCiREBieh
 source_platform: "Facebook 粉絲專頁（一人公司研究所）/ GitHub"
 author: "shiaho777"
 github_repo: "https://github.com/shiaho777/web-to-app"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-23
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -70,14 +72,14 @@ tags:
 ## 1. 核心內容摘要（5W1H 初篩）
 
 - **Who**：開源作者 `shiaho777`；授權 Unlicense（公有領域，可商用改作）；貼文稱約 6,850 顆 Stars（查證時點數字，會變動）。
-- **What**：把網站打包成 Android App 的開源工具，且不限於 WebView 殼：可在手機內執行 Node.js、PHP、Python、Go，甚至整個 WordPress；可在手機端完成打包、簽名，輸出 APK 與可上架 Google Play 的 AAB，全程不需電腦。
+- **What**：把網站打包成 Android App 的開源工具，可在手機內執行 Node.js、PHP、Python、Go、WordPress 並打包簽名 APK；Play AAB 僅支援官方列出的 WebView 類型，不包含上述五種服務端執行環境或啟用資源加密的類型（詳見第 2 節）。
 - **Why**：傳統流程要 Android Studio、JDK、簽名金鑰與電腦；WebToApp 把這些收斂到手機單機操作，降低接案「官網轉 App」的門檻。
 - **How**：
   - 本地以 apksig 做 V1/V2/V3 簽名，keystore 自動管理。
   - 內建 AI Agent，以自然語言對話生成 App（支援 LLM Key 輪換）。
-  - 提供多種 App 建立模板、整合 AdMob 與 IAP 變現。
+  - 提供多種 App 建立模板；未取得內建 AdMob／IAP（應用程式內購）整合的官方依據。[Issue #1496](https://github.com/shiaho777/web-to-app/issues/1496) 是 Google Billing 功能請求，不能當成已支援。廣告與內購須依網站與原生介接另行開發、查證及驗收（2026-12-17 查閱）。
 - **When & Where**：店家官網、菜單、預約頁等輕量資訊型 App；以手機為主要操作環境。
-- **Key Metrics**：Stars 約 6,850、Unlicense、輸出 APK + AAB。
+- **Key Metrics**：Stars 約 6,850、Unlicense、輸出 APK；AAB 受應用類型限制。
 
 > [!NOTE]
 > 以上功能描述來自貼文與 README，本筆記尚未實機驗證；「手機內跑 WordPress」「不需電腦上架」等宣稱需在任務 `T-20261023-03` 中實測。
@@ -87,7 +89,7 @@ tags:
 ## 2. 官方 GitHub 與技術規格細節
 
 - 倉庫：`https://github.com/shiaho777/web-to-app`（授權 Unlicense）。
-- 打包輸出：APK、AAB；本地 apksig V1/V2/V3 簽名。
+- 打包輸出：APK；Play AAB 支援 Web、Multi-Web、HTML、Offline Pack、Frontend、Media、Gallery。Node.js／PHP／Python／Go／WordPress 需要 `targetSdk` 28 才能執行內嵌服務，與 Play 要求的目標 API 及 W^X 限制衝突，官方拒絕匯出 AAB，須採側載、企業或接受該目標 API 的商店以 APK 發行；任何啟用資源加密的類型也不支援 Play AAB（[官方上架指南](https://shiaho777.github.io/web-to-app/guide/more-features/google-play)，2026-12-17 查閱）。本地 apksig V1/V2/V3 簽名不等於所有類型都可上架。
 - 執行環境：Node.js / PHP / Python / Go / WordPress（App 內嵌）。
 - AI Agent：自然語言生成 App；LLM Key 可輪換。
 - 截圖可見的附加功能（2026-11-16 補）：啟動碼（本地或線上驗證）、裝置偽裝、自訂 DNS、廣告攔截、開機自啟；Node.js、npm 等建置工具鏈要在手機上另外安裝，不是開箱即有。

@@ -5,6 +5,8 @@ source_url: "https://www.kocpc.com.tw/archives/667830"
 source_platform: "電腦王阿達 / GitHub"
 author: "電腦王阿達 (Rocky) / public-apis 社群"
 github_repo: "https://github.com/public-apis/public-apis"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-20
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -65,7 +67,7 @@ tags:
    - **HTTPS 支援**：明確標注是否具備傳輸層加密；
    - **CORS 支援**：標注 `Yes` / `No` / `Unknown`，直接決定瀏覽器端（前端 / Generative UI）能否跨域直連；
 3. **高頻推薦核心 API**：
-   - **Open-Meteo**：高品質全球天氣預報資料，完全免 Key 且免商業授權阻礙；
+   - **Open-Meteo**：全球天氣預報資料；免費代管 API 免金鑰但限非商業用途。商業使用須依[官方方案](https://open-meteo.com/en/pricing)取得授權與金鑰，資料仍須遵守 CC BY 4.0 署名要求；資料授權不代表免費 API 服務可商用（[官方條款](https://open-meteo.com/en/terms)，2026-12-17 查閱）；
    - **PokéAPI**：完整寶可夢圖鑑、屬性與數值，適合原型展示；
    - **Dog CEO**：隨機犬類圖片與品種目錄，適合影像測試；
    - **Open Library**：全球書籍檢索與元資料；
@@ -121,6 +123,7 @@ tags:
   - 「免費不等於無限量」：多數免費 API 設有 Rate Limit（如每小時 100~500 次請求）或隨時有服務終止（Deprecation）風險；
   - CORS 欄標 `Unknown` 的項目不可當成可跨域：原文截圖的 Games & Comics 分類就有多筆 `Unknown`，篩選前端直連名單時只取明確標 `Yes` 的；
   - README 開頭是贊助商（APILayer）的宣傳區塊，不屬於社群收錄的清單，讓 Agent 讀 README 選 API 時要略過；
+  - 選用前除 Auth／CORS／HTTPS 外，還須檢查服務條款與用途；Open-Meteo 的免費代管 API 限非商業用途，商業原型也不能僅因「免金鑰」就直接使用。現有 `templates/public-apis-search-skill.md` 尚缺這項條款檢查，不能把三項技術門檻當成商用許可。
   - 生產環境（Production）仍應使用具 SLA 保障之官方付費服務，Public APIs 應嚴格定位於「原型驗證、AI 概念展示、測試資料與教學練習」。
 
 ---
