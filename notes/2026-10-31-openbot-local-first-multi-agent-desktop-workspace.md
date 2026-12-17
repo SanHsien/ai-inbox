@@ -6,6 +6,8 @@ source_platform: "Threads (@easyanythinghk) / GitHub (nightly-labs/openbot)"
 author: "dev (@easyanythinghk) / nightly-labs (OpenBot)"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
+revised_at: 2026-12-17
 status: archived
 cluster: "1"
 cluster_role: "A2A 通訊與協同工作區"
@@ -31,7 +33,7 @@ tags:
 
 - **來源連結**：[Threads 原文分享 (@easyanythinghk)](https://www.threads.com/share/BAdzgpvI45/) ｜ [貼文永久網址](https://www.threads.com/@easyanythinghk/post/DfEiAKjgD91) ｜ [OpenBot 官方 GitHub (nightly-labs/openbot)](https://github.com/nightly-labs/openbot)
 - **核心作者**：dev（@easyanythinghk，開源 AI 工具與開發者生態採掘者）／ nightly-labs 開源團隊
-- **分析主題**：解構在 GitHub Trending 竄升、單日狂增 1,054+ 顆星的熱門開源 AI Agent 桌面工作台——**OpenBot（`nightly-labs/openbot`）**。深入剖析其如何打造「資料 100% 留存本地電腦（Local-First）」的自主代理協作環境，透過統一的桌面工作台整合 **Claude Code、Codex App Server、Grok CLI、Gemini 以及本機 Ollama / LM Studio** 等多種 Agent 執行期（Runtime）。詳細探討其「獨立工作區目錄隔離」、「持久化 FIFO 任務佇列」、「Agent-to-Agent（A2A）跨代理通訊與檔案交接」、「內建持久化 Chromium 瀏覽器控制」與「上下文自動壓縮防溢出」等核心機制，為本專案在多 Agent 協同與桌面工程化上提供強大的本地化借鑑。
+- **分析主題**：解構在 GitHub Trending 竄升、單日狂增 1,054+ 顆星的 AI Agent 桌面工作台——**OpenBot（`nightly-labs/openbot`）**。工作區與應用狀態以本機保存為主；使用雲端模型時，相關輸入仍會送往供應商，網頁與外掛也可能連網，不能保證資料不出境。它整合 **Claude Code、Codex App Server、Grok CLI、Gemini 以及本機 Ollama / LM Studio** 等 Agent 執行期，提供工作目錄、持久化 FIFO 佇列、代理通訊、內嵌瀏覽器與上下文壓縮。[官方隱私邊界](https://github.com/openbot-hub/openbot#what-works)
 - **當前狀態**：`⚪ 已封存 (Archived)`
 - **相關交叉參照**：
   - [`notes/2026-10-18-multi-agent-factory-magpie-herdr-routing.md`](./2026-10-18-multi-agent-factory-magpie-herdr-routing.md)（Magpie 統一網關與 Herdr 終端復用：終端級多 Agent 調度矩陣）
@@ -111,7 +113,7 @@ OpenBot 扮演一個純本地的**「AI 代理人桌面管弦樂團調度器」*
 1. **多執行期適配器（Multi-Provider Adapters）**：
    支援 Agent Client Protocol（ACP）標準與本機處理程序注入，無縫調度 Claude Code、Codex App Server、Grok 等異構代理，亦支援將完全離線的本機大模型（Ollama Llama-3 / Qwen-2.5-Coder）納入隊列。
 2. **崩潰安全 FIFO 任務佇列（Crash-Safe Queue）**：
-   佇列中未執行的任務、執行進度與重試計數實時寫入本地 SQLite 資料庫。若軟體重啟或主機斷電，重啟後能精確恢復執行現場，不遺漏任何長背景任務。
+   官方說明 FIFO 佇列具崩潰後持久化，啟動程式會恢復及調和狀態；這不保證斷電後精確還原執行現場、不漏任務或重做外部副作用。進度與重試計數是否即時保存，本筆記尚未驗證。[官方功能說明](https://github.com/openbot-hub/openbot#what-works)、[啟動實作](https://github.com/openbot-hub/openbot/blob/main/src/backend/agent-service.ts)
 3. **Agent-to-Agent（A2A）協同工作流**：
    支援代理人間透過 EventBus 進行對話協作。例如：規劃 Agent（Planner）拆解任務後，將代碼任務發送給 Codex Agent，測試任務發送給 Claude Agent，兩者回傳結果後由 Reviewer Agent 匯總。
 4. **內建持久化瀏覽器（Embedded Persistent Browser）**：
