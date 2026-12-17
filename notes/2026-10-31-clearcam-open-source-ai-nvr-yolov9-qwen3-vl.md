@@ -4,6 +4,8 @@ title: "clearcam 開源智慧 NVR 架構解構：RTSP 串流、tinygrad YOLOv9/O
 source_url: "https://www.threads.com/share/BAW6t_9fzD/"
 source_platform: "Threads (@christmasguus) / GitHub (roryclear/clearcam)"
 author: "Guus Beckham (@christmasguus) / Rory Clear"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
 status: archived
@@ -84,7 +86,7 @@ tags:
 **clearcam** 提出了一種極致自託管、開源且隱私優先的邊緣計算架構：
 - **相容任意 RTSP 協議攝影機**：不挑硬體品牌，無需購買專用特規硬體，任何支援標準 RTSP/ONVIF 串流的安防鏡頭皆可即插即用。
 - **微型推論引擎 tinygrad（摒棄龐大 PyTorch）**：採用 George Hotz 打造的輕量級深度學習編譯框架 tinygrad，免除動輒數 GB 的 PyTorch 與複雜 CUDA 版本環境依賴，原生支援 AMD GPU、NVIDIA GPU 與 Apple Silicon（Metal）硬體加速。
-- **雙階 CV 檢測追蹤（YOLOv9 + OC-SORT）**：僅在畫面中識別出特定目標（人、車輛、寵物）並發生實際位移軌跡時，才動態觸發事件剪輯與短影片保存，儲存空間利用率提升 90% 以上。
+- **持續錄影與事件處理分開**：YOLOv9 + OC-SORT 用於目標偵測與追蹤；[主程式 `_open_ffmpeg`](https://github.com/roryclear/clearcam/blob/main/clearcam.py)持續保存 HLS 串流分段，另做事件片段匯出與容量清理。儲存需求須依碼率、攝影機數及保留設定估算，不能當成只保存事件錄影，也無實測支持 90% 儲存效益。
 - **多模態 VLM 自然語言事件摘要（Qwen3 VL）**：事件觸發後，截取關鍵幀餵給 Qwen3 VL 模型，自動產出一秒看懂的自然語言描述（例如「快遞員在走廊放下包裹後離開」、「一輛黑色轎車倒車停入車庫」），免去點開影片的確認成本。
 - **開放生態與自定義通知（Bring Your Own Notifications）**：通知要送到哪個網址可以在設定裡改，README 點名 Home Assistant、Pushover、n8n 或任何自己的程式（Telegram、AI Agent 是本筆記的延伸舉例）。
 - **平台與收費（2026-11-16 補）**：README 的系統需求只列 Mac 與 Linux，Windows 被劃掉（還差一個 ffmpeg 修正）；另需 ffmpeg 與 Python 3.11 以上。自架核心免費（GPL-3.0）；遠端看即時畫面與事件片段、官方 App 的事件推播屬於付費的 Clearcam Premium。
@@ -102,13 +104,13 @@ tags:
 │  ├─ 階層一：YOLOv9 實時物件檢測 (Bounding Box & Class Filtering: 人、車、動物)                  │
 │  └─ 階層二：OC-SORT 多目標連續軌跡追蹤 (跨遮擋狀態關聯、消除重複誤報)                          │
 │      │                                                                                          │
-│      ▼ 目標位移符合設定區域 (ROI Zone Trigger)                                                   │
+│      ▼ 事件偵測與 ROI；HLS 持續保存、另做容量清理                                                   │
 │  [ 事件剪輯與多模態分析 (Event Clip & VLM Summary) ]                                             │
 │  ├─ 自動截取事件短片 (.mp4) 與代表性關鍵幀 (.jpg)                                                │
 │  ├─ Qwen3 VL 本地多模態大模型：視覺語義理解，產生 1 句話高精摘要                                │
 │  └─ 本地 SQLite 資料庫：結構化元數據索引 (時間、對象類型、Track ID、VLM 摘要)                   │
 │      │                                                                                          │
-│      ▼ 本地存儲與開放派發                                                                       │
+│      ▼ 本地存儲；Premium / 外部通知涉及遠端服務                                                                       │
 │  [ 開放聯動與客戶端層 (Open Integration & Client Access) ]                                      │
 │  ├─ 本地 Web 控制台 (localhost:8080)：即時預覽、事件時間軸、自然語言檢索與過濾                 │
 │  ├─ 開源原生行動 App：iOS (零依賴原生 Swift) / Android (即時推播與端到端加密遠端查看)           │
@@ -123,7 +125,7 @@ tags:
 ### 2.1 規範一：tinygrad 輕量推論與異質硬體加速管線
 - **微架構解耦（Decoupled Inference Engine）**：
   - 傳統 CV 專案嚴重依賴肥大的 PyTorch（動輒 3~5GB 容器鏡像）與特定的 cuDNN 版本，在小型主機（如 N100 小主機、Mac Mini）上部署極易發生資源匱乏。
-  - clearcam 全面基於 `tinygrad` 實作 YOLOv9 與 Qwen 模型推論，代碼精簡度高達 90%，冷啟動速度顯著提升。
+  - clearcam 使用 `tinygrad` 執行 YOLOv9 與 Qwen 模型推論；本筆記沒有程式碼量比較或冷啟動量測，不能宣稱精簡 90% 或啟動效能提升。
 - **多平台硬體加速指令（Multi-Backend Acceleration）**：
   - README 寫到的只有兩種：CPU 被拿去跑推論時改用 `DEV=AMD` 或 `DEV=NV`；`BEAM=2` 可再提高效能，代價是第一次執行要等。README 沒有 `DEV=METAL`，也沒有提 ROCm、OpenCL（2026-11-16 依 README 更正）。
 
@@ -144,7 +146,7 @@ tags:
 
 ### 2.4 規範四：隱私優先（Privacy-First）自託管與開放 Webhook 整合
 - **錄像不出家門（Local Data Sovereignty）**：
-  - 所有 RTSP 串流、MP4 錄像檔案、SQLite 元數據與 VLM 推論完全在本地區域網運行，不經過任何中心化雲端伺服器。
+  - 只有相應的純本地部署設定可將錄影與推論留在區網；不能套用到所有模式。[官方 FAQ](https://clearcam.org/#FAQ)說明 Premium 遠端觀看與手機通知使用伺服器及雲端儲存，[上傳程式](https://github.com/roryclear/clearcam/blob/main/utils/helpers.py)也包含加密片段上傳。自訂通知目的地同樣須另查資料外傳範圍。
 - **Agent 與自動化工作流聯動**：
   - 設定裡可改通知網址。**下面的 JSON 是本筆記自擬的示意，不是 clearcam 的實際酬載**；README 沒有公布欄位格式，只附一支 Pushover 範例伺服器（`utils/sample_server.py`），要接就得先讀那支程式：
     ```json

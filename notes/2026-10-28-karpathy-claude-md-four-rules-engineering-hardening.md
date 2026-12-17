@@ -4,6 +4,8 @@ title: "依 Karpathy 觀察整理的 CLAUDE.md 四大準則解構：從軟性文
 source_url: "https://www.threads.com/share/BAa3ZgQnJW/"
 source_platform: "Threads (dev @easyanythinghk)"
 author: "forrestchang（andrej-karpathy-skills，依 Andrej Karpathy 的觀察整理）/ dev (@easyanythinghk)"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-28
 analyzed_by: "Antigravity"
 status: done
@@ -92,18 +94,18 @@ AI 領域權威 Andrej Karpathy 在長期的 AI Coding 實踐中，指出了大�
 
 > 2026-11-16 補：Karpathy 在原貼文自己提到，他在 `CLAUDE.md` 寫過指示，這些問題仍然發生（Threads 留言引述）。光靠規則檔不夠，正是本節要談的事。
 
-雖然這四條原則在直覺上非常優雅，但一線資深開發者實測後往往發現：**純文字 Prompt 會隨上下文拉長而發生「軟性衰減（Prompt Decay）」**。當對話超過 50K 或 100K token 時，LLM 會遺忘「Surgical Changes」，再度開始漫無邊際地重構周遭檔案。
+純文字規則在長上下文中可能被忽略，但本筆記沒有可重現實驗支持 50K／100K token 的遺忘門檻。這些數字未驗證，上下文長度與遵從度的關係仍須實測，與[已完成規格第 1.3 節](../docs/karpathy-rules-mechanical-hardening-spec.md)一致。
 
-要真正馴服 AI Coding Agent，必須將 Karpathy 的四大原則**全面升級為「機械硬閘門（Mechanical Invariants）」**：
+可用工具把部分規則轉成可量測檢查；下表區分既有工具與建議。只有接入工作流並執行才有效，通過不代表修改正確或驗收完整：
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                  Karpathy 四大原則：從文字勸導到機械硬閘門對照                         │
 ├───────────────────────────────┬────────────────────────────────────────────────────────┤
-│ Karpathy 文字規範 (容易衰減)   │ 本 Session 工程硬閘門 (機械保證、永不失效)             │
+│ Karpathy 文字規範 (容易衰減)   │ 工具檢查與建議 (有限範圍，須接入並驗證)             │
 ├───────────────────────────────┼────────────────────────────────────────────────────────┤
 │ 1. Don't assume               │ ➔ 強制 SELECTIVE ROUTE 宣告 ＋ 方案對比表 (Tradeoffs)   │
-│ 2. Simplicity First           │ ➔ 8KB 技能預算審計器 ＋ 零空殼 (Zero-Dummy) 靜態檢查   │
+│ 2. Simplicity First           │ ➔ 技能預算審計器 ＋ AST 零空殼檢查建議 (未實作)   │
 │ 3. Surgical Changes           │ ➔ Git Diff 範圍審查腳本 (檔案/行數超標自動拒止)        │
 │ 4. Loop until verified        │ ➔ 外部裁判自動化 DoD 腳本 (Exit 0 綠燈才准回報完成)     │
 └───────────────────────────────┴────────────────────────────────────────────────────────┘
@@ -118,20 +120,20 @@ AI 領域權威 Andrej Karpathy 在長期的 AI Coding 實踐中，指出了大�
 ### 2.2 硬閘門二：以「8KB 預算審計與零空殼」落實「Simplicity First」
 - **文字軟肋**：模型喜歡寫大量的包裝類別（Wrapper）、預留未使用的工廠介面與泛型。
 - **機械硬防線**：
-  - 部署 `tools/audit_skills_context_budget.py`，嚴密控制所有提示詞與模組大小在 8KB 內，防範注意力稀釋。
-  - 全域規則強制禁止 `// TODO`、`pass` 或回傳假資料的空殼函式，由靜態 AST 檢查器抓出未使用的投機結構。
+  - `tools/audit_skills_context_budget.py` 檢查指定技能檔本文等項目，不涵蓋所有提示詞與模組。本文預設門檻為 8192 位元組，可設定；超標預設只警告。要阻擋，須在工作流呼叫時加上 `--strict` 並檢查結束碼（見[工具原始碼](../tools/audit_skills_context_budget.py)）。
+  - AST（程式語法結構）空殼檢查器目前尚未實作，只是建議方案；不能將 `TODO` 或 `pass` 一律判為錯誤（見[規格第 3 節](../docs/karpathy-rules-mechanical-hardening-spec.md)）。
 
 ### 2.3 硬閘門三：以 `tools/audit_surgical_diff.py` 落實「Surgical Changes」
 - **文字軟肋**：模型動了目標函式，順手格式化整個檔案，導致 `git diff` 出現上百行無意義的空白或逗號變更。
 - **機械硬防線**：
   - 實作前置/後置 Git 檢查：每次改動後自動執行 `git status` 與 `git diff --stat`。
-  - 若偵測到任務範圍外的未授權檔案改動，或變更行數超過預期閾值，腳本自動觸發警報並要求回滾（Rollback），徹底消滅雜質提交。
+  - 若偵測到任務範圍外的未授權檔案改動，或變更行數超過預期閾值，工具可回報範圍、行數等違規；是否阻擋取決於接入設定，不會自動證明範圍內的修改正確，也不保證消除所有無關變更（見[工具](../tools/audit_surgical_diff.py)及[規格第 4.3 節](../docs/karpathy-rules-mechanical-hardening-spec.md)）。
 
 ### 2.4 硬閘門四：以「外部裁判自動化 DoD」落實「Goal-Driven Verification」
 - **文字軟肋**：模型自稱「已修復」，實質未跑過任何單元測試，甚至註解掉失敗的測試來假裝通過。
 - **機械硬防線**：
   - 嚴格落實全域規則：「回報完成之前，要真的執行過檢查並貼出它的真實輸出」。
-  - 結合本 repo 的 `verify_inbox.py` 與 `tools/generate_dod_verifier.py`，以獨立進程執行 exit code 檢查，非 0 一律視為失敗，杜絕任何口頭承諾。
+  - 結合本 repo 的 `verify_inbox.py` 與 `tools/generate_dod_verifier.py`，以獨立進程執行 exit code 檢查，非 0 不能視為通過；0 也只代表已定義檢查通過，不代表測試或驗收標準完整。
 
 ---
 

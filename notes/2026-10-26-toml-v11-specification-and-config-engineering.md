@@ -4,6 +4,8 @@ title: "TOML v1.1 繁中規格解析與 Agent 設定檔工程：從 YAML 陷阱�
 source_url: "https://toml.gh.miniasp.com/tw/index"
 source_platform: "TOML 官方繁體中文規格書 / GitHub toml-lang/toml"
 author: "Tom Preston-Werner / miniasp 譯"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -90,7 +92,7 @@ TOML（Tom's Obvious, Minimal Language，Tom 的明顯、最小化語言）由 G
 ### 2.1 TOML v1.1.0 關鍵演進（繁中規格亮點）
 由 miniasp 翻譯之繁體中文版規格已對齊最新 TOML 規範演進，主要改進包括：
 1. **內嵌表格支援多行換行（Multiline Inline Tables）**：過去 v1.0.0 內嵌表格必須單行寫完，v1.1 允許在花括號內自由換行，大幅改善巢狀結構的排版體驗。
-2. **字串跳脫擴充**：基本字串新增支援 `\e`（Escape，ASCII 0x1B，對終端 ANSI 彩色控制碼極其友善）與 `\xHH`（單字節十六進位跳脫）。
+2. **字串跳脫擴充**：基本字串新增支援 `\e`（Escape，ASCII 0x1B，對終端 ANSI 彩色控制碼極其友善）與 `\xHH`（兩位十六進位的 Unicode 碼位跳脫，範圍 U+0000～U+00FF，不是原始位元組；例如 `\xE9` 表示 `é`，UTF-8 編碼占兩個位元組，見[官方字串規格](https://toml.io/en/v1.1.0#string)）。
 3. **裸鍵（Bare Keys）沒有放寬**（2026-11-16 更正，原筆記寫反）：v1.1.0 規格的裸鍵仍只能用 ASCII 字母、數字、底線與連字號；中文鍵名要寫成引號鍵（如 `"名稱" = "測試"`）。
 4. **尾隨逗號（Trailing Commas）放寬**：內嵌表格允許末尾加上逗號，大幅減少版本控制的 diff 雜訊。
 5. **秒數可省略**（2026-11-16 補）：日期時間與時間的秒數可以不寫，視為 `:00`（如 `1979-05-27 07:32Z`）。
@@ -115,7 +117,7 @@ TOML（Tom's Obvious, Minimal Language，Tom 的明顯、最小化語言）由 G
 - [x] **`T-20261026-04`**｜**[優先級：中]** 撰寫「TOML v1.0 vs v1.1 規格差異與 AI Agent 設定檔工程指引」收錄於 `docs/toml-config-engineering-spec.md`
   - **目標範圍**：`docs/toml-config-engineering-spec.md`（規範文檔；不修改其他專案程式）
   - **具體做法**：
-    1. 整理 TOML v1.1 關鍵新特性（內嵌表格換行、`\e` 與 `\xHH`、Unicode 無引號鍵、尾隨逗號）。
+    1. 整理 TOML v1.1 關鍵新特性（內嵌表格換行、`\e` 與 `\xHH`、尾隨逗號），並說明非 ASCII 鍵名必須加引號（見[官方鍵名規格](https://toml.io/en/v1.1.0#keys)）。
     2. 對比 YAML 經典陷阱（Norway 問題、縮排崩塌、多行文本符號混亂）與 TOML 字面字串優勢。
     3. 提供 Python 3.11+ `tomllib`（唯讀標準庫）與 `tomlkit`（保留註解可寫庫）之最佳實踐範例。
   - **驗收標準（DoD）**：產出 `docs/toml-config-engineering-spec.md`，內含 v1.0 vs v1.1 差異、YAML vs TOML 陷阱對照表、Python 範例；以 `Test-Path docs/toml-config-engineering-spec.md` 驗證存在。
