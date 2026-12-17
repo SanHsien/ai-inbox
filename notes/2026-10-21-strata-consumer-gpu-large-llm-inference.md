@@ -5,6 +5,8 @@ source_url: "https://github.com/Niko1221/Strata"
 source_platform: "GitHub / 社群貼文"
 author: "Niko1221 / 社群分享"
 github_repo: "https://github.com/Niko1221/Strata"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-21
 analyzed_by: "Antigravity"
 status: archived # pending | in-progress | done | archived
@@ -118,12 +120,12 @@ Strata 將 125B MoE 模型的 24,576 個稀疏專家（Experts）比喻為圖書
 ├────────────────────────────────────────────────────────────────────────┤
 │ 1. 顯卡顯存 (GPU VRAM - 書桌 Desk，12~24GB)                           │
 │    └─ 存放高頻活躍專家：常駐約 4,000 個最高頻使用的專家權重            │
-│    └─ 特點：極速運算，每個 Token 的主力計算都在顯存內完成              │
+│    └─ 生成時：GPU 計算快取專家，並與 CPU 的其餘專家計算並行            │
 │                                                                        │
 │ 2. 系統記憶體 (System RAM - 閱覽室書架 Shelves，32~64GB)               │
 │    └─ 存放完整專家池：容納全部 24,576 個專家權重                       │
-│    └─ 運作方式：當預測出現未在桌上的專家時，CPU/PCIe 背景預加載，      │
-│                 顯卡無須中斷等待                                       │
+│    └─ 生成時：未快取專家由 CPU 在 RAM 就地計算，非一律搬到 GPU         │
+│    └─ 提示詞處理時：下一層專家透過 PCIe 串流到 GPU                     │
 │                                                                        │
 │ 3. 高速硬碟 (NVMe SSD - 檔案庫 Archive，80GB 空間)                     │
 │    └─ 存放 29GB 靜態查詢表 (Lookup Table)：每個 Token 僅讀取極少數行， │
@@ -135,6 +137,8 @@ Strata 將 125B MoE 模型的 24,576 個稀疏專家（Experts）比喻為圖書
 │    └─ Prompt 處理支援批次高達 8,192 tokens，吞吐超過 1,000 tokens/s    │
 └────────────────────────────────────────────────────────────────────────┘
 ```
+
+以上兩條路徑依[官方架構說明](https://github.com/Niko1221/Strata/blob/main/docs/HOW_IT_WORKS.md)區分（2026-12-17 查閱）；生成速度也受 CPU 與 RAM 頻寬影響，不能把提示詞處理的專家串流當成逐 token 生成機制。
 
 ---
 
@@ -153,7 +157,7 @@ Strata 將 125B MoE 模型的 24,576 個稀疏專家（Experts）比喻為圖書
 
 3. **隱私敏感任務與合規代碼審計**：
    - 依據全域協作規範，涉及內部核心邏輯或敏感資料時不可隨意上傳至第三方公有雲；
-   - 借助 Strata 的完全離線特性（No Telemetry、無帳號、無雲端依賴），敏感專案可在純本地閉環中由 125B 模型完成深度的架構分析與靜態審計。
+   - 依[官方隱私與安全說明](https://github.com/Niko1221/Strata/blob/main/docs/SAFETY.md)（2026-12-17 查閱），模型下載完成後可離線推論，無遙測不代表整套 Agent 流程不外連。外部模型、網頁搜尋與瀏覽、MCP，以及外接 Coding Agent 和工具，須另行停用或驗證網路行為，才可宣稱資料維持本地閉環；模型能否勝任敏感專案的深度審計也仍待實測。
 
 ---
 

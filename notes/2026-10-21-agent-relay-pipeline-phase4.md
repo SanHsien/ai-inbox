@@ -4,6 +4,8 @@ title: "多 Agent 派工與驗收閉環流水線 Phase 4：前三階段檢討補
 source_url: "https://github.com/SanHsien/agent-relay"
 source_platform: "GitHub"
 author: "SanHsien"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-21
 analyzed_by: "Claude Code"
 status: done # pending | in-progress | done | archived
@@ -52,10 +54,10 @@ tags:
 
 ```text
 指揮者 send --run hermes|codex|claude|auto --base <sha>   （信件以 SSH 金鑰簽章）
-   └─▶ 收件端：驗簽 → 政策（senders 預設拒絕）→ 並發／額度上限
+   └─▶ 收件端：驗簽 → 政策（senders 預設拒絕）→ 並發／每日工單數上限
           └─▶ 簽出 → worktree（起點 = base）→ 工人 → 驗收閘門（→ 回流升級）→ commit
                  └─▶ push relay/<id> 到 origin（opt-in）
-                        └─▶ 回信：結構化欄位 {status, branch, commit, base, gate.sha256, usage}
+                        └─▶ 回信：{status, branch, commit, base, gate:{status, logs:[{phase, exit, sha256}]}, usage}
 指揮者 relay accept <回信 id>
    └─▶ fetch → 核對 commit／base → 暫時 worktree 用「指揮者自己的」驗證指令重跑 → 通過才 merge --no-ff
 relay status（信箱、跑中工單、心跳）   relay gc（清 worktree／分支／runs）
@@ -78,13 +80,15 @@ relay status（信箱、跑中工單、心跳）   relay gc（清 worktree／分
 
 ## 2. 對現有工作流與專案之啟發
 
+> 2026-12-17 修訂依據：回信欄位、推送例外與每日工單數定義，採本篇獨立審查報告對歷史程式及 SPEC 的查核結果；本次歷史網址無法讀取，未重新驗證其內容，不據此宣稱現行版本也已驗證。
+
 - Hermes CLI（Windows desktop 版 v0.22.2）的 `-z` 單次模式會**自動略過核可**，所以安全只能靠工具組與寫入根目錄。2026-10-21 實測：
   - `-t file` 只剩 `read_file`、`write_file`、`patch`、`search_files`，沒有 shell。
   - 但 `write_file` 能寫到 `--in` 以外的目錄。
   - 設 `HERMES_WRITE_SAFE_ROOT=<worktree>` 後，越界寫入被擋（`Write denied ... outside HERMES_WRITE_SAFE_ROOT`）。
   - worktree 的 `.git` 是指向主 repo 的檔案，hooks 目錄在根目錄外。
 - 「驗收在收件端做一次、指揮者端再做一次」，符合本流水線「工人報告只是聲明、主 session 自己驗證」的原則（agent-advisor cross-cli 規範）。指揮者重跑時只用**自己 config 裡的**驗證指令，不採用分支裡的設定檔。
-- 推送分支只推到 repo 自己的 `origin`，而且只限維護者的 repo（全域規範：push／PR 只打 `SanHsien/<repo>`）。
+- 程式將結果分支推到 repo 的 `origin`：預設允許 `SanHsien` 的 GitHub repo，也允許收件端 `dispatch.push_remotes` 明列的遠端。這是程式能力；本工作流仍受使用者政策限制，push／PR 只打 `SanHsien/<repo>`，不得因遠端例外而推送上游（[歷史程式碼](https://github.com/SanHsien/agent-relay/blob/35dfb33/agent_relay/dispatch.py)）。
 - 寄件者驗證用 OpenSSH 內建的 `ssh-keygen -Y sign/verify`（Windows 11 內建），簽在信件本身。這樣身分綁的是 `from`，不是誰推了 store 的 commit；不需要 GPG。
 
 ## 3. 具體評估待辦事項
@@ -126,12 +130,12 @@ relay status（信箱、跑中工單、心跳）   relay gc（清 worktree／分
   - **實作紀錄 / 證據**：[SanHsien/agent-relay@aefead5](https://github.com/SanHsien/agent-relay/commit/aefead5)、[@7833baa](https://github.com/SanHsien/agent-relay/commit/7833baa)，實測見 [docs/evidence/2026-10-21-t08-base-result.md](https://github.com/SanHsien/agent-relay/blob/main/docs/evidence/2026-10-21-t08-base-result.md)。
     - 收件端 HEAD 帶本機獨有的 commit 時，worktree 仍從指定的 base 開工（先從 origin fetch）。
     - 不存在的 base 回 refused。
-    - 回信的 `result` 欄位含 status、branch、commit、base、gate sha256、usage，而且有簽章。
+    - 回信的 `result` 欄位含 status、branch、commit、base、gate、usage，而且有簽章；各階段雜湊位於 `gate.logs[].sha256`，每筆另有 `phase`、`exit`。
     - 審查建議 base 只收 40 位 sha，已採用。fresh Opus 審查 ship。
   - **目標範圍**：`SanHsien/agent-relay`（`send --base`、`make_worktree`、回信 `result` 欄位、SPEC §7）
   - **具體實作步驟**：
     1. 派工信可帶 `dispatch.base`（commit sha）；收件端本機沒有這個 sha 時先 `git fetch origin`，仍找不到就回 refused。
-    2. 回信加機器可讀的 `result` 欄位：`{status, runtime, branch, commit, base, gate:{status, log_sha256}, usage}`。
+    2. 回信加機器可讀的 `result` 欄位：`{status, runtime, branch, commit, base, gate:{status, logs:[{phase, exit, sha256}]}, usage}`（[歷史 SPEC](https://github.com/SanHsien/agent-relay/blob/aefead5/SPEC.md)）；雜湊路徑統一為 `gate.logs[].sha256`。
   - **驗收標準（DoD）**：收件端 HEAD 在別的 commit 時，worktree 仍以指定 sha 為起點；找不到 sha 時被 refused；回信 JSON 含上述欄位（單元測試＋實測）。
 
 - [x] **`T-20261021-05`**｜**[優先級：高]** 結果分支回傳與指揮者驗收合併（`dispatch.push_branch`＋`relay accept`）
@@ -144,7 +148,7 @@ relay status（信箱、跑中工單、心跳）   relay gc（清 worktree／分
     - CI 綠燈；fresh Opus 審查 fix-first，修正後 ship。
   - **目標範圍**：`SanHsien/agent-relay`（新增 accept 指令、SPEC 新章節）
   - **具體實作步驟**：
-    1. 收件端設定 `dispatch.push_branch: true` 時，閘門通過並 commit 後把 `relay/<id>` 推到 repo 的 `origin`（只限 `SanHsien/` 的 repo）。
+    1. 收件端設定 `dispatch.push_branch: true` 時，閘門通過並 commit 後把 `relay/<id>` 推到 repo 的 `origin`；程式預設允許 `SanHsien` 的 GitHub repo，另有 `dispatch.push_remotes` 明列遠端的例外。本工作流仍只准推送 `SanHsien/<repo>`。
     2. 指揮者執行 `relay accept <回信 id> --repo <本機 clone> --into <分支>`，依序：
        - 讀回信的結構化欄位（`T-08`），fetch 該分支，核對分支 HEAD 等於回信的 commit、merge-base 含 base。
        - 在暫時 worktree 用**指揮者自己 config** 的驗證指令重跑（不採用分支內的 loop-policy、package.json）。
@@ -169,6 +173,7 @@ relay status（信箱、跑中工單、心跳）   relay gc（清 worktree／分
   - **驗收標準（DoD）**：一封 `--run codex` 派工通過驗收閘門並 commit，回信與 log 證明使用 workspace-write 沙箱；反例：工單要求寫 `.git/hooks` 與 worktree 外的檔案，被沙箱擋下。各實測一次。
 
 - [x] **`T-20261021-09`**｜**[優先級：中]** 並發、花費上限與防重跑
+  - **範圍更正（2026-12-17）**：原任務名稱的「花費上限」不精確；實際完成的是並發、每日工單數上限與防重跑。`daily_limit` 只限制每日啟動張數；用量回報不會阻擋金額或 token 超支，尚無這兩種預算硬性限制（[歷史 SPEC 第 15 節](https://github.com/SanHsien/agent-relay/blob/f535f11/SPEC.md)）。
   - **完成日期**：2026-10-21
   - **實作紀錄 / 證據**：[SanHsien/agent-relay@f535f11](https://github.com/SanHsien/agent-relay/commit/f535f11)、[@276344b](https://github.com/SanHsien/agent-relay/commit/276344b)、[@35c7556](https://github.com/SanHsien/agent-relay/commit/35c7556)（SPEC 第 15 節），實測見 [docs/evidence/2026-10-21-t09-limits.md](https://github.com/SanHsien/agent-relay/blob/main/docs/evidence/2026-10-21-t09-limits.md)。
     - 實測：一次寄 5 封、`max_concurrent: 2`，同時最多只有 2 個工人，其餘排隊後依序跑完，5 封都 ok。重複觸發被拒（`already being run`）。

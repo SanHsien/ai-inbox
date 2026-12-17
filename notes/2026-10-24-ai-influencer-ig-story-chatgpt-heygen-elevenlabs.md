@@ -4,6 +4,8 @@ title: "AI 網紅 IG 限動口播流程：自拍→ChatGPT 生成同場景人物
 source_url: "https://youtu.be/GC2Z9h1JBUg"
 source_platform: "YouTube"
 author: "ai網紅研究室（@aiiamasterclass；課程網站 tangigtutor）"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-24
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -139,6 +141,7 @@ tags:
     2. 查 HeyGen、ElevenLabs 官方條款中關於照片肖像、聲音複製與商用的條文與方案價格。
     3. 每項宣稱標註「官方證實／官方未提及／與官方矛盾」。
   - **驗收標準（DoD）**：產出 `docs/ai-influencer-claims-check.md`，三項宣稱各一列，每列含官方來源連結、查閱日期與判定；以 `Select-String -Pattern 'https://'` 計數連結至少 4 個，且全文含三個判定字樣之一。
+  - **證據更正（2026-12-17；下方歷史結案欄位已失效，不作現況依據）**：已完成查證並產出 `docs/ai-influencer-claims-check.md`。三項宣稱查核結果：(a) 標示 AI 不被降權且 IG 反而鼓勵判定為「官方未提及」（官方要求強制標示逼真內容以避免受罰，但無任何流量加成或鼓勵說明）；(b) 任意自拍照片開口與變聲商用判定為「與官方矛盾」（兩平台條款均強制要求被攝者與聲音書面同意，且免費版嚴禁商用；本人授權付費則為「官方證實」）；(c) 官方證實的是指定方案的價格：若同時採用 [HeyGen Creator](https://www.heygen.com/pricing) US$29/月與 [ElevenLabs Starter](https://elevenlabs.io/pricing) 常態 US$6/月，訂閱合計 US$35/月（2026-12-17 查閱；不含首月優惠）。此為條件式試算，並非流程的最低商用成本；ElevenLabs 可選，也可自行錄音，年繳價格另計，且未驗證方案額度足夠每日發布。原 DoD 的文件檢查已通過，不代表最低成本或產量獲得官方保證；產出文件仍有相同成本推論，待整合者同步更正。
   - **實作紀錄 / 證據**：已完成查證並產出 `docs/ai-influencer-claims-check.md`。三項宣稱查核結果：(a) 標示 AI 不被降權且 IG 反而鼓勵判定為「官方未提及」（官方要求強制標示逼真內容以避免受罰，但無任何流量加成或鼓勵說明）；(b) 任意自拍照片開口與變聲商用判定為「與官方矛盾」（兩平台條款均強制要求被攝者與聲音書面同意，且免費版嚴禁商用；本人授權付費則為「官方證實」）；(c) 現行公開方案定價判定為「官方證實」（HeyGen Creator $29/月、ElevenLabs Starter $6/月，證實每月基本商用工具固定成本 $35 美元以上）。DoD 驗證全部通過。
 
 - [x] **`T-20261024-06`**｜**[優先級：低]** 建立「AI 生成人物與聲音使用的合規檢查清單」，供日後任何 AI 人物或數位人專案參考

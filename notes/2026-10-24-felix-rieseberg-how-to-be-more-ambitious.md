@@ -5,6 +5,8 @@ source_url: "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-
 source_post_url: "https://www.facebook.com/shuansmile/posts/pfbid0xxPvfCvGRnKrQxusuuWnywHThuDzvfXtKaNfXpvysF9fB7byFPvhr8azqxt2Umazl"
 source_platform: "Blog（社群轉貼：Facebook 張瑋軒「老軒筆記」）"
 author: "Felix Rieseberg (Anthropic)"
+written_by: "codex/gpt-6.2-sol@01a281fb-e4d3-7793-9319-4432299cffb7"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-24
 analyzed_by: "Antigravity"
 status: done # pending | in-progress | done | archived
@@ -59,7 +61,7 @@ tags:
 - **對分析的影響**：
   - 原筆記的提醒寫「逐字範例是否與原文一致，未逐段比對」。這次比對結果：QBR 簡報、客戶流失、網站載入 200 毫秒、外星人毀滅地球四個範例，以及深度四問的元提示，都確實出自原文；已把該提醒改成「已比對」。
   - 第 1 節補上高度的適用限制與「先改工作流程」的前提、深度的另外三個做法；第 2 節補上「需要可執行環境與資料存取」的前提；作者欄補上 Cowork。
-  - 任務未增減：原文新增的內容都是同一框架的細節，既有範本任務已涵蓋。
+  - 任務未增減；2026-12-17 對照產出後更正：既有範本及案例的四問為本地延伸，尚未忠實落地原文深度四問，見 `T-20261024-01` 證據修訂。
 
 ---
 
@@ -123,6 +125,7 @@ tags:
     2. 從本 repo 的未做任務中挑一個，先寫原始指令，再套用檢查表改寫成高野心版本。
   - **驗收標準（DoD）**：產出 `templates/ambition-prompt-checklist.md`，含四個面向各至少 2 個勾選項與一段「改寫前／改寫後」對照（取自真實任務，註明任務編號）；以 `Select-String -Pattern '改寫前|改寫後'` 驗證兩者皆存在。
   - **完成日期**：2026-10-25
+  - **證據更正（2026-12-17；下方歷史結案欄位已失效，不作現況依據）**：已透過外部 Claude Session (agent-relay 20261024T155802447Z-1a658f) 建立 `templates/ambition-prompt-checklist.md`，共 19 個勾選項，並以 T-20261024-05 完成「改寫前／改寫後」對照。**2026-12-17 更正：範本面向二及案例的「下一步、重用成果、迴避問題、同行挑剔點」四問是本地延伸，不是[原文深度四問](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)（專家方法、原始材料、具體工具、獨立驗證）。** 範本雖有材料與工具勾選項，仍不能宣稱已對齊原文；目前僅完成本地改寫範例，範本與案例的標示或四問內容待整合者修訂。本次保留既有任務勾選及日期；結構驗證通過也不能證明四問忠實或任務效果已實測。
   - **實作紀錄 / 證據**：已透過外部 Claude Session (agent-relay 20261024T155802447Z-1a658f) 建立 templates/ambition-prompt-checklist.md，涵蓋目標背後的目標、深度四問、廣度動詞化（含 5 領域視角）與外部裁判四大面向（共 19 個勾選項），並以 T-20261024-05 完成「改寫前／改寫後」對照實測。
 
 - [x] **`T-20261024-02`**｜**[優先級：低]** 稽核現有任務與技能是否具備「外部裁判」，列出缺口
