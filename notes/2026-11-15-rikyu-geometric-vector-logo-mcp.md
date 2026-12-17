@@ -5,6 +5,8 @@ source_url: "https://www.threads.com/@z.c_0810/post/Db7KrUkE6vw"
 source_platform: "Threads / Web"
 author: "Kaisei Suzuki (@kaiseisuzuk)"
 analyzed_at: "2026-11-15"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28211-87a9-7051-ba4e-92967c8ef8a1"
+revised_at: "2026-12-17"
 analyzed_by: "antigravity"
 status: done
 cluster: 2
@@ -32,7 +34,7 @@ tags:
 
 > **實查澄清**：
 > 1. 原貼文連結 `https://rikyu.ai/design/logo` 目前對外回傳 **HTTP 404**，該產品已改版整合為 **Rikyū Studio**（`https://rikyu.ai/`），涵蓋 Vector、Graphics、Websites、Mobile apps、Print、3D 與 Videos。
-> 2. **關於「可以接 MCP，不消耗額度」的說法與現行官網事實不符**：`https://rikyu.ai/mcp` 只觀察到 HTTP 回應標頭（`Allow: POST`、`Content-Type: application/json`），這不能單獨證明它是可用的 MCP 端點；協定初始化、工具列舉與授權條件都**未實測**。[官網](https://rikyu.ai/)定價卡片明確將 `MCP integration` 與 `Commercial use included` 列於付費方案（Basic［已停售］1,200 credits/月、Pro 16,000 credits/月、Max 48,000 credits/月；Pro／Max 繼承 Basic 的 MCP 與商用）；**Free（$0/月）僅贈送一次性 2,000 credits 且標註 `Personal use only`，未包含 MCP integration**。
+> 2. **MCP 使用資格與操作扣點須分開**：`https://rikyu.ai/mcp` 只觀察到 HTTP 回應標頭（`Allow: POST`、`Content-Type: application/json`），這不能單獨證明它是可用的 MCP 端點；協定初始化、工具列舉與授權條件都**未實測**。[官網](https://rikyu.ai/)定價列 MCP 為付費方案功能，Free 不包含；這只能確認使用資格，不能證明每次操作會扣 Rikyū 點數。「不消耗額度」是否成立、適用哪些 MCP 操作，尚未實測或取得明確計費規則。訂閱費、Rikyū 點數與上游模型額度是三件事，上游模型額度另計。
 
 ---
 
@@ -48,7 +50,7 @@ tags:
 >   - **實測回報**：繁體字的標準字做不好，筆劃太複雜、結構不平衡；一位說做出目前最滿意的 Logo，但來回改了 6 版；一位說生成要等很久。
 >   - **「MCP 不消耗額度」沒有人證實**：有人直接問貼文的圖是用 MCP 還是每月 20 美元的 Pro 方案做的，作者沒有回；9 月有一則留言附和「MCP 連上還免費」，沒有附任何證據。
 >   - 其他：有人吐槽 Rikyū 自己的 Logo 沒做好；有人問產出能不能直接進 Illustrator 修改，沒有人回答。
-> - **對分析的影響**：「可以接 MCP，不消耗額度」確認只是分享者的一句話，留言區無人實測證實，與現行官網定價不符的判斷不變。新增一項要留意的質疑：構造線可能是裝飾而非真正的生成依據，現有資料無法判斷。圖片數改為官網 5 張加貼文 6 張。
+> - **對分析的影響**：「可以接 MCP，不消耗額度」是分享者說法，留言未提供可核對的實測。官網定價只確認 MCP 需付費方案，不能據此否定免扣點說法；各項 MCP 操作是否扣 Rikyū 點數仍未查證，上游模型額度另計。新增一項要留意的質疑：構造線可能是裝飾而非真正的生成依據，現有資料無法判斷。圖片數改為官網 5 張加貼文 6 張。
 
 > 貼文文字、作者上傳的每張圖片（含輪播）、作者留言補充、網友留言（展開到底）都要看過，見 AGENTS.md 第 3 節。
 
@@ -58,7 +60,7 @@ tags:
 - **對分析的影響**：
   1. 方案價格補上：Free 0 美元、Basic 5 美元（已停止新訂閱）、Pro 20 美元、Max 50 美元，點數與 MCP 歸屬與原筆記一致。
   2. 第 1 節 How 的「構造幾何」是早期宣傳的轉述；現行首頁主打的是「幾句話做出整套品牌設計」，沒有展示幾何構造過程。已在該段標明現行官網未見、未查證。
-  3. 「接 MCP 不消耗額度」仍與官網不符（MCP 列在付費方案）；結論與 `T-20261115-03` 不變。
+  3. MCP 列在付費方案只代表使用資格，不代表每次操作扣點；免扣 Rikyū 點數與適用操作仍未查證，不應斷言與官網不符。保留暫不綁定付費端點的決策，`T-20261115-03` 不變。
 
 ---
 
@@ -86,7 +88,7 @@ tags:
   - **值得採納的核心洞察**：
     - 「AI 設計工具真正的分水嶺不是生圖速度，而是理解**比例、幾何構造、網格與可編輯向量（SVG）**」這是合理的工程偏好，不是比較實驗的結論。對幾何標誌來說，讓模型先規劃幾何圖元（`circle` / `rect` / `path` / viewBox 格線系統）再做 SVGO 清理與多尺寸匯出，通常比生成 PNG 後再轉向量好控制；不能推廣成所有影像或品牌素材的品質結論。
   - **不適用 / 需避坑的部分**：
-    - **閉源 Credit 制與條款變化風險**：Rikyū 為閉源商業 SaaS，不僅舊路徑 `/design/logo` 已 404，早期宣傳的免費／免額度體驗也已收斂為「Free 僅 2,000 一次性點數＋限個人、MCP 綁定付費訂閱」。不建議把個人核心自動化管線強綁在未開源的付費 MCP 端點上。
+    - **閉源 Credit 制與條款變化風險**：Rikyū 為閉源商業 SaaS，舊路徑 `/design/logo` 已 404，MCP 綁定付費訂閱；這不代表早期免扣點體驗已取消，各項 MCP 操作的點數規則仍未查證。訂閱費、Rikyū 點數與上游模型額度須分開評估。不建議把個人核心自動化管線強綁在未開源的付費 MCP 端點上。
     - **不綁付費端點的替代路線（不是零成本）**：可評估本地開源 MCP [`mcpware/logoloom`](https://github.com/mcpware/logoloom/blob/main/README.md)，或把「構造幾何 SVG 設計規則 + SVGO 清理」封裝為本地 Skill。LogoLoom 的 README 說明 SVG 是先由 Claude 設計，它只做轉字型路徑、優化與匯出的本機後處理；後處理不另收 API 費，但設計那一步仍消耗 agent 的訂閱額度或 token。「純本地、無外部回傳」目前只是作者宣稱：[`package.json`](https://github.com/mcpware/logoloom/blob/main/package.json) 依賴 MCP SDK、sharp、SVGO、opentype.js，依賴與安裝期的網路行為**未審查**。
 
 ---

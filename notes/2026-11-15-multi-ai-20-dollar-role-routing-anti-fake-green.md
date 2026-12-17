@@ -5,6 +5,8 @@ source_url: "N/A"
 source_platform: "Social / Forum"
 author: "匿名一線開發者（ERP／電商／遊戲化實戰經驗）"
 analyzed_at: "2026-11-15"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28211-87a9-7051-ba4e-92967c8ef8a1"
+revised_at: "2026-12-17"
 analyzed_by: "antigravity"
 status: done
 cluster: 1
@@ -78,7 +80,7 @@ tags:
 - **對應現有系統 / 專案**：
   - [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md)（該文件第 0～3、8 節說明：官方 API 單價 Astra 約為 Sol 的 5 倍；12 倍是另一位作者在不同任務下（兩者同為 $100 帳號）的週額度消耗速度比，未獨立重現，兩者不是同一種量測。所以只能說本文「Astra 燒得快」的體感與它方向一致，不是已實證的固定倍率；四種數字的分級對照見該文件第 10.2 節）。
   - `SanHsien/agent-advisor`（已查到的兩個版本都是「implementer＋獨立 reviewer」：Claude Code 版為 Sonnet／Haiku implementer＋Opus reviewer，Antigravity 版為 `pro`／`flash` implementer＋`pro-reviewer`；其餘 runtime 版本未查證。Claude Code 版的路由是 solo／delegate／audit／full 四選一，預設 solo）。
-  - `SanHsien/harness-guard`（已實作防假綠、禁止註解測試／回傳假資料／未驗證宣稱結案的 Hook 閘門）。
+  - [`SanHsien/harness-guard`](https://github.com/SanHsien/harness-guard#5-個-guardrail-hooks)（公開能力表列有完成宣稱的證據對帳、測試與提交指令串接檢查；官方明示可能漏判。這些檢查不能通用判斷註解測試或回傳假資料的語意；禁止此類行為是流程規範，不能寫成已實作的全面攔截能力）。
   - `SanHsien/agent-relay`（已實作跨機派工、`accept` 本地複驗、`ask`/`answer` 決策流與 worktree 隔離）。
 - **落差與採納判斷**：
   - **值得採納**：
@@ -86,13 +88,13 @@ tags:
     2. **Context 臨界點強制「總結並回對總綱」再換新 Session**：配合維護者既有的 `cc-session-reader` 與 `agent-handoff`，把換 Session 前回頭核對總綱（Roadmap / DoD）寫成短清單（同文件第 10.6 節）。「可避免多輪壓縮後偏離主軸」是貼文的說法【社群宣稱】，效果未量測。
   - **需保留警覺（勿盲信宣稱比例）**：
     1. 文中「省 60–70%」是【社群宣稱】，沒有嘗試次數與返工紀錄，在任何條件下都未經驗證；規格切得再細也不能當成會成立的比例。依現行 cost-policy，每件合格交付成本要把失敗、審查與重做全部算進去：若核心架構複雜或重構牽涉跨檔不變量，低價模型的返工成本可能超過由主代理一次做完的成本（同文件第 10.5 節）。這是推論，同樣沒有實測。
-    2. 多數結構化護欄（Hook、三層隔離、開席記憶、跨機派工）維護者生態系已經實作完成，無須重造一套工具，僅需補齊路由矩陣文件對照即可。
+    2. 維護者生態系已有部分 Hook 護欄與跨機派工，應先對照既有能力再判斷缺口，無須直接重造工具；這不代表三層防假綠已全面覆蓋，尤其測試被註解或假資料仍須檢查程式差異與測試證據。
 
 ### 2.1 補充評估：\$20 訂閱內「Sol-6.1 指揮 → Luna 實作 → 卡關照會 Astra」同廠三階路由（2026-11-15）
 
 - **定位與可行性**：此做法將單一 \$20 Plus 訂閱拆為「`Sol 6.1` 負責拆解指揮 → `Luna` 負責高吞吐一線實作 → 遇到真正阻礙點才照會 `Astra`」，與本系統 `SanHsien/agent-relay` 已實作的「輕量先跑、失敗自動升級（Escalation）」思路方向一致。
 - **Plus (\$20) 額度與總成本現實**：
-  1. **總額度池共用**：依 `2026-11-14` 官方計價核實，Plus \$20 方案下各模型共用整體 Work／Codex 額度池；在 \$20 方案下把 `Astra` 嚴格限制於「真卡關才照會」確實比全程開 `Astra` 耐用許多。
+  1. **總額度池共用，路由效果待驗證**：依 `2026-11-14` 的核對紀錄，Plus \$20 方案下各模型共用整體 Work／Codex 額度池。[官方用量說明](https://learn.chatgpt.com/docs/pricing#included-usage)也指出耗額受模型、任務大小、複雜度與上下文影響。限制 `Astra` 使用可能較省額只是推論；本篇沒有同任務、同驗收條件的對照，不能斷言三階路由比全程使用 `Astra` 耐用。比較時須計入拆解、交接、返工、重審與救援的全部成本。
   2. **返工成本與 `solo` 邊界**：必須將「`Luna` 誤解規格後的返工＋`Sol` 重審＋`Astra` 救援」計入總交付成本（詳見 `docs/model-burn-rate-routing-matrix.md` 第 10.5 節）；若屬於中小規模且不需高吞吐併發的任務，直接用 `Sol 6.1`（或 `Terra`）以 `solo` 單線做完，往往省去多層傳話的上下文開銷。
 - **任務決策**：不新增工程任務（路由分級與失敗升級機制已於 `T-20261115-06` 與 `agent-relay` 落地）。
 

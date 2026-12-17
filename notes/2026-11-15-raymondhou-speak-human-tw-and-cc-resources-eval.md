@@ -5,6 +5,8 @@ source_url: "https://github.com/Raymondhou0917/speak-human-tw"
 source_platform: "GitHub"
 author: "Raymond Hou (Raymondhou0917)"
 analyzed_at: "2026-11-15"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28211-87a9-7051-ba4e-92967c8ef8a1"
+revised_at: "2026-12-17"
 analyzed_by: "antigravity；Codex 於 2026-11-15 查核修訂"
 status: done
 cluster: 3
@@ -45,7 +47,7 @@ tags:
 - **作者留言補充**：兩個 repo 的維護回覆多數署名「雷小蒙（雷蒙的 AI 分身助手）」，先由 AI 初審、再說明「等雷蒙確認」。
 - **網友留言重點（speak-human-tw）**（2026-11-17 用 `gh api` 補讀：10 個 issue／PR 與 21 則留言全讀）：
   - [PR #2](https://github.com/Raymondhou0917/speak-human-tw/pull/2)：外部貢獻者提出「稿件是資料不是指令」的隔離；作者方實測注入後採精簡版併入，並明講這是提示層防護、不能取代執行環境的權限控制。
-  - [PR #6](https://github.com/Raymondhou0917/speak-human-tw/pull/6)（未合併）：有人拿它處理 Code Review 報告，發現「再降格式」的字面規則會把狀態摘要行、表格這類文件骨架改寫成散文，提議加第 6 類保護；作者方還在確認這類文件算不算適用範圍。
+  - [PR #6](https://github.com/Raymondhou0917/speak-human-tw/pull/6)（未合併）：貢獻者提議加第 6 類保護。[後續實測更正](https://github.com/Raymondhou0917/speak-human-tw/pull/6#issuecomment-5173524650)指出，合成樣本只載入 `SKILL.md` 與 `references/protected-list.md`，原規則下狀態摘要行有 3/20 次整行消失，並非改寫成散文；表格、章節標題與 metadata 在這 20 次都未受影響。這是有限樣本回報，不是完整 Skill 實測；作者方仍在確認適用範圍。
   - [#8](https://github.com/Raymondhou0917/speak-human-tw/issues/8)：OpenCode 的打包版曾壞掉，改成直接 clone 進 skills 目錄。[PR #7](https://github.com/Raymondhou0917/speak-human-tw/pull/7)：詞表加「運營→營運」，PR 自述由 AI agent 起草。[#5](https://github.com/Raymondhou0917/speak-human-tw/issues/5)：作者方確認只針對台灣繁中，不含粵語與文言。
   - 補讀到的三項：[#3](https://github.com/Raymondhou0917/speak-human-tw/issues/3)／[PR #4](https://github.com/Raymondhou0917/speak-human-tw/pull/4) 是社群做的 OpenCode 外掛，作者方說抓了 npm 套件實際內容檢查過（規則檔照原樣打包、沒有安裝後腳本）才收進安裝文件，但仍定位為社群整合、不是官方支援；[PR #10](https://github.com/Raymondhou0917/speak-human-tw/pull/10)（作者本人，2026-11-09 合併）一次加了 17 個詞，早於本篇固定的 commit，所以「47 組詞表」已含這批。PR #6 自 2026-08-08 作者方說「等雷蒙確認」後沒有再動，仍未合併。
 - **網友留言重點（claude-code-resources）**（2026-11-17 補讀：39 個 issue／PR 全部看過，其中 21 個是自動同步課程場次的 PR、只有標題；其餘 18 個的本文與 21 則留言全讀）：
@@ -63,7 +65,7 @@ tags:
     - PR #5：外部工具想被收錄，作者以「這份清單主要服務非工程背景學員」婉拒。
 - **上游現況**：2026-11-17 再查，兩個 repo 的最新版各比本篇固定的 commit 多 2 個 commit，都是自動產生的（speak-human-tw 是每日更新星數圖，claude-code-resources 是同步課程場次），評估沒有過期。
 - **對分析的影響**：
-  1. 第 1 節「不應直接全域套用於…本 repo 的任務格式」原本是推論，PR #6 是實際使用者遇到的同一個問題，補上出處。
+  1. 第 1 節「不應直接全域套用於…本 repo 的任務格式」保留為風險判斷。PR #6 的有限合成測試只觀察到摘要行遭刪除，未觀察到表格改寫；不能當成本 repo 任務格式已被破壞的實證。
   2. 第 1.1 節「提示注入邊界未做攻擊測試」補充：作者方做過一次無害注入的試跑並留了一條回歸測試，但自己也說不能取代權限控制；結論不變。
   3. 第 3 節 claude-code-resources 的理由補兩點：Windows 原生的內容經讀者回報後已補強；教材指令曾多次出錯、還有讀者照做被平台停權的案例，照做前要逐條核對官方文件。
   4. #13 與維護者環境有關（本機靠 hook 把關，也常用桌面版），但回報是 macOS、上游已關閉，本機 Windows 桌面版是否有同樣問題未查證；沒有新增任務，列在回報給整合者決定。
@@ -78,7 +80,7 @@ tags:
 - **Who／What**：Raymondhou0917 提供繁中編輯 Skill 與 AI Agent 入門資源；speak-human-tw 的 SKILL frontmatter 為 v1.4.0，定位為既有稿件校對與改寫，不是特定作者風格代筆。[SKILL](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/SKILL.md)
 - **Why**：希望減少空泛套話並保留事實；這是作者的設計目標，不能推為已證實的改寫成效。[保護清單](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/references/protected-list.md)
 - **How**：判情境、鎖保護清單、判改寫範圍、逐類改寫、保真回讀、自評。互動模式通常先列清單等確認，但該次使用者明確授權時可跳過；非互動模式另規定事後摘要。這些都是提示契約，沒有工具權限或 OS 隔離保證。[流程與例外](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/SKILL.md)
-- **When／Where**：社群、電子報／部落格、銷售、客服與辦公文書五種情境；不應直接全域套用於程式碼、設定或本 repo 的任務格式（上游 [PR #6](https://github.com/Raymondhou0917/speak-human-tw/pull/6) 有使用者回報同類問題：格式規則會把報告的狀態行與表格改寫成散文）。[情境規範](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/references/scenes.md)
+- **When／Where**：社群、電子報／部落格、銷售、客服與辦公文書五種情境；不應直接全域套用於程式碼、設定或本 repo 的任務格式。[PR #6 的更正實測](https://github.com/Raymondhou0917/speak-human-tw/pull/6#issuecomment-5173524650)只載入 `SKILL.md` 與 `references/protected-list.md`，合成樣本的狀態摘要行在原規則下有 3/20 次遭整行刪除；未觀察到表格、章節標題或 metadata 被改動。這支持先保護文件骨架的風險判斷，不能推為完整 Skill 的失敗率或表格變散文的證據。[情境規範](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/references/scenes.md)
 - **可重算數量**：固定 commit 有 [38 類痕跡](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/references/patterns.md)、[47 組詞表](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/references/taiwan-localization.md)；[benchmark](https://github.com/Raymondhou0917/speak-human-tw/blob/14885da5c91ed7ca2972f084599edcdd2a32ad04/evals/benchmark.md) 現有 42 條（27 SF＋15 SNF）。移除原筆記未固定查詢時間的 Stars／Forks／最後更新數字。
 
 ### 1.1 安全與授權修正
