@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 2,
    "report": "reviews/reports/2026-11-15-pi-hybrid-harness-codex-claude-antigravity/2026-12-16-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28340-8d45-71c1-a8ad-30fa4ac85c7d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "5a4143999044a32bce15237945130f5b3fba023071892eeda36388d27c3fdf51",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-pi-hybrid-harness-codex-claude-antigravity/2026-12-17-02-review-codex.md"
   }
  ]
 }

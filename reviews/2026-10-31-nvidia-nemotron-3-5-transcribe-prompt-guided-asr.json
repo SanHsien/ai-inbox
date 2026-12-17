@@ -34,6 +34,23 @@
    "author_claim": "full",
    "corrections": 0,
    "report": "reviews/reports/2026-10-31-nvidia-nemotron-3-5-transcribe-prompt-guided-asr/2026-12-17-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28332-fc08-76a2-9aae-dd83075d1b3a",
+   "role": "audit",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "85cbbe97bcfb38ab72f433f254e27f383bedb1fa8d6bfcd5a1ecbb31529afdfe",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-31-nvidia-nemotron-3-5-transcribe-prompt-guided-asr/2026-12-17-03-audit-codex.md"
   }
  ]
 }

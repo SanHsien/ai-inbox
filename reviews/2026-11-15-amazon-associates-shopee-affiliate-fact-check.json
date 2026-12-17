@@ -17,6 +17,23 @@
    "author_claim": "unavailable",
    "corrections": 2,
    "report": "reviews/reports/2026-11-15-amazon-associates-shopee-affiliate-fact-check/2026-12-16-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28350-bbf3-7350-ae86-aed552e15b98",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "35e3f74f860ac03751f26529b0b8d10c595b076f1c7e07c05554e1defdf3cf31",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "unavailable",
+   "author_claim": "unavailable",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-15-amazon-associates-shopee-affiliate-fact-check/2026-12-17-02-review-codex.md"
   }
  ]
 }

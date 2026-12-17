@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 2,
    "report": "reviews/reports/2026-11-08-google-research-harness2-recursive-agent-harnessing/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a28339-7848-7170-ad79-e2b9a4a1909f",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "88741b0efee8b5e618d5a874bff79e7707329580e02a7c1d898a3567aa6063c4",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-08-google-research-harness2-recursive-agent-harnessing/2026-12-17-02-review-codex.md"
   }
  ]
 }
