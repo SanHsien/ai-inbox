@@ -944,8 +944,8 @@ class CodexLimitNotifyTest(unittest.TestCase):
                 gate.wait()  # 前三篇必須同時在跑才放行
             with lock:
                 live[0] -= 1
-            if o.slug == "s3":
-                raise rp.CodexLimitHit("usage limit")
+            if o.slug not in ("s0", "s1", "s2"):
+                raise rp.CodexLimitHit("usage limit")  # 額度用完時，之後每篇都會撞到
             return "report", f"thread-{o.slug}"
 
         def fake_ingest(slug, *a, **k):
@@ -962,7 +962,9 @@ class CodexLimitNotifyTest(unittest.TestCase):
             self.assertEqual(1, rp.cmd_run(args))
         self.assertEqual(3, peak[0])
         self.assertEqual({threading.get_ident()}, ingest_threads)
-        self.assertLessEqual(run.call_count, 6)  # s3 撞額度後只剩已在跑的收尾，s6、s7 不會開跑
+        # 前三篇跑完後最多補開 3 篇，它們全撞額度；看到額度用完後不再開新篇，所以 s6、s7 一定沒跑。
+        self.assertLessEqual(run.call_count, 6)
+        self.assertNotIn("s6", [c.args[0].slug for c in run.call_args_list])
         self.assertNotIn("s7", [c.args[0].slug for c in run.call_args_list])
-        self.assertGreaterEqual(out.getvalue().count("[OK]"), 3)
+        self.assertEqual(3, out.getvalue().count("[OK]"))
         self.assertIn("usage limit", out.getvalue())
