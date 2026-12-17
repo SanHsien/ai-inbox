@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-18-awesome-opus5-5-videos-prompt-zoo",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a283ab-eb4f-74b0-90ac-4696bc7a0677",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d517ea24fc89185c3e4c9744a579e583e8a7b5a964aea8f76c47476f2ca4caff",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 4,
+   "report": "reviews/reports/2026-10-18-awesome-opus5-5-videos-prompt-zoo/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

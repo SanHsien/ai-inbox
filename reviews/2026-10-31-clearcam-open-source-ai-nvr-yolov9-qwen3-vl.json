@@ -17,6 +17,23 @@
    "author_claim": "full",
    "corrections": 3,
    "report": "reviews/reports/2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl/2026-12-17-01-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a283a1-888a-7de3-b926-9b5e860c8682",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "67c484c01e1d08d7a427c28950581feddaa02640d2fc316f2c72cae80625f3d0",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-10-31-clearcam-open-source-ai-nvr-yolov9-qwen3-vl/2026-12-17-02-review-codex.md"
   }
  ]
 }

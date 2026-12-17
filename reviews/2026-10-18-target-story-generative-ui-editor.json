@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-18-target-story-generative-ui-editor",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a283a7-35a7-7062-b019-ce16aa52287d",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ef162e1cf2b3925635d2c64fd5a36ada708e9572985f43af084b87c1c10c90ad",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-18-target-story-generative-ui-editor/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

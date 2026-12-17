@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-18-cli-anything-agent-native-computer-use",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a283ab-3102-7ee3-8132-380b1c33fdce",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "157f4f3786b88a154d6ab567ca8a64b64cb79bfb69489f86b40f1edff2439939",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-18-cli-anything-agent-native-computer-use/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
