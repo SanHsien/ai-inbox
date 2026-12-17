@@ -7,6 +7,8 @@ author: "偉騰 (@wayturn_)"
 github_repo: "https://github.com/morluto/rea"
 analyzed_at: 2026-10-19
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a28394-0746-7e12-bcb1-52e55f324f03"
+revised_at: 2026-12-17
 status: done # pending | in-progress | done | archived
 cluster: "3"
 cluster_role: "逆向工程與軟體封裝"
@@ -150,9 +152,9 @@ tags:
    - 描述：「透過 Agent 逆向工程一切，從應用程式行為到原生二進位檔案 ｜ Reverse engineer anything with agents, from app behavior down to native binaries.」
 
 2. **與 CLI-Anything（Note 22）的互補關係**：
-   - [CLI-Anything](./2026-10-18-cli-anything-agent-native-computer-use.md) 將「任意 GUI 軟體」封裝為 Agent-Native CLI，解決的是「操控」層面；
-   - REA 解決的是「理解」層面——即使完全沒有原始碼，也能讓 Agent 分析目標軟體的內部結構與行為邏輯；
-   - 兩者結合：CLI-Anything 讓 Agent 操控目標軟體 → REA 讓 Agent 理解其運作原理 → Agent 據此自動重造或優化。
+   - [CLI-Anything](./2026-10-18-cli-anything-agent-native-computer-use.md) 是有原始碼時可選用的 CLI 包裝產生器。[官方限制與 Roadmap](https://github.com/HKUDS/CLI-Anything#limitations)明載流程依賴可用原始碼，僅有編譯檔時品質與覆蓋會下降；封閉軟體與網路服務 API 包裝仍列為待辦，不能視為通用 GUI 操控探針。
+   - REA 可分析無原始碼的用戶端結構與可觀測行為；行為觀測另用應用自身命令列、人工操作或經驗證的自動化方式，再依證據重建規格。
+   - 本 repo 的[實測規格第 1.1、3.4 節](../docs/reverse-engineering-pipeline-spec.md)已將 CLI-Anything 列為選用且未實測；Electron 案例實際使用應用命令列與 Playwright，不能當成三工具整合驗收。
 
 3. **與 desktop-sense（Note 21）的協同**：
    - [desktop-sense](./2026-10-18-desktop-sense-local-screen-context.md) 提供本機螢幕即時視覺感知；
@@ -172,13 +174,12 @@ tags:
   - CDP 觀測模式對 Chrome/Edge 版本的相容性需確認；
   - 逆向分析涉及法律合規風險（著作權、DMCA），使用時需確保僅用於合法用途（自有軟體審計、開源專案分析、學術研究）。
 
-### 2.3 實務心得增補：Clean Room 合規 Prompt 與「雲端 GPT + 本地未審查模型」雙軌實操管線
+### 2.3 實務心得增補：用途宣告與雲地分析管線的證據限制
 
-- **合規 Prompt 工程防線**：
-  在對雲端模型（GPT-4o / Claude 3.7 Sonnet）發起二進位或逆向提示時，若直接詢問敏感操作易被安全對齊過濾器攔截。實務證明，**「先交代清楚目的為靜態分析、Assembly、Call Graph 並重建功能與資料格式，完全不使用原版程式代碼，亦不進行商用或非法用途」**，能在嚴格遵守 Clean Room 逆向工程原則的前提下，穩定引導模型輸出完整 Assembly、函式調用位址與資料結構映射。
-- **雲地雙軌實操管線（Hybrid Cloud-Local Decompilation & Patching）**：
-  - **雲端大模型（GPT-4o / Claude）**：利用其強大的上下文理解與反編譯推理能力，產出完整 Assembly 代碼結構、呼叫位址、`TfmRegKey` 與精確 Patch 資訊。
-  - **本地未審查模型（Local Uncensored LLM）或二進位工具**：雲端輸出的精確修補規格直接交由地端本地模型實操執行，進行真正的位元級修補（Hex/Assembly Patching）與實機動態除錯，兼顧雲端的高階架構智商與地端的零審查合規實操。
+- **作者經驗，未獨立重現**：作者提到向 GPT-4o／Claude 3.7 Sonnet 說明靜態分析與重建資料格式的用途；本 repo [流水線規格第 5.6 節](../docs/reverse-engineering-pipeline-spec.md)明載未測拒答率，不能宣稱可穩定取得完整 Assembly、呼叫位址或精確修補資訊。
+- **授權與隔離**：先由人確認分析授權及範圍；Clean Room（分析與實作隔離）要求實作者依規格獨立重寫，不接觸原碼，但用途宣告與隔離作法都不構成合法性保證。參見規格第 5.1、5.4 節與 [REA 官方免責聲明](https://github.com/morluto/rea/blob/main/DISCLAIMER.md)。
+- **雲端與地端分工**：雲端只接收經授權、去除機密與個資的必要片段，產出附證據及不確定性的分析；地端先核對授權、目標雜湊與原始位元組，再於副本驗證。`TfmRegKey` 在規格中僅為待查含義的字串，不代表已知功能或可直接套用的修補。
+- **拒答處理**：記錄拒答，改走人工工具分析；需補授權事實時由人決定是否重試，不以改措辭或換本地模型繞過限制。模型有無拒答機制不改變行為合法性，官方亦不支持規避授權檢查或模型供應商安全措施。
 
 ---
 
@@ -187,6 +188,7 @@ tags:
 以下任務已同步至主倉庫 `README.md` 待辦事項清單：
 
 - [x] **`T-20261026-26`**｜**[優先級：高]** 擴充 `docs/reverse-engineering-pipeline-spec.md`：收錄 Clean Room 合規宣告 Prompt 範本與「GPT 靜態分析 + 本地未審查模型實操」雙軌逆向管線
+  - **範圍澄清（2026-12-17）**：歷史標題與下列做法中的「合規／避障」不代表可繞過拒答或保證合法；交付文件第 5.2、5.4、5.6 節已要求真實授權、分析與實作隔離、上傳前去敏及拒答記錄，並揭露模型效果未獨立重現。雙軌是資料交接設計，不是穩定輸出完整修補資訊的驗收證據。
   - **目標範圍**：`docs/reverse-engineering-pipeline-spec.md`
   - **具體做法**：
     1. 在流水線規格書增補「合規防線與審查避障規範」，提供宣告靜態分析、Call Graph、重建資料格式之標準 Clean Room Prompt 範本。
@@ -195,20 +197,22 @@ tags:
   - **完成日期**：2026-10-26
   - **實作紀錄 / 證據**：docs/reverse-engineering-pipeline-spec.md 新增第 5 節：合規 Prompt 範本與雲地雙軌管線架構圖；python tools/verify_re_and_android_specs.py exit 0。獨立驗收（fresh-context 審查員，2026-10-26）通過。
 - [x] **`T-20261019-09`**｜**[優先級：高]** 在 Windows 11 本地環境測試 `SanHsien/rea` Fork 的安裝流程（`npx rea-agents setup`），驗證 MCP Server 註冊、Ghidra/JADX 底層工具鏈整合，以及對 Electron 應用（ASAR 解包）與瀏覽器 CDP 觀測模式的基礎功能
-  - **狀態**：🟢 已完成（沙盒環境驗證通過）
+  - **實測邊界（2026-12-17）**：[沙盒報告](../docs/rea-sandbox-evaluation-evidence.md)記錄 MCP 手動啟動、binary_session、Electron 與 CDP 測試；Android/JADX 是能力列舉，未提供 APK/JADX 實際調用結果，不列為已測通。
+  - **歷史驗證註記**：已完成（沙盒環境驗證通過）
   - **目標範圍**：`SanHsien/rea`（本地路徑 `C:\GitHub\rea`）、沙盒環境（`C:\GitHub\_sandbox\rea\`）
   - **完成日期**：2026-10-23
   - **具體做法**：依維護者安全決策，在沙盒環境（`C:\GitHub\_sandbox\rea\`）下載可攜版 Adoptium JDK 21 與 NSA Ghidra 12.2（官方 SHA-256 嚴格逐字節比對 MATCH）；以隔離行程手動啟動 REA MCP Server（v6.7.0，成功註冊 207 個 MCP 工具），完成 `binary_session` 診斷調用；選定本機 Antigravity Electron 應用進行 `app.asar` 安全解包（1,221 節點、1,251 occurrences）與 778 個 JS 模組之靜態語意分析；啟動無頭 Chrome 以 CDP 模式成功攔截公開網站 6 個 API 請求（嚴格遵守零憑證原則，僅記路徑與狀態碼）。
   - **驗收標準（DoD）**：MCP Server 成功手動啟動並調用、Electron 應用成功解包與 JS 靜態分析並產出結構化日誌（原始碼零入庫）、CDP 模式成功攔截 $\ge 5$ 個 API 請求。
   - **實作紀錄 / 證據**：以 ai-inbox 實測報告交付於 `docs/rea-sandbox-evaluation-evidence.md`，沙盒隔離目錄佔用空間 2,192 MB，系統 PATH 與正式 Agent 配置保持零污染。
 - [x] **`T-20261019-10`**｜**[優先級：中]** 設計「REA + CLI-Anything + desktop-sense 三合一逆向分析流水線規格（Reverse Engineering Pipeline Spec）」，定義從「觀測行為→理解結構→重造功能」的端到端 Agent 自動化工作流
+  - **整合邊界（2026-12-17）**：下列為原始任務提案，最新案例以應用命令列與 Playwright 觀測、REA 分析、Python 重寫；CLI-Anything 與 desktop-sense 均未實測，不代表三工具整合已完成。有原始碼時才考慮選用 CLI-Anything 包裝。
   - **目標範圍**：`SanHsien/rea` ＋ `CLI-Anything` ＋ `desktop-sense`
   - **具體做法**：撰寫整合規格文件，定義三個工具的責任邊界與資料交換契約（CLI-Anything 產出操作日誌 → REA 產出逆向證據 → desktop-sense 產出視覺快照），設計 Agent 調用這三個 MCP 的標準 Prompt 模板
   - **驗收標準（DoD）**：規格文件完成、包含至少一個端到端範例（選定一個開源應用，從操控→逆向→重造完整走通），經人工審閱確認各工具責任劃分無重疊無遺漏
   - **完成日期**：2026-10-23
   - **實作紀錄 / 證據**：以 ai-inbox 範本形式交付。撰寫三階段逆向分析流水線規格手冊 `docs/reverse-engineering-pipeline-spec.md`，定義 CLI-Anything（行為觀測探針）、REA（結構逆向與解包核心）與 Cleanroom 重造標準；因桌面截圖隱私外洩與 Token 開銷過高，明確將 desktop-sense 標註為「選用、未採用」並附端到端 Electron 逆向實戰範例。**2026-11-22 重做（2026-11-21 稽核指出原範例是虛構的封閉軟體、所用指令與工具名上游沒有，DoD 的「選定一個開源應用完整走通」未達成）**：改以 MIT 授權的 Electron 預設應用（npm `electron@45.4.1` 的 `default_app.asar`）在隔離目錄實際走通三段——操控：應用自己的命令列旗標加 `playwright-core@1.65.1` 讀視窗 DOM；逆向：`@electron/asar@4.3.2` 解包、`rea-agents@6.8.0 analyze-javascript-application`（exit 0，62 節點／74 邊）加人工閱讀整理出 11 條命令列分派規格；重造：Python 標準函式庫重寫分派邏輯，30 組參數與原版 `electron.exe` 逐案比對 30/30 一致，改壞一處的反向對照會變紅。文件第 1～3 節改寫，不存在的指令與工具名已移除；未涵蓋項（非嚴格無菌室、對象未壓縮且無網路行為、只在 Windows、CLI-Anything 未使用）列在文件 3.4。DoD 的「人工審閱責任劃分」仍待維護者過目。
 - [x] **`T-20261025-07`**｜**[優先級：高]** 實作逆向工程流水線（REA + CLI-Anything）與 Android 官方 33 Skills 防幻覺規範之「外部裁判」結構驗證器
-  - **狀態**：🟢 已完成（外部裁判與單元測試全數通過）
+  - **歷史驗證註記**：已完成（外部裁判與單元測試全數通過）
   - **目標範圍**：`tools/verify_re_and_android_specs.py` 與 `tests/test_verify_re_and_android_specs.py`
   - **完成日期**：2026-10-25
   - **具體做法**：

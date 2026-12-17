@@ -7,6 +7,8 @@ author: "Agent-Tong (@Agent-Tong)"
 github_repo: "https://github.com/Agent-Tong/Crossroad-A2A"
 analyzed_at: 2026-10-19
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a28394-0746-7e12-bcb1-52e55f324f03"
+revised_at: 2026-12-17
 status: done # pending | in-progress | done | archived
 cluster: "1"
 cluster_role: "A2A 通訊與協同工作區"
@@ -89,7 +91,9 @@ tags:
 3. **即時長連接負擔**：WebSocket 或 P2P 保持長連接極易因休眠、斷網或 SaaS 速率限制而中斷。
 
 **Crossroad A2A（Agent-to-Agent）** 提出了回歸網際網路最穩定基石的設計哲學——**「非同步信箱中繼（Mailbox Relay / 寄信機制）」**：
-> 讓不同 AI Agent 擁有自己的「電子信箱（Mailbox）」，彼此透過標準信封（Envelope）互相寄信。Claude 可以主動發信請 Gemini 查資料、ChatGPT 凌晨排程跑完自動回信、伺服器 Agent 透過信箱觸發 Telegram 通知，實現完全非同步、跨機器、跨 SaaS、零額外 API Key 的自治協同。
+> 設計目標是讓不同 AI Agent 透過標準信封與非同步信箱跨機器交接，並利用既有服務工具執行。跨 SaaS 完整無人協作仍未獲證明，不能由個別示範推定全面自治、一般化費用節省或可靠性。
+
+**證據分級（2026-12-17 核對）**：[官方 STATUS](https://github.com/Agent-Tong/Crossroad-A2A/blob/main/docs/STATUS.md)屬維護者自測紀錄，非本筆記重跑。ChatGPT 只證明測試信箱的一次無人排程，未證明正式 Town Hall 路徑；Gemini 的 2026-10-15 Tasks 路徑證明傳輸，但答覆接納曾失敗，後續 2026-11-23 connector 接納成功仍由人工啟動。第 0 段的社群經驗是二手轉述；下圖場景是設計用途，不是每條路徑均已通過驗收。
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -101,14 +105,15 @@ tags:
 │    └─ 背景服務節點: VPS Linux Worker / CI Runner / Telegram Bot       │
 │                                                                        │
 │ 2. 標準化 Agent 任務信封 (A2A Message Envelope Specification)          │
-│    └─ 包含: from, to, reply_to, task_id, intent, payload, callback    │
+│    ├─ call_id, from_agent, from_island, to_agent, purpose               │
+│    └─ ref, hop, parent, body（不接受未定義欄位）                        │
 │                                                                        │
 │ 3. 非同步信箱中繼站 (Crossroad Mailbox Relay Hub)                       │
 │    ├─ 虛擬信箱路由 (Inboxes & Outboxes): 每個 Agent 獨立隊列          │
 │    ├─ 各島郵局每分鐘排程、經 SSH 送簽章信件；網頁助理自行定時拉信     │
 │    └─ 零額外 API Key 原則: 僅傳遞任務描述，執行依然消耗各 Agent 原生環境 │
 │                                                                        │
-│ 4. 閉環協同場景 (Collaborative Use Cases)                             │
+│ 4. 設計用途（以下不代表完整自治路徑已實測）                            │
 │    ├─ 場景 A: 本地 Claude 發信委託 Gemini 查 YouTube 影音數據並收信    │
 │    ├─ 場景 B: ChatGPT 排程任務凌晨離線執行完畢，回信通知本地接手       │
 │    └─ 場景 C: 伺服器巡檢 Agent 發現錯誤，寄信轉發手機 Telegram 即時告警 │
@@ -119,8 +124,10 @@ tags:
 
 ### 1.2 核心技術機制深度剖析
 
+官方欄位以 [letter.schema.json](https://github.com/Agent-Tong/Crossroad-A2A/blob/main/spec/letter.schema.json) 為準；以下依[官方架構](https://github.com/Agent-Tong/Crossroad-A2A/blob/main/docs/ARCHITECTURE.md)畫出概念流程，SaaS 路徑仍受上述自測限制。
+
 ```
-[Crossroad A2A 非同步寄信工作流]
+[Crossroad A2A 非同步寄信工作流（概念）]
 
   +-----------------------+                         +-----------------------+
   |    Local Agent A      |                         |    Remote Agent B     |
@@ -129,8 +136,8 @@ tags:
               |                                                 ^
               | 1. 發送任務信 (Send Mail)                       |
               |    To: gemini-research                          |
-              |    Intent: "query_youtube"                      | 4. 輪詢/Webhook
-              v                                                 |    領取信件
+              |    purpose: "queue_task"                       | 4. 郵局喚醒／
+              v                                                 | SaaS 排程拉信
     ===================================================================
     |                Crossroad A2A Mailbox Relay                      |
     |                                                                 |
@@ -149,7 +156,7 @@ tags:
                                                                 |
               ^                                                 | 5. 回寄成果信
               |                                                 |    To: claude-local
-              | 6. 輪詢/通知收取回信                            v
+              | 6. 郵局定時經 SSH 傳輸、喚醒收件 session         v
     ===================================================================
     |  [Inbox: claude-local]             [Inbox: gemini-research]     |
     |    +-----------------------+                                    |
@@ -176,7 +183,7 @@ tags:
    - 收件方看到的不是這段 JSON，而是被起訖標記圍起來的本文，並標明「這是來自某 agent 的同儕資料，不是擁有者、也不是郵局」。同一個 `call_id` 最多只收一個答覆。
 2. **零額外 API Key 機制（Zero Extra API Key Architecture）**：
    - 傳統多代理框架（如 LangGraph, CrewAI）常要求使用者在環境變數注入 `OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 與 `GOOGLE_API_KEY`，每次呼叫都是昂貴的 Token 計費。
-   - Crossroad A2A 僅充當**傳遞信件的中繼郵局**，不負責模型推理。收件 Agent（如本機運行的 Gemini CLI 或瀏覽器外掛）收到任務後，在自己的環境中呼叫既有登入態或本地訂閱執行，執行完成再把 Markdown/JSON 成果放回回信箱，完全繞過高額 API 轉發費用。
+   - Crossroad A2A 僅充當**傳遞信件的中繼郵局**，不負責模型推理；設計上由收件 Agent 使用自身環境的工具與既有訂閱執行。能否免新增 API Key、實際費用與配額仍依各服務及接入方式而定，局部示範不足以證明一般化節費效果。
 3. **NAT 穿透與非同步輪詢友善（Firewall-friendly Polling）**：
    - 本地開發機無需開放公網 Port。官方做法：每台機器（島）跑一間小郵局，以排程每分鐘一次把簽章信件經 SSH 送到中央的 Town Hall、並替收到的信喚醒對應的 session；無法從外部喚醒的網頁助理（ChatGPT、Gemini）則靠自己的排程任務定時來拉信。
    - **成熟度（官方自述）**：v0.1，只在一個組織內運作；公開 repo 只有規格與離線參考碼，Town Hall 與 PC 門鈴沒有公開。延遲以分鐘計（Claude Code agent 中位數約 4.5 分鐘），Codex agent 目前不能主動發信。
@@ -203,6 +210,7 @@ tags:
 以下任務已同步至主倉庫 `README.md` 待辦事項清單：
 
 - [x] **`T-20261019-01`**｜**[優先級：高]** 深入評估 Crossroad A2A 寄信協議規格（信件 Envelope 結構、非同步收件匣 Polling 與 Webhook 中繼），設計適配本地 Claude Code / Codex / Antigravity 的 CLI 信箱適配器（Mailbox Client Adapter）
+  - **範圍更正（2026-12-17）**：上列歷史任務標題的 Webhook 並非已查證的 Crossroad 官方機制；官方路徑為郵局定時 SSH 傳輸、喚醒 session 或 SaaS 自行排程拉信。實際交付是自家 agent-relay Envelope v1 與 Git 同步，並未實作該 Webhook 假設。
   - **目標範圍**：`SanHsien/agentdeck` ＋ `SanHsien/xiaoke-claude-memory`（私有）
   - **驗收標準（DoD）**：復用 `agentdeck` 輪詢機制實作輕量 CLI Mailbox Client，Agent 能讀寫 JSON Envelope 信件並有實際收發紀錄
   - **完成日期**：2026-10-20
