@@ -7,6 +7,8 @@ author: "Google Android Team (@android)"
 github_repo: "https://github.com/android/skills"
 analyzed_at: 2026-10-19
 analyzed_by: "Antigravity"
+written_by: "codex/gpt-6.2-sol@01a28394-0746-7e12-bcb1-52e55f324f03"
+revised_at: 2026-12-17
 status: done # pending | in-progress | done | archived
 cluster: "3"
 cluster_role: "外掛生態與設定治理"
@@ -95,7 +97,7 @@ tags:
 ### 1.1 核心主張：官方跳下來帶路，解決 AI 開發 Android App 的「過時知識詛咒」
 
 在軟體工程領域，Android 開發以其**高頻迭代、嚴格生命週期與快速棄用舊 API** 聞名。通用大語言模型（如 GPT-4o、Claude 3.7、Gemini 2.5）由於訓練資料中包含大量 2015~2022 年的歷史舊代碼，在生成 Android 程式碼時經常出現嚴重幻覺：
-1. **死守廢棄 XML**：依舊熱衷生成 `findViewById`、舊版 XML 佈局與複雜的 `FragmentTransaction`，而非現代標準的 **Jetpack Compose** 宣告式 UI；
+1. **未按專案需求選擇 UI 技術**：XML View 並未全面廢棄，官方仍提供 [XML 版面與 `findViewById` 文件](https://developer.android.com/develop/ui/views/layout/declaring-layout)。需要採用 **Jetpack Compose** 時，依[官方遷移技能](https://github.com/android/skills/blob/main/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose/SKILL.md)逐一遷移版面，保留仍被引用的 View、資源與互通程式碼，不全面禁用 XML、`findViewById` 或 ViewBinding；
 2. **踩雷 Google Play 審查**：使用已被官方強烈警告甚至禁止的 Play Billing 舊版 API，忽略了 Google Play Console 對隱私權限與資料安全聲明的嚴格要求，導致上架即被退件；
 3. **權限處理漏洞**：忽略 Android 13/14/15 逐步收緊的 Scoped Storage、照片選擇器（Photo Picker）與細微化通知權限；
 4. **跨設備生態盲區**：對 Wear OS（手錶）、Android TV（電視）、Android for Cars（車載系統）以及新興的 Android XR（延展實境眼鏡）缺乏架構規範認知。
@@ -150,7 +152,7 @@ android skills add --all
       |               |               |               |
       v               v               v               v
   [Compose 遷移]  [Play Billing]   [權限安全檢查]   [跨終端適配]
-  ・消除 XML 佈局  ・替換舊 API     ・Scoped Storage ・Wear OS Tiles
+  ・逐版面遷移 XML ・替換舊 API     ・Scoped Storage ・Wear OS Tiles
   ・狀態提升設計  ・Play 政策檢查  ・Photo Picker   ・TV D-pad 焦點
   ・重組效能調優  ・收據合規校驗   ・最小權限原則   ・XR 空間面板
       |               |               |               |
@@ -158,14 +160,16 @@ android skills add --all
               |
               v
   +-----------------------+
-  |  官方架構約束與驗證   | ===> 嚴禁過時代碼、自動附帶 Lint 規則
+  |  代理依技能執行驗證   | ===> 依適用技能建置、測試、比對畫面
   +-----------+-----------+
               |
               v
   +-----------------------+
-  | 快速編譯與真機/AVD測試| ===> 透過 android CLI 部署至模擬器驗證
+  | 真機/AVD測試與人工複查| ===> 核對結果；不保證自動攔截所有錯誤
   +-----------------------+
 ```
+
+此處是代理依指引執行的流程，不代表整包技能會自動附帶或強制執行 Lint 規則。[官方 README](https://github.com/android/skills#disclaimer)要求複查 AI 結果；[遷移技能](https://github.com/android/skills/blob/main/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose/SKILL.md)要求畫面比對與 Compose UI 測試，僅刪除其他部分不再引用的程式碼與資源。
 
 1. **模組化 SKILL.md 設計（Modular & Token-Efficient）**：
    - 每個 Skill 獨立封裝於標準的 `SKILL.md` 中，僅在 Agent 偵測到相關意圖（如「把這個 layout.xml 改成 Compose」或「實作訂閱扣款」）時才被按需載入（On-demand Context Injection），大幅節省 Context Window 與 Token 消耗。
@@ -201,6 +205,7 @@ android skills add --all
 以下任務已同步至主倉庫 `README.md` 待辦事項清單：
 
 - [x] **`T-20261019-05`**｜**[優先級：高]** 深度盤點 `android/skills` 官方收錄之 30 個 Skills 清單與 `SKILL.md` 規範（重點涵蓋 XML 轉 Compose、Play Billing 政策合規、安全審查與 Wear/TV/XR），整理出現代 Android 開發防幻覺手冊
+  - **2026-12-17 複核限制**：歷史完成紀錄不代表產出已修正本輪問題。`docs/android-official-skills-anti-hallucination.md` 第 2.3 節的全面禁用 `findViewById`／ViewBinding、第 4 節的確定性效果，以及 `tools/verify_re_and_android_specs.py` 對禁用要求的檢查，仍待整合者修正；本批只允許改筆記，未修改或重驗這些產出。正確前提是漸進遷移、保留互通並複查結果。
   - **目標範圍**：`android/skills`、`android-cli-plugin`
   - **驗收標準（DoD）**：產出 `docs/android-official-skills-anti-hallucination.md`，盤點官方收錄之 30 個 Skills 規格、觸發情境與輸入輸出契約，重點標注 Compose 遷移與 Play Billing 政策防護清單。
   - **完成日期**：2026-10-23
@@ -209,5 +214,5 @@ android skills add --all
   - **目標範圍**：`android-cli`、本地 Android 開發環境
   - **驗收標準（DoD）**：產出 `docs/android-cli-plugin-windows-validation.md`，記錄在 Windows 11 本地終端執行 `android skills list` 與建立測試專案之完整命令輸出日誌，驗證本地 CLI 外掛可用。
   - **完成日期**：2026-10-25
-  - **狀態**：✅ 完成（2026-10-25，於免改全域 PATH 之暫存沙盒解壓實跑 android skills list 與建立測試專案，完整輸出已寫入 docs/android-cli-plugin-windows-validation.md）。
+  - **歷史驗證註記**：完成（2026-10-25，於免改全域 PATH 之暫存沙盒解壓實跑 android skills list 與建立測試專案，完整輸出已寫入 docs/android-cli-plugin-windows-validation.md）。
   - **實作紀錄 / 證據**：完成 Google 官方安裝腳本 `install.cmd` 之安全審查，精確定位修改全域 Registry `HKCU\Environment\Path` 之違規行為。依硬閘門規範改採綠色免污染之暫存沙盒（`$env:TEMP\android-cli-sandbox`）手動下載官方輕量二進位 `android.exe`（3.03 MB），並僅在當前 PowerShell 行程注入環境變數。實跑 `android --version`（版本 1.1.16717390）、`android skills list`（成功列出 33 個官方 Skills，下載 1.2 MB）與 `android create empty-activity` 成功建立 Jetpack Compose 最小測試專案（文件清單列 42 個檔案），完整終端命令日誌與結構已固化至 `docs/android-cli-plugin-windows-validation.md`，驗證完畢已清理暫存沙盒。**覆核註記（2026-10-26）**：沙盒外的 `C:\Android` 留有 `.sdk`、`build`、`licenses`（自動接受 SDK 授權），已在文件第 4 節揭露；檔案數更正為 42。
