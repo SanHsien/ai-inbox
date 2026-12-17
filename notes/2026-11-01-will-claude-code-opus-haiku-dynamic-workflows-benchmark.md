@@ -23,6 +23,8 @@ tags:
   - token-quota-efficiency
   - will-baoge
   - multi-agent
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
 # Will 保哥 Claude Code 動態工作流實測解構：Opus 5.5 主控 + Haiku 5.5 驅動 283 個子代理、7 小時續航週配額消耗 <10% 的大規模並行工程學
@@ -59,7 +61,7 @@ tags:
 
 當 AI Coding Agent 從單一檔案的互動式問答邁向「整庫重構、大規模套件升級、全庫安全掃描」等大型長程任務（Long-Horizon Tasks）時，開發者最恐懼的兩大障礙是：**Context 窗暴漲導致遺忘** 與 **API 額度在幾小時內被高價模型燒乾**。
 
-Will 保哥所分享的實測數據展現了極致的工程震撼力：
+以下是筆記留存的單次經驗轉述，原貼文不可讀，未獨立確認；283 是累計啟動數，不是同時並行數：
 - **子代理調度規模**：累積啟動 **283 個 Subagents**
 - **無人值守續航時間**：連續不間斷執行超過 **7 小時**
 - **配額消耗效率**：整週訂閱額度（Weekly Quota）累計消耗 **不到 10%**
@@ -74,7 +76,7 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
                                                 ▼
                         ┌───────────────────────────────────────────────┐
                         │        Master Agent: Claude Opus 5.5          │
-                        │    • effort: UltraCode / High Reasoning       │
+                        │    • effort 與 ultracode 為獨立設定           │
                         │    • 負責長程架構拆解、依賴拓撲建立、收尾整合 │
                         │    • 保持主 Context 輕量乾淨 (零垃圾日誌)     │
                         └───────────────────────┬───────────────────────┘
@@ -83,7 +85,7 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
                         ┌───────────────────────────────────────────────┐
                         │      Dynamic Workflows 動態生成編排腳本       │
                         │    (自動產出 JS/TS Orchestration Script)     │
-                        │    在隔離 Runtime 中併發調度，上限 1000 Agents │
+                        │    在隔離 Runtime 調度；並行峰值未查證        │
                         └───────────────────────┬───────────────────────┘
                                                 │
                      ┌──────────────────────────┼──────────────────────────┐
@@ -120,7 +122,7 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
    - Opus 僅在流程開頭拆單與結尾驗收時呼叫，調用次數不超過總體步驟的 5%，保留了最高等級的邏輯推理能力，但幾乎不浪費 Token。
 2. **Haiku 5.5 擔任工作馬（The Workhorse Muscle）**：
    - Anthropic 於 2026 年底發布的 Haiku 5.5 在代碼語法精確度與執行速度上達到極高平衡，而成本僅為 Opus 的 **1/15 ~ 1/20**。
-   - 283 個子代理執行具體的檔案讀取、AST 修改與單元測試執行，將海量機械性消耗轉移到最便宜、最迅速的模型上。
+   - 筆記只留存累計 283 個子代理的自述；各自任務、並行峰值與測試結果未查證，不能據此確認它們實際做過哪些修改。
 
 ---
 
@@ -139,31 +141,11 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
 
 針對社群提問：*「請問保哥是怎麼設定的？是 effort 開 UltraCode 模式，model 選 Opus 5.5，然後再用 prompt 指定 Haiku 5.5 當子代理這樣嗎？」*
 
-具體工程設定拆解如下：
+作者對設定問題的回覆未留存，不能還原其配置。以下依 2026-12-17 官方文件說明可用方式，撤除原先推測的 JSON 與 CLI 參數：
 
-> **2026-11-16 重審註記**：以下設定是分析者推測的寫法，**不是作者的回覆**，也沒有對照 Claude Code 官方文件查證；其中的鍵名與參數可能不存在，請勿直接套用。作者實際怎麼回答這則提問，本次讀不到。
-
-```json
-{
-  "model": "claude-opus-5-5",
-  "subagentModel": "claude-haiku-5-5",
-  "effortLevel": "high",
-  "features": {
-    "dynamicWorkflows": true,
-    "maxConcurrentSubagents": 16,
-    "maxTotalSubagents": 1000
-  }
-}
-```
-
-1. **主模型設定（Master Model）**：
-   在 CLI 啟動參數或全域配置設定 `model: "claude-opus-5-5"`，確保主 Session 由旗艦模型掌舵。
-2. **子代理模型設定（Subagent Model）**：
-   透過 `--subagent-model=claude-haiku-5-5` 或在 `settings.json` 中配置 `subagentModel`，強制所有動態派生出的子代理繼承 Haiku 引擎。
-3. **推理深度（Effort / UltraCode 模式）**：
-   開啟 `effortLevel: "high"`（或部分 IDE 外掛稱為 UltraCode 模式），讓 Opus 在主線進行深思熟慮的長程思維鏈（Thinking Chain），確保拆解出來的 280+ 個子任務邊界清晰、互不衝突。
-4. **Prompt 約束輔助**：
-   在開局 Prompt 明確宣告：*「請啟用 Dynamic workflows 大規模並行處理，將本專案所有模組拆解為獨立 Subagent，由 Haiku 5.5 執行並行自測，最後彙整驗證報告。」*
+1. **子代理模型**：在子代理定義的 frontmatter 設 `model: haiku`，或用 `CLAUDE_CODE_SUBAGENT_MODEL` 設預設。一般優先序為單次呼叫的 `model`、子代理定義、環境變數、父對話模型；單設環境變數不會覆寫內建 Explore／Plan，不能保證所有子代理都用 Haiku。[官方優先序](https://code.claude.com/docs/en/sub-agents#choose-a-model)
+2. **強制套用限制**：官方另列 `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` 搭配上述環境變數，需 v2.1.257 以上；fork 與 `model: inherit` 的子代理技能仍有例外。須在執行中的 `/tasks` 核對，不能只靠 prompt 宣稱已生效。[官方強制設定](https://code.claude.com/docs/en/sub-agents#run-every-subagent-on-one-model)
+3. **推理深度與工作流分開**：`high` 是推理深度；可用 `/effort ultracode` 或 `"ultracode": true` 啟用自動工作流，仍需帳號已開放 dynamic workflows、模型支援 `xhigh`。只設 `effortLevel: "high"` 不會啟用 ultracode；不同版本的連動行為須依安裝版確認。[模型設定](https://code.claude.com/docs/en/model-config#adjust-effort-level)、[ultracode 設定](https://code.claude.com/docs/en/settings-reference#ultracode)
 
 ---
 
@@ -181,7 +163,7 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
 
 ## 4. 具體待辦任務與落地拆解（Action Items）
 
-為將保哥實證之「Opus 5.5 主控 + Haiku 5.5 工作馬 + Dynamic Workflows」規模化並行架構收錄為可執行的工程規範與工具，規劃以下 3 項任務：
+以下 3 項是依單次經驗轉述提出的歷史規劃，並非已證實的規模化並行成果；任務維持關閉：
 
 > ⚠️ 本節是任務的唯一資料來源：改完執行 `python tools/build_index.py` 重產 [`README.md`](../README.md) 總表。
 
@@ -209,7 +191,7 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
   - **狀態**：⚪ 不做（多 Agent 分工主題已由 docs/multi-agent-parallel-dispatch-spec.md 與 agent-advisor 路由涵蓋，再寫一份只會重複；內容是另一篇文章的配置，沒有新的可驗證產出。）
   - **目標範圍**：`templates/claude-dynamic-workflows-config.json`
   - **具體做法**：
-    1. 提供完整的 Claude Code `settings.json` 範本，內建 `model: "claude-opus-5-5"`、`subagentModel: "claude-haiku-5-5"`、`effortLevel: "high"` 與並行池設定。
+    1. 依第 2.3 節官方方式分別設定主模型、子代理模型與 ultracode；不使用已撤除的推測鍵名，並核對版本與執行中模型。
     2. 提供開局 Prompt 範本，引導 Agent 自主觸發 Dynamic Workflows 編排。
   - **驗收標準（DoD）**：產出 `templates/claude-dynamic-workflows-config.json`，具備合法 JSON 結構與詳細註解；以 `Test-Path templates/claude-dynamic-workflows-config.json` 驗證存在。
   - **實作紀錄 / 證據**：*（待完成後由執行 Agent 填寫）*
@@ -218,4 +200,4 @@ Will 保哥所分享的實測數據展現了極致的工程震撼力：
 
 ## 5. 結論與演進路徑
 
-Will 保哥的實戰印證了一個劃時代的工程轉折：**未來的軟體重構不再依賴人力的局部微調，而是靠頂級模型擔任指揮官、輕量工作馬模型以數百個並行單元在背景不知疲倦地推進**。透過 Dynamic Workflows 與極致的模型分流，AI Coding Agent 真正達成了無人值守、低成本、高可靠的工業化生產標準。
+筆記留存的是一次尚未完成任務的經驗轉述：累計啟動 283 個子代理、執行逾 7 小時、週額度消耗不到 10%。缺少任務內容、訂閱方案、完整執行紀錄及驗收成果，並行峰值、完成品質與可重現性均未查證，不能證明已達可靠生產能力。官方也區分同時並行限制與單次工作流累計呼叫限制，見 [工作流限制](https://code.claude.com/docs/en/workflows#behavior-and-limits)。模型分工仍可作為待驗證方向，既有任務維持關閉。

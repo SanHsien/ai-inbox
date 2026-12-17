@@ -25,6 +25,8 @@ tags:
   - mvt
   - ioc-matching
   - yara-x
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
 # Zero-Breach-Toolkit 開源傭兵間諜軟體鑑識工具解構：跨平台離線檢測、Pegasus/Predator IoC 比對、唯讀數位鑑識與端點防禦實戰
@@ -86,11 +88,13 @@ tags:
 +-------------------------------------------------------------------------+
 |                  Zero-Breach-Toolkit 核心設計哲學                       |
 |   1. 100% 離線隔離：掃描期間阻斷 Python Socket 網路傳輸，杜絕回傳與 C2 告警 |
-|   2. 嚴格唯讀防護：嚴禁修改原始日誌、備份檔與系統設定，保障司法數位鑑識完整度 |
+|   2. 唯讀掃描設計：不主動修改來源證據，不保證司法鑑識完整性               |
 |   3. 跨全平台覆蓋：Windows, macOS, Linux, Android (ADB), iOS (iTunes 備份) |
 |   4. 公開 IoC 比對：整合 Citizen Lab、Amnesty International、Google TAG 庫 |
 +-------------------------------------------------------------------------+
 ```
+
+唯讀設計不等於完整鑑識保證。[官方匯出實作](https://github.com/interplains/Zero-Breach-Toolkit/blob/main/scan/zbtriage/handoff.py#L27-L35) 說明：匯出取的是當下檔案，可能與掃描時不同；雜湊只能檢查匯出後完整性，不能證明來源真實或匯出前未被修改。工具不建立交易一致的資料庫副本或全機鑑識映像，活動資料庫的附屬檔也須另行選取。
 
 ---
 
@@ -117,7 +121,7 @@ Zero-Breach-Toolkit 採用多層解耦的跨平台鑑識架構，核心聚焦於
 +-------------------------------------------------------------------------+
 |                 威脅指標比對引擎 (IoC Matching Engine)                   |
 |   - STIX2 / JSON 侵害指標庫 (Citizen Lab, Amnesty International)        |
-|   - YARA-X (Rust 高效能特徵碼比對引擎，比對記憶體與二進位字串)          |
+|   - 選用 YARA-X：啟用 --patterns 後比對 Candiru 檔案規則                 |
 |   - 網域與 IP 黑名單比對 (Regex / Fast String Prefix Match)             |
 +------------------------------------+------------------------------------+
                                      |
@@ -130,6 +134,8 @@ Zero-Breach-Toolkit 採用多層解耦的跨平台鑑識架構，核心聚焦於
 ```
 
 ### 關鍵技術機制：
+依 [官方讀取器定義](https://github.com/interplains/Zero-Breach-Toolkit/blob/main/scan/zbtriage/readers.py#L345-L358)，YARA-X 需固定版本引擎及 `--patterns`，不掃描執行中記憶體；命中只是待專家調查的線索，不等於確認感染。第 0、1 節因 README 未提而列為未查證的 YARA-X 描述，以此原始碼查核更新。
+
 1. **無特權／低特權運作（Unprivileged Execution）**：
    在 Windows 上無須 Administrator 最高權限即可檢測用戶態持久化與瀏覽器暫存；在 macOS 上僅需使用者授權終端機「完整磁碟存取權（Full Disk Access）」以讀取沙盒化的 Safari 資料庫。
 2. **行動端備份鑑識支援**：

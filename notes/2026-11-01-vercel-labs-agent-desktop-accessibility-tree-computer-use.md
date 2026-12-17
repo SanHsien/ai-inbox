@@ -24,6 +24,8 @@ tags:
   - token-optimization
   - ui-automation
   - multi-agent
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
 # Vercel Labs agent-desktop 開源架構解構：告別截圖猜座標、作業系統無障礙樹（Accessibility Tree）操作與生產級 Computer Use
@@ -55,7 +57,7 @@ tags:
   - 圖 3（原理）：截圖路線每張約 1,000～1,800 輸入 token，另外工具宣告本身約 4,500 token；無障礙樹路線是 snapshot → 回 JSON → `click @ref` → 再 snapshot。圖卡沒有給無障礙樹路線的 token 數字。錯誤碼列了 `STALE_REF`、`AMBIGUOUS_TARGET` 與每個錯誤都有的重試安全欄位。
   - 圖 4（背景執行與多游標）：游標可以同時動，但鍵鼠輸入權只有一把鎖（Interaction Lease），動作輪流執行。預設走無障礙介面、不搶焦點；要真實鍵鼠得加 `--headed`。引用一位網友的實測（背景完成「規劃並下單買菜」）。
   - 圖 5（作者實測，無顯示器的 Linux、1.0.2）：snapshot 一次約 **630 毫秒、回傳 83 個 ref**；三次點擊各 **133～170 毫秒**；背景點擊回 `delivered_unverified`（動作送出但不假裝成功，要再 snapshot 確認）；**往文字框寫字在背景模式失敗**，回 `ACTION_NOT_SUPPORTED` 並附下一步建議，改用真實鍵盤輸入 323 毫秒寫入成功（`delivered_verified`）。一開始無障礙權限是 denied，補裝系統元件後才通過。
-  - 圖 6（範圍與注意）：60 個指令、56 個可操作；附 C 介面函式庫，Python、Swift、Go、Ruby、Node 可直接呼叫。平台支援表顯示 Shell surfaces 在 Windows 是「Planned」，Linux 的滑鼠輸入與視窗控制限 X11。三個提醒：多個 agent 共用同一批已登入的應用程式，README 沒有按應用程式分權限，snapshot 可能帶到隱私內容；Anthropic 建議 computer use 放在專用虛擬機或容器裡跑；驗收文件寫明「8/10」是暫定值，不是實測通過率。
+  - 圖 6（範圍與注意）：60 個指令、56 個可操作；附 C 介面函式庫，Python、Swift、Go、Ruby、Node 可直接呼叫。先前圖卡轉述把 Shell surfaces 的平台讀反；[v1.0.2 官方支援表](https://github.com/vercel-labs/agent-desktop/blob/v1.0.2/README.md#platform-support) 列 Windows 為 Yes、macOS 為 Planned；Linux 的滑鼠輸入與視窗控制限 X11。Windows 各 surface 的適用範圍及限制以 [Windows 平台文件](https://github.com/vercel-labs/agent-desktop/blob/v1.0.2/skills/agent-desktop-windows/SKILL.md) 為準，不代表所有系統介面都可操作。三個提醒：多個 agent 共用同一批已登入的應用程式，README 沒有按應用程式分權限，snapshot 可能帶到隱私內容；Anthropic 建議 computer use 放在專用虛擬機或容器裡跑；驗收文件寫明「8/10」是暫定值，不是實測通過率。
 - **作者圖片**（貼文 2）：1 支影片（約 20 秒、無字幕，是官方發布示範片）；1 張 repo 連結預覽卡（專案標語與三個平台名稱）。2026-11-17 登入後播放並抽看第 1、7、12、19 秒四個畫面：
   - 第 1 秒與第 19 秒：macOS 桌面上備忘錄、提醒事項、計算機三個視窗，帶「Claude Code」名牌的游標在備忘錄裡建立一份旅行行李清單並打字，另一個游標同時在提醒事項視窗。
   - 第 7 秒：畫面換成 **Windows 的事件檢視器**，同樣是帶「Claude Code」名牌的游標在點左側樹狀清單。
@@ -75,7 +77,7 @@ tags:
   - **背景模式不是萬能**：原筆記把「不搶焦點」寫成全面成立。圖 5 顯示背景模式下文字輸入會失敗、要退回真實鍵盤；背景點擊的回報是「已送出、未驗證」。已補進 2.3 節。
   - **隱私與隔離**：圖 6 的三個提醒（共用登入狀態、沒有按應用程式分權限、建議放虛擬機）原筆記沒有，已補進 2.3 節。
   - 已完成任務的產出檔 [`docs/agent-desktop-computer-use-spec.md`](../docs/agent-desktop-computer-use-spec.md) 的對比表沿用了同一組沒有出處的 token 與延遲數字，已回報整合者；任務狀態不動。
-  - **2026-11-17 補看影片**：影片示範的流程（snapshot → 取得 ref → `click` → 再檢查）與圖 3、圖 5 的描述一致，沒有新的數字，上面各點不變。影片有一段是在 Windows 上操作系統工具，補強「Windows 已可用」這一點；圖 6 標示 Windows 仍是規劃中的只有 Shell surfaces 一項。兩則貼文的留言（15＋5 則）這次登入後重新核對，數量與內容沒有變。
+  - **2026-11-17 補看影片**：影片示範的流程（snapshot → 取得 ref → `click` → 再檢查）與圖 3、圖 5 的描述一致，沒有新的數字。影片有一段是在 Windows 上操作系統工具，補強「Windows 已可用」這一點；Shell surfaces 狀態依上方官方表更正為 Windows 已支援、macOS 規劃中。兩則貼文的留言（15＋5 則）這次登入後重新核對，數量與內容沒有變。
 
 ---
 
@@ -117,7 +119,7 @@ tags:
        ┌─────────────────────────────────────────────────────────────┐
        │                     Agent 決策與派工                        │
        │   - 不猜座標，直接鎖定元素 ID: @s8f3k2p9:e8                  │
-       │   - Token 消耗自 1500 下降至 ~100 Tokens (省 90% 以上)      │
+       │   - 可減少截圖輸入；成本依應用與樹大小實測                  │
        └──────────────────────────────┬──────────────────────────────┘
                                       │
                          3. click '@s8f3k2p9:e8' (Headless)
@@ -153,10 +155,15 @@ tags:
 - **非搶佔式操作（Headless by default）**： Ref 動作直接透過 Accessibility API 驅動底層元件的動作事件，**無須移動系統滑鼠指標，亦無須強搶前景焦點**。使用者可以在螢幕上寫代碼，背景的 Agent 則在另一個視窗默默填寫表單或點選選單。只有明確加上 `--headed` 時才會模擬實體滑鼠軌跡。
 - **Token 降維打擊**：
   - 傳統視覺方案：截圖 1,000～1,800 tokens/次。
-  - `agent-desktop`：精簡 JSON 樹約 80～200 tokens/次，密集視窗支援 `--skeleton`（骨架模式）縮減至 50 tokens 內，降低 90% 以上 Token 成本。**（2026-11-16 重審：這組數字在貼文、圖卡與上游 README 都沒有出處，請勿引用。轉介者實測一次 snapshot 回傳 83 個 ref，實際 token 量取決於視窗複雜度；可確認的只有「看介面這一步不必送截圖」。）**
+  - `agent-desktop`：可直接送 JSON 樹，減少截圖輸入；先前固定 token 數與節省比例無來源，撤除。轉介者實測一次 snapshot 回傳 83 個 ref；實際成本須依應用、樹大小與是否使用截圖後備量測。
+
 - **實測延遲與背景模式的限制**（依轉介者在無顯示器 Linux 上的實測）：snapshot 約 630 毫秒，點擊 133～170 毫秒。背景點擊回報的是 `delivered_unverified`（已送出、未驗證），要再 snapshot 確認；背景模式往文字框寫字失敗（`ACTION_NOT_SUPPORTED`），改用真實鍵盤輸入才成功。
 - **隱私與隔離**：多個 agent 共用同一批已登入的應用程式，README 沒有按應用程式分權限的機制，snapshot 可能帶到畫面上的隱私內容；Anthropic 對 computer use 的建議是放在專用虛擬機或容器裡跑。
 - **PowerShell 語法防雷規範**：在 Windows PowerShell 環境中，`@token` 是 splatting 展開運算子，因此呼叫時必須加上單引號保護（如 `agent-desktop click '@s8f3k2p9:e8'`）。
+
+> **Windows Shell surfaces 限制**：v1.0.2 支援 `start-menu`、`taskbar`、`system-tray`、`system-tray-overflow`、`action-center`；`quick-settings` 回 `PLATFORM_NOT_SUPPORTED`。會拉起系統介面的命令需要前景，嚴格背景模式會拒絕；不支援鎖定桌面、UAC 安全桌面或其他使用者的工作階段。依據見上方 Windows 平台文件。
+
+> **產出限制（2026-12-17）**：上述更正也適用於既有規格書與操作模板；其平台狀態、固定節省比例及重試說明尚須由整合者同步處理。本次只修筆記，未修改或重新驗證這些產出；既有完成紀錄不代表本輪已修妥。重試須依 [v1.0.2 JSON 合約](https://github.com/vercel-labs/agent-desktop/blob/v1.0.2/docs/json-output.md)，不能把 unknown 或已送達操作視為可安全自動重試。
 
 ---
 
