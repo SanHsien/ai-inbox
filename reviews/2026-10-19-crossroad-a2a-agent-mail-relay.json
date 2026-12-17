@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-19-crossroad-a2a-agent-mail-relay",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a281ae-b5ce-7ab3-acec-7ba9ca8364ad",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "800d9ec2d357381caca5bb903472d108f74f04d29b9d9ce91076b672c367aeaf",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 3,
+   "report": "reviews/reports/2026-10-19-crossroad-a2a-agent-mail-relay/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

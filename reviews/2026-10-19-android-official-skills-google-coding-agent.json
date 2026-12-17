@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-19-android-official-skills-google-coding-agent",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a281b2-b3fd-7db2-ae32-8ea582a25785",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "ea3395935fe5427e68a3e27f84390b12a86ed05b17acd9126e7317e4aadbdac4",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-19-android-official-skills-google-coding-agent/2026-12-17-01-review-codex.md"
+  }
+ ]
+}

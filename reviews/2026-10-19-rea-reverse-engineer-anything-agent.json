@@ -1,0 +1,22 @@
+{
+ "note": "2026-10-19-rea-reverse-engineer-anything-agent",
+ "reviews": [
+  {
+   "reviewed_at": "2026-12-17",
+   "reviewer": "codex/gpt-6.1-sol@01a281ab-38ca-78b2-a39c-2899047c7dea",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3a81f12e1f42fc969a1164c28ad7ac83689dc8e718f1b0eb84b17838db742da3",
+   "hash_version": 1,
+   "verdict": "changes_requested",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 2,
+   "report": "reviews/reports/2026-10-19-rea-reverse-engineer-anything-agent/2026-12-17-01-review-codex.md"
+  }
+ ]
+}
