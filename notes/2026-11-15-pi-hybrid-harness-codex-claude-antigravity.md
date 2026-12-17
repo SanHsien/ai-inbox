@@ -5,6 +5,8 @@ source_url: "https://github.com/paul800901/K-harness"
 source_platform: "GitHub"
 author: "paul800901（參考目標 404）；核心基準：earendil-works/pi"
 analyzed_at: "2026-11-15"
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28211-87a9-7051-ba4e-92967c8ef8a1"
+revised_at: "2026-12-17"
 analyzed_by: "antigravity"
 status: done
 cluster: 1
@@ -46,7 +48,7 @@ tags:
     - 來源是 [ecosyste.ms 的 repo 索引](https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/paul800901%2FK-harness)（公開的開源套件索引服務，最後同步 2026-10-22）與它的[事件時間軸](https://timeline.ecosyste.ms/api/v1/events/paul800901/K-harness)。
     - repo 描述是「個人自用的 Codex／Claude Code／Antigravity 三核心 AI 工作台；公開原始碼供參考，不承諾維護或支援」。建立於 2026-09-18，最後一次公開推送 2026-10-22，主要語言 JavaScript，約 7.8 MB，0 星、0 fork、沒有授權檔，根目錄有 `README.md` 與 `AGENTS.md`。
     - 有 8 個標籤，集中在 2026-10-01 到 10-04，名稱看得出當時在做的功能：Git 整合、工作區搬移、Antigravity 設定、Gemini 媒體、對話框焦點、依帳號計算 worker 數量。
-    - 2026-10-06 的相依清單快照（`package.json` 17 項、`package-lock.json` 307 項）：Electron 44、React 19、Vite 8，加上 `@assistant-ui/react`（聊天介面元件）、`@modelcontextprotocol/server`、`@playwright/mcp`、`ws`、`zod`、`pdfjs-dist`、`mammoth`。**清單裡沒有 pi 的任何套件**，也沒有 OpenAI、Anthropic、Google 的 SDK。
+    - 2026-10-06 的相依清單快照（`package.json` 17 項、`package-lock.json` 307 項）：Electron 44、React 19、Vite 8，加上 `@assistant-ui/react`（聊天介面元件）、`@modelcontextprotocol/server`、`@playwright/mcp`、`ws`、`zod`、`pdfjs-dist`、`mammoth`。**該快照未列 pi 套件**，也未列 OpenAI、Anthropic、Google 的 SDK；清單缺項不能排除外部程序、內嵌或其他整合方式，是否使用 Pi **未查證**。
     - 網頁搜尋工具的索引裡還留著 README 的兩段摘要（工具轉述的二手內容，原文讀不到，無法核對）：頁面標題是「K 執行中樞｜通用工作台」；在同一個介面交辦工作，由 Codex、Claude Code、Antigravity 三家原生核心執行，沿用各家官方訂閱與權限，不改走 API 計費；範圍是一般文件、資料與程式工作；三家核心在設定裡各有手動更新按鈕，平常不自動更新，更新時保留舊核心、不動登入狀態。
     - 沒有結果的管道：Wayback 的 availability API 查 repo 網址與作者頁都沒有存檔（CDX 介面當天回空白，連一定有存檔的網址也查不到，不採計；所以 `/blob/...` 這類子頁面有沒有存檔未確認）；archive.ph 沒有；Software Heritage 查無此 origin；codeload 原始檔下載回 404；GitHub 沒有同名 repo 或 fork；Bing、Google 加引號搜尋無結果；Threads、Facebook、X 站內搜尋「K-harness」「K 執行中樞」都沒有相關貼文；Hacker News 0 筆；Reddit 查不了（內建瀏覽器擋 reddit.com，網頁搜尋工具不能限定該網域，直接請求也被擋）。
     - 還缺什麼：README 全文、原始碼、任何截圖。上面只能確認它是什麼類型的東西，不能確認它怎麼接三家核心。
@@ -61,8 +63,8 @@ tags:
     - **補讀後（96／96 則；2026-11-18 把長留言全文也讀完）**：2026-08-24 維護者宣布下一版加入可選的 PowerShell 工具（[#8512](https://github.com/earendil-works/pi/pull/8512)，預設不開）。之後多位 Windows 使用者回報把 bash 整個關掉、只留 PowerShell 後錯誤明顯變少；也有人測到部分模型在兩個工具都開時仍一律選 bash。
     - PowerShell 工具自己的已知問題：指令太長會在啟動前就被 Windows 拒絕（整段指令塞在命令列參數裡）；系統語言不是英文時輸出可能亂碼。
     - Git Bash 的常見抱怨：模型會寫 `> /dev/null`，在目錄裡留下刪不掉的 `nul` 檔；找不到 `grep` 之類的工具時模型會亂試。維護者的立場是模型的 bash 訓練資料遠多於 PowerShell，不打算把 PowerShell 設成預設。
-    - **權限與沙盒**：協作者明講 pi 的立場是預設不做權限控管也不做沙盒，要的人自己找擴充；多位留言者指出 Windows 上沒有開箱即用的沙盒方案，協作者只回了官方沙盒專案的一個 PR 連結（合併狀態本篇未查）。有企業使用者說只好把權限提示當成不完美的替代品。
-    - **2026-11-18 讀完長留言後新增**：(1) 內建 PowerShell 工具**會弄丟原生程式的結束碼**：失敗的指令後面只要再接一句，回報的結束碼就是 0，模型會把失敗當成功（有人在 CI 的 Windows 機器上重現，並附修正建議，尚未見合併）。(2) 在 bash 裡呼叫 PowerShell 指令時，`$` 變數會被 bash 先展開，可能把範圍很窄的比對變成很寬，讓破壞性指令影響到預期以外的檔案。(3) 權限類擴充多半沒有包到新的 PowerShell 工具，企業使用者實測「權限擴充配 PowerShell 不能用、Git Bash 配微軟的沙盒工具也不能用」，目前沒有一組整套可用的組合；協作者明講不會做官方的權限參考方案，頂多補沙盒範例。(4) v1.0 起在 Git Bash 內建終端機（MinTTY）啟動會自動跳去開外部編輯器而卡住，官方建議改用 Windows Terminal。(5) 視窗重新取得焦點的那一下點擊會被當成 Enter，若當下正好是確認提示就等於自動按下同意（#10083，被自動歸類為不排程）。(6) 只開 PowerShell 的設定是在 `settings.json` 寫 `"defaultTools": ["read", "powershell", "edit", "write"]`，但 `!` 開頭的手動指令仍走 bash。
+    - **權限與沙盒**：Pi 無內建權限提示系統與 OS 沙盒。有留言者回報其 Windows 部署找不到適用的開箱即用方案，企業使用者以權限提示作替代；這是受部署條件限制的使用回報，不能推成 Windows 平台全面不可用。[官方安全文件](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md)區分「整個 Pi 放進 VM／容器」與「只隔離內建工具」：後者不涵蓋 Pi 本體及其他擴充。同串另有 Windows VM 使用回報，本筆記未驗證這些方案在維護者環境是否可用。
+    - **2026-11-18 讀完長留言後新增**：(1) 內建 PowerShell 工具**會弄丟原生程式的結束碼**：失敗的指令後面只要再接一句，回報的結束碼就是 0，模型會把失敗當成功（有人在 CI 的 Windows 機器上重現，並附修正建議，尚未見合併）。(2) 在 bash 裡呼叫 PowerShell 指令時，`$` 變數會被 bash 先展開，可能把範圍很窄的比對變成很寬，讓破壞性指令影響到預期以外的檔案。(3) 企業使用者在其部署限制下回報「權限擴充配 PowerShell 不能用、Git Bash 配微軟的沙盒工具也不能用」；只支持該使用者測試的特定組合未成功，不代表 Windows 沒有可用的權限與隔離方案。協作者明講不會做官方的權限參考方案，頂多補沙盒範例；其他組合在本環境未驗證。(4) v1.0 起在 Git Bash 內建終端機（MinTTY）啟動會自動跳去開外部編輯器而卡住，官方建議改用 Windows Terminal。(5) 視窗重新取得焦點的那一下點擊會被當成 Enter，若當下正好是確認提示就等於自動按下同意（#10083，被自動歸類為不排程）。(6) 只開 PowerShell 的設定是在 `settings.json` 寫 `"defaultTools": ["read", "powershell", "edit", "write"]`，但 `!` 開頭的手動指令仍走 bash。
     - 安裝面的坑：獨立執行檔舊版在 Windows 找不到 Git Bash（v1.5.0 修掉）；安裝腳本遇到某些 Node 版本管理工具會想另裝一份 Node；更新後 PowerShell 執行原則擋住啟動腳本。
   - [#581](https://github.com/earendil-works/pi/issues/581)（已關閉，2026-01）：Claude 的 OAuth token 在第三方工具回 400，訊息是該憑證只授權給 Claude Code 使用；留言指出其他同類工具也應 Anthropic 要求拿掉這種支援。
     - **2026-11-18 讀完 21／21 則**：有網友抓封包比對，發現同一組憑證不帶工具時能用、帶 pi 的工具名稱就被拒，改掉工具名稱又能用，推斷伺服器端是比對工具名稱。維護者當天先拿掉登入功能，幾十分鐘後又加回來並請大家更新，也就是**用繞過偵測的方式恢復**，不是取得授權；留言者自己都說這隨時會再壞，也有人擔心帳號被停用（之後有人問是否有人被停權，無人回答）。這比原先寫的「功能被拿掉」更值得警惕：功能還在，但用了就是違反服務條款並賭帳號。
@@ -70,10 +72,10 @@ tags:
   1. 第 2 節「Windows 終端與安全邊界」補上 #9361：維護者是 Windows 原生、不用 WSL，而本篇設計正好要寫擴充，這是直接踩得到的問題。
   2. #581 是「不要把訂閱憑證接進 Pi」的實例，補進第 1 節的不建議做法；與 `docs/pi-hybrid-harness-readonly-assessment.md` 的 Anthropic 那一列結論一致，`T-20261115-01` 不需重開。
   3. 結論不變：暫不採納，`T-20261115-02` 維持不做。
-  4. 2026-11-18 補讀後結論仍不變，而且多三個不採納的理由：PowerShell 工具回報的結束碼不可靠、Windows 上沒有整套可用的權限加沙盒組合、訂閱憑證登入是靠繞過偵測維持的。
+  4. 2026-11-18 補讀後暫不採納的結論不變：PowerShell 結束碼有使用者回報風險、企業使用者測試的特定權限與沙盒組合未成功，而其他隔離方案在本環境未驗證；另有訂閱憑證登入靠繞過偵測維持的回報。這不是 Windows 全面不可隔離的結論。
   4. **2026-11-17 補讀後修正第 2 節一句話**：#9361 不是「不定時」發生，而是「裝了會重建 bash 工具的擴充就一定發生」，修正還沒合併。本篇設計正好要自己寫擴充，所以這是寫擴充時必須自己處理的事（把工作階段的 shell 設定明確傳進去），不是等上游修好就沒事。已改第 2 節。
   5. #7547 的 PowerShell 工具回報與 `docs/pi-hybrid-harness-readonly-assessment.md` 第 42 行「可透過 defaultTools 選用 PowerShell」一致，並多了使用者實測：Windows 原生若要試，關掉 bash、只留 PowerShell 是目前回報最穩的組合。協作者「預設不做權限與沙盒」的說法也與該文件「沒有新增強制隔離能力」的結論一致。`T-20261115-01` 不需重開。
-  6. **2026-11-18 第二輪：K-harness 不是用 pi 做的。** 依下架前的相依清單，它是一個 Electron 桌面程式（React 介面加 MCP），沒有 pi 的套件。本篇把它當參考目標、卻以 pi 為底座設計，兩者只有「一個介面交辦三家核心」這個目標相同，做法不同。本篇對 pi 的事實查證不受影響，但讀者不應把第 1 節的 pi 雙層設計當成 K-harness 的做法。
+  6. **2026-11-18 第二輪：K-harness 是否使用 Pi 未查證。** 下架前的相依快照列有 Electron、React 與 MCP，未列 Pi 套件；這不足以排除外部程序、內嵌或其他整合，原始碼不可讀，不能斷定兩者架構不同。第 1 節的 Pi 雙層設計是本筆記提案，不是已確認的 K-harness 實作。
   7. 二手摘要說它「沿用各家官方訂閱與權限、不走 API 計費」，方向與第 1 節「只呼叫各家官方 CLI、不碰憑證」一致；實際怎麼接（呼叫 CLI、還是讀憑證）沒有原始碼可查，**未查證**。結論不變：暫不採納，`T-20261115-02` 維持不做。
 
 ---
