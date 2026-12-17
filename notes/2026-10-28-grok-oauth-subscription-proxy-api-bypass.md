@@ -4,6 +4,8 @@ title: "軟體計價機制繞過與 Client OAuth 鑑權破綻：Grok 訂閱轉�
 source_url: "https://www.facebook.com/share/p/1DUcM7oeus/"
 source_platform: "Facebook (大齡工程師 elderengineer)"
 author: "大齡工程師 (elderengineer)"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-28
 analyzed_by: "Antigravity"
 status: done
@@ -28,7 +30,8 @@ tags:
 
 - **來源連結**：[Facebook 粉專分享 (大齡工程師)](https://www.facebook.com/share/p/1DUcM7oeus/) ｜ [貼文原始永久連結](https://www.facebook.com/elderengineer/posts/1948273733284720/) ｜ [社群開源代表專案 (kimws/grok-oauth)](https://github.com/kimws/grok-oauth)
 - **核心作者**：大齡工程師（elderengineer，資深軟體架構師，專注於系統工程、商業軟體架構與資安機制評析）
-- **分析主題**：SaaS 軟體商業計價機制與 API 鑑權機制的結構性破綻、Grok 訂閱（SuperGrok / X Premium+）透過 Client OAuth 檔頭偽裝繞過官方付費 API、本地代理（grok-oauth proxy）轉為 OpenAI 相容介面驅動全體 Coding Agent 的運作機制、以及由此帶來的憑證外洩、服務條款封號、端點脆弱性與防禦架構（Client Attestation / mTLS）
+- **分析主題**：Grok 訂閱 OAuth 的本地代理行為、各 Coding Agent 的協議相容邊界，以及憑證、停權與外部端點風險。代理程式不能證明後端鑑權或計量被繞過，也不能證明全體工具相容。
+- **標題限制（2026-12-17）**：沿用歷史標題；其中「計價機制繞過」與「鑑權破綻」是原分析假設，不是已確認漏洞，證據邊界見第 1、2 節。
 - **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md`](./2026-10-28-multi-agent-team-dispatch-five-roads-going-li.md)（Going Li 四 Agent 派工協定：雲端 GOBOT 與最小權限專用 Token）
@@ -68,18 +71,18 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
 
 此評述直指當前 AI 產業中普遍存在的**「消費端訂閱 vs 開發者 API 計費鴻溝」**：
 1. **商業計價割裂**：xAI 針對終端用戶推出了 SuperGrok 或 X Premium/Premium+ 訂閱制（固定月費），提供充裕的模型對話額度；但對於開發者，官方 API（`api.x.ai`）採取高昂的 Pay-as-you-go（按 Token 計費），兩者帳務與憑證完全獨立。
-2. **鑑權端點破綻**：官方 Grok CLI 為了讓終端使用者能在命令列登入，採用了標準的 OAuth 2.0 PKCE 授權流程，並將取得的 Bearer Token 存放在本機 `~/.grok/auth.json`。然而，其後端會話代理端點（如 `https://cli-chat-proxy.grok.com/v1`）**僅依賴 HTTP 請求檔頭（Headers）來判斷客戶端身分**。
-3. **社群 Proxy 工具泛濫**（2026-11-16 更正：貼文沒有點名工具，作者附圖是 [`yetone/magpie`](https://github.com/yetone/magpie) 的路由畫面，magpie 可把已登入的 Grok 等訂閱當供應商給其他 Agent 用；以下列的是同類的小型專案，`kimws/grok-oauth` 查證只有 2 星，不是貼文主角）：社群開發者（如 `kimws/grok-oauth`、`dvcrn/grok-oauth-proxy`、`iCline` 等）迅速利用此機制建立本機轉接代理，將訂閱 Token 包裝成標準的 OpenAI 相容端點（`http://127.0.0.1:10541/v1`），使任何 Coding Agent（Claude Code、Codex、Hermes Agent、Antigravity、Cursor）皆能以零 API 成本消耗訂閱額度。
+2. **OAuth 代理行為與鑑權邊界**：官方 Grok CLI 為了讓終端使用者能在命令列登入，採用了標準的 OAuth 2.0 PKCE 授權流程，並將取得的 Bearer Token 存放在本機 `~/.grok/auth.json`。社群代理向會話端點（如 `https://cli-chat-proxy.grok.com/v1`）送出 OAuth 憑證與 CLI 特徵標頭；[代理端原始碼](https://github.com/kimws/grok-oauth/blob/main/src/upstream.ts)不能證明服務端只驗證這些資訊，後端完整鑑權與計量邏輯未確認。
+3. **社群 Proxy 工具泛濫**（2026-11-16 更正：貼文沒有點名工具，作者附圖是 [`yetone/magpie`](https://github.com/yetone/magpie) 的路由畫面，magpie 可把已登入的 Grok 等訂閱當供應商給其他 Agent 用；以下列的是同類的小型專案，`kimws/grok-oauth` 查證只有 2 星，不是貼文主角）：社群開發者（如 `kimws/grok-oauth`、`dvcrn/grok-oauth-proxy`、`iCline` 等）迅速利用此機制建立本機轉接代理，將訂閱 Token 包裝成標準的 OpenAI 相容端點（`http://127.0.0.1:10541/v1`），供具備相符協議的客戶端嘗試連線；不能保證所有 Coding Agent 相容或零成本。[專案風險聲明](https://github.com/kimws/grok-oauth#security-privacy-and-operational-cautions)明示帳號額度與限制仍適用，不能認定計量被繞過。
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                     Grok 訂閱繞過計價機制與本地 Proxy 轉接架構拓撲                              │
+│                     Grok OAuth 本地 Proxy：已知客戶端行為與未確認的後端邊界                              │
 ├─────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                 │
 │  [ 各類 Coding Agents ]                                                                         │
 │  (Claude Code / Codex / Hermes / Antigravity / Cursor)                                          │
 │      │                                                                                          │
-│      │ 標準 OpenAI 格式請求 (POST /v1/chat/completions)                                         │
+│      │ 依工具所需協議請求；相容性須逐一測試                                         │
 │      ▼                                                                                          │
 │  [ 本地 Proxy：grok-oauth ] (監聽 127.0.0.1:10541)                                              │
 │  ├─ 讀取本機憑證：~/.grok/auth.json (Access Token + Refresh Token)                               │
@@ -88,10 +91,10 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
 │      │                                                                                          │
 │      │ 帶偽裝檔頭之 HTTPS 請求 (Streamable SSE)                                                 │
 │      ▼                                                                                          │
-│  [ xAI 內部端點：cli-chat-proxy.grok.com/v1 ] ──(僅校驗 Header 與 Bearer)──► [ Grok 模型推理 ]  │
+│  [ xAI 內部端點：cli-chat-proxy.grok.com/v1 ] ──(後端完整驗證未確認)──► [ Grok 模型推理 ]  │
 │                                                                                                 │
 │  ─────────────────────────────────────────────────────────────────────────────────────────────  │
-│  [ 破綻本質 ]：商業層期望收取的高額 API 費用，被客戶端未綁定硬體指紋的 OAuth Token 徹底擊穿。     │
+│  [ 證據邊界 ]：代理送出 OAuth 與 CLI 標頭；不證明繞過鑑權、額度或計量。     │
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -102,7 +105,7 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
 ### 2.1 機制解構一：Client OAuth PKCE 與內部會話端點的鑑權邏輯
 - **授權流轉流程**：
   1. 使用者執行 `grok login` 或 `grok-oauth login`，在瀏覽器開啟 `https://auth.x.ai` 完成帳號驗證。
-  2. 授權伺服器透過回呼（Callback）簽發 `access_token` 與 `refresh_token`，存入 `~/.grok/auth.json`。
+  2. 瀏覽器回呼先帶回授權碼；客戶端再以授權碼與 PKCE verifier 向 token endpoint 換取 `access_token`、`refresh_token`，最後儲存至 `~/.grok/auth.json`（見[登入程式](https://github.com/kimws/grok-oauth/blob/main/src/oauth-login.ts)）。
   3. 一般官方開發者 API 預期呼叫 `https://api.x.ai/v1` 並使用靜態 `XAI_API_KEY`；但 CLI 專屬的 `cli-chat-proxy.grok.com/v1` 則接受上述 OAuth `access_token`。
 - **檔頭偽裝要素**：
   Proxy 工具在轉發請求時，注入了官方 CLI 相同的特徵檔頭：
@@ -115,12 +118,17 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
   x-grok-client-mode: cli
   Content-Type: application/json
   ```
-  後端端點僅檢驗該 Bearer Token 是否合法且處於有效期內，便放行模型推理串流，直接繞過了商業 API 的計量扣費閘道。
+  上述僅描述代理送出的請求，不足以還原後端驗證或計量流程；不能斷言只驗有效 token 或已繞過扣費。
 
-### 2.2 機制解構二：本地 OpenAI 相容層與 Coding Agent 生態的無縫對接
+### 2.2 機制解構二：本地相容層與各工具的協議邊界
 - **雙向協議轉換（Protocol Translation）**：
   - 本地 Proxy（如 `grok-oauth`）提供標準的 `/v1/chat/completions`、`/v1/models` 端點，並將下游 Coding Agent 發送的 OpenAI 格式請求轉換為 upstream 格式。
-  - 對於 Server-Sent Events (SSE) 串流回應，Proxy 進行逐塊（Chunk）透傳，完全滿足 Claude Code、Hermes 或 Codex 的即時交互需求。
+  - 串流透傳不等於完整相容。以下均未記錄客戶端版本、未做端對端測試，不能宣稱可直接使用：
+    - Claude Code：須滿足[官方閘道協議要求](https://code.claude.com/docs/en/llm-gateway-protocol#api-formats)，包含 Anthropic Messages；只提供 Chat Completions 不足，所需轉換層未驗證。
+    - Codex：現行[設定文件](https://developers.openai.com/codex/config-reference/)使用 Responses；代理雖有對應路由（見[server.ts](https://github.com/kimws/grok-oauth/blob/main/src/server.ts)），工具呼叫與串流功能仍未測。
+    - Hermes Agent：版本、所選供應商協議及所需轉換層未核實。
+    - Antigravity：版本、協議及所需轉換層未核實。
+    - Cursor：版本、協議及所需轉換層未核實。
 - **自動 Token 續期（Silent Token Refresh）**：
   - 當 upstream 回傳 `401 Unauthorized` 或 Access Token 即將過期時，Proxy 自動讀取 `auth.json` 中的 Refresh Token 發送 POST 至 `https://auth.x.ai/oauth/token`，並將更新後的憑證持久化回本機檔案，實現 Agent 側的完全無感。
 
@@ -134,10 +142,10 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
 │ 風險面向            │ 具體威脅與衝擊 (Consequences)                                    │
 ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
 │ 1. 憑證外洩風險     │ auth.json 含有明文 Refresh Token，若本機惡意程式讀取或誤加入 Git │
-│                     │ 將導致整個 xAI / X 帳號被劫持，包括綁定之付款卡資訊。            │
+│                     │ 可能遭授權範圍內的服務濫用；完整 X 帳號與付款資料權限未查證。            │
 ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
-│ 2. 服務條款與封號   │ 將個人訂閱額度高頻用於 Coding Agent 併發開發，極易觸發後端風控   │
-│                     │ 異常偵測，導致主帳號遭受封禁（Account Ban）且無法申訴。          │
+│ 2. 服務條款與封號   │ 使用訂閱代理可能涉及違規停權風險；沒有資料確認封號發生率，   │
+│                     │ 不能由單一回報推成極易封禁；官方條款設有停權申訴途徑。          │
 ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
 │ 3. 上游架構脆弱性   │ cli-chat-proxy 是未公開的內部端點，廠商隨時可加 WAF 驗證碼、更新 │
 │                     │ TLS 指紋或關閉端點，導致依賴該代理的工作流全面瞬間斷線（TBR）。  │
@@ -146,6 +154,8 @@ Facebook 知名技術專頁「大齡工程師」於 2026 年 10 月發文感嘆�
 │                     │ 均可任意濫用該連線發送請求，消耗用戶額度或刺探敏感提示詞。      │
 └─────────────────────┴──────────────────────────────────────────────────────────────────┘
 ```
+
+憑證風險取決於授權資源與 scope（權限範圍），不能擴張為整個帳號控制，見 [RFC 6749 §1、§3.3](https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3)。如認為帳號遭誤停權，可依[官方條款第 9 節 Appeals](https://x.ai/legal/terms-of-service)聯絡條款所列申訴窗口；不能寫成無法申訴。
 
 ---
 

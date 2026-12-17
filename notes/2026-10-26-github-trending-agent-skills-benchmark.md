@@ -4,6 +4,8 @@ title: "GitHub 萬星熱門 Agent Skills 實測評估：從矽谷大神技能包
 source_url: "https://www.threads.com/@good_job_ai/post/De22eZgE32F"
 source_platform: "Threads"
 author: "一股GoodJob (@good_job_ai)"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-26
 analyzed_by: "Antigravity"
 status: done
@@ -80,7 +82,7 @@ tags:
 ### 1.1 什麼是 Agent Skill？（Skill vs Prompt）
 隨著 Anthropic、Claude Code、Codex 與 Antigravity 全面支援 **Agent Skills 開放標準**，AI 擴充能力已從過去鬆散的「提示詞工程（Prompt Engineering）」走向**「工作流程式碼化（Workflow-as-Code）」**：
 - **Prompt** 僅是建議性文本，模型容易遺忘或產生幻覺偏離。
-- **Skill** 是一個具備標準結構的目錄（包含 `SKILL.md` 的 YAML 元數據、觸發條件、輸入邊界與可執行自動化腳本），強制 Agent 按照確定性規範步驟執行任務。
+- **Skill** 是以 `SKILL.md` 提供中繼資料與可重用指令的目錄，腳本及資源為選用；是否遵循、結果是否正確，仍須由執行環境與驗證確認。[官方規格](https://agentskills.io/specification)
 
 ---
 
@@ -113,7 +115,7 @@ tags:
  ┌──────────────────────────────────────┐  ┌──────────────────────────────────────┐
  │ 3. 前端工程型 (Vercel Best Practices)│  │ 4. 文件工件型 (Office/Docx/PDF 體系) │
  │ ・防範 React 瀑布流與伺服器元件濫用   │  │ ・解析與生成標準 Word/Excel/PDF/PPT  │
- │ ・整合 Playwright 前端自動化視覺測試 │  │ ・告別純文字雜亂輸出，交付正式報表   │
+ │ ・Playwright 可另外搭配，不屬此技能  │  │ ・告別純文字雜亂輸出，交付正式報表   │
  └──────────────────────────────────────┘  └──────────────────────────────────────┘
 ```
 
@@ -123,19 +125,21 @@ tags:
 | :--- | :--- | :--- | :--- |
 | **1. 工程紀律型**<br>（如 `superpowers`） | 包含 20+ 子模組（系統化除錯、TDD 流程、架構先於實作、代碼審查對抗） | 將資深軟體工程師的工作紀律代碼化，大幅降低 Agent 瞎猜與破壞性改動 | 規則繁多且嚴格，容易在小型單步任務中產生過度工程化（Over-engineering）延遲 |
 | **2. 元技能型**<br>（如 `skill-creator`, `find-skills`） | 遵循官方 YAML 格式生成自訂技能，透過自然語言在 GitHub 或技能市集搜尋可用擴充 | 賦予 Agent「自我擴充」與「搜尋工具」的能力，快速構建客製化流水線 | 依賴外部網路搜尋，若缺乏安全性審查可能載入惡意或低品質第三方腳本 |
-| **3. 前端工程型**<br>（如 `vercel-react-best-practices`） | 深度封裝 Next.js / React 效能規範，防範請求瀑布流；串接 Playwright 自動端對端測試 | 保證前端代碼品質符合現代標準，能自主點擊網頁驗證渲染結果 | 規則高度專精於特定框架，若非前端專案載入會白白佔用上下文 |
+| **3. 前端工程型**<br>（如 `vercel-react-best-practices`） | 提供 Next.js / React 效能規則，涵蓋請求瀑布流、資料載入與渲染最佳化 | 協助效能審查，不保證品質；Playwright 須另行搭配，不是此技能內建流程 | 規則高度專精於特定框架，若非前端專案載入會白白佔用上下文 |
 | **4. 文件工件型**<br>（如 Anthropic 官方 Office 4 件套） | 具備對 `.docx`、`.pptx`、`.xlsx` 與 `.pdf` 的標準程式化讀寫與樣式排版能力 | 產出標準企業級報告與簡報大綱，告別終端陽春純文字輸出 | 相依特定的 Python/Node 外部庫，若未配置執行環境易報錯 |
+
+[Vercel 官方技能原文](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md)提供效能指引，沒有上述瀏覽器測試流程。
 
 ### 2.2 核心工程警訊：Skill 膨脹與上下文退化（Skill Bloat & Context Degradation）
 （2026-11-16 註：本小節是本筆記的延伸論述，貼文沒有這些內容，也沒有量測數據。）
 
-許多開發者誤以為「Skill 裝越多，Agent 就越強」，實際上常見以下反效果：
+安裝數量不等於執行效果。以下區分官方載入方式與本筆記尚未量測的風險：
 1. **System Prompt 預算暴增**：
-   每個已安裝的 Skill 都會將描述注入初始上下文。若安裝數十個 Skill，模型在還沒開始處理使用者問題前，就已經燒掉上萬 Tokens。
+   依[官方載入模型](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work)，啟動載入可發現技能的中繼資料（約每技能 100 tokens），觸發後才讀本文，需要時再讀資源。數十個技能只能粗估為數千 tokens，須按實際內容量測，不能直接推成上萬 tokens。只搬移本文而仍可被發現，也不會消除中繼資料成本。
 2. **注意力稀釋（Attention Dilution）**：
-   隨著注入的指令規則增多，LLM 對核心任務提示詞的遵從度（Instruction Following）會顯著下降，產生「規則失憶」。
+   載入更多規則可能影響核心任務遵從度，但本筆記沒有對照實驗，不能宣稱已量得顯著退化或固定的遺忘門檻。
 3. **指令互斥與衝突（Directive Contradiction）**：
-   例如某些 Skill 要求「輸出必須極度簡短」，另一個 Skill 要求「必須詳細附上分步解釋」；兩個 Skill 同時被啟動時，Agent 會陷入邏輯混亂或反覆震盪。
+   例如某些 Skill 要求簡短，另一個要求詳解；同時啟動可能產生指令衝突，是否影響結果須另行測試。
 
 ---
 

@@ -4,6 +4,8 @@ title: "四 Agent 雲端與本機派工協定：Claude 拆單、Antigravity 審�
 source_url: "https://www.facebook.com/share/p/18BnwD3B6T/"
 source_platform: "Facebook (Claude Taiwan)"
 author: "Going Li (李國印)"
+written_by: "codex/gpt-6.2-sol@01a28185-7dcd-7691-bb84-caf97b4e6290"
+revised_at: 2026-12-17
 analyzed_at: 2026-10-28
 analyzed_by: "Antigravity"
 status: done
@@ -103,8 +105,8 @@ Going Li 提出了具備高度實戰價值的**「一棒接過，三棒同時派
 │                                              ▼                                                  │
 │                               [ 沉澱：做完回回寫共用記憶庫 ]                                    │
 │                               - HANDOFF.md + Obsidian 知識庫                                    │
-│                               - Hook: sync-claude-experience.py                                 │
-│                               - 下次任何隊員接手都不用重讀                                      │
+│                               - Hook: sync-claude-experience.py (轉述，未驗證)                                 │
+│                               - 同步及接手機制須另外驗證                                      │
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -113,6 +115,9 @@ Going Li 提出了具備高度實戰價值的**「一棒接過，三棒同時派
 ## 2. 深入技術拆解：三大核心實戰機制（Deep Dive）
 
 ### 2.1 機制一：派工單協定（Team-Dispatch Protocol）四步閉環
+
+本節是依貼文重建的概念流程，不是已驗證介面。下列 `dispatch` 指令沒有可查定義，只作概念示意，不能直接執行；Hook 名稱與同步行為也僅為筆記轉述、未驗證，見[派工規範第 1、8 節](../docs/multi-agent-parallel-dispatch-spec.md)。
+
 傳統多 Agent 協作常走「串列傳話筒」模式（A 傳給 B，B 傳給 C），極易產生上下文衰減與溝通內耗。Going Li 將其重構為四步驟原子派工流：
 
 1. **STEP 01 拆單（先列表，不先動手）**：
@@ -121,14 +126,14 @@ Going Li 提出了具備高度實戰價值的**「一棒接過，三棒同時派
    - **硬閘門（Hard Gate）**：人類輸入「派」字，指令才真正放行分發。
 2. **STEP 02 三棒同時派（各走各的通道，絕無一棒傳四手）**：
    - `GOBOT`：寫入 GitHub 專用派工檔，雲端每小時自主拉取。
-   - `Hermes`：命令列與 Discord 排程通道（`dispatch hermes --cron`）。
-   - `Antigravity`：寫入專用交接板（`dispatch antigravity`），下次啟動自動承接。
+   - `Hermes`：命令列與 Discord 排程通道（概念示意：`dispatch hermes --cron`，未驗證）。
+   - `Antigravity`：寫入專用交接板（概念示意：`dispatch antigravity`，未驗證），是否能於下次啟動承接須核實。
    - `Claude Code`：保留給核心編程與本機工具鏈。
 3. **STEP 03 回報（四態＋客觀證據）**：
    - 狀態標準化為四種：`完成`、`完成但有疑慮`、`需要資料`、`卡住`。
    - 恪守「事不出虛接、不盲寫」，必須附上執行結果證據；凡涉及對外推播或付款，一律暫停向人類確認。
 4. **STEP 04 沉澱（做完回記憶庫，免重複探索）**：
-   - 執行結果與踩坑教訓由 Hook（`sync-claude-experience.py`）自動同步至 `HANDOFF.md` 與 Obsidian。
+   - 筆記轉述由 Hook（`sync-claude-experience.py`）將結果同步至 `HANDOFF.md` 與 Obsidian；未取得腳本、檔名出處或執行證據，不能宣稱已自動落地。
    - 任何隊員後續接手時，先讀記憶庫即可接續工作，避免重蹈覆轍。
 
 ### 2.2 機制二：雲端 24 小時守護隊員（GOBOT）與最小權限架構
