@@ -21,15 +21,19 @@ tags:
   - google-cloud
   - adc
   - credential-hygiene
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
-# Gemini Notebook（前 NotebookLM）官方 API 與 MCP 預覽版評估：7 個工具只能寫入不能查詢、GCP ADC 憑證風險與實際用途界定
+# Gemini Notebook（前 NotebookLM）官方 API 與 MCP 預覽版評估：8 個管理與匯入工具、驗證方式與憑證風險
+
+> **2026-12-17 現況更新**：索引標題保留歷史版本的「7 個工具」，不代表現況。下方圖卡記錄屬 11 月來源轉述；[現行官方 MCP 文件](https://developers.google.com/notebook/docs/mcp) 已列 8 個工具及 PDF 上傳，不據此反推 11 月當時已支援。
 
 - **來源連結**：[Threads 貼文：@be.ai.curator](https://www.threads.com/@be.ai.curator/post/DfY954CkZ9V) ｜ [分享短網址](https://www.threads.com/share/BAbZwU2wnu)
 - **官方文件**：[Gemini Notebook API：Model Context Protocol (MCP)](https://developers.google.com/notebook/docs/mcp)、[Authentication](https://developers.google.com/notebook/docs/authentication)
 - **抓取時間**：2026-11-07（貼文 2026-11-06 發布；2026-11-16 重審時 2.1 萬次瀏覽、279 讚、13 則留言）
 - **歸屬集群**：集群 3（角色：`Google 研究工具 MCP 接入評估`）
-- **評估結論**：`🟡 消息屬實、目前僅支援寫入無查詢 API；已將靜態 Bearer Token 與 cloud-platform 全權 scope 風險轉為自動化稽核規則`
+- **評估結論**：官方 MCP 可管理筆記本、讀取中繼資料與匯入來源，尚無問答／摘要取回；已完成的靜態憑證稽核只代表本地提醒政策，`cloud-platform` 命中須複核最小權限，不代表已取得全專案權限。
 - **相關交叉參照**：
   - [`notes/2026-11-04-nicholas-lin-gcp-vertex-ai-amos-llmjacking.md`](./2026-11-04-nicholas-lin-gcp-vertex-ai-amos-llmjacking.md)（GCP 專案開 API、憑證外洩的風險鏈）
 
@@ -74,7 +78,7 @@ tags:
 ## 1. 貼文重點
 
 - Gemini Notebook（2026-07-16 起由 NotebookLM 改名；未查證，官方文件頁未見此說明）推出個人用官方 API 與 MCP 預覽版：AI 工具可以自己**建筆記本、加入網頁、有字幕的 YouTube、純文字**。
-- 作者自己標明限制：**不能問問題、不能產生語音摘要、不能傳 PDF，Workspace 帳號還不開放**。圖卡另列兩項：**不能刪除、不能接雲端硬碟**。
+- 作者在 11 月圖卡標明限制：**不能問問題、不能產生語音摘要、不能傳 PDF，Workspace 帳號還不開放**。圖卡另列 **不能刪除、不能接雲端硬碟**；其中 PDF 限制已過時，現況見第 2 節。
 - 圖卡列出的量：單一來源最多 50 萬字；免費 100 本／每本 50 個來源，Google AI Plus 200／100，Pro 500／300，Ultra 500／600（作者整理，未對照官方文件）。作者在留言說目前免費，之後額度跟著 Google 訂閱。
 - 作者主張：從額度分工角度，beta 免費值得先接，可分擔 Grok／Claude Code／Codex 研究影片的額度。
 - 值得留意的留言：
@@ -84,12 +88,13 @@ tags:
 ## 2. 查證官方文件（關鍵修正）
 
 - **端點**：`https://notebook.googleapis.com/mcp`，Streamable HTTP（JSON-RPC 2.0）。
-- **只有 7 個工具，全部是管理與匯入**：
+- **2026-12-17 官方列 8 個工具，屬管理、中繼資料讀取與匯入**：
 
 | 工具 | 作用 |
 | --- | --- |
 | `create_notebook`／`get_notebook`／`list_notebooks`／`update_notebook` | 建立、讀取中繼資料、列出、改名 |
 | `create_source` | 匯入網頁 URL、YouTube、純文字或 Markdown |
+| `upload_source` | 上傳 PDF 等支援檔案；MCP 單次上限 4 MiB，以 base64 傳送 |
 | `get_source`／`list_sources` | 查看來源中繼資料與處理狀態（`PROCESSING`／`ACTIVE`／`FAILED`） |
 
 - **沒有任何查詢、問答或取回摘要的工具**。所以 coding agent **無法**「先查筆記本再回答」。目前的流程只能是：
@@ -104,19 +109,21 @@ Agent ──create_source──► Gemini Notebook ──► 人在網頁 UI 問
 
 ## 3. 接入門檻與憑證風險
 
-作者圖卡把安裝寫成三步（個人 Gmail 先登入一次、複製官方 MCP 網址、貼給 AI 帶你裝），沒有提到下列前置條件。官方安裝流程要求：
+作者圖卡把安裝寫成三步（個人 Gmail 先登入一次、複製官方 MCP 網址、貼給 AI 帶你裝）。[官方驗證文件](https://developers.google.com/notebook/docs/authentication) 要求 OAuth Bearer token；ADC（自動尋找憑證）是本機開發捷徑，並非唯一方式。[MCP 快速入門](https://developers.google.com/notebook/docs/mcp) 採用：
 
 1. 一個 **GCP 專案**，並執行 `gcloud services enable notebook.googleapis.com`。
-2. 以 ADC 登入，scope 同時包含 `cloud-platform` 與 `notebook`。
+2. 在此 ADC 範例中登入，scope 同時包含 `cloud-platform` 與 `notebook`；這不是 API 必須申請兩者的規定。
 3. 用 `gcloud auth application-default print-access-token` 取得 Bearer token，**直接寫進 MCP 設定檔的 header**（官方範例甚至把 token 放在 `claude mcp add --header` 指令列）。
+
+官方也提供應用程式的 OAuth client 流程：在專案啟用 API、設定同意畫面與 OAuth client，僅請求 `https://www.googleapis.com/auth/notebook`，取得使用者授權後以 Bearer token 呼叫。不能把 ADC 範例中的廣泛 scope 當成唯一接入條件。
 
 風險與摩擦：
 
 - **憑證進指令列與設定檔**：與「API key、token 不進程式碼、指令列、對話」的硬閘門衝突。
-- **ADC 帶 `cloud-platform` 全權 scope**：本機一旦被竊（參照 Nicholas Lin 案的 AMOS 竊密鏈），拿到的是整個 GCP 專案權限，不只 Notebook。
+- **ADC 的廣泛 scope**：`cloud-platform` 是 OAuth 授權範圍，不會額外授予帳號原本沒有的 IAM（身分權限管理）權限；外洩影響取決於 scope、帳號既有權限及其他限制，不能推定取得整個專案權限。[Google Cloud 授權說明](https://docs.cloud.google.com/docs/authentication#authorization_methods_for_google_cloud_services)
 - **Access token 有效期短（Google OAuth 通常約 1 小時；文件未載明，屬 OAuth 一般行為）**：靜態寫入 header 會很快失效，要另外處理更新，否則會**默默失敗**。
 - **建了刪不掉**：這一版沒有刪除工具，agent 誤建或測試用的筆記本與來源，只能由人到網頁介面清理；批次匯入前要先想好命名與數量上限。
-- 若要試，應開一個**專用、未綁計費帳戶的 GCP 專案**，只開 `notebook.googleapis.com`，並用包裝腳本即時取 token，不把 token 寫入任何檔案。
+- 若要試，應用專用測試帳號與最小 IAM／OAuth 權限，搭配專用、未綁計費帳戶的專案；單獨另開專案不會隔離同帳號在其他專案的權限。應即時供應 token 並處理刷新，避免靜態憑證落入設定或日誌。
 
 ## 4. 評估
 
@@ -125,7 +132,7 @@ Agent ──create_source──► Gemini Notebook ──► 人在網頁 UI 問
 | 消息真實性 | ✅ 屬實，官方文件已上線 |
 | 對 coding agent 的實際價值 | 低：只能寫入，拿不回分析結果 |
 | 對人的價值 | 中：可讓 agent 批次把研究來源丟進筆記本，人再用 UI 問答、聽 Audio Overview |
-| 接入成本與風險 | 中高：GCP 專案、ADC 全權 scope、短效 token 管理 |
+| 接入成本與風險 | 需管理 GCP 專案、OAuth client 或 ADC、最小權限與短效 token；不能由 scope 單獨推定權限 |
 
 ## 5. 待辦
 
@@ -134,10 +141,10 @@ Agent ──create_source──► Gemini Notebook ──► 人在網頁 UI 問
 - [x] **`T-20261107-05`**｜**[優先級：中]** 擴充 `tools/verify_cloud_persistence_audit.py` 新增 MCP 設定檔靜態 Bearer／`ya29.` Token 與過寬 `cloud-platform` Scope 稽核器
   - **目標範圍**：`tools/verify_cloud_persistence_audit.py`、`tests/test_verify_cloud_persistence_audit.py`
   - **具體做法**：
-    1. 針對官方 Gemini Notebook MCP 教學將 `gcloud auth application-default print-access-token` 產出之短效 `ya29.*` Bearer Token 直接寫進 MCP 設定檔 `headers`／`args`（易外洩且 1 小時（文件未載明，屬 OAuth 一般行為）過期後靜默失效）與申請 `cloud-platform` 全權 scope 之風險，實作 `audit_mcp_config_credentials()` 與 `--audit-mcp-config` 參數。
+    1. 針對官方 ADC 範例把短效 Bearer Token 靜態寫進 MCP 設定檔 `headers`／`args` 的外洩與到期風險，實作 `audit_mcp_config_credentials()` 與 `--audit-mcp-config`；`cloud-platform` 僅作最小權限複核提醒，不推定帳號已具全專案權限。
     2. 支援攔截硬編碼 Bearer Token 與 `ya29.*` 憑證，同時放行環境變數佔位符（如 `${NOTEBOOK_ACCESS_TOKEN}`）。
   - **驗收標準（DoD）**：執行 python -m unittest tests/test_verify_cloud_persistence_audit.py 綠燈通過。
   - **完成日期**：2026-11-14
   - **實作紀錄 / 證據**：修正兩輪（2026-11-14）：MCP 設定的 env／headers 敏感鍵名與已知 token 樣式（ghp_、github_pat_、sk-、sk-ant-、xox、ya29.、AKIA）、url 查詢參數與 user:pass@ 都會報出；佔位符放行；壞 schema 回 2。原審查反例（短 Bearer、args 的 ya29.、陣列 schema）與 Opus 新繞過（env GITHUB_TOKEN、url access_token、X-API-Key）全部由 exit 0 變 1／2。 **搬移註記（2026-11-14）**：工具與測試已移至 [`SanHsien/agent-safety-checks`](https://github.com/SanHsien/agent-safety-checks)（保留 git 歷史）。
 
-> 備註：Gemini Notebook MCP 本身因目前 7 個工具僅支援寫入、無問答或取回摘要 API，暫不接入日常研究流水線；待官方新增查詢工具或 OAuth 自動刷新機制後再評估接入。
+> 備註：現行 8 個工具包含 PDF 上傳與中繼資料讀取，但仍無問答或取回摘要，暫不接入日常研究流水線。已移往 `SanHsien/agent-safety-checks` 的工具／測試尚須由整合者檢討：單獨命中 `cloud-platform` 的 HIGH 提醒不能作為全專案權限證明；本次未修改或重新驗證跨 repo 產出。

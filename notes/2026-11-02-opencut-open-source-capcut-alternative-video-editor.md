@@ -24,6 +24,8 @@ tags:
   - headless-rendering
   - generative-ui
   - code-as-video
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
 # OpenCut 開源 CapCut 替代品解析：97K Stars 多軌剪輯，以及重寫中的 Rust 核心、MCP Server 與無頭渲染規劃
@@ -55,12 +57,12 @@ tags:
   - #827（2026-06，開啟中、無人回覆）：使用者要求「能直接接上 Claude 做基本剪輯」的 API／CLI／Headless 模式——也就是這個功能當時還不存在。
   - #778（2026-04，開啟中）：提案做 Headless 渲染 SDK，明講 OpenCut 目前缺少程式化入口、AI agent 無法驅動它。留言裡 `JasonLovesDoggo` 指出 Rust 的合成、特效、遮罩 crate 已能脫離瀏覽器渲染；提案人 `lfzm` 回覆說盤點後 Rust 只涵蓋匯出流程約三成，其餘（影格描述、各類節點渲染、文字排版等）還在 TypeScript／Web API 裡。
   - #752（2026-03）：社群送的「MCP server」PR，已關閉、未合併。
-  - #867 是官方的里程碑項目（引擎核心＋Editor API＋外掛 API＋MCP Server＋Headless 執行環境），標題顯示這些是同一批規劃中的工作。
+  - [#867](https://github.com/OpenCut-app/OpenCut/issues/867) 是 `halfinamoon` 提出的社群 M1 設計，正文將自身方案定位為可與官方重寫整合的替代方案；不是官方里程碑或承諾。官方規劃以 [README Status](https://github.com/OpenCut-app/OpenCut#status) 或可確認的維護者公告為準。
 - **對分析的影響**：
   - **最大的更正**：原筆記把 MCP Server、Headless 模式、編輯器內腳本寫成「已內建」「正式列為一級架構公民」。依 README 與 issue，這些在重審當下都還沒推出。標題、分析主題、1.2 節、2.2 節、2.3 節與第 3 節已改成「規劃中」。
   - **2.3 節的指令 `opencut render --timeline … --quality 4k` 與 2.2 節的工具名稱（`split_clip`、`insert_track` 等）查無出處**，是分析者推測的寫法；Headless 模式尚未存在，所以這個指令目前不可能可用。已加註。
   - **fal.ai「深度整合」不成立**：README 只把 fal.ai 列為贊助者，沒有說時間軸能直接呼叫它生成素材。「Vercel OSS Program」在 README 找不到，已從贊助者移除並註明。
-  - **repo 結構查證屬實的部分**：`apps/web`、`apps/desktop`、`apps/api` 與 `crates/media` 確實存在；主要語言是 TypeScript；授權 MIT。依 #778 的留言，Rust 目前只涵蓋匯出流程的一部分，2.1 節「Rust 統一渲染核心」是目標而非現況，已加註。
+  - **版本區分（2026-12-17 更正）**：先前把 Classic 的 Next.js 與 Rust 匯出流程套到重寫版，不能沿用。Classic 的媒體核心在 `rust/`；重寫版 Web 為 Vite／TanStack Start，桌面與 API 尚屬起步架構，見第 2.1 節。目錄存在不能證明功能完成。
   - 星數：2026-11-16 查 GitHub API 為 98,637（筆記寫 97K，差異不大）。最後一次推送是 2026-09-24，重寫版已近兩個月沒有新提交。
   - 任務維持關閉；新資料讓「不做」的理由更充分——要驗證的 MCP 與 Headless 介面根本還沒發布。
 
@@ -84,6 +86,8 @@ OpenCut 自發布以來迅速引爆開源社群，其核心主張為：
 
 ## 2. 架構核心解構與技術深度
 
+下圖為規劃示意，不代表可用介面。Classic 與重寫版現況須分開：
+
 ```text
        ┌─────────────────────────────────────────────────────────────┐
        │                       AI Coding Agent                       │
@@ -93,42 +97,39 @@ OpenCut 自發布以來迅速引爆開源社群，其核心主張為：
                          Model Context Protocol (MCP)
                                       ▼
        ┌─────────────────────────────────────────────────────────────┐
-       │                    OpenCut MCP Server                       │
-       │   - 暴露 Timeline API (切分、拼接、調速、音量)              │
-       │   - 調用 AI 模型 (fal.ai 多模態圖像/視訊生成)               │
-       │   - 控制 In-Editor Scripting 腳本執行                       │
+       │              OpenCut MCP Server（官方規劃中）                │
+       │   - Timeline 工具名稱與行為：分析者推測                     │
+       │   - fal.ai 回填時間軸：分析者推測，未獲官方確認             │
+       │   - In-Editor Scripting：官方規劃中                         │
        └──────────────────────────────┬──────────────────────────────┘
                                       │
              ┌────────────────────────┴────────────────────────┐
              ▼ (GUI 互動模式)                                  ▼ (Headless 批次模式)
  ┌───────────────────────────────┐             ┌───────────────────────────────┐
- │   OpenCut 跨端前端 (Web/App)  │             │   Headless CLI / Runner       │
- │   - Next.js / TypeScript UI   │             │   - 無介面背景執行            │
- │   - 多軌視覺化時間軸 (Timeline)│             │   - 批次生成短影音            │
- │   - 即時預覽 (Canvas / WebGL) │             │   - 自動轉碼與壓製            │
+ │   重寫版 Web / 桌面起步架構  │             │   Headless（官方規劃中）      │
+ │   - Vite / TanStack Start     │             │   - CLI 與參數未確認          │
+ │   - GPUI 桌面目前只開視窗    │             │   - 批次生成為預期用途        │
+ │   - 不代表已完成剪輯功能     │             │   - 尚無可用介面保證          │
  └───────────────┬───────────────┘             └───────────────┬───────────────┘
                  │                                             │
                  └──────────────────────┬──────────────────────┘
                                         │
                                         ▼
        ┌─────────────────────────────────────────────────────────────┐
-       │             OpenCut Rust Core (crates/media)                │
-       │   - 跨端 GPU 合成引擎 (GPU Compositor)                      │
-       │   - 硬體加速解碼 (WebCodecs / FFmpeg 原生綁定)              │
-       │   - 特效與遮罩計算 (Filters & Masks)                        │
-       │   - 統一支援 Web (WASM)、Desktop (原生) 與 Mobile           │
+       │             Rust 跨端核心（官方規劃目標）                    │
+       │   - 不以目錄存在推定完整引擎已發布                         │
+       │   - 實際渲染介面須待官方程式碼與文件確認                   │
+       │   - Classic 現有媒體核心為另一套 rust/ 程式碼              │
+       │   - Classic 功能不能直接視為重寫版現況                     │
        └─────────────────────────────────────────────────────────────┘
 ```
 
 ### 2.1 雙層技術棧：TypeScript 上層生態 + Rust 底層運算核心
-OpenCut 在重構版架構中採行了清晰的職責劃分（目錄結構已查證存在；但依 issue #778 的討論，Rust 目前只涵蓋匯出流程約三成，其餘仍在 TypeScript，「Rust 統一渲染」是目標不是現況）：
-1. **上層應用層（`apps/`）**：
-   - `apps/web`：以 Next.js + TypeScript 構建的高響應性現代化前端，實現多軌時間軸拖曳、音訊波形繪製、文字樣式即時編輯。
-   - `apps/desktop`：原生桌面端封裝，支援跨 macOS、Windows、Linux 本地執行。
-   - `apps/api`：輕量 API 網關與遠端協同模組。
-2. **底層媒體引擎（`crates/media`）**：
-   - 由 Rust 開發的高效能 GPU 合成器（GPU Compositor），負責畫面疊加、透明度處理、關鍵影格（Keyframe）插值計算與視訊遮罩。
-   - 透過 WebAssembly（WASM）將 Rust 核心編譯至瀏覽器端，兼具 Web 的易部署性與接近原生的渲染性能。
+依 2026-12-17 官方程式碼查核，分為三層：
+
+1. **Classic 現有版本**：[Classic README](https://github.com/OpenCut-app/opencut-classic#project-structure) 的 Web 使用 Next.js，媒體核心在 `rust/`。#778 的 Rust 匯出占比是社群對當時版本的盤點，不是重寫版完成度。
+2. **重寫版目前程式碼**：[`apps/web/package.json`](https://github.com/OpenCut-app/OpenCut/blob/main/apps/web/package.json) 使用 Vite／TanStack Start；[`apps/desktop/README.md`](https://github.com/OpenCut-app/OpenCut/blob/main/apps/desktop/README.md) 說明 GPUI 桌面目前只開啟視窗；[`apps/api/src/index.ts`](https://github.com/OpenCut-app/OpenCut/blob/main/apps/api/src/index.ts) 僅有狀態、健康檢查與 echo，不能視為完整剪輯或遠端協同 API。
+3. **尚未發布的目標**：完整 Rust 跨端引擎、MCP、Headless 與腳本分頁以官方 README 的規劃為準；不能把 Classic 的功能套用到重寫版。
 
 ### 2.2 專為 AI Agent 設計的 MCP Server 架構
 > **2026-11-16 重審註記**：MCP Server 在 README 屬於「即將推出」，尚未發布；社群送過的 MCP PR（#752）沒有合併。本節的工具名稱（`split_clip` 等）、fal.ai 直通與腳本分頁的行為描述都是分析者的推測，沒有出處。
@@ -171,7 +172,7 @@ OpenCut **規劃中**的 Headless Mode（無頭渲染模式），目標是為自
   - **狀態**：⚪ 不做（維護者不用 OpenCut 剪片，上游也在快速變動；時間軸驗證器與 Prompt 範本沒有實際使用情境。）
   - **目標範圍**：`docs/opencut-video-editor-architecture-spec.md`（規範文檔；不修改其他專案程式）
   - **具體做法**：
-    1. 深入剖析 OpenCut 雙層架構（Next.js 前端 + `crates/media` Rust GPU 合成器）與 WASM 渲染管線。
+    1. 分開核對 Classic（Next.js + `rust/`）、重寫版（Vite／TanStack Start + GPUI 起步架構）與尚未發布的跨端渲染規劃，不把兩版混為同一架構。
     2. 規範 OpenCut MCP Server 的協議標準（包含時間軸操作、軌道管理、多模態模型擴展）。
     3. 詳解 Headless 無頭渲染模式的 JSON Schema 與命令列呼叫規範。
   - **驗收標準（DoD）**：產出 `docs/opencut-video-editor-architecture-spec.md`，具備標準 Markdown 結構與技術架構圖；以 `Test-Path docs/opencut-video-editor-architecture-spec.md` 驗證存在。

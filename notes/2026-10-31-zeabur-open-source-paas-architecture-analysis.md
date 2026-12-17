@@ -6,8 +6,8 @@ source_platform: "Threads (@cab_late) / GitHub (zeabur-oss/zeabur)"
 author: "CabLate (AI 實戰分享, @cab_late) / Zeabur"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
-written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "legacy/unknown@pre-review; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 status: archived
 cluster: "3"
 cluster_role: "端點資安與雲端基建"
@@ -198,7 +198,7 @@ Zeabur 的核心架構亮點在於**「降低認知負載（Low Cognitive Load�
 
 > 原同日筆記 `2026-10-31-zeabur-oss-installer-self-hosted-paas`（Threads `BAjeqlHOXc` / `oss.zeabur.com`，3 則留言）已於 2026-12-06 整併至此並登記於 `reviews/removed.json`。
 
-- **關站與自架核實摘要**：商業雲端服務宣布 2026-12-01 停止新註冊、2026-12-31 前全面關閉，核心資產以 Apache-2.0 釋出為 `zeabur-oss/zeabur`（無內部 DB / 無專有 CRD 之純 K8s 原生投影架構，搭配 `Zeabur Identity` WebAuthn/Passkeys）。官方 OCI Helm chart 為 `oci://ghcr.io/zeabur-oss/charts/zeabur`（網傳 `oss.zeabur.com/install.sh` 與 `charts.zeabur.com` 經 `2026-11-16` 實查皆無效／404；另「4GB+ RAM / 5 分鐘」亦未獲 README 證實）；社群提醒關站後長期漏洞修補不確定，若有自架需求應先比較 Coolify。
+- **關站與自架核實摘要**：依 [官方停運公告](https://zeabur.com/blogs/zeabur-is-shutting-down)，2026-10-17 起停止購買新專用伺服器與網域；12-01 起停用專用伺服器續約，既有伺服器依各自到期日停機，共享叢集服務暫停、可手動重啟以備份；12-31 全部專用伺服器與共享叢集停止運作。核心資產以 Apache-2.0 釋出為 `zeabur-oss/zeabur`（無內部 DB / 無專有 CRD 之純 K8s 原生投影架構，搭配 `Zeabur Identity` WebAuthn/Passkeys）。官方 OCI Helm chart 為 `oci://ghcr.io/zeabur-oss/charts/zeabur`（網傳 `oss.zeabur.com/install.sh` 與 `charts.zeabur.com` 經 `2026-11-16` 實查皆無效／404；另「4GB+ RAM / 5 分鐘」亦未獲 README 證實）；社群提醒關站後長期漏洞修補不確定，若有自架需求應先比較 Coolify。
 
 - [ ] **`T-20261031-19`**｜**[優先級：高]** 撰寫「Zeabur OSS 與 Installer 自建私有 PaaS 落地手冊：K3s 單機安裝、K8s 無狀態架構與資料備份遷移」收錄於 `docs/zeabur-oss-self-hosted-paas-guide.md`
   - **狀態**：⚪ 不做（目前沒有自建 PaaS 的需求，工具也沒有真實叢集可驗；原專案文件比二手手冊可靠。兩篇 Zeabur 筆記內容重疊，一起關閉，筆記留作參考。）

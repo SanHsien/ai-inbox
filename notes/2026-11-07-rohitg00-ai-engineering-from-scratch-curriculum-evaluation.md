@@ -21,6 +21,8 @@ tags:
   - mcp
   - reverse-engineering
   - local-grader
+written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
+revised_at: "2026-12-17"
 ---
 
 # AI Engineering from Scratch（rohitg00）開源教材深度評估：20 階段 542 堂課、18 個 AI 助教 Skills、80+ 本地評分專案，與繁中翻譯評估
@@ -67,7 +69,7 @@ tags:
   - Issue #585 顯示英文原文有不少未修的事實錯誤。評估結論原寫「高參考價值教材」，已加註「課文數字與敘述需自行對照原始論文，不可直接引用」，並在第 3 節補一條用法提醒。
   - 補上主文的總時數（320 到 340 小時）。星數為重審當下 79,117。
   - 2026-11-17 補讀：作者自己承認官網繁中不如 Google 翻譯完整，圖 4 的選單也多半是英文，與第 1 節「繁中只到網站介面、而且不完整」的判斷一致，不用改結論；手機版語系選單會被切掉，是實際使用上的小坑，已寫在上面。其餘 50 則沒有新資訊。
-  - 既有任務 `T-20261107-01` 借用的是 `tool-call-firewall` 與 `agent-trace-debugger` 兩個專案的設計，不依賴課文內容的正確性，範圍不受影響；不新增任務。
+  - 既有任務 `T-20261107-01` 借用 `tool-call-firewall` 與 `agent-trace-debugger`；2026-12-17 發現後者的 Token 語意曾被誤讀，完成產出須另行檢討，見第 4 節；本批不修改跨 repo 工具或任務狀態。
 
 ---
 
@@ -78,7 +80,7 @@ tags:
 | 超過 7.6 萬顆星、542 堂課、20 個階段、MIT 授權、總時數約 320 到 340 小時 | ✅ **屬實**：77,280 Stars，20 個階段（`phases/00` 至 `19`），542 堂課，支援 Python、TypeScript、Rust、Julia（總時數是貼文轉述，未另行查證） |
 | 整理成六冊電子書 | ✅ **屬實**：`book/volumes.json` 定義 6 冊（Foundations、Deep Learning、Language、LLMs、Agents、Production），Releases 提供編譯好的 PDF / EPUB |
 | 提供繁體中文入口，部分翻譯完整度需留意 | ⚠️ **查證細節**：`languages.json` 中 `zh`（簡體）設為 `"ci": true`（CI 自動翻譯課文與介面），但 **`zh-TW`（繁體中文）僅設 `"site": true`，未開啟 `"ci": true`**。這表示網站介面與 `i18n/zh-TW/README.md` 有繁中，但 542 堂課文主體不會由 CI 自動翻成繁體。另有社群貢獻者提交 6 個繁中課文翻譯 PR（[#564](https://github.com/rohitg00/ai-engineering-from-scratch/pull/564) 起，AI 翻譯加 AI 審查），2026-11-16 查詢時尚未合併 |
-| `npx skills add rohitg00/ai-engineering-from-scratch` 可裝進 Codex / Claude Code | ⚠️ **屬實但有副作用**：`skills/` 底下共有 **18 個 Skills**。一次安裝會把 18 個教學與圖表 Skills 全塞進 Agent 的技能清單，佔用每個 session 的啟動描述空間 |
+| `npx skills add rohitg00/ai-engineering-from-scratch` 可裝進 Codex / Claude Code | 可用安裝工具選取技能；先前記錄的 18 個是來源清單，並非必然全部安裝。[官方選項](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 支援互動選取、`--skill` 指定及專案安裝，全部安裝另有 `--all`；跨對話成本取決於安裝範圍與主機載入方式 |
 
 ---
 
@@ -109,7 +111,7 @@ rohitg00/ai-engineering-from-scratch
 1. **專項學習路線（`learning-paths/`）**：不必從 Phase 0 開始。現成路線包含 `model-context-protocol.json`（17 課）、`agent-skills.json`（5 課，含契約、探索、呼叫、沙箱邊界、可攜性評測）、`reverse-engineering.json`（Phase 13 第 32–45 課，從自編譯 ELF 開始讀）、`using-coding-agents.json`、`shaping-the-build.json`。
 2. **三個代表性挑戰專案（均附本地評分器 `scripts/project_test.py`）**：
    - `retrieval-evaluation-lab`（Python）：平均 NDCG 上升但單一查詢退化時，寫出逐查詢退化攔截器。
-   - `agent-trace-debugger`（TypeScript）：解析 JSONL trace、扣除父子重疊時間與重複計算的 token，抓出哪個 span 開始失敗或暴增 token。
+   - `agent-trace-debugger`（TypeScript）：解析 JSONL trace，扣除子區間聯集計算自身時間；Token 則是各 Span 自身用量，直接加總，不做父子去重。見 [專案規格](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/projects/agent-trace-debugger/project.json) 與 [參考實作](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/projects/agent-trace-debugger/solution/main.ts)。
    - `tool-call-firewall`（Rust + Python）：驗證呼叫信封、角色與路徑，實作綁定請求內容的單次授權收據（防止審批後竄改或重放）。這與本機的單向門審批、攔截器規格直接呼應。
 3. **6 份 101 手冊（`manuals/`）**：`a2a-101`、`docker-sandboxes-101`、`sglang-101`、`vllm-101`、`reverse-engineering-101`、`miles-101`。
 
@@ -117,7 +119,7 @@ rohitg00/ai-engineering-from-scratch
 
 ## 3. 為什麼不建議現在執行 `npx skills add`
 
-1. **描述區膨脹（推論，未實測）**：一次裝入 18 個 Skills，每次對話啟動都要載入這 18 個技能的說明；你日常用 Coding Agent 是做開發與調研，不是每輪都在上課。
+1. **依實際安裝評估成本（未實測）**：安裝工具可以只選所需技能、只裝在專案；不能假設一次必裝 18 個或每次對話都載入全部說明。是否增加啟動成本須核對實際選取、安裝範圍及主機載入方式。維持不預裝全套的偏好，有具體教學需求再評估單一技能。
 2. **額度消耗**：貼文作者自己也提醒「如果只是想閱讀教材，直接用官網即可，不需要安裝技能，使用 Codex 會消耗額度」。讓 Opus / Codex 一堂一堂帶讀課文，等於拿最貴的推論額度當電子書閱讀器。
 3. **最佳用法**：
    - **平時查閱**：直接開 [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com) 或下載 Releases 的 6 冊 EPUB / PDF。
@@ -134,9 +136,11 @@ rohitg00/ai-engineering-from-scratch
   - **目標範圍**：`tools/verify_tool_call_firewall.py`、`tests/test_verify_tool_call_firewall.py`
   - **具體做法**：
     1. 實作 `compute_request_digest()`、`issue_approval_receipt()` 與 `ToolCallFirewall`：將寫入操作審批收據綁定 `(tool, role, normalized_path, content_sha256)` 之 SHA-256 雜湊，阻斷審批後竄改內容（TOCTOU `DIGEST_MISMATCH`）、同一收據二次重放（`REPLAYED_RECEIPT`）、未授權角色與 `..` 路徑越界。
-    2. 實作 `analyze_trace_spans()`：合併重疊子 Span 時間區間（Interval Union）算出真實 `exclusive_duration_ms`，並扣除父子重複計算之 Token（`deduplicated_total_tokens`）。
+    2. 實作 `analyze_trace_spans()`：合併重疊子 Span 時間區間（Interval Union）計算 `exclusive_duration_ms`。上游 Token 為各 Span 自身用量，應直接加總；若另支援包含子層的累計用量，必須明確標示格式，不能依數值大小猜測後扣除。舊欄位 `deduplicated_total_tokens` 不代表上游本來要求 Token 去重。
   - **驗收標準（DoD）**：執行 python -m unittest tests/test_verify_tool_call_firewall.py 綠燈通過。
   - **完成日期**：2026-11-14
   - **實作紀錄 / 證據**：修正兩輪（2026-11-14）：digest 綁定整個 canonical call 並自行重算 content 雜湊；各工具欄位白名單，未知欄位拒絕；記錄已消費 digest，換 receipt_id 重送拒絕；拒絕絕對、磁碟機、UNC、ADS（含 :）、結尾點、保留裝置名路徑；未知工具預設拒絕。原審查與 Opus 新繞過（換 command／new_string、重送、src/x:evil.ps1）全部由 exit 0 變 1。限制：收據沒有簽章、consumed_digests 只存在單次程序，文件已寫明。 **搬移註記（2026-11-14）**：工具與測試已移至 [`SanHsien/agent-safety-checks`](https://github.com/SanHsien/agent-safety-checks)（保留 git 歷史）。
 
-> 備註：教材本身的 18 個教學 Skills 不預裝至本機全域環境，以免佔用每次對話啟動的技能描述空間；平時查閱課文與 `manuals/` 直接按本篇第 2 節索引取用。
+> **完成產出限制（2026-12-17）**：審查指出已搬往 `SanHsien/agent-safety-checks` 的工具按數值大小猜測父層是否含子層 Token，既有測試也僅涵蓋累計格式。上游自身用量例「父 100、子 40」正確總量應為 140，不能扣成 100。整合者須檢討工具並補自身／累計兩種明確格式的案例；本次只修筆記，未修改或重新驗證該 repo，歷史完成紀錄不代表此問題已修妥。
+
+> 備註：教材教學 Skills 不預裝至本機全域環境；如有需求，可選單一技能與專案範圍，按實際載入行為量測成本。平時查閱課文與 `manuals/` 直接按第 2 節索引取用。
