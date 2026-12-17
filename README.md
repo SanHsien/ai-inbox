@@ -64,11 +64,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 289 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 290 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-17 | ⚪ | [蔡明貴（阿貴校長）《Muse.ai「先問，才做」十四條安全規則》評估：同意疲勞、自鎖反饋與技術隔離邊界](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md) | `muse-bot`, `meta-muse`, `prompt-safety` | 0 / 0 |
+| 2026-12-17 | ⚪ | [周加恩（chiukaun）《Obsidian＋Claude Code 個人作業系統與 19-Agent 世紀帝國監控台》評估：純文字 SSOT、客製 UI 與技術債警訊](./notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md) | `obsidian`, `claude-code`, `multi-agent` | 0 / 0 |
 | 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
 | 2026-12-15 | 🔴 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 0 / 1 |
 | 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
@@ -97,7 +98,6 @@
 | 2026-12-09 | ⚪ | [lefthow《GTAI-1/flow-mcp 自動操作 Google Flow》評估：0 API 成本背後之 ToS 封號風險、Windows 未測狀態與不導入決議](./notes/2026-12-09-lefthow-gtai-flow-mcp-google-flow-eval.md) | `google-flow`, `mcp`, `playwright` | 0 / 0 |
 | 2026-12-08 | ⚪ | [人人都是產品經理《易安說AI：Graph Engineering 多 Agent 生產化組織架構》評估：Org/Work 雙圖分離與 HITL 邊界](./notes/2026-12-08-woshipm-yian-graph-engineering-org-work-eval.md) | `graph-engineering`, `loop-engineering`, `langgraph` | 0 / 0 |
 | 2026-12-08 | ⚪ | [Will 保哥《Claude 幫 Muse 按下上百次權限核可（AI-in-the-loop）》評估：審批疲勞與自動核可反模式](./notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md) | `muse-bot`, `claude-in-chrome`, `human-in-the-loop` | 0 / 0 |
-| 2026-12-08 | 🟢 | [Threads 評估：@rain.snoopy 轉述《別再建 AI Agent，改用 Skills 的 6 個層級》——Barry Zhang 軟硬體類比與 Boris Cherny「殘害效應（Hobbling）」消融原則](./notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md) | `anthropic`, `agent-skills`, `claude-code` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -321,6 +321,7 @@
 - Gemini自訂MCP：[Gemini網頁MCP與gemini-local-mcp](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md)
 - 6AI異質喚醒實測：[6AI異質喚醒與DO持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md)
 - 20繁中Skills包：[Haruka20繁中Skills工作流](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md)
+- ObsidianOS：[Obsidian＋CC個人OS](./notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
