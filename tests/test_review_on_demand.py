@@ -96,6 +96,21 @@ class OnDemandTest(PipelineBase):
         self.assertEqual(REVIEWER, note.meta["revised_by"])
         self.assertIn("本文主張 Y", self.note_path().read_text(encoding="utf-8"))
 
+    def test_reviewer_written_by_on_note_without_authors_is_removed(self):
+        """制度前的舊筆記沒有 written_by：審查者加上的那行拿掉，修稿照收（2026-12-19 有 4 篇因此被擋）。"""
+        import re
+        self.note_path().write_text(re.sub(r"(?m)^written_by:.*\n", "", self.note_path().read_text(encoding="utf-8"), count=1),
+                                    encoding="utf-8")
+        self.order = rp.WorkOrder(self.order.slug, self.order.lane, self.order.role, self.order.scopes,
+                                  rl.content_hash(self.note_path().read_text(encoding="utf-8")), self.order.reason)
+        add = lambda t: t.replace("\n---", f'\nwritten_by: "{REVIEWER}"\n---', 1)
+        try:
+            self.accept([{**FINDING, "fixed": True}], edit=add)
+        except rp.PipelineError as e:
+            self.assertNotIn("written_by", str(e))  # 其他驗證（例如缺作者）可以擋，但不能是 written_by 規則
+        text = self.note_path().read_text(encoding="utf-8")
+        self.assertNotIn(f'written_by: "{REVIEWER}"', text)
+
     def test_reviewer_cannot_delete_written_by(self):
         import re
         drop = lambda t: re.sub(r"(?m)^written_by:.*\n", "", t, count=1)

@@ -680,9 +680,14 @@ def accept_review(order, report, reviewer, revised, root, snapshot):
                 raise PipelineError("審查者不得修改任務狀態或移除任務")
             original_authors = re.search(r"(?m)^written_by:.*$", before)
             new_authors = re.search(r"(?m)^written_by:.*$", text)
-            if not original_authors or not new_authors:
+            if original_authors and not new_authors:
                 raise PipelineError("審查者不得刪除 written_by")
-            if original_authors.group() != new_authors.group():
+            if not original_authors:
+                # 制度前的舊筆記沒有 written_by：審查者加上的那行整行拿掉，維持原狀（審查者記在 revised_by）。
+                if new_authors:
+                    end = new_authors.end() + (1 if text[new_authors.end():new_authors.end() + 1] == "\n" else 0)
+                    text = text[:new_authors.start()] + text[end:]
+            elif original_authors.group() != new_authors.group():
                 # Codex 常照「改內容的人要加進 written_by」的舊習慣把自己加進去；審查者身分另記在 revised_by，
                 # 所以把這行還原成審前的值即可，修稿照收（2026-12-18 首輪有 5 篇因此整篇作廢）。
                 text = text[:new_authors.start()] + original_authors.group() + text[new_authors.end():]
