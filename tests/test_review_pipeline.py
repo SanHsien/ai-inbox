@@ -77,6 +77,28 @@ class LaneTest(PipelineBase):
         self.assertEqual([("codex", "audit")], [(o.lane, o.role) for o in orders])
         self.assertEqual("review", self.orders_after_first_only())
 
+    def test_conflicting_verdicts_on_unchanged_legacy_note_go_to_audit(self):
+        """免審舊筆記（內容等於基準）走另一條判斷，也要能看出衝突並派 audit（pstack 2026-12-19）。"""
+        self.write_note(written_by="")
+        legacy = {self.slug: rl.content_hash(self.note_path().read_text(encoding="utf-8"))}
+        self.add_review(verdict="changes_requested", corrections=1)
+        self.add_review(scope=list(rl.REQUIRED_SCOPES))
+        note = bi.parse_note(self.note_path())
+        st = rl.evaluate(note, legacy, bi.repo_today(), root=self.root)
+        self.assertTrue(st.flagged, st.needs)
+        self.assertEqual(["audit"], [o.role for o in rp.orders_for(note, st)])
+
+    def test_repeated_changes_requested_on_same_content_stops_auto_dispatch(self):
+        """停損：同一版連續退修 REDO_LIMIT 次就轉 fix 道，不再自動派 codex（desktop-sense 2026-12-19 白審 9 次）。"""
+        self.write_note()
+        for _ in range(rp.REDO_LIMIT - 1):
+            self.add_review(verdict="changes_requested", corrections=1)
+        self.assertEqual(["codex"], [o.lane for o in self.orders(bi.parse_note(self.note_path()))])
+        self.add_review(verdict="changes_requested", corrections=1)
+        orders = self.orders(bi.parse_note(self.note_path()))
+        self.assertEqual(["fix"], [o.lane for o in orders])
+        self.assertIn("暫停自動", orders[0].reason)
+
     def orders_after_first_only(self):
         self.setUp()
         self.write_note()

@@ -695,6 +695,8 @@ def _evaluate_exempt(note: bi.Note, st: ReviewState, reviews: list, idents: list
                     "筆記要照審查結論改，改完再審")
                 st.needs.append(f"筆記要照第 {i + 1} 筆的審查結論改 source_review")
                 since.append(_date(r["reviewed_at"]))
+        # 給 review_pipeline 判斷「同一版已有 pass 卻還有退修」的衝突（要派 audit），跟受管筆記同義
+        st.covered = {s for _, r in cur if r["verdict"] == "pass" for s in r.get("scope", [])}
     if not since:
         return st
     st.flagged = True
