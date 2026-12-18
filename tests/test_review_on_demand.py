@@ -24,8 +24,10 @@ class OnDemandTest(PipelineBase):
         self.state_dir = self.root / "state"
         self.order = rp.WorkOrder(self.slug, "codex", "review", list(rl.REQUIRED_SCOPES), self.sha(), "test")
 
-    def accept(self, findings=(), revised=True, verify=None, reviewer=REVIEWER):
+    def accept(self, findings=(), revised=True, verify=None, reviewer=REVIEWER, edit=None):
         text = self.note_path().read_text(encoding="utf-8").replace("本文主張 X", "本文主張 Y（一手來源：https://example.com）")
+        if edit:
+            text = edit(text)
         with patch.object(rp, "bi_main"), patch.object(rp, "verify_errors", return_value=verify or set()), \
                 patch.object(bi, "repo_today", return_value=dt.date(2026, 11, 23)):
             return rp.accept_review(self.order, report(findings=findings, verdict="changes_requested" if findings else "pass",
@@ -82,6 +84,25 @@ class OnDemandTest(PipelineBase):
         self.assertTrue(self.state(today=dt.date(2026, 11, 23)).reviewed)
         self.note_path().write_text(self.note_path().read_text(encoding="utf-8") + "\n下一次修改\n", encoding="utf-8")
         self.assertFalse(self.state().reviewed)
+
+    def test_reviewer_added_to_written_by_is_reverted_not_rejected(self):
+        """2026-12-18：Codex 修稿時把自己加進 written_by，還原該行、修稿照收，審查者只記在 revised_by。"""
+        import re
+        add_self = lambda t: re.sub(r"(?m)^(written_by:.*?)\"?$", lambda m: m.group(0).rstrip('"') + f'; {REVIEWER}"', t, count=1)
+        entry = self.accept([{**FINDING, "fixed": True}], edit=add_self)
+        self.assertEqual("pass", entry["verdict"])
+        note = bi.parse_note(self.note_path())
+        self.assertEqual(AUTHOR, note.meta["written_by"])
+        self.assertEqual(REVIEWER, note.meta["revised_by"])
+        self.assertIn("本文主張 Y", self.note_path().read_text(encoding="utf-8"))
+
+    def test_reviewer_cannot_delete_written_by(self):
+        import re
+        drop = lambda t: re.sub(r"(?m)^written_by:.*\n", "", t, count=1)
+        original = self.note_path().read_bytes()
+        with self.assertRaisesRegex(rp.PipelineError, "written_by"):
+            self.accept([{**FINDING, "fixed": True}], edit=drop)
+        self.assertEqual(original, self.note_path().read_bytes())
 
     def test_unfixed_findings_remain_changes_requested(self):
         entry = self.accept([{**FINDING, "fixed": False}])
