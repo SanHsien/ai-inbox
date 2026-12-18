@@ -600,6 +600,20 @@ class GovernanceTest(Base):
         note = self.write_note(written_by=f"{rl.LEGACY_AUTHOR}; {AUTHOR}")
         self.assertEqual([], self.state(note, legacy={self.slug: "0" * 64}).errors)
 
+    def test_review_revised_legacy_note_keeps_legacy_author(self):
+        """2026-12-19：舊筆記的現行內容就是審查紀錄裡的審＋修結果時，不要求把審查者加進 written_by。"""
+        for wb in ("", rl.LEGACY_AUTHOR):
+            self.setUp()
+            note = self.write_note(written_by=wb, extra_meta=f"revised_by: {REVIEWER}\nrevised_at: 2026-11-23\n")
+            legacy = {self.slug: "0" * 64}
+            author_errs = lambda st: [e for e in st.errors if "written_by" in e or "改的人" in e]
+            self.assertTrue(author_errs(self.state(note, legacy=legacy)), wb)
+            self.add_review(revision={"before_sha256": "0" * 64, "after_sha256": self.sha(), "revised_by": REVIEWER,
+                                      "diff": "-本文主張 W\n+本文主張 X"})
+            st = self.state(note, legacy=legacy)
+            self.assertEqual([], author_errs(st), (wb, st.errors))
+            self.assertEqual([rl.LEGACY_AUTHOR], [f"{a.runtime}/{a.model}@{a.session}" for a in st.authors])
+
     def test_legacy_placeholder_rejected_on_new_note(self):
         st = self.state(self.write_note(written_by=f"{rl.LEGACY_AUTHOR}; {AUTHOR}"))
         self.assertTrue(any("只能用在制度上線前" in e for e in st.errors), st.errors)

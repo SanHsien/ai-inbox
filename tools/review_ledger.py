@@ -553,7 +553,13 @@ def evaluate(note: bi.Note, legacy: dict[str, str], today: dt.date, root: Path |
     authors, bad = parse_identities(note.meta.get("written_by", ""))
     if any(a.runtime == "legacy" for a in authors) and slug not in legacy:
         st.errors.append(f"{name}: written_by 的 {LEGACY_AUTHOR} 只能用在制度上線前就有的筆記（reviews/{LEGACY_BASELINE_NAME}）")
-    if governed and authors and all(a.runtime == "legacy" for a in authors):
+    # 2026-12-19：舊筆記目前內容正是審查紀錄裡的審＋修結果時，修改者已記在 revised_by 與該筆紀錄，
+    # 審查者不進 written_by（避免變成自審），作者沿用 legacy 佔位。
+    review_revised = slug in legacy and any(
+        isinstance(r, dict) and r.get("revision") and r.get("content_sha256") == sha for r in reviews)
+    if review_revised and not bad and all(a.runtime == "legacy" for a in authors):
+        authors = [parse_identity(LEGACY_AUTHOR)]
+    elif governed and authors and all(a.runtime == "legacy" for a in authors):
         st.errors.append(f"{name}: 舊筆記的內容改過了，written_by 除了 {LEGACY_AUTHOR} 還要加上改的人（; <runtime>/<model>@<session>）")
     if backfill and not governed and not authors:
         authors = [parse_identity(LEGACY_AUTHOR)]
