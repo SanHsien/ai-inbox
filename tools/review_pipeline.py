@@ -82,9 +82,13 @@ def orders_for(note: bi.Note, st: rl.ReviewState) -> list[WorkOrder]:
     不再自動拆 chrome/codex 雙道引發全文雜湊乒乓；chrome 保留給手動補讀爭議留言時使用。"""
     base = dict(slug=note.slug, sha=st.content_sha256)
     record_errors = [e for e in st.errors if e != st.overdue_error and e not in st.task_errors]
-    if record_errors or any(n.startswith("修正後再審") for n in st.needs):
-        reason = "；".join(record_errors or [n for n in st.needs if n.startswith("修正後再審")])
-        return [WorkOrder(lane="fix", role="review", scopes=[], reason=reason, **base)]
+    if record_errors:
+        return [WorkOrder(lane="fix", role="review", scopes=[], reason="；".join(record_errors), **base)]
+    redo = [n for n in st.needs if n.startswith("修正後再審")]
+    if redo:
+        # 2026-12-18：審＋修合一後，舊流程留下的退修筆記不再等別人修，直接交給 codex 審查者照前次報告修正並複審。
+        return [WorkOrder(lane="codex", role="review", scopes=list(rl.REQUIRED_SCOPES),
+                          reason="前次退修，審＋修：" + "；".join(redo), **base)]
     missing = [s for s in rl.REQUIRED_SCOPES if s not in st.covered]
     if missing:
         return [WorkOrder(lane="codex", role="review", scopes=missing, reason="核心事實與任務影響查證（單道收斂）", **base)]
@@ -166,7 +170,8 @@ def build_prompt(note: bi.Note, order: WorkOrder, root: Path | None = None) -> s
     if prior and order.role == "review":
         parts += ["", "## 複審節省原則（重要）", "",
                   f"- 這篇已有前次審查報告（最近一份：`{prior[-1].relative_to(root).as_posix()}`）。",
-                  "- **只核對前次報告列出的退修項目與這次修改處**，確認已修正即可，不要從頭全文重審浪費 token。"]
+                  "- **只核對前次報告列出的退修項目與這次修改處**，不要從頭全文重審浪費 token。",
+                  "- 前次退修項目若還沒修正，照「工具」段的權限直接在筆記裡修正並附一手來源，findings 照列並標 `fixed`。"]
     if order.role == "audit":
         parts += ["", "## 覆核（audit）", "",
                   "你是第二層：除了照清單審，還要**逐條重驗前一位審查者的報告**，特別是把推算寫成事實、更正是否有一手出處。"

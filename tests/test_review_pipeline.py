@@ -60,10 +60,13 @@ class LaneTest(PipelineBase):
         orders = self.orders(note)
         self.assertEqual([("codex", list(rl.REQUIRED_SCOPES))], [(o.lane, o.scopes) for o in orders])
 
-    def test_changes_requested_goes_to_fix_lane(self):
+    def test_changes_requested_goes_to_codex_review_and_fix(self):
+        """2026-12-18 審＋修合一：退修筆記交給 codex 審查者直接修正並複審，不再等 fix 道。"""
         self.write_note()
         self.add_review(verdict="changes_requested", corrections=1)
-        self.assertEqual(["fix"], [o.lane for o in self.orders(bi.parse_note(self.note_path()))])
+        orders = self.orders(bi.parse_note(self.note_path()))
+        self.assertEqual([("codex", list(rl.REQUIRED_SCOPES))], [(o.lane, o.scopes) for o in orders])
+        self.assertIn("審＋修", orders[0].reason)
 
     def test_required_scopes_covered_produces_no_more_orders(self):
         self.write_note()
@@ -78,12 +81,12 @@ class LaneTest(PipelineBase):
         self.assertEqual([("codex", "audit")], [(o.lane, o.role) for o in orders])
         self.assertEqual(list(rl.REQUIRED_SCOPES), orders[0].scopes)
 
-    def test_flagged_legacy_note_goes_to_fix_lane(self):
-        """F7：免審舊筆記補審被要求修改，進預設佇列的 fix 道。"""
+    def test_flagged_legacy_note_goes_to_codex_review_and_fix(self):
+        """F7：免審舊筆記補審被要求修改，紀錄有錯就進 fix 道，否則交 codex 審＋修。"""
         note = self.write_note(written_by="")
         legacy = {self.slug: self.sha()}
         self.add_review(verdict="changes_requested", corrections=1)
-        self.assertEqual(["fix"], [o.lane for o in self.orders(note, legacy)])
+        self.assertEqual(["codex"], [o.lane for o in self.orders(note, legacy)])
 
     def test_task_closed_early_does_not_hide_the_review_order(self):
         """待審期間被結案的任務是另外的錯誤，不能讓這篇從 codex 道變成 fix 道而審不下去。"""
