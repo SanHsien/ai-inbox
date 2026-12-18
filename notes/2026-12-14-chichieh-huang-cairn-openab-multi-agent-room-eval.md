@@ -17,7 +17,7 @@ source_reviewed_at: "2026-12-14"
 source_images: 1
 source_replies: 8
 source_review_note: "2026-12-14 透過已登入瀏覽器完整讀取社團貼文全文（535 讚、48 留言、121 分享）、1 張架構圖與留言區關鍵討論串（含作者回覆 Orca/Cindy 差異、衝突處理原則與 3 個外連網址）；另對 Cairn-ink/cairn-memory（main@fdbdd7b）與 openabdev/openab-sb（main@09f7023）完成唯讀 shallow clone、README 核對與安全掃描。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "OpenAB共腦室"
 short_title: "Cairn記憶與OpenAB多代理室"
@@ -72,10 +72,12 @@ tags:
 
 ## 2. 可執行待辦事項（Action Items）
 
-- [ ] **`T-20261214-02`**｜**[優先級：低]** 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md`
+- [x] **`T-20261214-02`**｜**[優先級：低]** 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\openab-switchboard-vs-local-bridge-eval.md`（收錄於集群 3；純唯讀架構評估，不在本機安裝 `openab-sb` 或 `@cairn-ink/memory`）
   - **具體做法**：
     1. 分析 `openabdev/openab-sb@09f7023` 的「Outbound WebSocket（免開 Inbound Port）＋Per-Caller Allowlist＋Agent-to-Agent Room」模式，與 [`notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md`](2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md)（`gemini-local-mcp` 單機 Tailscale Funnel 直連）比較網路曝險與多機擴展性。
     2. 評估該模式對維護者現有 `agent-relay`（跨 Antigravity／Claude／Codex／Hermes 協作）與未來串接雲端 Agent（Muse／Dots）時，如何借鏡其 `audit.jsonl` 與隔離瀏覽器 profile 規範。
     3. 記錄 `Cairn-ink/cairn-memory` 對比現行 `C:\GitHub\agent-assets` Git SSOT 的記憶衝突與原生 Windows 支援邊界，明確界定不重複導入的理由。
   - **驗收標準（DoD）**：完成 `docs/openab-switchboard-vs-local-bridge-eval.md`，完整對比 Outbound Switchboard、Tailscale Funnel 與現有 `agent-relay`／`agent-assets` 邊界，未跨倉改動或安裝外部套件，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-19
+  - **實作紀錄 / 證據**：Codex 產出 `docs/openab-switchboard-vs-local-bridge-eval.md`（relay 897e815）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過

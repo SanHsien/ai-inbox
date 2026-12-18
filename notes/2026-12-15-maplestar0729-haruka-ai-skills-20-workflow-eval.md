@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-15"
 source_images: 0
 source_replies: 6
 source_review_note: "2026-12-15 透過已登入瀏覽器完整讀取社團貼文全文（2026-12-14 14:26 發表，66 讚、6 留言、9 分享）及全部 6/6 則留言；並對 maplestar0729/haruka-ai-skills（main@ffc2b7e）完成唯讀 shallow clone、README 與 _shared/review-spec.md 檢閱及安全掃描（EXIT=0）。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "20繁中Skills包"
 short_title: "Haruka20繁中Skills工作流"
@@ -70,10 +70,12 @@ tags:
 
 ## 2. 可執行待辦事項（Action Items）
 
-- [ ] **`T-20261215-01`**｜**[優先級：低]** 評估 `haruka-ai-skills` 之 Scope Audit 反合理化紅線與分層驗收設計，撰寫比較與借鏡建議至 `docs/haruka-ai-skills-review-spec-eval.md`
+- [x] **`T-20261215-01`**｜**[優先級：低]** 評估 `haruka-ai-skills` 之 Scope Audit 反合理化紅線與分層驗收設計，撰寫比較與借鏡建議至 `docs/haruka-ai-skills-review-spec-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\haruka-ai-skills-review-spec-eval.md`（收錄於集群 3；純唯讀規範對照評估，不覆蓋本機全域 skills 或引入其 Vue/NestJS 特定技術棧）
   - **具體做法**：
     1. 分析 `maplestar0729/haruka-ai-skills@ffc2b7e` 的 `_shared/review-spec.md`（Scope Audit 五分類、反合理化紅線、獨立未授權改動清單）、`layered-business-review`（靜態／實機／工程三軌蒐證）及 `meeting-task-extractor`（分離已核准與 `PROPOSED`/`UNKNOWN` 需求）。
     2. 對照現行 `ai-inbox` 審查準則與全域 `verification-protocol`／`systematic-debugging` 規範，盤點哪些設計已具備、哪些（例如顯式 `EXTRA`／範圍膨脹獨立檢查欄）具借鏡價值。
     3. 明確界定與本機環境不適用部分（如 `web-monolith-spec` 之 Vue 3／NestJS／Firebase 綁定）與保留純參考邊界。
   - **驗收標準（DoD）**：完成 `docs/haruka-ai-skills-review-spec-eval.md`，涵蓋關鍵技能對照表、Scope Audit 借鏡分析與採用邊界，未更動全域 skills 或外部倉庫，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-19
+  - **實作紀錄 / 證據**：Codex 產出 `docs/haruka-ai-skills-review-spec-eval.md`（relay 49260f4）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過

@@ -18,14 +18,14 @@
 | 2026-12-17 | ⚪ | [蔡明貴（阿貴校長）《Muse.ai「先問，才做」十四條安全規則》評估：同意疲勞、自鎖反饋與技術隔離邊界](../notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md) | `muse-bot`, `meta-muse`, `prompt-safety` | 0 / 0 |
 | 2026-12-17 | ⚪ | [周加恩（chiukaun）《Obsidian＋Claude Code 個人作業系統與 19-Agent 世紀帝國監控台》評估：純文字 SSOT、客製 UI 與技術債警訊](../notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md) | `obsidian`, `claude-code`, `multi-agent` | 0 / 0 |
 | 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](../notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
-| 2026-12-15 | 🔴 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](../notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 0 / 1 |
+| 2026-12-15 | 🟢 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](../notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 1 / 1 |
 | 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](../notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](../notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | 🟢 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](../notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 1 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](../notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](../notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](../notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
-| 2026-12-14 | 🔴 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](../notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 0 / 1 |
+| 2026-12-14 | 🟢 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](../notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 1 / 1 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](../notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](../notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🟢 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](../notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 2 / 2 |
@@ -306,7 +306,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 241 項）
+## 2. 已做任務明細（Done，共 243 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -551,6 +551,8 @@
 | `T-20261213-02` | 2026-12-18 | 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md` | Codex 產出 `docs/muse-find-a-way-fallback-eval.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過 | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](../notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) |
 | `T-20261213-03` | 2026-12-18 | 制定「網頁與內網工具隱藏 DOM（`display: none`）間接提示注入剝離與長期記憶污染清查規範」寫入 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md` | Codex 產出 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`（relay 合併 9873b41）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過 | [2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval](../notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) |
 | `T-20261214-01` | 2026-12-18 | 撰寫「Gemini 網頁版 Custom Apps 透過 `gemini-local-mcp`＋Tailscale Funnel 作為 Antigravity 額度備援之安全評估」至 `docs/gemini-web-custom-mcp-tailscale-eval.md` | Codex 產出 `docs/gemini-web-custom-mcp-tailscale-eval.md`（relay 合併 05354f2）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過 | [2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval](../notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) |
+| `T-20261214-02` | 2026-12-19 | 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md` | Codex 產出 `docs/openab-switchboard-vs-local-bridge-eval.md`（relay 897e815）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過 | [2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval](../notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) |
+| `T-20261215-01` | 2026-12-19 | 評估 `haruka-ai-skills` 之 Scope Audit 反合理化紅線與分層驗收設計，撰寫比較與借鏡建議至 `docs/haruka-ai-skills-review-spec-eval.md` | Codex 產出 `docs/haruka-ai-skills-review-spec-eval.md`（relay 49260f4）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過 | [2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval](../notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) |
 
 ## 3. 不做 / 已關閉任務明細（Archived，共 99 項）
 

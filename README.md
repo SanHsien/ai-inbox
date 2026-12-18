@@ -39,17 +39,16 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 342 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 241／⚪ 不做 99
+> 共 342 項任務：🔴 未做 0／🟡 進行中 0／🟢 已做 243／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261214-02` | 🔴 未做 | 低 | 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md` | `C:\GitHub\ai-inbox\docs\openab-switchboard-vs-local-bridge-eval.md`（收錄於集群 3；純唯讀架構評估，不在本機安裝 `openab-sb` 或 `@cairn-ink/memory`） | [2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | 2026-12-14 |
-| `T-20261215-01` | 🔴 未做 | 低 | 評估 `haruka-ai-skills` 之 Scope Audit 反合理化紅線與分層驗收設計，撰寫比較與借鏡建議至 `docs/haruka-ai-skills-review-spec-eval.md` | `C:\GitHub\ai-inbox\docs\haruka-ai-skills-review-spec-eval.md`（收錄於集群 3；純唯讀規範對照評估，不覆蓋本機全域 skills 或引入其 Vue/NestJS 特定技術棧） | [2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | 2026-12-15 |
+| *（目前沒有未完成任務）* | - | - | - | - | - | - |
 
-### 🟢 已做（241 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（243 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -75,14 +74,14 @@
 | 2026-12-17 | ⚪ | [蔡明貴（阿貴校長）《Muse.ai「先問，才做」十四條安全規則》評估：同意疲勞、自鎖反饋與技術隔離邊界](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md) | `muse-bot`, `meta-muse`, `prompt-safety` | 0 / 0 |
 | 2026-12-17 | ⚪ | [周加恩（chiukaun）《Obsidian＋Claude Code 個人作業系統與 19-Agent 世紀帝國監控台》評估：純文字 SSOT、客製 UI 與技術債警訊](./notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md) | `obsidian`, `claude-code`, `multi-agent` | 0 / 0 |
 | 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
-| 2026-12-15 | 🔴 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 0 / 1 |
+| 2026-12-15 | 🟢 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 1 / 1 |
 | 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](./notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | 🟢 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 1 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](./notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](./notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](./notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
-| 2026-12-14 | 🔴 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 0 / 1 |
+| 2026-12-14 | 🟢 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 1 / 1 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 | 2026-12-13 | 🟢 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 2 / 2 |
@@ -465,8 +464,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 139 份）
-<details><summary>展開查看全部 139 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 141 份）
+<details><summary>展開查看全部 141 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -550,6 +549,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/google-colab-cli-gpu-workflow.md`](./docs/google-colab-cli-gpu-workflow.md) | Google Colab CLI GPU 工作流與遠端推論安全規範 |
 | [`docs/grok-herdr-agents-bootstrap.md`](./docs/grok-herdr-agents-bootstrap.md) | Grok Bot + Herdr 統一工作目錄進入點與 AGENTS.md 起步驅動規範 |
 | [`docs/harness2-recursive-agent-harnessing-spec.md`](./docs/harness2-recursive-agent-harnessing-spec.md) | Harness² 雙層遞迴與 8 大模組演進及防弊規範 |
+| [`docs/haruka-ai-skills-review-spec-eval.md`](./docs/haruka-ai-skills-review-spec-eval.md) | Haruka AI Skills：Scope Audit 與分層驗收評估 |
 | [`docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`](./docs/hidden-dom-prompt-injection-and-memory-taint-defense.md) | 隱藏 DOM 提示注入與長期記憶污染防禦規範 |
 | [`docs/irrefutable-evidence-and-invalid-patterns-spec.md`](./docs/irrefutable-evidence-and-invalid-patterns-spec.md) | 無可辯駁證據（Irrefutable Evidence）與無效證據黑名單規範 |
 | [`docs/karpathy-rules-mechanical-hardening-spec.md`](./docs/karpathy-rules-mechanical-hardening-spec.md) | Karpathy 四原則工程加固指引：從 Prompt 到硬閘門 |
@@ -570,6 +570,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/nvidia-nemotron-transcribe-pipeline-spec.md`](./docs/nvidia-nemotron-transcribe-pipeline-spec.md) | NVIDIA Nemotron 3.5 Transcribe 語音辨識模型技術規格與 Windows 本機語音輸入適用性評估 |
 | [`docs/open-design-readonly-eval.md`](./docs/open-design-readonly-eval.md) | `nexu-io/open-design` 唯讀安全稽核與架構採納評估（`T-20261206-08`） |
 | [`docs/open-slide-windows-export-eval.md`](./docs/open-slide-windows-export-eval.md) | `open-slide`（`@open-slide/cli`）Windows 11 架構審查與簡報匯出路線評估 |
+| [`docs/openab-switchboard-vs-local-bridge-eval.md`](./docs/openab-switchboard-vs-local-bridge-eval.md) | OpenAB Switchboard、Funnel 與本機 relay 的架構邊界 |
 | [`docs/openai-plugin-submission-feasibility.md`](./docs/openai-plugin-submission-feasibility.md) | OpenAI Plugins（原 Apps SDK）上架可行性檢核表 |
 | [`docs/openui-vs-json-render-eval.md`](./docs/openui-vs-json-render-eval.md) | OpenUI Lang 與 json-render：唯讀選型 |
 | [`docs/oss-scanner-threat-model-and-sandbox-patterns.md`](./docs/oss-scanner-threat-model-and-sandbox-patterns.md) | Anthropic OSS Scanner 威脅模型契約與離線沙盒範式 |
