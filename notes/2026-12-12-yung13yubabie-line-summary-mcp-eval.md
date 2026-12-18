@@ -14,7 +14,7 @@ source_reviewed_at: "2026-12-12"
 source_images: 0
 source_replies: 0
 source_review_note: "2026-12-12 透過 GitHub API 與唯讀 clone 完整檢閱 yung13yubabie/line-summary（commit 52bbec984b04ab30973d67e16ab0a4615bf736e1，47 stars、9 forks、license: null），讀取 README.md、safety.py、key_extractor.py、line_mcp_server.py 及全倉目錄樹（61 檔），並執行 verify_agent_skill_pack_safety.py --pack 完成靜態安檢（EXIT=0，FAIL 0、REVIEW 3）。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "LINE本機唯讀MCP"
 short_title: "LINE本機唯讀摘要MCP"
@@ -32,7 +32,7 @@ tags:
 
 - **開源倉庫**：[`yung13yubabie/line-summary`](https://github.com/yung13yubabie/line-summary)（`47` stars、`9` forks、**`license: null`（無獨立 LICENSE 檔）**、HEAD `52bbec984b04ab30973d67e16ab0a4615bf736e1`、`2026-10-24`）
 - **分析日期**：`2026-12-12`
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`docs/claude-security-guidance-windows-setup.md`](../docs/claude-security-guidance-windows-setup.md)（Windows 本機安全邊界）
   - [`docs/mcp-skills-tasks-elicitation-governance.md`](../docs/mcp-skills-tasks-elicitation-governance.md)（MCP 工具治理與輸出邊界）
@@ -70,10 +70,12 @@ tags:
 
 ## 2. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261212-01`**｜**[優先級：低]** 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md`
+- [x] **`T-20261212-01`**｜**[優先級：低]** 唯讀評估 `yung13yubabie/line-summary`（`52bbec98`）之安全 MCP 邊界模式（不可變白名單、HMAC Scope 分頁、`_SafeCoreMCP` 錯誤遮罩）並驗證離線測試於 Windows 11 / Python 3.14 相容性，產出 `docs/line-summary-mcp-readonly-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\line-summary-mcp-readonly-eval.md`（收錄於集群 1；**僅執行隔離暫存目錄之離線單元測試 `tests/` 與模式萃取，嚴禁讀取本機真實 LINE 行程記憶體／`.edb` 資料庫，亦不寫入全域 Claude/Codex MCP 設定；因上游 `license: null`，僅摘要設計模式不直接搬運原始碼**）
   - **具體做法**：
     1. 於隔離暫存目錄執行完整 `tests/` 離線測試套件，絕不加 `--run-live-line`；真正讀取 LINE 記憶體與 `.edb` 的 `tests/test_integration.py` 帶有 `integration` 標記，未明確 opt-in 時會自動 skip。`tests/test_live_opt_in.py` 是驗證 opt-in 前不載入 live 模組的合成離線防線測試，必須保留並記錄結果；另記錄 Python 3.14 / Windows 11 相容性與覆蓋情況。一手來源：[離線防線測試](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/tests/test_live_opt_in.py)、[opt-in 閘門](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/tests/conftest.py)、[pytest 設定](https://github.com/yung13yubabie/line-summary/blob/52bbec984b04ab30973d67e16ab0a4615bf736e1/pytest.ini)。
     2. 萃取其四項安全設計（`settings.json` 不可變白名單、`safety.py` HMAC Scope Cursor、`item_exceeds_byte_budget` 不靜默跳過、`_SafeCoreMCP` 錯誤遮罩）與本庫 [`docs/mcp-skills-tasks-elicitation-governance.md`](../docs/mcp-skills-tasks-elicitation-governance.md) 對照。
     3. 寫入 `docs/line-summary-mcp-readonly-eval.md`（含無 LICENSE 法律邊界與資料出境警語），並通過 `python tools/verify_inbox.py`。
   - **驗收標準（DoD）**：完成 `docs/line-summary-mcp-readonly-eval.md`，含離線測試結果、四項安全模式對照表與授權／資料隱私邊界聲明，未讀取真實 LINE 資料庫或改動全域 MCP 設定，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-18
+  - **實作紀錄 / 證據**：Codex 產出 `docs/line-summary-mcp-readonly-eval.md`（relay 合併 23ecd14）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過

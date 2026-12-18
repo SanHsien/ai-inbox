@@ -16,7 +16,7 @@ source_reviewed_at: "2026-12-14"
 source_images: 0
 source_replies: 12
 source_review_note: "2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg4jOycDulf，2026-12-13 17:24 +08:00，1.9 萬瀏覽、116 讚、12 則回覆、4 轉發、62 分享）及全部 12 則留言；無附圖。另對留言區 @tokami1919 推薦之 shino369/gemini-local-mcp（main@13062cd）完成唯讀 shallow clone、原始碼檢閱與安全掃描。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "Gemini自訂MCP"
 short_title: "Gemini網頁MCP與gemini-local-mcp"
@@ -80,10 +80,12 @@ tags:
 
 ## 3. 可執行待辦事項（Action Items）
 
-- [ ] **`T-20261214-01`**｜**[優先級：低]** 撰寫「Gemini 網頁版 Custom Apps 透過 `gemini-local-mcp`＋Tailscale Funnel 作為 Antigravity 額度備援之安全評估」至 `docs/gemini-web-custom-mcp-tailscale-eval.md`
+- [x] **`T-20261214-01`**｜**[優先級：低]** 撰寫「Gemini 網頁版 Custom Apps 透過 `gemini-local-mcp`＋Tailscale Funnel 作為 Antigravity 額度備援之安全評估」至 `docs/gemini-web-custom-mcp-tailscale-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\gemini-web-custom-mcp-tailscale-eval.md`（收錄於集群 3；純唯讀規格與安全邊界評估，不在本機安裝背景排程或開啟常駐 Tailscale Funnel）
   - **具體做法**：
     1. 對照 [`notes/2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md`](2026-12-05-mr-evildoer-web-ai-local-mcp-bridge-eval.md) 與 `shino369/gemini-local-mcp@13062cd`，整理 Gemini Custom Apps 條件（英文介面、個人帳號、OAuth 2.1 + PKCE）及 `cloudflared` vs Tailscale Funnel 差異。
     2. 評估本機 Windows 11 環境若需於 Antigravity 額度耗盡時暫時切換至 Gemini 網頁版接手之最小權限配置（僅限隨需 `session.ps1`、`workspace` profile、`shell.enabled: false`、`allowedRoots` 鎖定單一專案目錄、禁止在同對話瀏覽外部不可信網頁）。
     3. 記錄 `pathGuard.ts` 與 `permissions.ts` 在 Windows 11 的防禦邊界及未覆蓋風險（例如隨需開啟期間公網 Funnel 暴露面與 `run_task` 白名單設計規範）。
   - **驗收標準（DoD）**：完成 `docs/gemini-web-custom-mcp-tailscale-eval.md`，涵蓋前後代橋接方案對照、Windows 11 最小權限配置規範與風險控管清單，未修改全域設定或啟動常駐 Funnel，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-18
+  - **實作紀錄 / 證據**：Codex 產出 `docs/gemini-web-custom-mcp-tailscale-eval.md`（relay 合併 05354f2）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過

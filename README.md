@@ -39,19 +39,17 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 342 項任務：🔴 未做 3／🟡 進行中 1／🟢 已做 239／⚪ 不做 99
+> 共 342 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 241／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261213-02` | 🟡 進行中 | 低 | 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md` | `C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法） | [2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | 2026-12-13 |
-| `T-20261214-01` | 🔴 未做 | 低 | 撰寫「Gemini 網頁版 Custom Apps 透過 `gemini-local-mcp`＋Tailscale Funnel 作為 Antigravity 額度備援之安全評估」至 `docs/gemini-web-custom-mcp-tailscale-eval.md` | `C:\GitHub\ai-inbox\docs\gemini-web-custom-mcp-tailscale-eval.md`（收錄於集群 3；純唯讀規格與安全邊界評估，不在本機安裝背景排程或開啟常駐 Tailscale Funnel） | [2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | 2026-12-14 |
 | `T-20261214-02` | 🔴 未做 | 低 | 撰寫「OpenAB Switchboard Outbound MCP 閘道與既有 `agent-relay`／`gemini-local-mcp` 架構對照」至 `docs/openab-switchboard-vs-local-bridge-eval.md` | `C:\GitHub\ai-inbox\docs\openab-switchboard-vs-local-bridge-eval.md`（收錄於集群 3；純唯讀架構評估，不在本機安裝 `openab-sb` 或 `@cairn-ink/memory`） | [2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | 2026-12-14 |
 | `T-20261215-01` | 🔴 未做 | 低 | 評估 `haruka-ai-skills` 之 Scope Audit 反合理化紅線與分層驗收設計，撰寫比較與借鏡建議至 `docs/haruka-ai-skills-review-spec-eval.md` | `C:\GitHub\ai-inbox\docs\haruka-ai-skills-review-spec-eval.md`（收錄於集群 3；純唯讀規範對照評估，不覆蓋本機全域 skills 或引入其 Vue/NestJS 特定技術棧） | [2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | 2026-12-15 |
 
-### 🟢 已做（239 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（241 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -77,14 +75,14 @@
 | 2026-12-15 | 🔴 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 0 / 1 |
 | 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](./notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
-| 2026-12-14 | 🔴 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 0 / 1 |
+| 2026-12-14 | 🟢 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 1 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](./notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](./notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](./notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
 | 2026-12-14 | 🔴 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 0 / 1 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 | 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
-| 2026-12-13 | 🟡 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 1 / 2 |
+| 2026-12-13 | 🟢 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 2 / 2 |
 | 2026-12-13 | ⚪ | [大齡工程師《Neon × Lean 4 形式化驗證 IRS 會計法規》評估：神經符號確定性閘門與「形式化忠實度／免人工背書」盲點](./notes/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval.md) | `lean-4`, `formal-verification`, `neuro-symbolic` | 0 / 0 |
 | 2026-12-13 | 🟢 | [Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 1 / 1 |
 | 2026-12-13 | ⚪ | [鄭安宏《Muse AI 信箱（@muse.ai）四種用法》評估：白手套詢價與名單分流提示詞、外部來信提示注入及帳號綁定風險](./notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 0 |

@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-13"
 source_images: 0
 source_replies: 2
 source_review_note: "2026-12-13 透過未登入瀏覽器完整讀取 Chichieh Huang 公開貼文全文（2026-12-12 10:00 +08:00 發表，98 心情、20 分享、0 附圖／影片）及全部 2/2 則留言與作者回覆（無登入牆）；同步透過 GitLab REST API 一手查證 `!280416` diff 與 `app/helpers/ai_context_helper.rb` 原始碼（merge commit `0cf55527da21f0bb5e70577feceb6c6e9af6b365`，2026-12-11T02:49:03Z 合併）、Mubelotix 揭露原文（blog.dera.page）及 HN #50843712。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "隱藏DOM注入防線"
 short_title: "GitLab隱藏指令注入評估"
@@ -105,10 +105,12 @@ tags:
 
 ## 3. 可執行待辦事項（Action Items）
 
-- [ ] **`T-20261213-03`**｜**[優先級：中]** 制定「網頁與內網工具隱藏 DOM（`display: none`）間接提示注入剝離與長期記憶污染清查規範」寫入 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`
+- [x] **`T-20261213-03`**｜**[優先級：中]** 制定「網頁與內網工具隱藏 DOM（`display: none`）間接提示注入剝離與長期記憶污染清查規範」寫入 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\hidden-dom-prompt-injection-and-memory-taint-defense.md`（收錄於集群 3；純唯讀防禦規格與檢查清單設計，不跨倉修改 `SanHsien/agent-safety-checks` 程式碼或全域 `AGENTS.md`）
   - **具體做法**：
     1. 以 GitLab `19.2+` `app/helpers/ai_context_helper.rb`（`class="gl-hidden"` `data-testid="ai-context"`、未鎖版 `raw?ref=HEAD` 外部連結、群組 `Custom instructions` 隱形注入與 MR `!280416` 修補後仍缺管理員開關）為基準案例，分析原始 HTML 擷取工具（`curl`／`Invoke-WebRequest`／DOM 轉 Markdown）與人類視覺畫面的信任落差。
     2. 制定三層防禦契約：(a) **擷取層隱藏節點剝離與可疑指令告警規則**（涵蓋 `display: none`、`visibility: hidden`、`hidden`/`aria-hidden`、`gl-hidden`/`sr-only`、零字級／透明字、HTML 註解中之祈使指令與外部未鎖版 `ref=HEAD` 連結）；(b) **內網與自架系統輸出零信任邊界**（內網 Issue／Wiki／報表文字一律視為不可信資料，禁止自動執行其推薦之外部工具安裝步驟）；(c) **長期記憶寫入隔離與污染回溯清查 SOP**（禁止將網頁／Issue 內嵌指引自動寫入 `MEMORY.md`、`AGENTS.md` 或路由記憶檔，並定義事件發生後的記憶檢索與清除流程，銜接 `docs/agent-memory-and-prompting-best-practices.md`）。
     3. 對照 `SanHsien/agent-safety-checks` 現行靜態技能包掃描能力，界定後續若要在 `agent-safety-checks` 增補 HTML／網頁擷取隱藏注入檢查器之輸入輸出介面建議。
   - **驗收標準（DoD）**：完成 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`，包含 GitLab `!280416` 前後實碼案例剖析、三層防禦契約（隱藏 DOM 剝離／內網零信任／記憶污染清查 SOP）與 `SanHsien/agent-safety-checks` 介面銜接建議，未跨倉改動外部檔案，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-18
+  - **實作紀錄 / 證據**：Codex 產出 `docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`（relay 合併 9873b41）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過

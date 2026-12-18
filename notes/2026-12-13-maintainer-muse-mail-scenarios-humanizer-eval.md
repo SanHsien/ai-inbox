@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-13"
 source_images: 0
 source_replies: 11
 source_review_note: "2026-12-13 完整讀取維護者提供之兩份本機 Markdown 檔（`Muse_實用功能_應用場景與__muse.ai_信箱全攻略.md` 93 行；`humanizer-zh-tw-整合提示詞.md` 260 行，整合自 2026-12-12 唯讀稽核後安裝之 MIT 授權 `humanizer-zh-tw` 技能並排除浮水印清理功能，全文收錄於 `templates/muse-humanizer-zh-tw-prompt.md`）。同日並透過瀏覽器完整讀取凱文大叔（@cai.chengkai）Threads 雙段串文（Part 1 `Dg1chkskg36` 於 2026-12-12 12:28 +08:00 發布，7.6 萬瀏覽、427 讚、68 留言；Part 2 `Dg1dit2EkBX` 於 2026-12-12 12:37 +08:00 發布，17 讚、1 留言；正文 0 附圖，受未登入牆限制僅讀取頂部 3 串共 11/69 則留言與回覆），並對兩座推薦 GitHub 倉庫進行隔離唯讀檢閱與靜態安檢：`kevintsai1202/muse-find-a-way`（HEAD `1cd80f6f1790eb74ad7983b1a5e10422246b69e9`，MIT，`verify_agent_skill_pack_safety.py --pack` EXIT=0、22 檔、FAIL 0、REVIEW 2）與 `kevintsai1202/Humanizer-zh-TW`（HEAD `51d4c48f9469ac35d30d9aae35bb82690c9593f9`，MIT，EXIT=0、35 檔、FAIL 0、REVIEW 2）。"
-status: pending
+status: done
 cluster: 1
 cluster_role: "Muse攻略與雙技能"
 short_title: "Muse攻略與換路去AI味"
@@ -123,18 +123,22 @@ tags:
 
 ## 2. 可執行待辦任務
 
-- [ ] **`T-20261213-01`**｜**[優先級：低]** 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md`
+- [x] **`T-20261213-01`**｜**[優先級：低]** 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目）
   - **具體做法**：
     1. 先修正輸入範本第 9.2 節：允許「手機」與「行動電話」，不得將「手機」列入自動替換候選；並先取得上游原文，於範本或明確隨附的授權檔補齊完整 MIT 著作權與許可聲明、來源及修改說明（目前缺件未完成）。完成後才抽出第 9.2 節詞彙對照與第 5 節（31 條模式）中具台灣用語／標點特徵的規則（對照 `kevintsai1202/Humanizer-zh-TW` commit `51d4c48f`）。
     2. 對照 `docs/speak-human-tw-assessment.md` 第 4 節 47 組詞表，標註「已覆蓋」「新增候選」「需語境人工審查（防誤殺專名／技術詞）」。
     3. 依結果寫入 `docs/muse-humanizer-zhtw-vocab-diff.md`，附 MIT 授權聲明供後續決定是否轉入 `SanHsien/zhtw-vocab-guard`。
   - **驗收標準（DoD）**：完成 `docs/muse-humanizer-zhtw-vocab-diff.md`，含完整對照表、反例邊界說明與 MIT 授權聲明，未更動外部倉庫設定或納入浮水印模組，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-18
+  - **實作紀錄 / 證據**：Codex 產出 `docs/muse-humanizer-zhtw-vocab-diff.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
 
-- [ ] **`T-20261213-02`**｜**[優先級：低]** 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md`
+- [x] **`T-20261213-02`**｜**[優先級：低]** 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法）
   - **具體做法**：
     1. 對照 `skills/find-a-way/SKILL.md`、`routes.md`、`vetting.md` 與本庫 `templates/agent-reach/SKILL.md`（偏重中國大陸平台）及 `docs/source-review-sop.md`。
     2. 盤點可借鏡之台灣在地公開檢索路由（Dcard/PTT/台灣新聞/政府資料開放平臺/比價站等）、拒絕遙測時的「換路 vs 繞過」決策樹，以及防假引文／防腦補摺疊留言的交付前對帳規則。
     3. 明確列出與本庫硬閘門衝突或需限縮處（第三方唯讀 viewer 零信任與外傳網址隱私風險、`r.jina.ai` 外傳限制、禁止自改 `AGENTS.md`）。
   - **驗收標準（DoD）**：完成 `docs/muse-find-a-way-fallback-eval.md`，含台灣公開路由對照表、防編造對帳檢核項、安全紅線分析與完整 MIT 授權聲明，未更動全域 `AGENTS.md` 或外部倉庫，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-18
+  - **實作紀錄 / 證據**：Codex 產出 `docs/muse-find-a-way-fallback-eval.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
