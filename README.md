@@ -64,11 +64,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 294 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 295 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
+| 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](./notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |
 | 2026-12-18 | ⚪ | [蕭新晟《不給步驟、直接丟 5–8 倍加速目標讓 AI 改首頁（7.11 倍）》評估：目標導向探索與 Reward Hacking 風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md) | `prompt-engineering`, `performance-optimization`, `reward-hacking` | 0 / 0 |
 | 2026-12-18 | ⚪ | [數位時代／Thariq Shihipar《AI Agent 協作 5 步驟：降熵規格訪談、HTML 原型與分段驗收》評估：複雜新專案可控工作流](./notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md) | `prompt-engineering`, `workflow`, `claude-code` | 0 / 0 |
 | 2026-12-17 | ⚪ | [tamio.tsiu《AI 瀏覽器調校家用 Wi-Fi（400→820 Mbps／93→25 ms）》評估：變更控制 Prompt 逆向產出與內網安全邊界](./notes/2026-12-17-tamio-tsiu-ai-wifi-optimization-prompt-eval.md) | `prompt-engineering`, `wifi`, `networking` | 0 / 0 |
@@ -97,7 +98,6 @@
 | 2026-12-10 | 🟢 | [Gary Hsieh《romanticamaj/cinematic-deck》評估：離線單檔 3D 電影簡報引擎、Recap Slide 閘門與 Contact Sheet 審圖迴圈](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md) | `cinematic-deck`, `three-js`, `slides` | 1 / 1 |
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](./notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](./notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
-| 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -247,6 +247,7 @@
 - 音訊轉寫字幕流：[Podcast轉寫與AI字幕流](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md)
 - 3D離線簡報引擎：[CinematicDeck3D簡報評估](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md)
 - Astra雲端MV省點：[Astra×Suno雲端MV架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md)
+- ColabH3小劇場：[Antigravity串Colab跑H3](./notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md)
 - 10大AI剪輯清單：[10大AI剪輯Skill實查](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
@@ -465,8 +466,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 134 份）
-<details><summary>展開查看全部 134 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 136 份）
+<details><summary>展開查看全部 136 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -549,8 +550,10 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/google-colab-cli-gpu-workflow.md`](./docs/google-colab-cli-gpu-workflow.md) | Google Colab CLI GPU 工作流與遠端推論安全規範 |
 | [`docs/grok-herdr-agents-bootstrap.md`](./docs/grok-herdr-agents-bootstrap.md) | Grok Bot + Herdr 統一工作目錄進入點與 AGENTS.md 起步驅動規範 |
 | [`docs/harness2-recursive-agent-harnessing-spec.md`](./docs/harness2-recursive-agent-harnessing-spec.md) | Harness² 雙層遞迴與 8 大模組演進及防弊規範 |
+| [`docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`](./docs/hidden-dom-prompt-injection-and-memory-taint-defense.md) | 隱藏 DOM 提示注入與長期記憶污染防禦規範 |
 | [`docs/irrefutable-evidence-and-invalid-patterns-spec.md`](./docs/irrefutable-evidence-and-invalid-patterns-spec.md) | 無可辯駁證據（Irrefutable Evidence）與無效證據黑名單規範 |
 | [`docs/karpathy-rules-mechanical-hardening-spec.md`](./docs/karpathy-rules-mechanical-hardening-spec.md) | Karpathy 四原則工程加固指引：從 Prompt 到硬閘門 |
+| [`docs/line-summary-mcp-readonly-eval.md`](./docs/line-summary-mcp-readonly-eval.md) | LINE 摘要 MCP 唯讀安全評估 |
 | [`docs/live-subtitle-pc-eval.md`](./docs/live-subtitle-pc-eval.md) | `steve19860004/live-subtitle-pc` 唯讀架構審查：指定 App 音訊、`Breeze-ASR-26` 台語管線與授權邊界 |
 | [`docs/llm-usage-tracker-windows-eval.md`](./docs/llm-usage-tracker-windows-eval.md) | `ninedter/llm-usage-tracker` 四家採集器資安審查與 Windows 11 相容性評估 |
 | [`docs/llmjacking-cloud-defense-spec.md`](./docs/llmjacking-cloud-defense-spec.md) | 雲端算力竊盜防禦：LLMJacking、AMOS 與延遲式自動停用 |
