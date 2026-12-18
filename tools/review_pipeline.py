@@ -709,8 +709,9 @@ def accept_review(order, report, reviewer, revised, root, snapshot):
                        source_ref=f"codex thread {ident.session}",
                        snapshot=local, revision=revision)
         bi_main(root)
-        if verify_errors(root):
-            raise PipelineError("審修後 verify_inbox 失敗，已還原，不入帳")
+        errors = verify_errors(root)
+        if errors:
+            raise PipelineError("審修後 verify_inbox 失敗，已還原，不入帳：" + "；".join(sorted(errors)[:5]))
     except Exception as exc:
         local.restore()
         if isinstance(exc, PipelineError):
