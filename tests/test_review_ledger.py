@@ -127,6 +127,10 @@ class Base(unittest.TestCase):
         (self.root / "notes").mkdir()
         (self.root / "reviews").mkdir()
         self.slug = "2026-11-22-test-note-1"  # 第一筆審查者是 REVIEWER 時不會被抽查（historical_sample）
+        # claim 待審筆記會寫「要求審查」：指到暫存目錄，不要寫進本機真正的審查狀態（2026-12-17 曾漏出一筆）
+        env = unittest.mock.patch.dict(os.environ, {"AI_INBOX_REVIEW_STATE": str(self.root / "state")})
+        env.start()
+        self.addCleanup(env.stop)
 
     def tearDown(self):
         self._tmp.cleanup()
