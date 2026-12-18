@@ -2,11 +2,12 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 299 篇，最新在前）
+## 1. 全庫分析筆記索引（共 300 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](../notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
+| 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](../notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](../notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
 | 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](../notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](../notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |
