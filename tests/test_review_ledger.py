@@ -419,7 +419,9 @@ class HashHidingTest(Base):
         legacy, errors = rl.load_legacy()
         self.assertEqual([], errors)
         frozen = [n for n in bi.load_notes() if legacy.get(n.slug) == rl.content_hash(n.path.read_text(encoding="utf-8"))]
-        self.assertGreater(len(frozen), 100)
+        # 只是防呆：確認基準有載到、真的有凍結筆記可檢查。審＋修（2026-12-18 起）每改一篇舊筆記就少一篇凍結，數量會一路降，
+        # 不要當成內容規格；降到個位數才代表基準或雜湊算法壞了。
+        self.assertGreater(len(frozen), 20)
         for note in frozen:
             for task in note.tasks:
                 if task.done:

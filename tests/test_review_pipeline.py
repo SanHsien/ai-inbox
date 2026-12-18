@@ -68,6 +68,21 @@ class LaneTest(PipelineBase):
         self.assertEqual([("codex", list(rl.REQUIRED_SCOPES))], [(o.lane, o.scopes) for o in orders])
         self.assertIn("審＋修", orders[0].reason)
 
+    def test_conflicting_verdicts_on_same_content_go_to_audit(self):
+        """2026-12-19：同一版內容先 changes_requested 後 pass，review pass 推翻不了，要派 audit 才能審完。"""
+        self.write_note()
+        self.add_review(verdict="changes_requested", corrections=1)
+        self.add_review(scope=list(rl.REQUIRED_SCOPES))
+        orders = self.orders(bi.parse_note(self.note_path()))
+        self.assertEqual([("codex", "audit")], [(o.lane, o.role) for o in orders])
+        self.assertEqual("review", self.orders_after_first_only())
+
+    def orders_after_first_only(self):
+        self.setUp()
+        self.write_note()
+        self.add_review(verdict="changes_requested", corrections=1)
+        return self.orders(bi.parse_note(self.note_path()))[0].role
+
     def test_required_scopes_covered_produces_no_more_orders(self):
         self.write_note()
         self.add_review(scope=["facts", "evidence", "task_impact"])

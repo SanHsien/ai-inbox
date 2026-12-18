@@ -87,7 +87,10 @@ def orders_for(note: bi.Note, st: rl.ReviewState) -> list[WorkOrder]:
     redo = [n for n in st.needs if n.startswith("修正後再審")]
     if redo:
         # 2026-12-18：審＋修合一後，舊流程留下的退修筆記不再等別人修，直接交給 codex 審查者照前次報告修正並複審。
-        return [WorkOrder(lane="codex", role="review", scopes=list(rl.REQUIRED_SCOPES),
+        # 2026-12-19：同一版內容已有 pass 卻還有未推翻的 changes_requested＝判定衝突，只有 audit pass 能推翻；
+        # 再派 review 只會一直 pass 卻永遠審不完（pstack 白審了 5 次）。
+        role = "audit" if st.covered else "review"
+        return [WorkOrder(lane="codex", role=role, scopes=list(rl.REQUIRED_SCOPES),
                           reason="前次退修，審＋修：" + "；".join(redo), **base)]
     missing = [s for s in rl.REQUIRED_SCOPES if s not in st.covered]
     if missing:
