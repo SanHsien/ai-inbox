@@ -6,7 +6,7 @@ source_platform: "Threads (@jackiechin073) / GitHub"
 author: "jackie (@jackiechin073)（疑為轉譯海外貼文，原串未標出處，未查證）"
 analyzed_at: 2026-11-08
 written_by: "codex/gpt-6.2-sol@01a281ea-2d5b-7e90-84a6-2fefb1fd89f5"
-revised_at: "2026-12-17"
+revised_at: "2026-12-18"
 analyzed_by: "Antigravity"
 status: archived
 cluster: "2"
@@ -25,6 +25,7 @@ tags:
   - anti-slop
   - threads
   - monetization-policy
+revised_by: "codex/gpt-6.1-sol@01a2893f-4655-79f0-8056-b9faca64164f"
 ---
 
 # 評析 Threads 爆款「Claude 8 條提示詞 90 天 YouTube 變現」：泛用角色提示詞的淺層缺陷、搬運破綻與工業級 Agent Skill 實證對照
@@ -113,9 +114,9 @@ Threads 作者 `@jackiechin073` 發布引流貼文：
 - 真正的頻道優化必須仰賴**精確數據管道（Data Pipeline）**：將 YouTube Studio 導出的真實秒級觀眾留存率（Audience Retention Export）、各流量來源（Browse vs Suggested vs Search）CTR 與回訪率注入，而非向 AI 詢問通用定義。
 
 ### 2.3 缺陷三：忽視 YouTube 官方的內容政策與 YPP 審核紅線
-- 宣稱「90 天變現」與「全流程 AI 做視頻」，忽略了 YouTube 對 **「不具備原創教育/評論價值的純自動化重複內容（Ineligible Repetitive / Auto-generated Content）」** 的嚴格打擊。
-- 官方政策：[YouTube 頻道營利政策（YPP）](https://support.google.com/youtube/answer/1311392)含大量製作／重複內容（repetitious content）的規範。
-- 若依照該流程批量由 AI 寫腳本、AI 配音、AI 湊圖剪輯，在申請加入 YouTube 合作夥伴計劃（YPP）時極易遭到「重複內容（Repetitious Content）」拒絕營利。
+- 宣稱「90 天變現」與「全流程 AI 做視頻」不足以證明符合營利政策；審核仍須檢視實際成片與頻道內容，不能僅依使用 AI 的製作流程判定。
+- 官方政策：[YouTube 頻道營利政策（YPP）](https://support.google.com/youtube/answer/1311392)的「Generic or Repetitive Content」規範要求影片之間有實質內容差異，並提供創意、教育或其他價值；[YouTube 官方政策說明](https://support.google.com/youtube/blog/356734251/response-to-creator-questions-about-ypp-policies-july-2025?hl=en-AU)也明示，使用 AI 的頻道仍可符合營利資格。
+- 若實際成片大量套用通用模板、影片之間差異很小，且缺乏原創觀點或實質價值，可能不符合上述營利政策。本筆記未評估實際成片與頻道，也沒有該 AI 製作流程的拒絕率資料，因此無法判定其遭拒機率，更不能保證 90 天內通過 YPP。
 
 ---
 

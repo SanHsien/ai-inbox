@@ -1,6 +1,6 @@
 ---
 id: 2026-11-06-threads-facebook-post-income-claim-fact-check
-title: "Threads「臉書發文賺得比月薪多」貼文查核：作者自曝後台數據反證、複製貼上農場訊號與副業引流話術"
+title: "Threads「臉書發文賺得比月薪多」貼文查核：後台證據不足、複製貼上農場訊號與副業引流話術"
 source_url: "https://www.threads.com/@museta1023/post/DfV_eKhn4ZV"
 source_platform: "Threads (@museta1023)"
 author: "@museta1023"
@@ -21,12 +21,13 @@ tags:
   - side-hustle-scam-signal
   - rpm
 written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
-revised_at: "2026-12-17"
+revised_at: "2026-12-18"
+revised_by: "codex/gpt-6.1-sol@01a2893d-3046-7de3-804b-67502c956895"
 ---
 
 # Threads「臉書發文賺得比月薪多」貼文查核：後台證據不足、複製貼上農場訊號與副業引流話術
 
-> **2026-12-17 修正**：索引標題保留原版本；其中「數據反證」不是本篇修訂後的結論。目前證據不足以支持月收入宣稱，也不足以否定它。單篇收益不能代表帳號整月收入。
+> **2026-12-18 複審修正**：索引標題與正文統一為證據不足。目前證據不足以支持月收入宣稱，也不足以否定它。單篇收益不能代表帳號整月收入；[Meta 官方收益指標](https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/)以符合收益資格的瀏覽為分母，本篇的總瀏覽換算不可直接視為官方收益率。
 
 - **來源連結**：[Threads 貼文：@museta1023](https://www.threads.com/@museta1023/post/DfV_eKhn4ZV) ｜ [分享短網址](https://www.threads.com/share/_sWStvKhI)
 - **抓取時間**：2026-11-06（貼文 2026-11-05 發布；2026-11-16 重審時顯示 18 萬次瀏覽、1,268 讚、177 則留言）
@@ -75,7 +76,7 @@ revised_at: "2026-12-17"
     - 其餘新讀到的是「謝謝」「了解」「可以教一下嗎」這類。
 - **對分析的影響**：
   - 圖片數據逐項核對無誤，第 2 節的 RPM 換算不用改。表格原寫「新增追蹤」，圖上欄位是「追蹤人數」，已改。
-  - `luffy_yunn` 的 8 萬粉實測回報補進第 2 節，作為「比月薪多」不成立的第二個佐證。
+  - `luffy_yunn` 自述 8 萬粉絲、月入難破一萬，補進第 2 節；僅為未獨立驗證的個人經驗轉述，不能作為否定其他帳號月收入的佐證。
   - `yueyuknows` 的觀察與第 4 節「非原創內容會被限制收益」同方向，已補進第 3 節。
   - 第 3 節原引的「也沒那麼多其實」這則留言，重審時未登入頁面看不到，改寫成目前讀得到的留言。
   - 互動數更新為重審當下的數字。結論（不衍生任務）不變。
