@@ -64,10 +64,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 293 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 294 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
 | 2026-12-18 | ⚪ | [蕭新晟《不給步驟、直接丟 5–8 倍加速目標讓 AI 改首頁（7.11 倍）》評估：目標導向探索與 Reward Hacking 風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md) | `prompt-engineering`, `performance-optimization`, `reward-hacking` | 0 / 0 |
 | 2026-12-18 | ⚪ | [數位時代／Thariq Shihipar《AI Agent 協作 5 步驟：降熵規格訪談、HTML 原型與分段驗收》評估：複雜新專案可控工作流](./notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md) | `prompt-engineering`, `workflow`, `claude-code` | 0 / 0 |
 | 2026-12-17 | ⚪ | [tamio.tsiu《AI 瀏覽器調校家用 Wi-Fi（400→820 Mbps／93→25 ms）》評估：變更控制 Prompt 逆向產出與內網安全邊界](./notes/2026-12-17-tamio-tsiu-ai-wifi-optimization-prompt-eval.md) | `prompt-engineering`, `wifi`, `networking` | 0 / 0 |
@@ -97,7 +98,6 @@
 | 2026-12-10 | ⚪ | [Magic Ai art／巫昆誼《Meta Muse AI 台灣正式上線實測》評估：10 秒分段生成、中文口播缺陷與 Google/Meta 連接器邊界](./notes/2026-12-10-magic-ai-art-meta-muse-ai-taiwan-launch-eval.md) | `muse-bot`, `meta-muse`, `ai-video` | 0 / 0 |
 | 2026-12-10 | ⚪ | [駱君昊《Muse 透過 Tailscale + Agentic Windows MCP 遠端操作 Editkin》評估：整機權限暴露風險與不導入決議](./notes/2026-12-10-hao0321-muse-tailscale-windows-mcp-editkin-eval.md) | `muse-bot`, `windows-mcp`, `tailscale` | 0 / 0 |
 | 2026-12-09 | ⚪ | [PoOnce 拆解《Meta 官方 Threads 推薦與回覆演算法》評估：回覆即獨立貼文、推進討論訊號與主題聚焦](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) | `threads`, `meta`, `algorithm` | 0 / 0 |
-| 2026-12-09 | ⚪ | [Leo Chang《Hermes＋Gemini 4 Hydrogen 接管 Chrome 數位考古》評估：時間錨點反查推理、93.4% 快取長鏈探索與瀏覽器隔離邊界](./notes/2026-12-09-leo-chang-hermes-gemini4-hydrogen-digital-archaeology-eval.md) | `hermes-agent`, `gemini-4-hydrogen`, `prompt-caching` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -247,6 +247,7 @@
 - 音訊轉寫字幕流：[Podcast轉寫與AI字幕流](./notes/2026-12-06-raymondhouch-podcast-ai-transcription-subtitle-eval.md)
 - 3D離線簡報引擎：[CinematicDeck3D簡報評估](./notes/2026-12-10-romanticamaj-cinematic-deck-3d-skill-eval.md)
 - Astra雲端MV省點：[Astra×Suno雲端MV架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md)
+- 10大AI剪輯清單：[10大AI剪輯Skill實查](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
