@@ -1,0 +1,64 @@
+---
+id: "2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval"
+title: "Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本"
+source_url: "https://www.threads.com/@dustin_gmat/post/DhAsQXwmMQE"
+source_urls:
+  - "https://www.threads.com/share/HrwX7ZI2F"
+  - "https://www.threads.com/@dustin_gmat/post/DhAsQXwmMQE"
+  - "https://www.threads.com/@dustin_gmat/post/DhCiHdVmD6Y"
+  - "https://www.threads.com/@dustin_gmat/post/DhAlSn9GF6i"
+source_platform: "Threads (@dustin_gmat)"
+author: "Dustin GMAT (@dustin_gmat)"
+analyzed_at: "2026-12-19"
+analyzed_by: "antigravity"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+source_review: partial
+source_reviewed_at: "2026-12-19"
+source_images: 1
+source_replies: 3
+source_review_note: "2026-12-19 透過未登入瀏覽器完整讀取主貼文（DhAsQXwmMQE，2026-12-16 21:17 +08:00，1.1 萬瀏覽、146 讚、352 分享）、附圖對比流程圖全文及作者補充引用串文（DhAlSn9GF6i，自述改版一個月後子代理花費降 60%）；未點擊外部 AMA 報名網站。"
+status: archived
+cluster: 3
+cluster_role: "規則瘦身宣告式"
+short_title: "Harness規則瘦身宣告式"
+tags:
+  - agent-harness
+  - claude-md
+  - declarative-prompting
+  - guardrails
+  - context-optimization
+  - threads
+---
+
+# Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本
+
+- **來源串文**：[Dustin GMAT Threads 主文（`DhAsQXwmMQE`）](https://www.threads.com/@dustin_gmat/post/DhAsQXwmMQE)（短網址 `https://www.threads.com/share/HrwX7ZI2F`，`2026-12-16 21:17 +08:00` 發表；`1.1 萬` 瀏覽、`146` 讚、`18` 轉發、`352` 分享）＋[引用實測串文（`DhAlSn9GF6i`）](https://www.threads.com/@dustin_gmat/post/DhAlSn9GF6i)
+- **分析日期**：`2026-12-19`
+- **當前狀態**：`⚫ 已歸檔 (Archived)`（方法論與清理提示詞案例，無開源倉庫；與本機 `AGENTS.md` 瘦身原則及既有 `agent-safety-checks` 機械防線相符，不另開待辦）
+- **相關交叉參照**：
+  - [`notes/2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md`](2026-12-06-agents-md-lean-rules-marcos-hernanz-astra-eval.md)（精簡 `AGENTS.md` 與避免過度規定步驟之對照）
+  - [`notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md`](2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md)（放手結果目標 vs 不可逆安全紅線邊界）
+  - [`notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md`](2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md)（開工前先對齊終態與驗收標準）
+
+---
+
+## 0. 核心方法論：「錯了收得回來嗎？」分桶瘦身術
+
+針對 AI 規則檔「只增不減、踩坑就打補丁、換情境就規則互打」導致訂閱額度消耗加劇的問題，作者提出以**可逆性（Reversibility）**與**確定性**為基準的三分桶重構法，並附帶一組可直接讓 Agent 自我掃描 `harness`／`skill`／退件對話紀錄的清理指令：
+
+| 規則分桶 | 判斷依據 | 重構做法 |
+| --- | --- | --- |
+| **1. 不可逆／工具怪癖** | 金流、對外寄信、權限擴張、無法復原之刪改、環境怪癖 | **原封保留硬步驟**；凡能轉成機械檢查者，優先抽成自動化腳本／Hook。 |
+| **2. 可逆且具確定性** | 固定格式檢查、索引重建、重複性驗證步驟 | **直接寫成腳本**，從自然語言提示詞移出，不再每次消耗推論 Token 照本宣科。 |
+| **3. 可逆且需彈性判斷** | 開發路徑、重構策略、一般產出過程 | **改為「宣告式」**：主規則只留**最終狀態、不可碰紅線、驗收標準、實作範例**；舊步驟細則搬入附錄並保留 Git 還原點。 |
+
+### 開工前「三行對齊」守則
+- 在 `CLAUDE.md`／`AGENTS.md` 加入前置契約：「遇到目標還沒對齊的任務，先問清楚最終狀態希望看到什麼，設定好驗收標準跟測試再開工。」
+- 大任務先讓 Agent 回報「**要成立什麼／不能碰什麼／怎麼驗收**」，人類點頭後中間不微操過程。
+
+---
+
+## 1. 自述實測成效與邊界註記
+
+- **作者自述成效（`DhAlSn9GF6i`，改版 1 個月後）**：分類器拒絕率、Hook 阻擋率、工具錯誤率大幅下降，子代理花費減少 `60%`（註：屬作者個人經驗分享，貼文未公開具體前後對照基準數據與專案規模）。
+- **與本機安全工程的合拍點**：附圖特別警告「**先別一口氣全刪光，也別把金流、寄信、權限一起放手；先留還原點、搬附錄再瘦身**」，準確補上了單純追求「讓開不管過程」易誤傷硬閘門的缺口。
