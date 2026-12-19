@@ -77,7 +77,9 @@ def is_social(note: bi.Note) -> bool:
     return any(h in url for h in SOCIAL_HOSTS) or platform in SOCIAL_PLATFORMS
 
 
-REDO_LIMIT = 3  # 同一版內容連續退修幾次後停止自動審＋修
+# 同一版內容連續退修幾次後停止自動審＋修；查不到來源的原因排除後（例如網頁搜尋限額解除），
+# 可用環境變數 AI_INBOX_REVIEW_REDO_LIMIT 暫時放寬重跑一次（cron 會另起程序，所以用環境變數不用改常數）。
+RETRY_FIX_LIMIT = int(os.environ.get("AI_INBOX_REVIEW_REDO_LIMIT", "3"))
 
 
 def orders_for(note: bi.Note, st: rl.ReviewState) -> list[WorkOrder]:
@@ -92,8 +94,8 @@ def orders_for(note: bi.Note, st: rl.ReviewState) -> list[WorkOrder]:
         # 2026-12-18：審＋修合一後，舊流程留下的退修筆記不再等別人修，直接交給 codex 審查者照前次報告修正並複審。
         # 2026-12-19：同一版內容已有 pass 卻還有未推翻的 changes_requested＝判定衝突，只有 audit pass 能推翻；
         # 再派 review 只會一直 pass 卻永遠審不完（pstack 白審了 5 次）。
-        if len(redo) >= REDO_LIMIT and not st.covered:
-            # 停損：同一版內容已連續退修 REDO_LIMIT 次都沒修成（例如審查者查不到一手來源），
+        if len(redo) >= RETRY_FIX_LIMIT and not st.covered:
+            # 停損：同一版內容已連續退修 RETRY_FIX_LIMIT 次都沒修成（例如審查者查不到一手來源），
             # 再自動派只是白耗額度；轉 fix 道（排程不派），等人看報告決定。desktop-sense 2026-12-19 白審 9 次。
             return [WorkOrder(lane="fix", role="review", scopes=[],
                               reason=f"同一版內容已退修 {len(redo)} 次仍未修成，暫停自動審＋修，請看最新報告", **base)]

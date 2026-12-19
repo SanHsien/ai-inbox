@@ -89,15 +89,23 @@ class LaneTest(PipelineBase):
         self.assertEqual(["audit"], [o.role for o in rp.orders_for(note, st)])
 
     def test_repeated_changes_requested_on_same_content_stops_auto_dispatch(self):
-        """停損：同一版連續退修 REDO_LIMIT 次就轉 fix 道，不再自動派 codex（desktop-sense 2026-12-19 白審 9 次）。"""
+        """停損：同一版連續退修 RETRY_FIX_LIMIT 次就轉 fix 道，不再自動派 codex（desktop-sense 2026-12-19 白審 9 次）。"""
         self.write_note()
-        for _ in range(rp.REDO_LIMIT - 1):
+        for _ in range(rp.RETRY_FIX_LIMIT - 1):
             self.add_review(verdict="changes_requested", corrections=1)
         self.assertEqual(["codex"], [o.lane for o in self.orders(bi.parse_note(self.note_path()))])
         self.add_review(verdict="changes_requested", corrections=1)
         orders = self.orders(bi.parse_note(self.note_path()))
         self.assertEqual(["fix"], [o.lane for o in orders])
         self.assertIn("暫停自動", orders[0].reason)
+
+    def test_redo_limit_can_be_raised_by_env(self):
+        """查不到來源的原因排除後，可用環境變數暫時放寬停損；cron 另起程序也吃得到。"""
+        tools = Path(rp.__file__).resolve().parent
+        out = subprocess.run([sys.executable, "-B", "-c", "import review_pipeline as rp; print(rp.RETRY_FIX_LIMIT)"],
+                             cwd=tools, capture_output=True, text=True,
+                             env={**os.environ, "AI_INBOX_REVIEW_REDO_LIMIT": "99"})
+        self.assertEqual("99", out.stdout.strip(), out.stderr[-500:])
 
     def orders_after_first_only(self):
         self.setUp()
