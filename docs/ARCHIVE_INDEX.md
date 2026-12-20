@@ -2,12 +2,13 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 305 篇，最新在前）
+## 1. 全庫分析筆記索引（共 306 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-20 | 🔴 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](../notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [NEILIA（@neilia.global）《Claude＋lemo-opuscar 99 種影片風格與 300+ 部 YT 實戰》評估：選題留存、台灣腔配音勘誤與授權邊界](../notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md) | `claude-code`, `lemo-opuscar`, `youtube` | 0 / 0 |
+| 2026-12-20 | ⚪ | [Facebook 教學圖卡《在 ChatGPT／Codex 使用 3D 影片製作核心 Skills》評估：Blender Python＋Remotion 工具鏈與授權核實](../notes/2026-12-20-fb-3d-video-skills-codex-infographic-eval.md) | `3d-animation`, `blender`, `remotion` | 0 / 0 |
 | 2026-12-19 | ⚪ | [雷蒙三十（@raymond0917）《一人＋AI 做出五人專題新聞團隊（班森說 @bensonprobro）》評估：全公開資料彙整、策展判斷與內容轉影音工作流](../notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md) | `content-pipeline`, `solopreneur`, `video-workflow` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](../notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](../notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
