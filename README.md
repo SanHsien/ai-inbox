@@ -39,13 +39,14 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 343 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 243／⚪ 不做 99
+> 共 344 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 243／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
+| `T-20261220-01` | 🔴 未做 | 中 | 評估 `githubnext/pdd-kit` 的雙對抗審查閘門、四級證據標籤與支援後端（Lean／Verus／LemmaScript／TLA+）對維護者專案的適用邊界，撰寫報告至 `docs/pdd-kit-formal-verification-eval.md` | `C:\GitHub\ai-inbox\docs\pdd-kit-formal-verification-eval.md`（收錄於集群 3；純唯讀規範與適用性評估，不執行遠端安裝腳本） | [2026-12-20-will-fans-githubnext-pdd-kit-eval](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | 2026-12-20 |
 | `T-20261219-01` | 🔴 未做 | 低 | 評估 `MarketingAgent` 的 `video.json` 確定性版控、聯絡圖／頻譜圖自檢（`critique`／`inspect`）架構，撰寫比較與中文配音整合評估至 `docs/marketingagent-critique-and-video-json-eval.md` | `C:\GitHub\ai-inbox\docs\marketingagent-critique-and-video-json-eval.md`（收錄於集群 2；純唯讀規格評估，不在本機執行全域安裝或下載 `350 MB` 模型） | [2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | 2026-12-19 |
 
 ### 🟢 已做（243 項）與 ⚪ 不做（99 項）歷史紀錄
@@ -58,10 +59,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 303 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 304 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-19 | ⚪ | [雷蒙三十（@raymond0917）《一人＋AI 做出五人專題新聞團隊（班森說 @bensonprobro）》評估：全公開資料彙整、策展判斷與內容轉影音工作流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md) | `content-pipeline`, `solopreneur`, `video-workflow` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](./notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](./notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
@@ -91,7 +93,6 @@
 | 2026-12-13 | 🟢 | [維護者整理與凱文大叔（@cai.chengkai）Threads 整合：《Muse @muse.ai 信箱攻略、muse-find-a-way 台灣換路技能與 Humanizer-zh-TW 去 AI 味／口播提示詞》](./notes/2026-12-13-maintainer-muse-mail-scenarios-humanizer-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 2 / 2 |
 | 2026-12-13 | ⚪ | [大齡工程師《Neon × Lean 4 形式化驗證 IRS 會計法規》評估：神經符號確定性閘門與「形式化忠實度／免人工背書」盲點](./notes/2026-12-13-elderengineer-lean4-irs-accounting-formal-eval.md) | `lean-4`, `formal-verification`, `neuro-symbolic` | 0 / 0 |
 | 2026-12-13 | 🟢 | [Chichieh Huang 評《GitLab 19.2+ 隱藏 ai-context（display: none）注入事件》一手查證：無開關自架波及、未鎖版外部指引鏈與長期記憶殘留防禦](./notes/2026-12-13-chichieh-huang-gitlab-hidden-ai-context-prompt-injection-eval.md) | `gitlab`, `prompt-injection`, `hidden-dom` | 1 / 1 |
-| 2026-12-13 | ⚪ | [鄭安宏《Muse AI 信箱（@muse.ai）四種用法》評估：白手套詢價與名單分流提示詞、外部來信提示注入及帳號綁定風險](./notes/2026-12-13-cheng-anhung-muse-mail-four-prompts-eval.md) | `muse-bot`, `meta-muse`, `muse-mail` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -329,6 +330,7 @@
 - 極限目標優化：[AI極限目標優化與風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md)
 - 8步數位品Prompt：[8步數位商品Prompt查核](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md)
 - 規則瘦身宣告式：[Harness規則瘦身宣告式](./notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md)
+- PDD形式驗證套件：[GitHubNext PDD Kit評估](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
