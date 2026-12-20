@@ -59,11 +59,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 307 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 308 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
+| 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
 | 2026-12-20 | ⚪ | [NEILIA（@neilia.global）《Claude＋lemo-opuscar 99 種影片風格與 300+ 部 YT 實戰》評估：選題留存、台灣腔配音勘誤與授權邊界](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md) | `claude-code`, `lemo-opuscar`, `youtube` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Facebook 教學圖卡《在 ChatGPT／Codex 使用 3D 影片製作核心 Skills》評估：Blender Python＋Remotion 工具鏈與授權核實](./notes/2026-12-20-fb-3d-video-skills-codex-infographic-eval.md) | `3d-animation`, `blender`, `remotion` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](./notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
 | 2026-12-14 | 🟢 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 1 / 1 |
 | 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
-| 2026-12-13 | ⚪ | [Sung-tsan/line-desktop-mcp 評估：macOS 截圖＋Apple Vision OCR 與閒置排程分支、Windows AHK 沿用現況及與 line-summary 對照](./notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md) | `line`, `mcp`, `cli` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -333,6 +333,7 @@
 - 8步數位品Prompt：[8步數位商品Prompt查核](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md)
 - 規則瘦身宣告式：[Harness規則瘦身宣告式](./notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md)
 - Awesome7工具庫：[AwesomeHub7領域工具索引](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md)
+- 口徑腳本逐行對帳：[口徑文件＋本地對帳腳本](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md)
 - PDD形式驗證套件：[GitHubNext PDD Kit評估](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
