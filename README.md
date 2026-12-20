@@ -59,10 +59,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 308 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 309 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-21 | ⚪ | [大叔的Ai新手村（@whybuythis01）《大叔活人感 Skill（human-presence-skill v1.0.0）》評估：Minimal Delta、因果表演鏈與安檢結論](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skill` | 0 / 0 |
 | 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](./notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 | 2026-12-14 | ⚪ | [陳盟升（darkschen）《資料留在自己身上，再用 MCP＋Tailscale 接給外部 AI（Muse 等）》架構評估：跨 Agent 記憶共源與商業產品邊界](./notes/2026-12-14-darkschen-muse-mcp-tailscale-memory-hub-eval.md) | `muse-bot`, `meta-muse`, `mcp` | 0 / 0 |
 | 2026-12-14 | 🟢 | [Chichieh Huang《Cairn 共用大腦＋OpenAB Room 串聯雲端與本機 Agent》評估：Outbound Switchboard 閘道與跨代理記憶實查](./notes/2026-12-14-chichieh-huang-cairn-openab-multi-agent-room-eval.md) | `multi-agent`, `mcp`, `openab` | 1 / 1 |
-| 2026-12-13 | ⚪ | [Roy（@tmgm_roy）《GPT-6.3 Astra × Suno MCP 零視覺點數雲端 MV 管線》評估：8 張關鍵影格＋64 頻段音訊驅動與 C++/FFmpeg 省額度架構](./notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md) | `gpt-6-3-astra`, `suno-mcp`, `code-as-video` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -190,6 +190,7 @@
 - Muse私庫交接：[Muse私庫Git交接治理](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md)
 - Muse先問才做規則：[Muse先問才做十四條安全規則](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md)
 - MuseLive2D室：[Muse×Live2D虛擬聊天室](./notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md)
+- 活人感Skill：[Muse大叔活人感Skill](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
