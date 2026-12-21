@@ -2,12 +2,13 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 315 篇，最新在前）
+## 1. 全庫分析筆記索引（共 316 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-21 | ⚪ | [大叔的Ai新手村（@whybuythis01）《大叔活人感 Skill（v1.0.0＋v1.1.0／2.0 台灣口音版）》評估：Minimal Delta、聲卡分離與安檢結論](../notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skill` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Mia（@mia_dev_0930）《Muse 值得裝的 12 個技能》盤點：8 個既收錄去重與 4 個新倉庫實測掃描（anatomy / gsap / blender / motion-design）](../notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Maple Kuo 轉譯 @YourWhitePeach《Claude Duet 12 個使用案例》盤點：多 Agent 分工、高耗額度回饋與社群疑問](../notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md) | `claude-duet`, `meta-muse`, `multi-agent` | 0 / 0 |
 | 2026-12-21 | ⚪ | [凱文大叔《2026-W51 GitHub 週榜 Top 6》盤點：2 個既收錄去重與 4 個新專案複核（magnitude / hindsight / archify / LangBot）](../notes/2026-12-21-kevintsai-github-trending-w51-top6-eval.md) | `github-trending`, `local-inference`, `agent-memory` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](../notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](../notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
