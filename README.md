@@ -59,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 320 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 321 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -71,6 +71,7 @@
 | 2026-12-21 | ⚪ | [Jane Street 開源《socratic-tutor》Skill 評估：數位時代（93554）實測核對、純 Markdown 掃描通過與幻覺提醒](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md) | `agent-skills`, `learning`, `socratic-method` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Gnimnek Wang《Orca 多 Agent 協作調度》評估：stablyai/orca 架構、記憶／調度／Token 三限制與協調者選型回饋](./notes/2026-12-21-gnimnek-wang-orca-orchestration-limits-eval.md) | `orca`, `multi-agent`, `agent-orchestration` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Gnimnek Wang《Gemini + Remote Desktop Commander（RDC）》評估：OpenAI 12/14 合併額度查核、第三方中繼資安邊界](./notes/2026-12-21-gnimnek-wang-gemini-rdc-remote-mcp-eval.md) | `gemini`, `mcp-server`, `remote-desktop-commander` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Frank（haunchen）《把 Antigravity CLI 作為 Claude Code 子代理》實測：gemini-plugin-cc 掃描、Hydrogen/Neon 基準與 6 個 headless 靜默坑](./notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md) | `antigravity`, `agy`, `headless-cli` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-18 | ⚪ | [林悦己Cheer（@cheer_cheung_）《GPT 6.3 Astra 動態工作室提示詞》評估：先靜幀後動畫、Worktree 平行渲染與像素驗收契約](./notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md) | `gpt-6-3-astra`, `codex`, `motion-graphics` | 0 / 0 |
 | 2026-12-18 | ⚪ | [張峰文（@cfw2214）《Gemini（Nano Banana 3）拆圖層＋Muse 製作 Live2D 虛擬聊天室（接 Azure TTS）》評估：分層拆圖與前置控制台微調法](./notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md) | `muse-bot`, `meta-muse`, `live2d` | 0 / 0 |
 | 2026-12-18 | ⚪ | [數位時代／Thariq Shihipar《AI Agent 協作 5 步驟：降熵規格訪談、HTML 原型與分段驗收》評估：複雜新專案可控工作流](./notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md) | `prompt-engineering`, `workflow`, `claude-code` | 0 / 0 |
-| 2026-12-17 | ⚪ | [tamio.tsiu《AI 瀏覽器調校家用 Wi-Fi（400→820 Mbps／93→25 ms）》評估：變更控制 Prompt 逆向產出與內網安全邊界](./notes/2026-12-17-tamio-tsiu-ai-wifi-optimization-prompt-eval.md) | `prompt-engineering`, `wifi`, `networking` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -193,6 +193,7 @@
 - 求職履歷Skill評估：[HireReady履歷評估與Dot交接](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md)
 - LINE接AI四法評估：[LINE接AI四法與LineBridge實查](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md)
 - agy無頭六坑實測：[agy-p六坑與Hydrogen/Neon實測](./notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)
+- Gemini接RDC評：[Gemini接RDC與額度合併查核](./notes/2026-12-21-gnimnek-wang-gemini-rdc-remote-mcp-eval.md)
 - GitHub週榜W51：[W51 GitHub成長榜Top6盤點](./notes/2026-12-21-kevintsai-github-trending-w51-top6-eval.md)
 - 唯讀隔離安全設計：[Glottis唯讀隔離安全流程](./notes/2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md)
 - Duet十二案例盤點：[Claude Duet 12案例與多Agent分工](./notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md)
