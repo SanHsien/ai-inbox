@@ -59,13 +59,14 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 311 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 312 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-21 | ⚪ | [大叔的Ai新手村（@whybuythis01）《大叔活人感 Skill（v1.0.0＋v1.1.0／2.0 台灣口音版）》評估：Minimal Delta、聲卡分離與安檢結論](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skill` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Mia（@mia_dev_0930）《Muse 值得裝的 12 個技能》盤點：8 個既收錄去重與 4 個新倉庫實測掃描（anatomy / gsap / blender / motion-design）](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](./notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
 | 2026-12-14 | 🟢 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 1 / 1 |
 | 2026-12-14 | ⚪ | [幸運日影像（@luckyday_films）《Muse 1,098 個內建配音（僅 6 個中文）與台灣口音替代方案》評估：/opt/hatch/bin/tts 分類選角與外部 TTS 邊界](./notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
-| 2026-12-14 | ⚪ | [何彥諭（@ian09270927）《Muse 接管 Google Colab（MiniMax H3 與 0.29 單位實測）》評估：手機端算力調度與角色資產庫工作流](./notes/2026-12-14-ian09270927-muse-colab-minimax-h3-video-eval.md) | `muse-bot`, `meta-muse`, `google-colab` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -190,6 +190,7 @@
 - Muse私庫交接：[Muse私庫Git交接治理](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md)
 - Muse先問才做規則：[Muse先問才做十四條安全規則](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md)
 - MuseLive2D室：[Muse×Live2D虛擬聊天室](./notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md)
+- 求職履歷Skill評估：[HireReady履歷評估與Dot交接](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md)
 - Muse12技能盤點：[Muse 12技能與4新倉庫掃描](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md)
 - 活人感Skill：[Muse大叔活人感Skill](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)
 
