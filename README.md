@@ -59,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 317 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 318 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -68,6 +68,7 @@
 | 2026-12-21 | ⚪ | [Maple Kuo 轉譯 @YourWhitePeach《Claude Duet 12 個使用案例》盤點：多 Agent 分工、高耗額度回饋與社群疑問](./notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md) | `claude-duet`, `meta-muse`, `multi-agent` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Manny YH Li《Glottis 安全設計》評估：唯讀 Subagent 隔離流程與「純文字規範無法強制執法」盲點](./notes/2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md) | `muse-bot`, `meta-muse`, `security-design` | 0 / 0 |
 | 2026-12-21 | ⚪ | [凱文大叔《2026-W51 GitHub 週榜 Top 6》盤點：2 個既收錄去重與 4 個新專案複核（magnitude / hindsight / archify / LangBot）](./notes/2026-12-21-kevintsai-github-trending-w51-top6-eval.md) | `github-trending`, `local-inference`, `agent-memory` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Jane Street 開源《socratic-tutor》Skill 評估：數位時代（93554）實測核對、純 Markdown 掃描通過與幻覺提醒](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md) | `agent-skills`, `learning`, `socratic-method` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-17 | ⚪ | [tamio.tsiu《AI 瀏覽器調校家用 Wi-Fi（400→820 Mbps／93→25 ms）》評估：變更控制 Prompt 逆向產出與內網安全邊界](./notes/2026-12-17-tamio-tsiu-ai-wifi-optimization-prompt-eval.md) | `prompt-engineering`, `wifi`, `networking` | 0 / 0 |
 | 2026-12-17 | ⚪ | [蔡明貴（阿貴校長）《Muse.ai「先問，才做」十四條安全規則》評估：同意疲勞、自鎖反饋與技術隔離邊界](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md) | `muse-bot`, `meta-muse`, `prompt-safety` | 0 / 0 |
 | 2026-12-17 | ⚪ | [周加恩（chiukaun）《Obsidian＋Claude Code 個人作業系統與 19-Agent 世紀帝國監控台》評估：純文字 SSOT、客製 UI 與技術債警訊](./notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md) | `obsidian`, `claude-code`, `multi-agent` | 0 / 0 |
-| 2026-12-15 | ⚪ | [王介立醫師《Grok Bot／Muse 接上私人 GitHub「秘書」Repo 統一交班》評估：Git 版本化稽核與跨雲端代理治理對照](./notes/2026-12-15-wang-jieli-muse-grok-github-secretary-handoff-eval.md) | `muse-bot`, `grok-bot`, `github` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -259,6 +259,7 @@
 - 一人新聞團隊片：[一人AI新聞團隊影音流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md)
 - 3D影片Skill圖：[3D影片製作Skills圖卡](./notes/2026-12-20-fb-3d-video-skills-codex-infographic-eval.md)
 - 99風格YT實戰：[lemo-opuscar與YT實戰](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md)
+- 蘇格拉底教學Skill：[Jane Street蘇格拉底Skill](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)

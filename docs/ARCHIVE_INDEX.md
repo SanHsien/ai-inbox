@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 317 篇，最新在前）
+## 1. 全庫分析筆記索引（共 318 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -11,6 +11,7 @@
 | 2026-12-21 | ⚪ | [Maple Kuo 轉譯 @YourWhitePeach《Claude Duet 12 個使用案例》盤點：多 Agent 分工、高耗額度回饋與社群疑問](../notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md) | `claude-duet`, `meta-muse`, `multi-agent` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Manny YH Li《Glottis 安全設計》評估：唯讀 Subagent 隔離流程與「純文字規範無法強制執法」盲點](../notes/2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md) | `muse-bot`, `meta-muse`, `security-design` | 0 / 0 |
 | 2026-12-21 | ⚪ | [凱文大叔《2026-W51 GitHub 週榜 Top 6》盤點：2 個既收錄去重與 4 個新專案複核（magnitude / hindsight / archify / LangBot）](../notes/2026-12-21-kevintsai-github-trending-w51-top6-eval.md) | `github-trending`, `local-inference`, `agent-memory` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Jane Street 開源《socratic-tutor》Skill 評估：數位時代（93554）實測核對、純 Markdown 掃描通過與幻覺提醒](../notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md) | `agent-skills`, `learning`, `socratic-method` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](../notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](../notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](../notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
