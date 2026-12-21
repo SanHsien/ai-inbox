@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 321 篇，最新在前）
+## 1. 全庫分析筆記索引（共 322 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -18,6 +18,7 @@
 | 2026-12-21 | ⚪ | [Frank（haunchen）《把 Antigravity CLI 作為 Claude Code 子代理》實測：gemini-plugin-cc 掃描、Hydrogen/Neon 基準與 6 個 headless 靜默坑](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md) | `antigravity`, `agy`, `headless-cli` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](../notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](../notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](../notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](../notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
 | 2026-12-20 | 🔴 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](../notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](../notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |

@@ -59,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 321 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 322 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -75,6 +75,7 @@
 | 2026-12-21 | ⚪ | [Frank（haunchen）《把 Antigravity CLI 作為 Claude Code 子代理》實測：gemini-plugin-cc 掃描、Hydrogen/Neon 基準與 6 個 headless 靜默坑](./notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md) | `antigravity`, `agy`, `headless-cli` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
 | 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-18 | ⚪ | [蕭新晟《不給步驟、直接丟 5–8 倍加速目標讓 AI 改首頁（7.11 倍）》評估：目標導向探索與 Reward Hacking 風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md) | `prompt-engineering`, `performance-optimization`, `reward-hacking` | 0 / 0 |
 | 2026-12-18 | ⚪ | [林悦己Cheer（@cheer_cheung_）《GPT 6.3 Astra 動態工作室提示詞》評估：先靜幀後動畫、Worktree 平行渲染與像素驗收契約](./notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md) | `gpt-6-3-astra`, `codex`, `motion-graphics` | 0 / 0 |
 | 2026-12-18 | ⚪ | [張峰文（@cfw2214）《Gemini（Nano Banana 3）拆圖層＋Muse 製作 Live2D 虛擬聊天室（接 Azure TTS）》評估：分層拆圖與前置控制台微調法](./notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md) | `muse-bot`, `meta-muse`, `live2d` | 0 / 0 |
-| 2026-12-18 | ⚪ | [數位時代／Thariq Shihipar《AI Agent 協作 5 步驟：降熵規格訪談、HTML 原型與分段驗收》評估：複雜新專案可控工作流](./notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md) | `prompt-engineering`, `workflow`, `claude-code` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -261,6 +261,7 @@
 - 一人新聞團隊片：[一人AI新聞團隊影音流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md)
 - 3D影片Skill圖：[3D影片製作Skills圖卡](./notes/2026-12-20-fb-3d-video-skills-codex-infographic-eval.md)
 - 99風格YT實戰：[lemo-opuscar與YT實戰](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md)
+- 影片Skill實測：[HyperFrames對比Remotion實測](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)
 - 蘇格拉底教學Skill：[Jane Street蘇格拉底Skill](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
