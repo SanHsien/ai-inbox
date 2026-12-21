@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 313 篇，最新在前）
+## 1. 全庫分析筆記索引（共 314 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -11,6 +11,7 @@
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](../notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](../notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](../notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](../notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
 | 2026-12-20 | 🔴 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](../notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](../notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](../notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |

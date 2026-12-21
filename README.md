@@ -59,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 313 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 314 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -68,6 +68,7 @@
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
+| 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
 | 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-15 | 🟢 | [温永欽《Haruka AI Skills（20 個繁體中文工作流技能包）》評估：Scope Audit 反合理化紅線與五層分工交付實查](./notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) | `agent-skill`, `workflow`, `code-review` | 1 / 1 |
 | 2026-12-15 | ⚪ | [Chichieh Huang《6 個 AI 互傳訊息＋共用大腦實戰（續）》評估：MCP Events／Tasks／Webhook 異質喚醒與 Cloudflare DO+SQLite 持久化](./notes/2026-12-15-chichieh-huang-6-ai-wakeup-cloudflare-do-room-eval.md) | `multi-agent`, `mcp-events`, `mcp-tasks` | 0 / 0 |
 | 2026-12-14 | ⚪ | [SHINO（@tokami1919）《Muse 免 GPU 日語可愛語音 Skill（kyoten-skills／irodori-cpu）》評估：CPU-only Irodori-TTS v5 實作與安檢邊界](./notes/2026-12-14-tokami1919-muse-irodori-cpu-japanese-tts-skill-eval.md) | `muse-bot`, `meta-muse`, `tts` | 0 / 0 |
-| 2026-12-14 | 🟢 | [Micko（@michaelng_2001）《Gemini 網頁版支援自訂遠端 HTTPS MCP（含 shino369/gemini-local-mcp）》評估：OAuth 2.1＋Tailscale Funnel 備援架構與安全邊界](./notes/2026-12-14-michaelng-2001-gemini-web-custom-mcp-local-bridge-eval.md) | `gemini-web`, `mcp`, `oauth2` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -339,6 +339,7 @@
 - Awesome7工具庫：[AwesomeHub7領域工具索引](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md)
 - 口徑腳本逐行對帳：[口徑文件＋本地對帳腳本](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md)
 - PDD形式驗證套件：[GitHubNext PDD Kit評估](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md)
+- 台灣AI變現案例匯整：[台灣AI月入破萬討論盤點](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md)
 - Orca對比Muse：[OrcaBots對比Muse與Herdr](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
