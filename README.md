@@ -59,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 318 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 319 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -70,6 +70,7 @@
 | 2026-12-21 | ⚪ | [凱文大叔《2026-W51 GitHub 週榜 Top 6》盤點：2 個既收錄去重與 4 個新專案複核（magnitude / hindsight / archify / LangBot）](./notes/2026-12-21-kevintsai-github-trending-w51-top6-eval.md) | `github-trending`, `local-inference`, `agent-memory` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Jane Street 開源《socratic-tutor》Skill 評估：數位時代（93554）實測核對、純 Markdown 掃描通過與幻覺提醒](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md) | `agent-skills`, `learning`, `socratic-method` | 0 / 0 |
 | 2026-12-21 | ⚪ | [胡嘉璽《Orca IDE Bots 一統雲端與地端 Agent（對比 Meta Muse／Claude Duet／Herdr）》評估：信任模型、Token 成本與憑證邊界](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md) | `orca`, `herdr`, `meta-muse` | 0 / 0 |
+| 2026-12-21 | ⚪ | [Gnimnek Wang《Orca 多 Agent 協作調度》評估：stablyai/orca 架構、記憶／調度／Token 三限制與協調者選型回饋](./notes/2026-12-21-gnimnek-wang-orca-orchestration-limits-eval.md) | `orca`, `multi-agent`, `agent-orchestration` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
@@ -92,7 +93,6 @@
 | 2026-12-18 | ⚪ | [數位時代／Thariq Shihipar《AI Agent 協作 5 步驟：降熵規格訪談、HTML 原型與分段驗收》評估：複雜新專案可控工作流](./notes/2026-12-18-bnext-thariq-shihipar-5-step-agent-workflow-eval.md) | `prompt-engineering`, `workflow`, `claude-code` | 0 / 0 |
 | 2026-12-17 | ⚪ | [tamio.tsiu《AI 瀏覽器調校家用 Wi-Fi（400→820 Mbps／93→25 ms）》評估：變更控制 Prompt 逆向產出與內網安全邊界](./notes/2026-12-17-tamio-tsiu-ai-wifi-optimization-prompt-eval.md) | `prompt-engineering`, `wifi`, `networking` | 0 / 0 |
 | 2026-12-17 | ⚪ | [蔡明貴（阿貴校長）《Muse.ai「先問，才做」十四條安全規則》評估：同意疲勞、自鎖反饋與技術隔離邊界](./notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md) | `muse-bot`, `meta-muse`, `prompt-safety` | 0 / 0 |
-| 2026-12-17 | ⚪ | [周加恩（chiukaun）《Obsidian＋Claude Code 個人作業系統與 19-Agent 世紀帝國監控台》評估：純文字 SSOT、客製 UI 與技術債警訊](./notes/2026-12-17-chiukaun-obsidian-claude-code-human-os-eval.md) | `obsidian`, `claude-code`, `multi-agent` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -344,6 +344,7 @@
 - 口徑腳本逐行對帳：[口徑文件＋本地對帳腳本](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md)
 - PDD形式驗證套件：[GitHubNext PDD Kit評估](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md)
 - 台灣AI變現案例匯整：[台灣AI月入破萬討論盤點](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md)
+- Orca協作調度評：[Orca調度架構與Token限制](./notes/2026-12-21-gnimnek-wang-orca-orchestration-limits-eval.md)
 - Orca對比Muse：[OrcaBots對比Muse與Herdr](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
