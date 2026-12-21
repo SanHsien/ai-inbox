@@ -64,10 +64,11 @@ class TemplateStructureTest(unittest.TestCase):
 
     def test_no_forbidden_antigravity_path_taught(self):
         text = TEMPLATE.read_text(encoding="utf-8")
-        # 只能以「不使用」的形式出現；不得有任何 agy -p 的使用示範或 8045 轉送。
-        for m in re.finditer(r"agy\s+-p", text):
-            self.assertIn("不使用", text[max(0, m.start() - 10) : m.start()])
-        self.assertNotIn("8045", text)
+        # 維護者 2026-12-21 已放寬：允許未修改的官方 agy -p 當子代理或工具。
+        # 8045／OAuth 轉送仍禁止：只能以「不經／不轉送」的否定形式出現。
+        self.assertRegex(text, r"官方 `agy -p`")
+        for m in re.finditer(r"8045|OAuth", text):
+            self.assertRegex(text[max(0, m.start() - 12) : m.start()], r"不(經|轉送)")
 
 
 class DispatchRegexTest(unittest.TestCase):
