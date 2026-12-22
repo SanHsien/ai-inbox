@@ -666,13 +666,13 @@ def retire_review_request(root: Path, slug: str) -> None:
         rl.clear_review_request(slug, STATE_DIR)
 
 
-def accept_review(order, report, reviewer, revised, root, snapshot):
+def accept_review(order, report, reviewer, revised, root, snapshot, source_ref=""):
     """只接受這次審修的內容；驗證、入帳是同一筆可還原交易。"""
     rel = f"notes/{order.slug}.md"
     path = root / rel
     ident = rl.parse_identity(reviewer)
     if not ident:
-        raise PipelineError("Codex 事件的審查者身分不合法，必須有完整 UUID")
+        raise PipelineError("審查者身分不合法，必須有完整 UUID")
     before = path.read_text(encoding="utf-8")
     if rl.content_hash(before) != order.sha:
         raise PipelineError("審查期間筆記已變更，結果作廢")
@@ -719,7 +719,7 @@ def accept_review(order, report, reviewer, revised, root, snapshot):
                         "revised_by": reviewer, "diff": diff}
         entry = ingest(order.slug, report, reviewer, order.lane, order.role, order.scopes,
                        rl.content_hash(path.read_text(encoding="utf-8")), root=root,
-                       source_ref=f"codex thread {ident.session}",
+                       source_ref=source_ref or f"codex thread {ident.session}",
                        snapshot=local, revision=revision)
         bi_main(root)
         errors = verify_errors(root)
@@ -973,9 +973,28 @@ def make_redo(root: Path, jobs: list[dict]):
     return redo
 
 
+def _ingest_revised(args, root: Path) -> int:
+    """Claude 審＋修：修稿放在 repo 外的檔案，與 Codex 道走同一個 accept_review（只收指定筆記、驗證失敗就還原）。"""
+    if args.commit:
+        raise PipelineError("--revised 不支援 --commit：入帳後自行驗證與提交")
+    revised = Path(args.revised).resolve()
+    if revised.is_relative_to(root.resolve()):
+        raise PipelineError("--revised 的修稿要放在 repo 外：repo 內的筆記必須維持審前版本，才比得出差異")
+    order = WorkOrder(args.slug, args.lane, args.role, args.scope.split(","), args.sha, "cli")
+    entry = accept_review(order, Path(args.report).read_text(encoding="utf-8"), args.reviewer.strip(),
+                          revised.read_bytes().replace(b"\r\n", b"\n"), root, Snapshot(root),
+                          source_ref=args.source_ref or f"claude session {rl.parse_identity(args.reviewer.strip()).session}")
+    retire_review_request(root, args.slug)
+    print(f"[*] 審＋修已入帳 {args.slug}：{entry['verdict']}（{entry['report']}）")
+    print(f"[*] 只寫了檔，自行驗證後提交：{' '.join(entry_files(args.slug, entry))} README.md")
+    return 0
+
+
 def cmd_ingest(args) -> int:
     check_cli_reviewer(args.reviewer)
     root = bi.REPO_ROOT
+    if args.revised:
+        return _ingest_revised(args, root)
     base: set[str] = set()
     if args.commit:
         require_dedicated_worktree(root)
@@ -1246,6 +1265,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--scope", required=True)
     p.add_argument("--sha", required=True, help="prompt 印出的派工雜湊")
     p.add_argument("--source-ref", help="審查來源（session、thread）")
+    p.add_argument("--revised", help="審＋修後的筆記全文（放 repo 外）；與報告一起入帳，不能配 --commit")
     p.add_argument("--commit", action="store_true", help="只准在專用工作樹：驗證沒有新錯誤後，只提交這次寫入的檔案與 README.md 並推送")
     p = sub.add_parser("antigravity-task", help="印出派給 Antigravity 的審查工單內文")
     p.add_argument("--slug", action="append", help="指定篇（可重複）；不指定就從 codex 道佇列取")

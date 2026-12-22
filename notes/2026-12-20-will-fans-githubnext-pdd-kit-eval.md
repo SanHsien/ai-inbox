@@ -15,7 +15,7 @@ source_reviewed_at: "2026-12-20"
 source_images: 0
 source_replies: 10
 source_review_note: "2026-12-20 透過已登入瀏覽器完整讀取主貼文全文（272 心情、10 留言、63 分享）及全部 10/10 則留言；並對 githubnext/pdd-kit（main@6692088）完成唯讀 shallow clone、README.md 全文關鍵章節檢閱及安全掃描。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "PDD形式驗證套件"
 short_title: "GitHubNext PDD Kit評估"
@@ -71,10 +71,12 @@ PDD Kit 將形式化驗證（Formal Verification）包裝為可接入 10 種 Cod
 
 ## 2. 可執行待辦事項（Action Items）
 
-- [ ] **`T-20261220-01`**｜**[優先級：中]** 評估 `githubnext/pdd-kit` 的雙對抗審查閘門、四級證據標籤與支援後端（Lean／Verus／LemmaScript／TLA+）對維護者專案的適用邊界，撰寫報告至 `docs/pdd-kit-formal-verification-eval.md`
+- [x] **`T-20261220-01`**｜**[優先級：中]** 評估 `githubnext/pdd-kit` 的雙對抗審查閘門、四級證據標籤與支援後端（Lean／Verus／LemmaScript／TLA+）對維護者專案的適用邊界，撰寫報告至 `docs/pdd-kit-formal-verification-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\pdd-kit-formal-verification-eval.md`（收錄於集群 3；純唯讀規範與適用性評估，不執行遠端安裝腳本）
   - **具體做法**：
     1. 分析 `githubnext/pdd-kit@6692088` 的 `pdd-plan`／`pdd-prove` 雙獨立審查者／對抗者流程與「禁止弱化 spec」規則，對照現行 `ai-inbox` 審查管線與 `verification-protocol`。
     2. 評估 `Proven`／`Tested`／`Trusted`／`Not applicable` 四級報告標籤如何直接借鏡至高風險驗證器／狀態機／權限判斷程式碼之驗收報告。
     3. 盤點支援語言（含 TypeScript／Rust／C#／TLA+，**不含 Python**）的導入門檻與 Windows 11 原生環境工具鏈限制，界定僅對關鍵核心模組（如金流／權限／排程狀態機）試點之建議範圍。
   - **驗收標準（DoD）**：完成 `docs/pdd-kit-formal-verification-eval.md`，涵蓋雙對抗閘門對照、四級證據標籤借鏡建議與語言／環境適用邊界，未安裝外部套件或執行 `irm|iex`，且 `python tools/verify_inbox.py` 驗證通過。
+  - **完成日期**：2026-12-22
+  - **實作紀錄 / 證據**：docs/pdd-kit-formal-verification-eval.md：雙對抗閘門對照、四級證據標籤借用格式、語言與 Windows 限制、試點條件；唯讀核對 githubnext/pdd-kit@6692088，未安裝或執行第三方程式

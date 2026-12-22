@@ -6,7 +6,9 @@ import io
 import json
 import os
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from test_review_pipeline import PipelineBase, report
@@ -33,6 +35,42 @@ class OnDemandTest(PipelineBase):
             return rp.accept_review(self.order, report(findings=findings, verdict="changes_requested" if findings else "pass",
                                                       scope=rl.REQUIRED_SCOPES), reviewer,
                                     text.encode() if revised else None, self.root, rp.Snapshot(self.root))
+
+    def ingest_cli(self, revised_path, session="60104a30-0ffe-4da1-8878-9a1360d7af5b", commit=False):
+        finding = {"kind": "fact", "claim": "X", "problem": "錯", "evidence": "https://example.com", "fix": "Y", "fixed": True}
+        out = Path(self.outside.name)
+        (out / "report.md").write_text(report(findings=[finding], verdict="pass", scope=rl.REQUIRED_SCOPES), encoding="utf-8")
+        args = argparse.Namespace(slug=self.slug, report=str(out / "report.md"), revised=str(revised_path), lane="codex",
+                                  reviewer="claude/claude-opus-5-6@60104a30-0ffe-4da1-8878-9a1360d7af5b", role="review",
+                                  scope=",".join(rl.REQUIRED_SCOPES), sha=self.sha(), source_ref=None, commit=commit)
+        with patch.object(bi, "REPO_ROOT", self.root), patch.object(rp, "bi_main"), \
+                patch.object(rp, "verify_errors", return_value=set()), patch.object(rp, "retire_review_request"), \
+                patch.object(bi, "repo_today", return_value=dt.date(2026, 11, 23)), \
+                patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": session}):
+            return rp.cmd_ingest(args)
+
+    def test_claude_ingest_accepts_revised_note_from_outside_repo(self):
+        self.outside = tempfile.TemporaryDirectory()
+        self.addCleanup(self.outside.cleanup)
+        original = self.note_path().read_text(encoding="utf-8")
+        revised = Path(self.outside.name) / "note.md"
+        revised.write_text(original.replace("本文主張 X", "本文主張 Y"), encoding="utf-8")
+        with self.assertRaisesRegex(rp.PipelineError, "CLAUDE_CODE_SESSION_ID"):
+            self.ingest_cli(revised, session="11111111-1111-4111-8111-111111111111")
+        with self.assertRaisesRegex(rp.PipelineError, "不支援 --commit"):
+            self.ingest_cli(revised, commit=True)
+        inside = self.root / "draft.md"
+        inside.write_text(original, encoding="utf-8")
+        with self.assertRaisesRegex(rp.PipelineError, "repo 外"):
+            self.ingest_cli(inside)
+        self.assertEqual(original, self.note_path().read_text(encoding="utf-8"))
+        self.assertEqual(0, self.ingest_cli(revised))
+        text = self.note_path().read_text(encoding="utf-8")
+        self.assertIn("本文主張 Y", text)
+        self.assertIn('revised_by: "claude/claude-opus-5-6@60104a30-0ffe-4da1-8878-9a1360d7af5b"', text)
+        entry = json.loads((self.root / "reviews" / f"{self.slug}.json").read_text(encoding="utf-8"))["reviews"][-1]
+        self.assertEqual(("pass", rl.content_hash(text)), (entry["verdict"], entry["revision"]["after_sha256"]))
+        self.assertIn("claude session", (self.root / entry["report"]).read_text(encoding="utf-8"))
 
     def test_claim_records_request_and_prints_review_command(self):
         original = self.note_path().read_bytes()

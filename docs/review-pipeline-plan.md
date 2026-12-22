@@ -16,6 +16,7 @@
 - `queue`／`run`／`cron` 預設只處理要求清單，`--all` 才掃全部待審；成功通過才移除要求。失敗或仍需覆核會保留。
 - `queue --legacy N` 只供手動查看；`run`／`cron` 不接受 `--legacy`，不再補審免審舊筆記。等待時間不警告。
 - `prompt`、Chrome 與外部報告入帳保留相容；Codex 身分只取執行事件的完整 thread UUID，不能手動 ingest。
+- Claude 審＋修（2026-12-22）：Codex 名額不足時，由 Claude 工作階段用 `prompt` 取得指示，把修稿與報告放在 repo 外，再以 `ingest --revised <修稿>` 入帳；檢查與還原規則和 Codex 道相同，reviewer 只能是目前的 `CLAUDE_CODE_SESSION_ID`。
 
 ## 審修交易
 

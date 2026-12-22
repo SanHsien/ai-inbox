@@ -39,17 +39,16 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 344 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 243／⚪ 不做 99
+> 共 344 項任務：🔴 未做 0／🟡 進行中 0／🟢 已做 245／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `T-20261220-01` | 🔴 未做 | 中 | 評估 `githubnext/pdd-kit` 的雙對抗審查閘門、四級證據標籤與支援後端（Lean／Verus／LemmaScript／TLA+）對維護者專案的適用邊界，撰寫報告至 `docs/pdd-kit-formal-verification-eval.md` | `C:\GitHub\ai-inbox\docs\pdd-kit-formal-verification-eval.md`（收錄於集群 3；純唯讀規範與適用性評估，不執行遠端安裝腳本） | [2026-12-20-will-fans-githubnext-pdd-kit-eval](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | 2026-12-20 |
-| `T-20261219-01` | 🔴 未做 | 低 | 評估 `MarketingAgent` 的 `video.json` 確定性版控、聯絡圖／頻譜圖自檢（`critique`／`inspect`）架構，撰寫比較與中文配音整合評估至 `docs/marketingagent-critique-and-video-json-eval.md` | `C:\GitHub\ai-inbox\docs\marketingagent-critique-and-video-json-eval.md`（收錄於集群 2；純唯讀規格評估，不在本機執行全域安裝或下載 `350 MB` 模型） | [2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | 2026-12-19 |
+| *（目前沒有未完成任務）* | - | - | - | - | - | - |
 
-### 🟢 已做（243 項）與 ⚪ 不做（99 項）歷史紀錄
+### 🟢 已做（245 項）與 ⚪ 不做（99 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -77,7 +76,7 @@
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [27_e.e（@27_e.e）《靠 AI 工具月入破萬？》124 萬瀏覽討論串盤點：台灣自述變現案例、成本與平台拔營利風險](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
-| 2026-12-20 | 🔴 | ⏳ 待獨立審查｜[Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 0 / 1 |
+| 2026-12-20 | 🟢 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 1 / 1 |
 | 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
 | 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
 | 2026-12-20 | ⚪ | [NEILIA（@neilia.global）《Claude＋lemo-opuscar 99 種影片風格與 300+ 部 YT 實戰》評估：選題留存、台灣腔配音勘誤與授權邊界](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md) | `claude-code`, `lemo-opuscar`, `youtube` | 0 / 0 |
@@ -85,7 +84,7 @@
 | 2026-12-19 | ⚪ | [雷蒙三十（@raymond0917）《一人＋AI 做出五人專題新聞團隊（班森說 @bensonprobro）》評估：全公開資料彙整、策展判斷與內容轉影音工作流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md) | `content-pipeline`, `solopreneur`, `video-workflow` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](./notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](./notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
-| 2026-12-19 | 🔴 | ⏳ 待獨立審查｜[VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | `video-editing`, `hyperframes`, `kokoro-tts` | 0 / 1 |
+| 2026-12-19 | 🟢 | [VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | `video-editing`, `hyperframes`, `kokoro-tts` | 1 / 1 |
 | 2026-12-19 | ⚪ | [Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本](./notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md) | `agent-harness`, `claude-md`, `declarative-prompting` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
 | 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
@@ -488,8 +487,8 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
-### 2. 技術規範與實測報告（`docs/`，共 141 份）
-<details><summary>展開查看全部 141 份技術規範與實測報告</summary>
+### 2. 技術規範與實測報告（`docs/`，共 143 份）
+<details><summary>展開查看全部 143 份技術規範與實測報告</summary>
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -583,6 +582,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/llmjacking-cloud-defense-spec.md`](./docs/llmjacking-cloud-defense-spec.md) | 雲端算力竊盜防禦：LLMJacking、AMOS 與延遲式自動停用 |
 | [`docs/lobehub-acceptance-eval.md`](./docs/lobehub-acceptance-eval.md) | lobehub/acceptance 唯讀檢閱：驗收回合格式與本機 verification-protocol 的借鏡點 |
 | [`docs/local-svg-logo-options-review.md`](./docs/local-svg-logo-options-review.md) | 本機 SVG Logo 方案唯讀比較 |
+| [`docs/marketingagent-critique-and-video-json-eval.md`](./docs/marketingagent-critique-and-video-json-eval.md) | MarketingAgent：`video.json`、`critique` 與中文配音評估 |
 | [`docs/mcp-skills-tasks-elicitation-governance.md`](./docs/mcp-skills-tasks-elicitation-governance.md) | MCP 擴充協議（`Skills`、`Tasks`、`Elicitation`、`File Uploads`）遠端技能防漂移與審批治理準則 |
 | [`docs/mempalace-and-browser-mcp-lite-eval.md`](./docs/mempalace-and-browser-mcp-lite-eval.md) | `MemPalace/mempalace` 與 `notoriouslab/browser-mcp-lite` 唯讀原始碼與權限邊界評估 |
 | [`docs/model-burn-rate-routing-matrix.md`](./docs/model-burn-rate-routing-matrix.md) | 長程並行開發：模型選型與配額消耗速查表（Sol 6.1／Terra 6.1／Astra 6／Luna 6） |
@@ -598,6 +598,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`docs/openai-plugin-submission-feasibility.md`](./docs/openai-plugin-submission-feasibility.md) | OpenAI Plugins（原 Apps SDK）上架可行性檢核表 |
 | [`docs/openui-vs-json-render-eval.md`](./docs/openui-vs-json-render-eval.md) | OpenUI Lang 與 json-render：唯讀選型 |
 | [`docs/oss-scanner-threat-model-and-sandbox-patterns.md`](./docs/oss-scanner-threat-model-and-sandbox-patterns.md) | Anthropic OSS Scanner 威脅模型契約與離線沙盒範式 |
+| [`docs/pdd-kit-formal-verification-eval.md`](./docs/pdd-kit-formal-verification-eval.md) | PDD Kit 形式化驗證閘門：適用邊界評估 |
 | [`docs/photo-riso-poster-readonly-assessment.md`](./docs/photo-riso-poster-readonly-assessment.md) | photo-riso-poster 唯讀評估：構圖規則、授權與提示詞安全 |
 | [`docs/pi-hybrid-harness-readonly-assessment.md`](./docs/pi-hybrid-harness-readonly-assessment.md) | Pi 混合型 Harness 唯讀評估 |
 | [`docs/pii-guard-readonly-assessment.md`](./docs/pii-guard-readonly-assessment.md) | pii-guard 唯讀採納評估 |
