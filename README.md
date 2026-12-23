@@ -58,10 +58,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 323 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 324 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-23 | ⚪ | [Eric Li（@liishygo）《讓 ChatGPT / Antigravity / Claude 桌面版互聊》評估：檔案交接契約、未公開本機 API 與權限洗白防線](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md) | `multi-agent`, `antigravity`, `codex` | 0 / 0 |
 | 2026-12-23 | ⚪ | [Waseem Anjum（@fabwaseem）《FireVoice》離線語音工作室評估：MIT 軟體本體、多款非商用模型權重與 cloud.rs 掃描](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) | `tts`, `voice-cloning`, `dictation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [大叔的Ai新手村（@whybuythis01）《大叔活人感 Skill（v1.0.0＋v1.1.0／2.0 台灣口音版）》評估：Minimal Delta、聲卡分離與安檢結論](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skill` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Mia（@mia_dev_0930）《Muse 值得裝的 12 個技能》盤點：8 個既收錄去重與 4 個新倉庫實測掃描（anatomy / gsap / blender / motion-design）](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](./notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |
 | 2026-12-18 | ⚪ | [蕭新晟《不給步驟、直接丟 5–8 倍加速目標讓 AI 改首頁（7.11 倍）》評估：目標導向探索與 Reward Hacking 風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md) | `prompt-engineering`, `performance-optimization`, `reward-hacking` | 0 / 0 |
-| 2026-12-18 | ⚪ | [林悦己Cheer（@cheer_cheung_）《GPT 6.3 Astra 動態工作室提示詞》評估：先靜幀後動畫、Worktree 平行渲染與像素驗收契約](./notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md) | `gpt-6-3-astra`, `codex`, `motion-graphics` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -198,6 +198,7 @@
 - Duet十二案例盤點：[Claude Duet 12案例與多Agent分工](./notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md)
 - Muse12技能盤點：[Muse 12技能與4新倉庫掃描](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md)
 - 活人感Skill：[Muse大叔活人感Skill](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)
+- 桌面AI互聊橋接：[三桌面AI本機互聊與檔案交接](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
