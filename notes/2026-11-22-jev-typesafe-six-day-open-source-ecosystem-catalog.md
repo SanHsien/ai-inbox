@@ -2,7 +2,7 @@
 id: "2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog"
 title: "社群原創盤點：Jev by TypeSafe AI 上線六天 1,528 專案生態——Agent 守門員、模型路由、瀏覽器自動化與分類判斷全景分析"
 source_url: "https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl"
-source_replies: 0
+source_replies: 10
 source_images: 0
 source_platform: "Facebook"
 author: "Liu A-Yue"
@@ -12,8 +12,8 @@ written_by: "antigravity/claude-opus-4.6@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; a
 revised_at: "2026-12-23"
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
-source_reviewed_at: 2026-12-23
-source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-09-21）：開頭與前 4 個專案已核對，其餘正文與留言區的專案清單沿用使用者提供的全文，未逐一比對。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 10 則／平台顯示 20，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-09-21）：開頭與前 4 個專案已核對，其餘正文與留言區的專案清單沿用使用者提供的全文，未逐一比對。"
 status: done
 cluster: 3
 cluster_role: "Jev六天開源生態"
@@ -103,7 +103,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 | **`jev-harness`（同名多專案）** | 判斷閘與影子模式；GitHub 上至少存在 [`nickylin/jev-harness`](https://github.com/nickylin/jev-harness)、[`AntonioCoppe/jev-harness`](https://github.com/AntonioCoppe/jev-harness) 與 [`TianyuCodings/JevHarness`](https://github.com/TianyuCodings/JevHarness) | 貼文未指定單一 owner，各倉庫皆無標準化第三方基準數據 |
 | **[`lgy1027/jevshield`](https://github.com/lgy1027/jevshield)** | LangChain 安全閘（另有同名 [`rajatrao/jevshield`](https://github.com/rajatrao/jevshield)） | 無量化數據 |
 | **[`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)** | 偵測 AI 是否原地打轉 | 無量化數據 |
-| **[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire)** | Claude Code 工具執行前（`PreToolUse`）風險審核安全閘，以 7 個是非題評估風險並回傳**允許（allow）、詢問（ask）或拒絕（deny）**三種決策 | 專案自述實驗評測（66 情境×5 次重複，限 macOS、案例與標籤由 Claude Code 產生未經人工覆核、實際僅跑過 shadow mode，未獨立重測）：危險呼叫 0/140 放行、安全呼叫誤擋 8.9%、p50 延遲 215 ms |
+| **[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire)**（同名的另一專案，不在貼文清單；貼文列的是 [`noelzappy/tripwire`](https://github.com/noelzappy/tripwire)，檢查 AI 回應而非工具呼叫） | Claude Code 工具執行前（`PreToolUse`）風險審核安全閘，以 7 個是非題評估風險並回傳**允許（allow）、詢問（ask）或拒絕（deny）**三種決策 | 專案自述實驗評測（66 情境×5 次重複，限 macOS、案例與標籤由 Claude Code 產生未經人工覆核、實際僅跑過 shadow mode，未獨立重測）：危險呼叫 0/140 放行、安全呼叫誤擋 8.9%、p50 延遲 215 ms |
 | `jev-git`、`jev-secret-detection` | commit 前擋密鑰與危險指令、程式變更是否洩密 | 貼文僅列名稱，未附量化數據（未查證具體單一 repo，列為貼文二手轉述，【待實測】） |
 | **[`thruwire/foreman`](https://github.com/thruwire/foreman)**、[`devagrawal09/jev-review`](https://github.com/devagrawal09/jev-review)、[`blakestone-x/jev-mcp`](https://github.com/blakestone-x/jev-mcp)、[`awlevin/typesafe-computer-use`](https://github.com/awlevin/typesafe-computer-use)（2026-11-26 自 `@3three_AI` 併入） | Agent 監工（判斷完成／測試足夠／死迴圈）、Git diff 風險排序、Jev MCP 判斷工具、桌面動作決策；另 Vercel `fx`（[`rauchg/2100307962262872105`](https://x.com/rauchg/status/2100307962262872105)）接 Jev 作指令安全閘門 | 本專案建議明訂何時委派給 Jev（`itsmostafa/typesafe-mcp` README 自述其工具不需額外提示）；Vercel `fx` 自述測試條件下 p95 延遲最高約 18× 提升（二手轉述，未獨立重測） |
 | **[`qkal/Canny`](https://github.com/qkal/Canny)**（2026-11-26 補充，136 stars） | 比對工具輸出、Diff 與測試結果防止 Coding Agent 假完工 | **確定性為主、Jev 為輔**：`Deterministic hooks decide, TypeSafe's Jev advises`，採 append-only ledger、零執行期依賴（未獨立重測） |
@@ -203,3 +203,12 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
   - **驗收標準（DoD）**：產出 `docs/system-one-decision-model-landscape.md`，含 Jev（區分 9 月快照與 10 月圖片/`Box` 更新、僅對輸入收費／輸出免費且區分 `usage.output_tokens` 非零欄位）/ Decision 1 / Colibri 三方對照表、各專案 `owner/repo` 出處與實驗限制（釣魚信 5 訊號經 A 組訓練邏輯迴歸於保留集達 95.0% 與正則 91.8% 對照、指令審核修正後 156 筆 9.8×/4.2×、`Tripwire` 為 `PreToolUse` 風險閘、`jev-belay` 100 筆自測 AUROC 0.976、搜尋排序模型標註偏差、路由舊政策模擬聲明），並納入 n8n `TypeSafe AI` 官方節點、三段式對話 OCR/Vercel 限制與 `screen_privacy.py` 護欄，既有第 2 節與第 3.1 節亦須按上述延遲單位與證據分級修正、附來源與核對日期，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
   - **實作紀錄 / 證據**：docs/system-one-decision-model-landscape.md 增補 3.3 剪枝/入口過濾/MCP/Canny、第4.2第4項、第6節 n8n TypeSafe AI 驗證夥伴節點（docs.n8n.io/changelog 與 n8n.io/integrations/typesafe-ai 唯讀核對）、第7節三段式對話+Vercel HTTP400+screen_privacy.py、第8節 CubeLV；筆記第2/3.1節延遲與語音修正已就位；未實測：全部第三方 repo 與 n8n 節點僅唯讀檢閱，未安裝執行
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 10 則／平台顯示 20，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 作者在 9 則留言中貼出分類清單，共 123 個 GitHub repo；筆記已含 55 個（含只記名稱者），68 個沒記（多在工作文件、模型路由、瀏覽器操作、資料查詢、內容審核、評測各類）
+- 作者清單的 tripwire 是 noelzappy/tripwire（AI 回應七項語意檢查），不是筆記所連的 Sraavan/tripwire
+- 主文 2,391 字已全文讀完，前半與筆記引用相符；清單內 jev-ultrafast 13,061 星、釣魚信 Jev 62.6% 對 Haiku 81.3% 等為主文所述
+- 以上留言內容為個人說法，未另行查證。

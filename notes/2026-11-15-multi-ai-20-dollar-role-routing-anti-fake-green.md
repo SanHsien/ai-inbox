@@ -2,7 +2,7 @@
 id: "2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green"
 title: "多模型分權省額與防假綠實戰評估：「$20×3 打敗 $200」PM／實作／QA 路由對照"
 source_url: "https://www.facebook.com/groups/1713764039757273/posts/1844043536729322/"
-source_replies: 0
+source_replies: 66
 source_images: 1
 source_platform: "Facebook（Codex 中文社群）"
 author: "Andy Liao"
@@ -15,9 +15,9 @@ status: done
 cluster: 1
 cluster_role: "多模型省額角色路由"
 short_title: "多AI分權省額路由"
-source_review: partial
-source_reviewed_at: 2026-12-23
-source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-03）：開頭段落與 1 張圖卡已核對；主文後半與 66 則留言未逐一讀完。"
+source_review: full
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 66 則／平台顯示 66。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-10-03）：開頭段落與 1 張圖卡已核對；主文後半與 66 則留言未逐一讀完。"
 tags:
   - model-routing
   - cost-optimization
@@ -58,7 +58,7 @@ tags:
   - 【社群宣稱】作者認為單一高價模型包辦全流程容易被高耗額機制（如 Astra）快速用完配額，且容易在長上下文後「丟西瓜撿芝麻」。
 - **How（核心架構與關鍵機制）**：
   1. **雙軌省額路由**：
-     - **同廠省法**（自稱省 20–30% Token）：Claude Opus 當 PM 討論 $\rightarrow$ 輕量模型（貼文稱 Fable）做 QA $\rightarrow$ 總結後交 Sonnet 開發。
+     - **同廠省法**（自稱省 20–30% Token）：Claude Opus 當 PM 討論 $\rightarrow$ Fable 做 QA（貼文沒說它是輕量模型） $\rightarrow$ 總結後交 Sonnet 開發。
      - **跨廠 `$20×3` 打敗 `$200` 組合**（自稱省 60–70%）：Claude Opus（PM／總綱設計） $\rightarrow$ Codex Astra high（QA／高強度審查） $\rightarrow$ DeepSeek / Kimi（低價一線實作）。
   2. **防漂移結構**：每個專案建立「總綱 $\rightarrow$ 大項目 $\rightarrow$ 子項目 $\rightarrow$ 細分 Task」任務包；每次開新對話（開席記憶）框住最外層目標；以 Context % 觸發自我總結並回頭對齊總綱。
   3. **Hook 機械護欄 ＋ 三層防假綠**：
@@ -113,3 +113,14 @@ tags:
   - **驗收標準（DoD）**：文件與筆記的可信度標記一致；至少列出小型 solo、規格完整 delegate、風險需要 audit 的三個書面案例，另說明 full 的例外條件。標明這是文件案例、沒有重跑模型 benchmark。核對不違反現行 user policy，並通過 repo 規定文件檢查；不以格式檢查聲稱省額比例成立。
   - **完成日期**：2026-11-15
   - **實作紀錄 / 證據**：完成（2026-11-15，commit 87d0d1a、442d073）：docs/model-burn-rate-routing-matrix.md 第 0 節證據分五級，新增第 10 節（10.2 把 5 倍、3.5 倍、12 倍、省 60–70% 拆成不同性質的數字；10.3 路由與配對照抄已安裝 orchestration SKILL.md；10.4 solo／delegate／audit 三個書面案例加 full 例外；10.5 成本公式；10.6 換 session 前核對清單），筆記同步改標社群宣稱。未重跑 benchmark，第 9 節沒動。Fable 獨立複審後修 2 處必修。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 66 則／平台顯示 66。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 主文全文（936 字）已讀；貼文後續的任務包（總綱→大項目→子項目→Task）、Hook、三層防假綠出自作者在留言的回覆，不在主文；作者並說仍不能完美解決假綠與轉紅
+- 作者：自研工具 AIB（預告兩天內開源）是為了能用 Pro／Max 訂閱方案；Hermes 通常要 API key
+- 留言者：這套做法時效約兩個月，花的時間精神遠超省下的 token（反方意見）
+- 留言者：用 Minimax 當 worker，每天約 2,000–3,000 萬 token，不聰明但量大
+- 留言者：質疑打架、飄移、假綠、污染，以及老大老二被老三帶偏時怎麼辦
+- 以上留言內容為個人說法，未另行查證。

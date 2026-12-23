@@ -9,11 +9,11 @@ analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
 revised_at: "2026-12-23"
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-source_review: partial
-source_reviewed_at: 2026-12-23
+source_review: full
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 0
-source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-09-16）：主文大部分與 1 張專案頁截圖已核對，2 則留言未讀；官方倉庫 v5.3.3 與基準數據為 2026-11-29 以 GitHub API 核對。"
+source_replies: 2
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 2 則／平台顯示 2。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-09-16）：主文大部分與 1 張專案頁截圖已核對，2 則留言未讀；官方倉庫 v5.3.3 與基準數據為 2026-11-29 以 GitHub API 核對。"
 tags:
   - ponytail
   - yagni
@@ -37,7 +37,7 @@ short_title: "Ponytail六步決策序"
 
 ## 0. 原始資料盤點
 
-> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/iambrianjhang/posts/pfbid0cZLrC5oE4ULY4zZnoSisaJnwBHQMSz6B1k1xpmC8gswN3iNF63V8FBgebwerhkuBl)（Brian Jhang，2026-09-16）。139,442 星、v4.10.0、六步決策序、日期選擇器 404 行降到 23 行、GPT-5.5 反而貴約 39%，全部相符。
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/iambrianjhang/posts/pfbid0cZLrC5oE4ULY4zZnoSisaJnwBHQMSz6B1k1xpmC8gswN3iNF63V8FBgebwerhkuBl)（Brian Jhang，2026-09-16）。139,442 星、v4.10.0、日期選擇器 404 行降到 23 行、GPT-5.5 反而貴約 39%，都相符。六步順序則與本篇不同：貼文是「需要嗎→專案已有→標準函式庫→平台原生→現有套件→最少程式碼」，本篇第 1 節依 v5.3.3 把標準庫與平台原生併為一步，另有「易讀的一行」。
 
 - **轉貼正文**：完整引用 `2026-09-16` 時間點數據（`139,442` Stars、`MIT`、`v4.10.0`），拆解 Ponytail 六步決策序、日期選擇器案例（`404` 行 → `23` 行）、Haiku 4.5 基準結果與 GPT-5.5 反向成本警訊（+39%）。
 - **官方 Repo 唯讀核對（`2026-11-29`）**：
@@ -98,3 +98,12 @@ short_title: "Ponytail六步決策序"
 ## 4. 拆解待辦事項（Action Items）
 
 - **待辦事項**：無新增（與既有 [`T-20261128-04`](2026-11-28-shuhao-chang-four-claude-plugins-skillspector.md) 重疊，待該篇筆記完成獨立審查後依 `T-20261128-04` 唯讀檢閱 `v5.3.3` 並補入 `docs/agent-memory-and-prompting-best-practices.md`；本篇歸檔至集群 1 備查）。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 2 則／平台顯示 2。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 作者留言：附官方倉庫連結 github.com/dietrichgebert/ponytail；另一則留言僅稱讚
+- 主文 1,033 字全文已讀；Haiku 4.5 基準為少 54% 程式碼、少 20% 成本、快 27%
+- 主文的六步是：需要嗎→專案已有→標準函式庫→瀏覽器／資料庫／作業系統原生→現有套件→最少程式碼，沒有「易讀的一行」這步
+- 以上留言內容為個人說法，未另行查證。

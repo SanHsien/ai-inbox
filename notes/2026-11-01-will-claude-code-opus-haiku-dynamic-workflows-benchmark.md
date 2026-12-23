@@ -2,7 +2,7 @@
 id: 2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark
 title: "Will 保哥 Claude Code 動態工作流實測解構：Opus 5.5 主控 + Haiku 5.5 驅動 283 個子代理、7 小時續航週配額消耗 <10% 的大規模並行工程學"
 source_url: "https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl"
-source_replies: 2
+source_replies: 32
 source_images: 1
 source_platform: "Facebook / Developer Community (Will 保哥)"
 author: "Will 保哥 (黃保翕) / 多奇數位創意"
@@ -13,8 +13,8 @@ cluster: "1"
 cluster_role: "跨 CLI 與階層派工"
 short_title: "保哥Opus+Haiku動態工作流實測"
 source_review: partial
-source_reviewed_at: 2026-12-23
-source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-08 11:50）：主文全文與 1 張 Dynamic workflows 截圖已讀；34 則留言只看到前 2 則。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 32 則／平台顯示 34，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-10-08 11:50）：主文全文與 1 張 Dynamic workflows 截圖已讀；34 則留言只看到前 2 則。"
 tags:
   - claude-code
   - dynamic-workflows
@@ -46,18 +46,18 @@ revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 
 ## 0. 原始資料盤點
 
-> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl)（Will 保哥，2026-10-08 11:50）。主文與本篇引文相符：Opus 5.5 主代理、Haiku 5.5 子代理、283 個子代理、7 個多小時且還沒跑完、週用量不到 10%。附圖列出三個工作流：115 agents／19.1m tok（執行中）、107 agents／18.6m tok、61 agents／9.8m tok。留言有人問是否用 UltraCode 模式加提示詞指定 Haiku，尚未看到作者回覆。以下「讀不到」的敘述是 2026-11-16 當時的狀況。
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl)（Will 保哥，2026-10-08 11:50）。主文與本篇引文相符：Opus 5.5 主代理、Haiku 5.5 子代理、283 個子代理、7 個多小時且還沒跑完、週用量不到 10%。附圖列出三個工作流：115 agents／19.1m tok（執行中）、107 agents／18.6m tok、61 agents／9.8m tok。留言有人問是否用 UltraCode 模式加提示詞指定 Haiku，作者回覆「理解正確」（UltraCode 模式、主模型 Opus 5.5、用提示詞指定 Haiku 5.5 當子代理），並確認開 max effort；方案是 Claude Max 5x（100 美元）。以下「讀不到」的敘述是 2026-11-16 當時的狀況。
 
 > 2026-11-16 重審：原始貼文讀不到。筆記的 `source_url` 只記到粉絲專頁首頁（`facebook.com/will.fanpage`），沒有單篇貼文網址；未登入開啟該頁，Facebook 顯示「目前無法查看此內容」，沒有任何貼文可讀。
 
 - **作者圖片**：看不到。原貼文若附有用量截圖或子代理數量畫面，本次無法確認。
-- **作者留言補充**：看不到。筆記 2.3 節引用了一則網友提問（問設定方式），但作者實際怎麼回答沒有留存。
+- **作者留言補充**：看不到。筆記 2.3 節引用了一則網友提問（問設定方式），2026-12-23 已讀到作者回覆，見上方補來源。
 - **網友留言重點**：看不到。
 - **對分析的影響**：
   - 本篇留存的原文只有「分析主題」裡引用的那一段（Opus 當主代理、Haiku 當子代理、開 Dynamic workflows、283 個子代理、7 個多小時、週用量不到 10%）與 2.3 節的一句網友提問。其餘都是分析者自行延伸。
   - 2.3 節的 JSON 設定（`subagentModel`、`features.dynamicWorkflows`、`maxConcurrentSubagents`、`maxTotalSubagents`）與 `--subagent-model` 參數**不是作者給的答案**，也沒有對照 Claude Code 官方文件查證過，不能照抄；已在該節加註。要落地請以官方文件為準。
   - 2.1 節「Opus 調用不超過 5%」「Haiku 成本為 Opus 的 1/15～1/20」、架構圖裡的「上限 1000 Agents」同樣沒有出處，已加註。
-  - 「7 小時、週用量不到 10%」是作者單次自述、任務還沒跑完時的數字，沒有說明訂閱方案與任務內容，無法重現；引用時請保留這個前提。
+  - 「7 小時、週用量不到 10%」是作者單次自述、任務還沒跑完時的數字，方案為 Max 5x（作者留言），沒有說明任務內容，無法重現；引用時請保留這個前提。
   - 之後若取得單篇貼文網址，應補上 `source_url` 並重審留言（尤其是作者對設定方式的回覆）。任務維持關閉。
 
 ---
@@ -146,7 +146,7 @@ revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 
 針對社群提問：*「請問保哥是怎麼設定的？是 effort 開 UltraCode 模式，model 選 Opus 5.5，然後再用 prompt 指定 Haiku 5.5 當子代理這樣嗎？」*
 
-作者對設定問題的回覆未留存，不能還原其配置。以下依 2026-12-17 官方文件說明可用方式，撤除原先推測的 JSON 與 CLI 參數：
+作者已確認這個理解正確（2026-12-23 讀到回覆），但沒有給出設定檔內容。以下依 2026-12-17 官方文件說明可用方式，撤除原先推測的 JSON 與 CLI 參數：
 
 1. **子代理模型**：在子代理定義的 frontmatter 設 `model: haiku`，或用 `CLAUDE_CODE_SUBAGENT_MODEL` 設預設。一般優先序為單次呼叫的 `model`、子代理定義、環境變數、父對話模型；單設環境變數不會覆寫內建 Explore／Plan，不能保證所有子代理都用 Haiku。[官方優先序](https://code.claude.com/docs/en/sub-agents#choose-a-model)
 2. **強制套用限制**：官方另列 `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` 搭配上述環境變數，需 v2.1.257 以上；fork 與 `model: inherit` 的子代理技能仍有例外。須在執行中的 `/tasks` 核對，不能只靠 prompt 宣稱已生效。[官方強制設定](https://code.claude.com/docs/en/sub-agents#run-every-subagent-on-one-model)
@@ -205,4 +205,14 @@ revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 
 ## 5. 結論與演進路徑
 
-筆記留存的是一次尚未完成任務的經驗轉述：累計啟動 283 個子代理、執行逾 7 小時、週額度消耗不到 10%。缺少任務內容、訂閱方案、完整執行紀錄及驗收成果，並行峰值、完成品質與可重現性均未查證，不能證明已達可靠生產能力。官方也區分同時並行限制與單次工作流累計呼叫限制，見 [工作流限制](https://code.claude.com/docs/en/workflows#behavior-and-limits)。模型分工仍可作為待驗證方向，既有任務維持關閉。
+筆記留存的是一次尚未完成任務的經驗轉述：累計啟動 283 個子代理、執行逾 7 小時、週額度消耗不到 10%。方案為 Max 5x；缺少任務內容、完整執行紀錄及驗收成果，並行峰值、完成品質與可重現性均未查證，不能證明已達可靠生產能力。官方也區分同時並行限制與單次工作流累計呼叫限制，見 [工作流限制](https://code.claude.com/docs/en/workflows#behavior-and-limits)。模型分工仍可作為待驗證方向，既有任務維持關閉。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 32 則／平台顯示 34，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 作者回覆「理解正確」：確認設定為 effort 開 UltraCode、model 選 Opus 5.5、再用 prompt 指定 Haiku 5.5 當子代理；另回「Yes」確認開 max effort
+- 作者：用的是 Claude Max 5x（$100）方案；Haiku 5.5 主要做「主力開發工作」，且「很穩」
+- 留言者：Max 5x 用 Opus 5.5 開 10 個 agent，2–3 天用光週上限
+- 留言者：Project 內兩條 Opus 5.5 max 線、超過 48 個 Opus 子代理，跑 12 與 16 小時，Max 20x 用掉 36%
+- 以上留言內容為個人說法，未另行查證。

@@ -10,10 +10,10 @@ written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1;
 revised_at: "2026-12-23"
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
-source_reviewed_at: "2026-11-29"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 0
-source_review_note: "來源為使用者 2026-03-24、04-19 與 05-01 LINE 歷史筆記全文轉貼（含畠山謙人 CLAUDE.md、多 Agent 扁平化反思、Judy AI Lab 夜班指南、Agent Skills 深度文及數位時代 Google 5 大 Skill 設計模式）；未逐一開啟原社群貼文留言區。"
+source_replies: 12
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 12 則／平台顯示 111，其餘未繼續讀。先前紀錄：來源為使用者 2026-03-24、04-19 與 05-01 LINE 歷史筆記全文轉貼（含畠山謙人 CLAUDE.md、多 Agent 扁平化反思、Judy AI Lab 夜班指南、Agent Skills 深度文及數位時代 Google 5 大 Skill 設計模式）；未逐一開啟原社群貼文留言區。"
 tags:
   - claude-md
   - agent-skills
@@ -77,3 +77,13 @@ short_title: "權責紅線與夜班治理"
 ## 3. 拆解待辦事項（Action Items）
 
 - **待辦事項**：無（純架構與治理方法論參考，已對照現有全域規則，歸檔至集群 1 備查）。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 12 則／平台顯示 111，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- @kandmybike 長文全文已讀：另可證實「摘要與金額只寫 log，畫面只顯示件數與狀態」（對應筆記本地優先摘要那條）
+- 長文的 CLAUDE.md 內容列了五類：仕訳分類、稅區分、安全政策、輸出位置、判斷邊界；沒有遮罩，判不出的交易直接問 Claude API
+- 長文另有 7 類不可仕訳的除外規則，先排除再判科目；信心 low 就跳過交人確認
+- @hatyibei7 建議用 .claude/rules 按任務分檔管理，@kandmybike 回覆認同
+- 以上留言內容為個人說法，未另行查證。

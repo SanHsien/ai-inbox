@@ -3,7 +3,7 @@ id: "2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh"
 title: "ChatGPT Apps（MCP 主動推薦）流量分發評估與「粗暴上架 5 個外掛」現實檢核"
 source_url: "https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l"
 written_by: "legacy/unknown@pre-review; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-source_replies: 0
+source_replies: 7
 source_images: 0
 revised_at: "2026-12-23"
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
@@ -15,9 +15,9 @@ status: done
 cluster: 4
 cluster_role: "ChatGPT分發紅利"
 short_title: "ChatGPT MCP分發紅利"
-source_reviewed_at: 2026-12-23
+source_reviewed_at: "2026-12-23"
 source_review: partial
-source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-01）：主文已讀，畫面未見附圖；13 則留言未讀。"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 7 則／平台顯示 13，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-10-01）：主文已讀，畫面未見附圖；13 則留言未讀。"
 tags:
   - openai-apps-sdk
   - mcp
@@ -38,7 +38,7 @@ tags:
 
 ## 0. 原始資料盤點
 
-> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l)（黃宗浩，2026-10-01；同日也發在「GenAI & Agentic AI 論壇」社團）。每週 12 億活躍用戶、主動推薦 Plugins、DeepSeek Harness 對比、先做 5 個上架測試，都與本篇相符。貼文沒有附 12 億這個數字的出處，維持未查證。以下「找不到原文」的敘述是補來源前的狀況。
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l)（黃宗浩，2026-10-01；同日也發在「GenAI & Agentic AI 論壇」社團）。每週 12 億活躍用戶、主動推薦 Plugins、DeepSeek Harness 對比、先做 5 個上架測試，都與本篇相符。貼文末行註明出處是 X 上的 @Greg Isenberg，屬轉述；12 億這個數字沒有另附出處，維持未查證。以下「找不到原文」的敘述是補來源前的狀況。
 
 > 2026-11-17 重審：這篇的來源是一則沒留連結的匿名社群貼文，找不到原文。
 
@@ -87,3 +87,12 @@ tags:
   - **驗收標準（DoD）**：上述檢核表逐項附官方 URL、查證日期、必要／可選／未查證與決策；託管成本列用量假設、免費額度、超額處置及未知費用，不能承諾永遠零成本。明確結論為暫不開發或具條件再提案。同步修正原筆記並通過文件檢查；本任務不登入開發者帳號、不部署、不提交上架、不建立 repo。
   - **完成日期**：2026-11-15
   - **實作紀錄 / 證據**：完成（2026-11-15，commit 68d71fe、4b9098e）：docs/openai-plugin-submission-feasibility.md 22 列檢核表，逐項附 developers.openai.com 與 Cloudflare 官方頁、查證日 2026-11-15。結論是暫不開發：只有少數 plugin 獲加強曝光且不能申請；plugin 只能做實體商品交易，不能賣訂閱；唯一候選 public_apis_indexer 沒有對外需求；Workers Free 有額度上限，不是零成本。Fable 獨立複審抽查 15 項一手來源全部相符。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 7 則／平台顯示 13，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 主文末行標明「source x @Greg Isenberg」：這是轉述 Greg Isenberg 的 X 貼文，筆記未記這個來源
+- 留言者：GitHub 上開源工具很多，抓回來請 AI 改一改就能用，質疑會有人付費
+- 留言者：追問 ChatGPT Plugins 是不是可以銷售、收費的平台（作者未實質回答）
+- 以上留言內容為個人說法，未另行查證。
