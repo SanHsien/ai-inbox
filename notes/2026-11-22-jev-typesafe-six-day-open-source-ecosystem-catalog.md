@@ -88,7 +88,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 | 專案名稱與可追溯出處 | 功能描述 | 實測數據與來源限制 |
 | :--- | :--- | :--- |
 | **[`moritzkremb/jev-voice-browser`](https://github.com/moritzkremb/jev-voice-browser)** | 語音操作瀏覽器 | 作者自述每次 Jev 判斷請求約 **250～350 ms**；部分逐字稿更新觸發請求，另有 200 ms 防抖、並行請求與完整指令判斷，**不是逐字延遲或語音操作端到端延遲**（[README](https://github.com/moritzkremb/jev-voice-browser#readme)，2026-11-24 核對；未獨立重測） |
-| **[`AboveColin/HA-Jev`](https://github.com/AboveColin/HA-Jev)** | Home Assistant 居家自動化問答與觸發 | 無量化基準數據 |
+| **[`AboveColin/HA-Jev`](https://github.com/AboveColin/HA-Jev)** | Home Assistant 居家自動化問答與觸發 | repo 有 measurements 文件，自述延遲 250–580 ms（作者小樣本自測，2026-12-23 更正） |
 | `jev-use`、`mobile-jev` | 一句話操作 Mac（讀系統輔助功能資訊，2026-09 快照時點）、手機畫面操作（相關清單見 [`walidboulanouar/awesome-jev-use-cases`](https://github.com/walidboulanouar/awesome-jev-use-cases)） | 無量化數據（貼文二手轉述，【待實測】） |
 
 ### 2.4 AI Agent 守門員（核心類別）
@@ -98,11 +98,11 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 | **[`anpicasso/hermes-jev-approvals`](https://github.com/anpicasso/hermes-jev-approvals)** | Hermes Agent 指令語意審核：安全直接放行、可疑才跳出問人 | 依[專案 Metrics](https://github.com/anpicasso/hermes-jev-approvals/blob/main/docs/METRICS.md) 修正數據（**156 個跨三個設定檔分層抽樣真實指令**）：審核速度**快 9.8×**（405 ms vs. 3,968 ms）、需人工中斷次數**少 4.2×**（10 次 vs. 42 次）。原版 153 筆／8.7×／4.4× 實僅含單一設定檔，作者已承認誤報並撤回；該基準仍受限於單機（Linux 2 vCPU、7 GB）、對比單一預設輔助聊天模型，且為未在真實線上會話運行的專案自述（未獨立重測） |
 | **[`valentynkit/jev-belay`](https://github.com/valentynkit/jev-belay)** | Claude Code 說「做完了」時先查對話紀錄找證據 | 專案自述（100 筆單一作者真實會話之模型代理標註停止案例，含 12 筆假完成正例；小樣本且未獨立重測）：區分假完成與誠實停止之 **AUROC 0.976**（對照僅看結案文字 0.777），中位延遲 **346 ms** |
 | **[`noplan-inc/limpet`](https://github.com/noplan-inc/limpet)** | 不讓 AI 寫程式助理提早收工 | 專案 README 自述（[`#readme`](https://github.com/noplan-inc/limpet#readme)）：每次停止檢查延遲約 **0.7 秒**、成本約 **US\$0.0001**；惟上游 [`#thresholds`](https://github.com/noplan-inc/limpet#thresholds) 另公布弱效能評測——未驗證完工規則之 **AUROC 為 0.50**、留在 **影子模式（shadow mode）**，且含模型標註雜訊（屬作者自測，未獨立重測，尚不能作為可靠完工證據閘） |
-| **[`y0usaf/pi-jev`](https://github.com/y0usaf/pi-jev)** | Pi 工具風險閘 | 無量化數據 |
+| **[`y0usaf/pi-jev`](https://github.com/y0usaf/pi-jev)** | Pi 工具風險閘 | README 有門檻與校準表（樣本很少）；預設只記錄、錯誤時放行（2026-12-23 更正） |
 | **[`leepokai/jev-guard`](https://github.com/leepokai/jev-guard)** | 提示注入與危險動作守門 | 專案 README 自述（[`#why-jev-price-and-speed-with-sources`](https://github.com/leepokai/jev-guard#why-jev-price-and-speed-with-sources)，2026-09 測試）：台灣直連延遲約 **0.75 秒**，經 Gateway 21 次校準呼叫之 p50 約 **580 ms**（作者自測小樣本，未獨立重現） |
 | **`jev-harness`（同名多專案）** | 判斷閘與影子模式；GitHub 上至少存在 [`nickylin/jev-harness`](https://github.com/nickylin/jev-harness)、[`AntonioCoppe/jev-harness`](https://github.com/AntonioCoppe/jev-harness) 與 [`TianyuCodings/JevHarness`](https://github.com/TianyuCodings/JevHarness) | 貼文未指定單一 owner，各倉庫皆無標準化第三方基準數據 |
 | **[`lgy1027/jevshield`](https://github.com/lgy1027/jevshield)** | LangChain 安全閘（另有同名 [`rajatrao/jevshield`](https://github.com/rajatrao/jevshield)） | 無量化數據 |
-| **[`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)** | 偵測 AI 是否原地打轉 | 無量化數據 |
+| **[`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)** | 偵測 AI 是否原地打轉 | 作者自測 53 例 64.2%、浪費減少 30.4%（2026-12-23 更正） |
 | **[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire)**（同名的另一專案，不在貼文清單；貼文列的是 [`noelzappy/tripwire`](https://github.com/noelzappy/tripwire)，檢查 AI 回應而非工具呼叫） | Claude Code 工具執行前（`PreToolUse`）風險審核安全閘，以 7 個是非題評估風險並回傳**允許（allow）、詢問（ask）或拒絕（deny）**三種決策 | 專案自述實驗評測（66 情境×5 次重複，限 macOS、案例與標籤由 Claude Code 產生未經人工覆核、實際僅跑過 shadow mode，未獨立重測）：危險呼叫 0/140 放行、安全呼叫誤擋 8.9%、p50 延遲 215 ms |
 | `jev-git`、`jev-secret-detection` | commit 前擋密鑰與危險指令、程式變更是否洩密 | 貼文僅列名稱，未附量化數據（未查證具體單一 repo，列為貼文二手轉述，【待實測】） |
 | **[`thruwire/foreman`](https://github.com/thruwire/foreman)**、[`devagrawal09/jev-review`](https://github.com/devagrawal09/jev-review)、[`blakestone-x/jev-mcp`](https://github.com/blakestone-x/jev-mcp)、[`awlevin/typesafe-computer-use`](https://github.com/awlevin/typesafe-computer-use)（2026-11-26 自 `@3three_AI` 併入） | Agent 監工（判斷完成／測試足夠／死迴圈）、Git diff 風險排序、Jev MCP 判斷工具、桌面動作決策；另 Vercel `fx`（[`rauchg/2100307962262872105`](https://x.com/rauchg/status/2100307962262872105)）接 Jev 作指令安全閘門 | 本專案建議明訂何時委派給 Jev（`itsmostafa/typesafe-mcp` README 自述其工具不需額外提示）；Vercel `fx` 自述測試條件下 p95 延遲最高約 18× 提升（二手轉述，未獨立重測） |
@@ -115,12 +115,12 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 | :--- | :--- | :--- |
 | **[`0xNatoshi/jev-codex-router`](https://github.com/0xNatoshi/jev-codex-router#jev-codex-router)** | Codex 每輪用 Jev 決定模型與思考深度 | 專案自述：237 個歷史回合回測較全用最貴模型少 ~60%。**重要限制**：作者於 README 明示此數字為**舊版路由政策（Legacy Policy）的歷史模擬回測，並非實際量測的 Codex 配額或帳單節省，也不證明現行版本政策的實際成效** |
 | **`jev-router`（同名多專案）** | Claude Code 模型路由，對應 [`gargpratyush/jev-router`](https://github.com/gargpratyush/jev-router) 與 [`BillionsBobby/JevRouter`](https://github.com/BillionsBobby/JevRouter) | 無統一第三方實測數據 |
-| **[`tamaratran/jev-pruner`](https://github.com/tamaratran/jev-pruner)** | 修剪過長 Bash 輸出 | 無量化數據 |
+| **[`tamaratran/jev-pruner`](https://github.com/tamaratran/jev-pruner)** | 修剪過長 Bash 輸出 | 無成效數據；逐段問 `Noul`，超過 1 萬 token 才處理並先存檔（2026-12-23 補） |
 | **[`tamaratran/fast-jev-compaction`](https://github.com/tamaratran/fast-jev-compaction)**（2026-11-25 補充，8,023 stars） | Claude Code 外掛＋npm 套件：以 Jev `noul` 選擇性剪枝取代 LLM 改寫式摘要 | **不改寫文字之選擇性剪枝（非整體資訊無損；[`#limitations`](https://github.com/tamaratran/fast-jev-compaction#limitations)、[`src/compact.ts`](https://github.com/tamaratran/fast-jev-compaction/blob/main/src/compact.ts#L127-L132) 核實）**：保留首則與最近 `preserveRecentMessages`（預設 6）則訊息，使用者／助手文字不改寫；其餘每個 `tool_use`/`tool_result` 配對問兩題 `noul`（`keepCall` 與 `keepResult`，門檻 `0.5`）：`keepResult≥0.5` 保留完整工具結果、`keepCall≥0.5` 但 `keepResult<0.5` 時，若文字長度不超過 `headChars + 120`（`headChars` 預設 `300`、參數可調，預設即 `<= 420` 字元）則**原樣保留**，超過才**將工具結果（`tool_result`）截短至前 `headChars`（預設 `300`）字元＋截斷註記**、否則**整對刪除工具呼叫與結果**——若模型誤判相關性，仍會流失或截斷後續所需的工具輸出。分階段壓入 `maxStateTokens=25k`、批次 `maxRequestTokens=30k` 並行送出 |
 | **[`GhalebDweikat/winnow`](https://github.com/GhalebDweikat/winnow)**（2026-11-26 補充，115 stars） | Claude Code 上下文入口過濾（Context Sieve）：`Read`/`Bash`/`Grep` 結果進入上下文前先由 System One 篩選 | 與 `fast-jev-compaction`（事後剪枝）互補之**事前入口過濾（pre-entry sieve）**（未獨立重測） |
 | **[`ellipsis-dev/blink`](https://github.com/ellipsis-dev/blink)**（106 stars）、[`jexp/neo4jev`](https://github.com/jexp/neo4jev)（190 stars） | 逐層資料夾相關性導航 Codebase、Neo4j 知識圖譜鄰邊分類探勘 | 2026-11-26 GitHub API 核實存在；無標準化基準數據（未獨立重測） |
 | **[`win4r/jev-skill-suggester`](https://github.com/win4r/jev-skill-suggester)** | 推薦該用哪個 skill（中英雙語） | 無量化數據 |
-| **[`kunchenguid/compact-adviser`](https://github.com/kunchenguid/compact-adviser)** | 判斷何時適合壓縮對話 | 無量化數據 |
+| **[`kunchenguid/compact-adviser`](https://github.com/kunchenguid/compact-adviser)** | 判斷何時適合壓縮對話 | 只有 96 檢查點、40 session 的曲線圖；只問是否完成與工作型態，不偵測打轉（2026-12-23 更正） |
 | **[`EliaAlberti/jev-rules`](https://github.com/EliaAlberti/jev-rules)** | 挑出適用規則減少 Claude 讀取量 | 無量化數據 |
 | **[`Dicklesworthstone/skillranker`](https://github.com/Dicklesworthstone/skillranker)** | 依當下狀況排序 skill | 無量化數據 |
 
@@ -208,7 +208,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 
 - 範圍：以登入狀態補讀留言，累計讀到 10 則／平台顯示 20，其餘頁面未顯示或計數含未載入的子回覆。
 - 影響：與原文說法牴觸，正文已依此修正。
-- 作者在 9 則留言中貼出分類清單，共 123 個 GitHub repo；筆記已含 55 個（含只記名稱者），68 個沒記（多在工作文件、模型路由、瀏覽器操作、資料查詢、內容審核、評測各類）
+- 作者在 9 則留言中貼出分類清單，共 123 個 GitHub repo。2026-12-23 重新比對：筆記原本有完整 repo 名稱的 39 個、只記名稱的 12 個、完全沒記的 72 個（先前寫的 55／68 是比對過寬，已更正）。**123 個已全部逐一細評**，見 [`docs/jev-ecosystem-project-evaluations.md`](../docs/jev-ecosystem-project-evaluations.md)；其中 3 個 repo 已回 404。舊列與該文件不同時，以該文件的「舊記載更正」為準。
 - 作者清單的 tripwire 是 noelzappy/tripwire（AI 回應七項語意檢查），不是筆記所連的 Sraavan/tripwire
 - 主文 2,391 字已全文讀完，前半與筆記引用相符；清單內 jev-ultrafast 13,061 星、釣魚信 Jev 62.6% 對 Haiku 81.3% 等為主文所述
 - 以上留言內容為個人說法，未另行查證。

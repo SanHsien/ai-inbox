@@ -9,6 +9,7 @@
 
 - **來源筆記**：`notes/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog.md`
 - **交叉參照**：
+  - [`docs/jev-ecosystem-project-evaluations.md`](jev-ecosystem-project-evaluations.md)（2026-12-23，Jev 生態 124 個專案逐一細評）
   - [`notes/2026-11-20-gemini-decision-1-decisions-api-eval.md`](../notes/2026-11-20-gemini-decision-1-decisions-api-eval.md)（Google Gemini Decision 1 與 Decisions API 評析、ECE 校準誤差與官方限制）
   - `notes/2026-11-22-will-gemini-api-tool-retrieval-on-demand-schema-eval.md`（Gemini API Tool Retrieval 按需動態載入工具 Schema 與 `v1beta` Interactions API 限制）
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](../notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（`JustVugg/colibri` 三層式 MoE 推理引擎與零生成 `/v1/systemone` 決策端點）
@@ -166,7 +167,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. 工具執行前風險與指令審核閘（`PreToolUse` & Command Approval Gate）** | [`anpicasso/hermes-jev-approvals`](https://github.com/anpicasso/hermes-jev-approvals)、[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire#readme)、[`y0usaf/pi-jev`](https://github.com/y0usaf/pi-jev)、[`leepokai/jev-guard`](https://github.com/leepokai/jev-guard)、[`lgy1027/jevshield`](https://github.com/lgy1027/jevshield) | 原語：工具呼叫前（`PreToolUse`）批次多題 `Noul`（如 `tripwire` 以 7 道是非題檢查破壞性操作、憑證存取、外部傳輸與範圍越界）<br>輸入：待執行之 Tool Call / CLI 字串、工作目錄、目標路徑 | 1. **先過機械靜態防線**：若觸及專案目錄外讀寫、金鑰變數、破沙盒旗標，直接攔截（`deny`）。<br>2. **次過拆解訊號分類**：僅當所有安全子訊號皆高信心通過時回傳 `allow` 免打擾放行；存在不確定風險回傳 `ask` 交由客戶端審批；高危直接 `deny`。 |
 | **2. 防提早收工閘（Anti-Premature-Exit Belay Gate）** | [`valentynkit/jev-belay`](https://github.com/valentynkit/jev-belay)、[`noplan-inc/limpet`](https://github.com/noplan-inc/limpet#thresholds)（僅設計／影子模式參考） | 原語：停止事件（Stop Hook）拆解子題 `Noul`（`has_executed_test_command`、`test_exit_code_is_zero`、`output_matches_dod_claim`）<br>輸入：Agent 擬輸出的結案宣告 + 最近 N 輪 Tool Call 執行紀錄與 stdout 摘要 | 對齊全域規範「回報完成之前，要真的執行過檢查並貼出它的輸出」：<br>- 若只看結案文字極易被騙（`jev-belay` 實測僅看結案文字 AUROC 僅 0.777，結合對話紀錄達 0.976）；`limpet` 上游 `#thresholds` 公布作者自測之未驗證完工規則 AUROC 僅 0.50、含模型標註雜訊且維持影子模式，尚不可作為可靠完工證據閘。未見實際驗證腳本之退出碼 0 與 stdout 時，直接拒絕結案並要求補跑驗證。 |
-| **3. 原地打轉與上下文修剪閘（Progress & Pruning Gate）** | [`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)、[`kunchenguid/compact-adviser`](https://github.com/kunchenguid/compact-adviser)、[`tamaratran/jev-pruner`](https://github.com/tamaratran/jev-pruner) | 原語：`Choice`（`making_progress` / `repeating_same_error` / `oscillating_edits` / `needs_context_compaction`）<br>輸入：最近 N 輪錯誤訊息摘要、Git diff 統計與 Context 長度指標 | - 判定為 `repeating_same_error` 或 `oscillating_edits` 時，暫停自動重試並切換至強模型覆核或向使用者報告卡點。<br>- 判定為 `needs_context_compaction` 時，提醒執行 `/compact` 或修剪冗長終端輸出。 |
+| **3. 原地打轉與上下文修剪閘（Progress & Pruning Gate）** | [`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)、[`kunchenguid/compact-adviser`](https://github.com/kunchenguid/compact-adviser)、[`tamaratran/jev-pruner`](https://github.com/tamaratran/jev-pruner) | 原語：`Choice`（`making_progress` / `repeating_same_error` / `oscillating_edits` / `needs_context_compaction`）<br>輸入：最近 N 輪錯誤訊息摘要、Git diff 統計與 Context 長度指標 | - （2026-12-23 更正：左列原語是本專案的組合建議，不是三個專案的實作；`compact-adviser` 只問是否完成與工作型態，`jev-pruner` 是逐段 `Noul`。）<br>- 判定為 `repeating_same_error` 或 `oscillating_edits` 時，暫停自動重試並切換至強模型覆核或向使用者報告卡點。<br>- 判定為 `needs_context_compaction` 時，提醒執行 `/compact` 或修剪冗長終端輸出。 |
 
 ---
 
