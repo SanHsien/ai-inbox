@@ -60,6 +60,15 @@ Antigravity 的派工守則【本 repo 設計，依維護者政策，不是官�
 - 以上是條款與 FAQ 的文字查證，沒有實跑 `agy -p`，也不是法律意見；條款可能再改，採用前請重新開頁面。
 - 「允許 `agy -p`」不等於「允許任何轉送」：只要變成憑證抽離或 raw model proxy 就落入紅線。
 
+用 `agy -p` 當子代理時的防靜默失敗清單（取自[作者在 Windows 11、`agy 1.5.22` 的實測](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)，本庫未重測，換版本要重新確認）：
+
+1. 唯讀工作必加 `--mode plan`；不帶 `--mode` 會直接執行 shell 指令。
+2. 不可同時加 `--disable-slash-commands`，它會讓 `--mode plan` 失效且沒有警告。
+3. 加 `--print-timeout 300s`；預設永不逾時，逾時的結束碼是 `3`，而且沒有部分輸出。
+4. 結束碼 `0` 不代表成功，三項都要過：`.status == "SUCCESS"`、`(.denied_actions // []) | length == 0`、`.response | length > 0`。
+5. 指定 `--agent` 時另外檢查輸出有沒有必要標題；名稱拼錯也會回 `0`。
+6. 升級後重跑 `agy models`；模型代號會下架。
+
 四個角色的分工與其他 Agent 桌面端的開新對話指令，不在這裡重複，統一看 [`agent-dispatch.md`](./agent-dispatch.md)。
 
 ---

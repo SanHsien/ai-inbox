@@ -46,6 +46,7 @@
     ```powershell
     codex queue -C C:\GitHub\ai-inbox --thread <主會話UUID或名稱> --message "<完工回報與 Commit SHA>"
     ```
+    上面的指令只會把訊息**排入佇列**；要喚醒閒置的執行緒需加 `--resume`。恢復失敗時指令仍可能回報成功，所以要另外確認執行緒真的有推進，不能只看結束碼（依[評估筆記](../notes/2026-11-26-codex-plus-quota-reset-auto-wake-tool.md)，2026-12-23 本機 `codex queue --help` 也寫明「A failed resume produces a warning and the command still succeeds」）。
 - **四、Hermes Desktop / Web Dashboard（`state.db` 具名會話＋自動回報）**：
   - Hermes Desktop（`hermes desktop`）與 Web Dashboard（`hermes dashboard`，port 9119）共用 `%LOCALAPPDATA%\hermes\state.db`。
   - **啟動並命名左側欄會話**：
