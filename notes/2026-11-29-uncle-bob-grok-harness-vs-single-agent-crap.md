@@ -1,18 +1,19 @@
 ---
 id: "2026-11-29-uncle-bob-grok-harness-vs-single-agent-crap"
 title: "Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估"
-source_url: "N/A"
-source_platform: "社群轉貼"
+source_url: "https://x.com/unclebobmartin/status/2098432570887217520"
+source_platform: "X／社群轉貼"
 author: "社群分享（轉述 Uncle Bob & Pieter Levels）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
 source_replies: 0
-source_review_note: "來源為純文字轉貼摘要，未附原影片與 Levelsio 原貼文連結；已透過公開檢索核對 Uncle Bob（swarm-forge / ub-mode / crapper）與 Pieter Levels（2026-09 YC harness 評論）背景脈絡。"
+source_review_note: "建檔來源是純文字中文轉貼，該轉貼仍未找到；2026-12-23 補上並讀過 Uncle Bob 與 Levelsio 兩則一手 X 貼文，回覆未讀完，Uncle Bob 的影片版未看。"
 tags:
   - multi-agent
   - harness
@@ -27,7 +28,7 @@ short_title: "UncleBob單Agent對比編排"
 
 # Uncle Bob「多 Agent 編排框架敗給單一 Grok Agent」實驗與 Levelsio Harness 泡沫論評估
 
-- **來源連結**：`N/A`（純文字轉貼摘要）
+- **來源連結**：[Uncle Bob](https://x.com/unclebobmartin/status/2098432570887217520) ｜ [Levelsio](https://x.com/levelsio/status/2099098086035382334)（建檔時只有純文字轉貼摘要）
 - **發布平台 / 作者**：`社群轉貼` / `社群分享`（轉述 Robert C. Martin / Uncle Bob 與 Pieter Levels / Levelsio）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`📦 已歸檔 (Archived)`
@@ -35,6 +36,8 @@ short_title: "UncleBob單Agent對比編排"
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：[Uncle Bob 原推文](https://x.com/unclebobmartin/status/2098432570887217520)與[Levelsio 原推文](https://x.com/levelsio/status/2099098086035382334)（2026-09-13）都已開頁讀過。Uncle Bob 原話：代理能力進步後，自己的嚴格 harness 已不需要；一項大任務放著 40 分鐘就會做完，CRAP、覆蓋率與變異測試都達標，但**他仍保留單元測試、CRAP 與變異測試**。推文**沒有**提到 3–4 小時、CRAP 門檻 12 或移除 Gherkin；這些數字見於[西班牙文整理文](https://www.dominicode.com/posts/harness-multiagente-vs-un-solo-agente)，屬二手轉述。Levelsio 的「software is mostly dead and hardware it is」與「客製 harness 可能由前沿模型公司直接提供」是本人原話；引用串顯示他的發言接在 Uncle Bob 影片的討論之後。以下標「未查證」的對應段落以此為準。
 
 - **轉貼正文（二手轉述，未附原文連結且未獨立核實）**：收錄對比實驗轉述（宣稱多 Agent 嚴格編排＋CRAP ≤ 6＋Gherkin 耗時 `3–4` 小時 vs. 單一 Grok Agent 放寬 CRAP ≤ 12＋無 Gherkin 耗時 `40` 分鐘且自發壓到 CRAP < 6）與 Pieter Levels（Levelsio）對 YC 梯次充滿 harness 與硬體新創的評論（「軟體基本上已經死了，硬體才是未來」）。
 - **作者圖片 / 留言**：無（純文字轉貼）。

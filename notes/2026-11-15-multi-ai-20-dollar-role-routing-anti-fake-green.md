@@ -1,20 +1,23 @@
 ---
 id: "2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green"
 title: "多模型分權省額與防假綠實戰評估：「$20×3 打敗 $200」PM／實作／QA 路由對照"
-source_url: "N/A"
-source_platform: "Social / Forum"
-author: "匿名一線開發者（ERP／電商／遊戲化實戰經驗）"
+source_url: "https://www.facebook.com/groups/1713764039757273/posts/1844043536729322/"
+source_replies: 0
+source_images: 1
+source_platform: "Facebook（Codex 中文社群）"
+author: "Andy Liao"
 analyzed_at: "2026-11-15"
 written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28211-87a9-7051-ba4e-92967c8ef8a1"
-revised_at: "2026-12-17"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 analyzed_by: "antigravity"
 status: done
 cluster: 1
 cluster_role: "多模型省額角色路由"
 short_title: "多AI分權省額路由"
-source_review: unavailable
-source_reviewed_at: 2026-11-16
-source_review_note: "source_url 為 N/A，原貼文沒有留下連結或截圖，圖片與留言無從查看"
+source_review: partial
+source_reviewed_at: 2026-12-23
+source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-03）：開頭段落與 1 張圖卡已核對；主文後半與 66 則留言未逐一讀完。"
 tags:
   - model-routing
   - cost-optimization
@@ -26,14 +29,16 @@ tags:
 
 # 多模型分權省額與防假綠實戰評估：「$20×3 打敗 $200」PM／實作／QA 路由對照
 
-- **來源連結**：`N/A`（社群貼文：多帳號實戰後總結之「用 20 美方案打敗 200 美的省錢開發方法」）
-- **發布平台 / 作者**：`社群平台` / `匿名一線開發者`
+- **來源連結**：[原貼文](https://www.facebook.com/groups/1713764039757273/posts/1844043536729322/)（多帳號實戰後總結之「用 20 美方案打敗 200 美的省錢開發方法」）
+- **發布平台 / 作者**：`Facebook（Codex 中文社群）` / `Andy Liao`
 - **分析日期**：`2026-11-15`
 - **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/groups/1713764039757273/posts/1844043536729322/)（Andy Liao，Codex 中文社群，2026-10-03）。標題「用 20美方案打敗200美 的省錢開發方法」、5 個訂閱的組合（Claude 200 美×2、Astra 200 美×2、Grok 300 美×1）、ERP／電商／遊戲化場景、寫程式只占 10～20% token，都與本篇相符。圖卡主旨是「最燒 Token 的是合版前」。以下「看不到」的敘述是補來源前的狀況。
 
 > 貼文文字、作者上傳的每張圖片（含輪播）、作者留言補充、網友留言（展開到底）都要看過，見 AGENTS.md 第 3 節。
 

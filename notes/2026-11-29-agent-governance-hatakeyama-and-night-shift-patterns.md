@@ -7,7 +7,8 @@ author: "社群分享（畠山謙人 / Judy AI Lab / Google / 社群架構師）
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -35,6 +36,8 @@ short_title: "權責紅線與夜班治理"
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：畠山謙人段找到本人的[相關長文](https://x.com/kandmybike/status/2032817897119096855)（@kandmybike，〈スタッフ0人の税理士が、Claude Codeで顧問先60社を1人で回している全手法〉）。可證實 0 員工、60 家客戶、17 時下班（個人簡介）、關鍵字辭典先判斷、判不出來才問 Claude API，以及各客戶資料與 log 分開。文中**沒有**「四區塊」「Haiku」「`***` 遮罩」「從 3 行開始」，LINE 轉述的可能是他的另一篇文章，這幾點維持未查證。
 
 - **收錄之四大非 OpenClaw 可遷移長文**：
   1. **日本稅務師 畠山謙人 `CLAUDE.md` 四區塊結構（`2026-03-24`，LINE 社群轉述、未提供直接來源）**：轉述稱其零程式背景管理 60 家客戶、0 員工、17:00 下班的實戰手冊（人物數據與實作細節均尚未獨立查證）。

@@ -1,7 +1,9 @@
 ---
 id: 2026-11-01-will-claude-code-opus-haiku-dynamic-workflows-benchmark
 title: "Will 保哥 Claude Code 動態工作流實測解構：Opus 5.5 主控 + Haiku 5.5 驅動 283 個子代理、7 小時續航週配額消耗 <10% 的大規模並行工程學"
-source_url: "https://www.facebook.com/will.fanpage"
+source_url: "https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl"
+source_replies: 2
+source_images: 1
 source_platform: "Facebook / Developer Community (Will 保哥)"
 author: "Will 保哥 (黃保翕) / 多奇數位創意"
 analyzed_at: 2026-11-01
@@ -10,9 +12,9 @@ status: archived
 cluster: "1"
 cluster_role: "跨 CLI 與階層派工"
 short_title: "保哥Opus+Haiku動態工作流實測"
-source_review: unavailable
-source_reviewed_at: 2026-11-16
-source_review_note: "source_url 只記到粉絲專頁首頁，沒有單篇貼文網址；2026-11-16 未登入開該頁，Facebook 顯示「目前無法查看此內容」，找不到原貼文、附圖與留言。"
+source_review: partial
+source_reviewed_at: 2026-12-23
+source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-08 11:50）：主文全文與 1 張 Dynamic workflows 截圖已讀；34 則留言只看到前 2 則。"
 tags:
   - claude-code
   - dynamic-workflows
@@ -24,12 +26,13 @@ tags:
   - will-baoge
   - multi-agent
 written_by: "legacy/unknown@pre-review; codex/gpt-6.2-sol@01a28185-6723-72b1-ba22-4163c5b04535"
-revised_at: "2026-12-17"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 ---
 
 # Will 保哥 Claude Code 動態工作流實測解構：Opus 5.5 主控 + Haiku 5.5 驅動 283 個子代理、7 小時續航週配額消耗 <10% 的大規模並行工程學
 
-- **來源連結**：[Will 保哥的技術交流粉絲專頁](https://www.facebook.com/will.fanpage) ｜ 社群實測交流討論串
+- **來源連結**：[Will 保哥原貼文](https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl) ｜ 社群實測交流討論串
 - **核心作者**：Will 保哥（黃保翕，多奇數位創意技術總監、微軟最有價值專家 MVP、資深軟體架構講師）
 - **分析主題**：解構台灣技術社群領袖 Will 保哥在實際長程代碼維護與重構任務中的重磅實測分享——「我昨晚用 Opus 5.5 當主代理，然後指定 Haiku 5.5 當子代理，接著把 Dynamic workflows 開下去，已經開了 283 個子代理，跑了 7 個多小時 (還沒跑完)，週用量不到 10%，真的超能打，速度還比 GPT-6-Luna 快很多，表現十分亮眼，這應該是我最新的 "工作馬" (workhorse) 模型了！😍」。深入剖析 Claude Code **動態工作流（Dynamic Workflows）**如何透過動態生成 JavaScript 編排腳本與隔離 Runtime，達成破百子代理高並發調度，並解答社群關切的「UltraCode 模式、`--model` 與 `--subagent-model` 分離配置、Prompt 約束」之落地細節。
 - **當前狀態**：`⚪ 已封存 (Archived)`
@@ -42,6 +45,8 @@ revised_at: "2026-12-17"
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/will.fans/posts/pfbid02fSKm2jtU7DgEzYsnjxNMB4AQfe2PXibuLZyVeFDumbJPzRAsss2aRoGh9GkaXj7Cl)（Will 保哥，2026-10-08 11:50）。主文與本篇引文相符：Opus 5.5 主代理、Haiku 5.5 子代理、283 個子代理、7 個多小時且還沒跑完、週用量不到 10%。附圖列出三個工作流：115 agents／19.1m tok（執行中）、107 agents／18.6m tok、61 agents／9.8m tok。留言有人問是否用 UltraCode 模式加提示詞指定 Haiku，尚未看到作者回覆。以下「讀不到」的敘述是 2026-11-16 當時的狀況。
 
 > 2026-11-16 重審：原始貼文讀不到。筆記的 `source_url` 只記到粉絲專頁首頁（`facebook.com/will.fanpage`），沒有單篇貼文網址；未登入開啟該頁，Facebook 顯示「目前無法查看此內容」，沒有任何貼文可讀。
 

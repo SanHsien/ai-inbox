@@ -2,12 +2,13 @@
 id: "2026-11-29-webwright-and-openai-agents-sandbox-eval"
 title: "LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估"
 source_url: "https://github.com/openai/openai-agents-python"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_platform: "LINE 歷史筆記 / GitHub / IT之家"
 author: "社群分享（Microsoft Research / OpenAI / NousResearch）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-12-23"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -27,7 +28,7 @@ short_title: "Webwright與AgentsSDK"
 
 # LINE 舊筆記精選：微軟 Webwright、OpenAI Agents SDK（SandboxAgent）與 Hermes 自進化框架評估
 
-- **來源連結**：[`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) ｜ [`NousResearch/hermes-agent-self-evolution`](https://github.com/NousResearch/hermes-agent-self-evolution) ｜ [IT之家：微軟 Webwright 介紹](https://www.ithome.com/0/955/251.htm) ｜ [電腦王阿達：Hermes 自進化介紹](https://www.koc.com.tw/archives/639404)
+- **來源連結**：[`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) ｜ [`NousResearch/hermes-agent-self-evolution`](https://github.com/NousResearch/hermes-agent-self-evolution) ｜ [IT之家：微軟 Webwright 介紹](https://www.ithome.com/0/955/251.htm) ｜ [電腦王阿達：Hermes 自進化介紹](https://www.kocpc.com.tw/archives/639404)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（整理 `2026-05-14`、`06-06`、`06-17` 條目）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`📦 已歸檔 (Archived)`

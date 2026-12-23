@@ -1,18 +1,23 @@
 ---
 id: "2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh"
 title: "ChatGPT Apps（MCP 主動推薦）流量分發評估與「粗暴上架 5 個外掛」現實檢核"
-source_url: "N/A"
-source_platform: "Social / Forum"
-author: "匿名社群分享"
+source_url: "https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l"
+written_by: "legacy/unknown@pre-review; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_replies: 0
+source_images: 0
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_platform: "Facebook"
+author: "黃宗浩"
 analyzed_at: "2026-11-15"
 analyzed_by: "antigravity"
 status: done
 cluster: 4
 cluster_role: "ChatGPT分發紅利"
 short_title: "ChatGPT MCP分發紅利"
-source_reviewed_at: 2026-11-17
-source_review: unavailable
-source_review_note: "原社群貼文沒有留下連結（source_url 為 N/A、作者匿名），找不到原文，圖片與留言都沒看到"
+source_reviewed_at: 2026-12-23
+source_review: partial
+source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-10-01）：主文已讀，畫面未見附圖；13 則留言未讀。"
 tags:
   - openai-apps-sdk
   - mcp
@@ -24,14 +29,16 @@ tags:
 
 # ChatGPT Apps（MCP 主動推薦）流量分發評估與「粗暴上架 5 個外掛」現實檢核
 
-- **來源連結**：`N/A`（社群貼文：主張開發「ChatGPT Plugins」吃每週 12 億活躍用戶主動推薦紅利，並與 DeepSeek Harness 對比）
-- **發布平台 / 作者**：`社群平台` / `匿名作者`
+- **來源連結**：[原貼文](https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l)（主張開發「ChatGPT Plugins」吃每週 12 億活躍用戶主動推薦紅利，並與 DeepSeek Harness 對比）
+- **發布平台 / 作者**：`Facebook` / `黃宗浩`
 - **分析日期**：`2026-11-15`
 - **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/huang.hao.543/posts/pfbid02iubfYFs76L9pZFxUDhUVUmUbNBscWeR92uJn9QrjKrVQEr8PzTFSSVL7SAuU16C6l)（黃宗浩，2026-10-01；同日也發在「GenAI & Agentic AI 論壇」社團）。每週 12 億活躍用戶、主動推薦 Plugins、DeepSeek Harness 對比、先做 5 個上架測試，都與本篇相符。貼文沒有附 12 億這個數字的出處，維持未查證。以下「找不到原文」的敘述是補來源前的狀況。
 
 > 2026-11-17 重審：這篇的來源是一則沒留連結的匿名社群貼文，找不到原文。
 

@@ -1,18 +1,19 @@
 ---
 id: "2026-11-29-ponytail-yagni-decision-order-eval"
 title: "Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）"
-source_url: "https://github.com/DietrichGebert/ponytail"
-source_platform: "社群轉貼 / GitHub"
-author: "社群分享（介紹 DietrichGebert/ponytail）"
+source_url: "https://www.facebook.com/iambrianjhang/posts/pfbid0cZLrC5oE4ULY4zZnoSisaJnwBHQMSz6B1k1xpmC8gswN3iNF63V8FBgebwerhkuBl"
+source_platform: "Facebook / GitHub"
+author: "Brian Jhang（介紹 DietrichGebert/ponytail）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
-revised_at: "2026-12-14"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
-source_reviewed_at: "2026-11-29"
-source_images: 0
+source_reviewed_at: 2026-12-23
+source_images: 1
 source_replies: 0
-source_review_note: "轉貼原文未附社群貼文網址；已直接透過 GitHub API 唯讀核對官方倉庫 DietrichGebert/ponytail 現況（v5.3.3、200,900 stars、MIT）與 v5 README 基準數據。"
+source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-09-16）：主文大部分與 1 張專案頁截圖已核對，2 則留言未讀；官方倉庫 v5.3.3 與基準數據為 2026-11-29 以 GitHub API 核對。"
 tags:
   - ponytail
   - yagni
@@ -27,14 +28,16 @@ short_title: "Ponytail六步決策序"
 
 # Ponytail「六步減法決策序與資深工程師 YAGNI 規則」評估（含 v5.3.3 現況核對）
 
-- **來源連結**：[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)（轉貼原文附連結；未附原社群貼文網址）
-- **發布平台 / 作者**：`社群轉貼` / `社群分享`（介紹 `DietrichGebert/ponytail`）
+- **來源連結**：[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) ｜ [原貼文](https://www.facebook.com/iambrianjhang/posts/pfbid0cZLrC5oE4ULY4zZnoSisaJnwBHQMSz6B1k1xpmC8gswN3iNF63V8FBgebwerhkuBl)
+- **發布平台 / 作者**：`Facebook` / `Brian Jhang`（介紹 `DietrichGebert/ponytail`）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`📦 已歸檔 (Archived)`
 
 ---
 
 ## 0. 原始資料盤點
+
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/iambrianjhang/posts/pfbid0cZLrC5oE4ULY4zZnoSisaJnwBHQMSz6B1k1xpmC8gswN3iNF63V8FBgebwerhkuBl)（Brian Jhang，2026-09-16）。139,442 星、v4.10.0、六步決策序、日期選擇器 404 行降到 23 行、GPT-5.5 反而貴約 39%，全部相符。
 
 - **轉貼正文**：完整引用 `2026-09-16` 時間點數據（`139,442` Stars、`MIT`、`v4.10.0`），拆解 Ponytail 六步決策序、日期選擇器案例（`404` 行 → `23` 行）、Haiku 4.5 基準結果與 GPT-5.5 反向成本警訊（+39%）。
 - **官方 Repo 唯讀核對（`2026-11-29`）**：

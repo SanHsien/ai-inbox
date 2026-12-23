@@ -1,16 +1,19 @@
 ---
 id: "2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog"
 title: "社群原創盤點：Jev by TypeSafe AI 上線六天 1,528 專案生態——Agent 守門員、模型路由、瀏覽器自動化與分類判斷全景分析"
-source_url: "https://github.com/SanHsien/ai-inbox"
-source_platform: "使用者直接提供全文（疑似 Threads / Facebook 原創貼文）"
-author: "楊三賢 (SanHsien)"
+source_url: "https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl"
+source_replies: 0
+source_images: 0
+source_platform: "Facebook"
+author: "Liu A-Yue"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
 written_by: "antigravity/claude-opus-4.6@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini@88a0bc60-2711-4499-b5fd-829fab9292d8; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d0d-dad4-7192-8417-b7a76261c29a; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
-source_review: unavailable
-source_reviewed_at: "2026-11-22"
-source_review_note: "使用者於對話直接提供完整正文與留言區專案分類清單全文（無原始貼文 URL，無法於網頁重開原貼文核對圖片與留言計數）"
+revised_at: "2026-12-23"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_review: partial
+source_reviewed_at: 2026-12-23
+source_review_note: "2026-12-23 以已登入瀏覽器找到原貼文（2026-09-21）：開頭與前 4 個專案已核對，其餘正文與留言區的專案清單沿用使用者提供的全文，未逐一比對。"
 status: done
 cluster: 3
 cluster_role: "Jev六天開源生態"
@@ -28,7 +31,7 @@ tags:
 
 # 社群原創盤點：Jev by TypeSafe AI 上線六天 1,528 專案生態——Agent 守門員、模型路由、瀏覽器自動化與分類判斷全景分析
 
-- **來源**：使用者（楊三賢）直接提供全文（無 URL），內容為原創社群貼文（統計截止日為 `2026-09-21` 快照）
+- **來源**：[Liu A-Yue 原貼文](https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl)；建檔時由維護者提供全文（統計截止日為 `2026-09-21` 快照）
 - **官方參考源**：[TypeSafe AI 官方更新紀錄 (`Changelog`)](https://docs.typesafe.ai/changelog)、[Choice 原語文件](https://docs.typesafe.ai/primitives/choice)、[圖片輸入文件 (`Images`)](https://docs.typesafe.ai/images)（2026-11-22 查核）
 - **分析日期**：`2026-11-22`
 - **當前狀態**：`🔴 待辦 (Pending)`
@@ -38,6 +41,8 @@ tags:
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Jev 作為「是/否、選哪個」決策 API 的執行期觸發機制）
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](./2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（Jev API 相容的零生成 System One 端點）
   - [`notes/2026-11-20-gemini-decision-1-decisions-api-eval.md`](./2026-11-20-gemini-decision-1-decisions-api-eval.md)（Google Decisions API 與 JevBench 基準）
+
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl)（Liu A-Yue，2026-09-21，標題「上線六天，大家拿 Jev 做了什麼」）。截至 9 月 21 日 1,528 個專案的統計與前幾個專案（jev-skip、sift、unclutter、typesafe-adblock、jev_antispam_bot）相符。先前把作者記成提供文字的維護者是錯的，已更正。
 
 ---
 

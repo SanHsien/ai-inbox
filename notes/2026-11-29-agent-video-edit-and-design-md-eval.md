@@ -2,12 +2,13 @@
 id: "2026-11-29-agent-video-edit-and-design-md-eval"
 title: "LINE 舊筆記精選：Agent 剪輯（video-use）、DESIGN.md 規格庫與 VoxCPM2 開源語音評估"
 source_url: "https://github.com/browser-use/video-use"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_platform: "LINE 歷史筆記 / GitHub"
 author: "社群分享（browser-use / VoltAgent / OpenBMB）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-12-23"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -27,7 +28,7 @@ short_title: "video-use與DESIGN.md"
 
 # LINE 舊筆記精選：Agent 剪輯（video-use）、DESIGN.md 規格庫與 VoxCPM2 開源語音評估
 
-- **來源連結**：[`browser-use/video-use`](https://github.com/browser-use/video-use) ｜ [`chenisan/13SoulMU`](https://github.com/chenisan/13SoulMU) ｜ [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) ｜ [`getdesign.md`](https://getdesign.md/) ｜ [VoxCPM2 介紹（wingzero.tw）](https://tools.wingzero.tw/article/sn/3876)
+- **來源連結**：[`browser-use/video-use`](https://github.com/browser-use/video-use) ｜ [`chenisan/13SoulMU`](https://github.com/chenisan/13SoulMU) ｜ [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) ｜ [`getdesign.md`](https://getdesign.md/) ｜ [VoxCPM2 介紹（wingzero.tw）](https://tools.wingzero.tw/articles/3876)
 - **發布平台 / 作者**：`LINE 歷史筆記` / `社群分享`（轉貼整理 `2026-04-10`、`04-17`、`05-01`、`05-23` 條目）
 - **分析日期**：`2026-11-29`
 - **當前狀態**：`🟢 已完成 (Done)`
@@ -42,7 +43,7 @@ short_title: "video-use與DESIGN.md"
   | `video-use` | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `MIT` / `31,724` stars | Edit videos with coding agents：讀素材資料夾、去冗詞、補字幕、調色、動畫覆蓋（含 Remotion）輸出 `final.mp4`；官方 README 明列預設語音轉寫依賴外部 **ElevenLabs Scribe API**（涉及音訊外傳與 API 費用） |
   | `13SoulMU` | [`chenisan/13SoulMU`](https://github.com/chenisan/13SoulMU) | 無明確授權 / `6` stars | AI-powered vertical video editor for 9:16 Reels（社群二手轉述稱具 MCP 可接 Claude Code，未查證） |
   | `awesome-design-md` | [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) | `MIT` / `129,669` stars | 彙整知名品牌設計規則之 `DESIGN.md`（搭配 `getdesign.md`）；註：倉庫文件雖宣告 MIT，但參照品牌之字型、商標與圖片權利仍歸原權利人，不可直接視為可任意沿用 |
-  | `VoxCPM2` | [wingzero.tw #3876](https://tools.wingzero.tw/article/sn/3876) ／ [`OpenBMB/VoxCPM`](https://github.com/OpenBMB/VoxCPM) | `Apache-2.0`（OpenBMB / 清華） | 短音訊聲音複製、文字描述生成聲音與多語言 TTS；無模型授權月費，可本機推論（硬體、電力與維運成本另計，本機效能待實測） |
+  | `VoxCPM2` | [wingzero.tw #3876](https://tools.wingzero.tw/articles/3876) ／ [`OpenBMB/VoxCPM`](https://github.com/OpenBMB/VoxCPM) | `Apache-2.0`（OpenBMB / 清華） | 短音訊聲音複製、文字描述生成聲音與多語言 TTS；無模型授權月費，可本機推論（硬體、電力與維運成本另計，本機效能待實測） |
 - **對分析的影響**：確認 `video-use`（31.7k stars）與 `awesome-design-md`（129.6k stars）皆為 MIT 高星活躍專案，與 `SanHsien/code-as-video-studio` 及前端 Generative UI 工作流高度互補；`13SoulMU` 僅 6 stars 且無明確授權，僅作備查不採納。
 
 ---
