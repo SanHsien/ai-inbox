@@ -7,12 +7,13 @@ author: "海總理 (@tzangms)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-01"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 26
-source_review_note: "2026-12-01 透過未登入瀏覽器讀取完整貼文正文、1 張全解析度終端截圖（2048x1026，圖內上下兩段共約 11 行經作者模糊遮罩）及 26/28 則可見留言（11 則主留言＋15 則回覆）；剩餘 2 則位於未登入無法展開之『查看隱藏的留言 11/13』。貼文為私有／未公開專案內部實測，未附公開 GitHub 倉庫連結。"
+source_replies: 29
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 29 則，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-01 透過未登入瀏覽器讀取完整貼文正文、1 張全解析度終端截圖（2048x1026，圖內上下兩段共約 11 行經作者模糊遮罩）及 26/28 則可見留言（11 則主留言＋15 則回覆）；剩餘 2 則位於未登入無法展開之『查看隱藏的留言 11/13』。貼文為私有／未公開專案內部實測，未附公開 GitHub 倉庫連結。"
 status: done
 cluster: 1
 cluster_role: "NeonPrompt快取"
@@ -85,3 +86,12 @@ tags:
   - **驗收標準（DoD）**：更新 `docs/model-burn-rate-routing-matrix.md`，納入前綴命中指標與 `/teamwork` 額度分級提醒，標清個案證據邊界，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-09
   - **實作紀錄 / 證據**：docs/model-burn-rate-routing-matrix.md §6.1-6.2
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 29 則，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 留言者：兩個 20 美元帳號 1 天就用乾
+- 留言者：推出 orchestrator 模型後 /swarm 與 /teamwork 功能重疊，過度推理未必是好事
+- 留言者 僅稱沒有最高費用方案感覺不出效果；其餘重點筆記已記
+- 以上留言內容為個人說法，未另行查證。

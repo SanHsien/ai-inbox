@@ -12,10 +12,12 @@ analyzed_at: "2026-12-14"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-14"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 4
-source_review_note: "2026-12-14 透過未登入瀏覽器完整讀取主貼文全文（2026-12-12 16:00 發表，289 讚、256 留言、75 分享）、1 張架構圖文字及作者於留言區補充的 4 組公開回覆與 2 個外連網址（agentschool.lifecheatslab.com）；貼文無開源 GitHub 倉庫，亦未登入存取深層留言。"
+source_replies: 110
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 110 則／平台顯示 256，其餘未繼續讀。先前紀錄：2026-12-14 透過未登入瀏覽器完整讀取主貼文全文（2026-12-12 16:00 發表，289 讚、256 留言、75 分享）、1 張架構圖文字及作者於留言區補充的 4 組公開回覆與 2 個外連網址（agentschool.lifecheatslab.com）；貼文無開源 GitHub 倉庫，亦未登入存取深層留言。"
 status: archived
 cluster: 1
 cluster_role: "Muse本地MCP記憶"
@@ -75,3 +77,13 @@ tags:
 
 - **本機現況已覆蓋核心精神**：維護者目前已有 `C:\GitHub\agent-assets` 作為跨 AI（Antigravity／Claude／Codex／Hermes）共用的規則與知識 SSOT，搭配本地 Git 版控與人工／Agent 審查，比直接開放未知第三方商業工具掛載雲端讀寫更可控。
 - **後續原則**：無開源程式或技術細節可供驗證，且商業工具尚未公開規格；維持歸檔觀察，不建議在現有工作流中引入未經程式碼審查的閉源橋接工具。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 110 則／平台顯示 256，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- 作者：該商品屬「AI 蛻變包」五項之一，預計農曆年前全部上架，並預告下週第一次調漲價格
+- 作者：部分回覆已改為提供免費版下載（原為預約）
+- 留言者：問過 Claude 在雲端伺服器與 Tailscale 之間怎麼選，Claude 建議 Tailscale（雲端主機有當機與被入侵風險）
+- 作者回留言者：自己開發，Muse 只拿來討論 Meta 平台經營策略與數據分析（筆記已記）
+- 以上留言內容為個人說法，未另行查證。

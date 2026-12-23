@@ -12,10 +12,12 @@ analyzed_at: "2026-12-18"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-18"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 7
-source_review_note: "2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhA05qBD3jW，2026-12-16 22:34 +08:00，1.0 萬瀏覽、93 讚、18 留言、123 分享）、示範影片封面與高關聯留言（含 @airo0215 獲作者按讚之工作台截圖與 @houchiaokai 子串）；受 Threads 登入牆限制未載入全部 18 則留言，無外部 GitHub 倉庫。"
+source_replies: 15
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 15 則／平台顯示 18，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhA05qBD3jW，2026-12-16 22:34 +08:00，1.0 萬瀏覽、93 讚、18 留言、123 分享）、示範影片封面與高關聯留言（含 @airo0215 獲作者按讚之工作台截圖與 @houchiaokai 子串）；受 Threads 登入牆限制未載入全部 18 則留言，無外部 GitHub 倉庫。"
 status: archived
 cluster: 2
 cluster_role: "ColabH3小劇場"
@@ -61,3 +63,9 @@ tags:
 ## 1. 與現況對照結論
 
 - **本庫已覆蓋完整工程路徑**：Colab 訂閱額度運用、CLI/MCP 開關機防空轉、`MiniMax H3` + `LoRA` 的模型細節均已記錄於既有 [`docs/google-colab-cli-gpu-workflow.md`](../docs/google-colab-cli-gpu-workflow.md) 與多篇同集群筆記；本案作為 Antigravity 實作範例歸檔留存。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 15 則／平台顯示 18，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

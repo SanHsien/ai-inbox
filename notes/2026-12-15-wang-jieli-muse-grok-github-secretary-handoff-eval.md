@@ -11,10 +11,12 @@ analyzed_at: "2026-12-15"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-15"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 0
 source_replies: 12
-source_review_note: "2026-12-15 透過瀏覽器完整讀取主貼文全文（2026-12-10 19:55 發表，916 心情、16 留言、135 分享，無附圖與外連網址）及「最相關」排序可見之 12/16 則留言（剩餘 4 則受 Facebook 留言篩選載入逾時未展開）。"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 12 則／平台顯示 16，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-15 透過瀏覽器完整讀取主貼文全文（2026-12-10 19:55 發表，916 心情、16 留言、135 分享，無附圖與外連網址）及「最相關」排序可見之 12/16 則留言（剩餘 4 則受 Facebook 留言篩選載入逾時未展開）。"
 status: archived
 cluster: 1
 cluster_role: "Muse私庫交接"
@@ -70,3 +72,9 @@ tags:
 
 - **本機實踐已超前覆蓋**：維護者既有環境已採 `C:\GitHub\agent-assets`（跨 AI 共用 SSOT）＋ `HANDOFF.md` 交接＋ `ai-inbox` 契約測試與獨立雙審機制，完整落地「可稽核 Git 版控＋交班 SOP」且加上了自動化驗證與零憑證防線。
 - **後續原則**：維持歸檔記錄作為跨雲端代理治理模式參考即可，無需重複開立待辦。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 12 則／平台顯示 16，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

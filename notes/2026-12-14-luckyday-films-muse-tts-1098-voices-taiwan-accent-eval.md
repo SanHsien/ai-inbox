@@ -13,10 +13,12 @@ analyzed_at: "2026-12-14"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-14"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 11
-source_review_note: "2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg1B5H6HCBn，2026-12-12 08:35 +08:00，2 萬瀏覽、159 讚、40 回覆、274 分享）、作者續串（Dg1B5h5HIOU，21 讚）、作者釘選補充（Dg2WNnQkqgJ，12-12 20:52）與全部 3/3 張 UI 截圖（圖 2 下緣與圖 3 上下緣為原圖裁切）；受 Threads 登入牆阻擋深層回覆，僅擷取頂部 11 筆公開留言與作者回覆（無外部 GitHub 倉庫）。"
+source_replies: 28
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 28 則／平台顯示 43，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg1B5H6HCBn，2026-12-12 08:35 +08:00，2 萬瀏覽、159 讚、40 回覆、274 分享）、作者續串（Dg1B5h5HIOU，21 讚）、作者釘選補充（Dg2WNnQkqgJ，12-12 20:52）與全部 3/3 張 UI 截圖（圖 2 下緣與圖 3 上下緣為原圖裁切）；受 Threads 登入牆阻擋深層回覆，僅擷取頂部 11 筆公開留言與作者回覆（無外部 GitHub 倉庫）。"
 status: archived
 cluster: 1
 cluster_role: "Muse配音與台灣口音"
@@ -65,3 +67,12 @@ tags:
 2. **商用授權與 API 金鑰安全邊界**：
    - `@na.nami3943` 詢問「可以商用嗎」，作者回覆「可以問看看 muse 他會幫你分析」**不能作為法律授權保證**；尤其 Fish Audio 社群音色授權各異（留言者亦自行註明授權未確認），使用前必須核對原始音色與服務條款。
    - 若將外部付費 TTS API Key 交給閉源雲端 Muse 代呼叫，仍須承擔金鑰駐留雲端環境的風險；本機專案持續優先採用本機可控的 `edge-tts`（微軟台灣腔）或官方環境下受控調用的 Gemini TTS／本機模型，維持 `archived` 存檔。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 28 則／平台顯示 43，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 作者 @luckyday_films 回覆 @pingping：可指定中文女聲並把語言指定為台灣中文（zh-TW）
+- 作者 @luckyday_films 回覆 @hansonhschen：中文女聲只有一個，且試起來好像也不是標準台灣口音
+- @hongyi.lai.afp 列出較接近台灣腔的日語口音女聲（Affirming Bookmark、Earnest Inkwell、Contented Charm、Quizzical Parasol），搭配 --language zh 使用
+- 以上留言內容為個人說法，未另行查證。

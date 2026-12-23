@@ -7,12 +7,13 @@ author: "愛集所｜用 AI 讓世界看見你 (@ai_chill_ltd)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-29"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-11-28"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 3
 source_replies: 13
-source_review_note: "已完整讀取原貼文、2 則作者續寫串文、3 張 GitHub 預覽卡與未登入牆前 11 則以上網友回覆串，並以 gh api 唯讀查證 5 個 Anthropic 官方倉庫 metadata 與 README；其餘回覆（總計 207 則）受 Threads「登入即可查看更多回覆」牆阻擋無法載入。"
+source_review_note: "2026-12-23 重新開啟時貼文已失效，無法補讀，沿用先前已讀的內容。先前紀錄：已完整讀取原貼文、2 則作者續寫串文、3 張 GitHub 預覽卡與未登入牆前 11 則以上網友回覆串，並以 gh api 唯讀查證 5 個 Anthropic 官方倉庫 metadata 與 README；其餘回覆（總計 207 則）受 Threads「登入即可查看更多回覆」牆阻擋無法載入。"
 tags:
   - claude-code
   - anthropic
@@ -87,3 +88,9 @@ short_title: "Anthropic五大開源倉庫"
   - **驗收標準（DoD）**：產出 `docs/claude-code-playground-and-cma-review.md`，明確列出檢閱過之檔案路徑與風險邊界，且執行 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：產出 docs/claude-code-playground-and-cma-review.md（含 claude-code-playground 569c5283 與 launch-your-agent d5d0ffbc 唯讀檢閱、ask-first 權限收斂與 DoD 評分工作流）；verify_inbox.py 通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：重新開啟時貼文已失效，無法補讀，沿用先前已讀的內容。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

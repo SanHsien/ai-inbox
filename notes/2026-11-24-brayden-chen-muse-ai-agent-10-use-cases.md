@@ -7,12 +7,13 @@ author: "Brayden Chen (@braydenchen)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374b-c2f7-7a41-95db-630488f5a51f"
-revised_at: "2026-12-02"
-source_review: partial
-source_images: 0
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_images: 15
 source_replies: 381
-source_reviewed_at: "2026-11-24"
-source_review_note: "已完整解析影片資訊欄（含 13 段章節與 6 組 FAQ）、全片 10:14 音訊 Whisper 逐字稿（324 段）及全部 381 則 YouTube 留言（邀請碼洗版不抄錄）；未擷取影片畫面截圖。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 15 張畫面或圖片、381 則留言／平台顯示 381。先前紀錄：已完整解析影片資訊欄（含 13 段章節與 6 組 FAQ）、全片 10:14 音訊 Whisper 逐字稿（324 段）及全部 381 則 YouTube 留言（邀請碼洗版不抄錄）；未擷取影片畫面截圖。"
 status: archived
 cluster: 4
 cluster_role: "Muse實測與限制"
@@ -40,8 +41,8 @@ tags:
 ## 0. 原始資料盤點（資訊欄、10:14 逐字稿與 381 則留言）
 
 - **10 個實測玩法（`00:00–07:57`）**：
-  1. **Facebook Marketplace 上架二手物**：傳入閒置麥克風照片與 3 句要求，自動撰寫商品文案並完成刊登（資訊欄明確註明僅示範刊登，非已成交）。
-  2. **Instagram / Threads 自動發文**：免經 Meta Business 後台或手動申請 API，約 10 秒完成發帖。
+  1. **Facebook Marketplace 上架二手物**：傳入閒置麥克風照片與 3 句要求，自動撰寫商品文案並送出刊登（片中畫面顯示當時仍在 Facebook 審核、尚未正式上架；資訊欄明確註明僅示範刊登，非已成交）。
+  2. **Instagram / Threads 自動發文**：免經 Meta Business 後台或手動申請 API，約 10 秒完成發帖；片中 Muse 說明 Threads 定時發文每次仍要使用者親自點確認才會發出。
   3. **Facebook Marketplace 找二手辦公家具＋Messenger 議價**：依半徑（SF 30 miles）與預算篩選升降桌（\$90）／椅子（\$25），可寄送整理至 Gmail / WhatsApp，並透過 Messenger 直接與賣家約面交。
   4. **餐廳訂位**：以雲端瀏覽器自動開啟餐廳網站填寫手機／Email 完成早午餐訂位並收確認信。
   5. **定時蒐集開卡與賠償資訊**：每週五排程彙整銀行／信用卡開卡獎勵與集體訴訟資格（作者提醒敏感個資操作仍應由本人親自執行）。
@@ -70,3 +71,12 @@ tags:
   - 在影片示範的 Amazon 與部分留言回報的日本購物網站及當時測試條件下會遭反爬蟲防護阻擋（不推論所有具反爬蟲防護的網站皆不可用），實務上遇阻時建議退回公開討論區（Reddit）蒐集資訊並改由人工下單。
   - 涉及金流（Link 的代理錢包（由 Stripe 提供））、社群帳號授權與敏感個資時風險高（對應 `2026-11-10-asha` 與 `2026-11-24-lichangzhang` 筆記之資安提醒）。[Stripe 官方公告](https://stripe.com/gb/newsroom/news/stripe-helps-meta-muse-shop-with-link)
 - **不另開工單理由**：本片屬消費級生活助手功能展示與限制紀錄，本庫已有 `agent-assets` SSOT 承載跨 Agent 偏好與規則遷移，且無需導入 Meta Muse 作為開發或自動化依賴，故採純歸檔參考。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 15 張畫面或圖片、381 則留言／平台顯示 381。
+- 影響：與原文說法牴觸，正文已依此修正。
+- 畫面：用法1 的刊登草稿為 Hollyland Lark M2、$60、cash only；Muse 回覆「已送出但還沒正式上架，Facebook 審核中」
+- 畫面：Muse 明言 Threads 定時發文每次都要使用者親自點確認才會發出
+- 畫面：Connectors 清單另有 Google Sheets／Slides／Tasks、Outlook、Messenger、Notion、Spotify、Tailscale 等；字卡註明部分工具插件需付費
+- 畫面字卡與筆記一致：找家具 SF 30 miles、預算 200 美元以下（桌 $90、椅 $25）、半天約 30% 週額度、2026.09.23 僅限美國

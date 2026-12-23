@@ -15,10 +15,12 @@ analyzed_at: "2026-12-20"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-20"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 7
-source_review_note: "2026-12-20 透過未登入瀏覽器完整讀取主貼文（DhHoW-1EgAF，2026-12-19 13:58 +08:00）、置頂兩則串文（YouTube 教學連結與 lemo-opuscar 倉庫連結）及高關聯回覆（含 @zz950907 深度討論串）；受 Threads 登入牆限制未載入更深層回覆。另透過 gh api 核對 lemomo-ai/lemo-opuscar 星數與 LICENSE 狀態。"
+source_replies: 170
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 170 則／平台顯示 220，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-20 透過未登入瀏覽器完整讀取主貼文（DhHoW-1EgAF，2026-12-19 13:58 +08:00）、置頂兩則串文（YouTube 教學連結與 lemo-opuscar 倉庫連結）及高關聯回覆（含 @zz950907 深度討論串）；受 Threads 登入牆限制未載入更深層回覆。另透過 gh api 核對 lemomo-ai/lemo-opuscar 星數與 LICENSE 狀態。"
 status: archived
 cluster: 2
 cluster_role: "99風格YT實戰"
@@ -62,3 +64,13 @@ tags:
 
 1. **「微軟開源曉甄」用詞勘誤**：作者回覆稱請 Claude 調用微軟「開源」語音模型「曉甄」（台灣女生語音）。實際上台灣社群透過 `edge-tts` 免費呼叫的 `zh-TW-HsiaoChenNeural` 屬微軟雲端 Edge Read Aloud Neural TTS 端點，**並非開源本地權重模型**（商業化大量營利使用時須留意微軟服務條款與端點可用性風險）。
 2. **`lemomo-ai/lemo-opuscar` 授權提醒**：`gh api` 確認該倉庫授權標記為 **`NOASSERTION`**（附有 `8,317` bytes 自訂 `LICENSE` 檔，非標準 `MIT`／`Apache-2.0`），若未來擬用於商業頻道或產品前，須完整閱讀該 `LICENSE` 並執行 `verify_agent_skill_pack_safety.py --pack` 安全掃描。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 170 則／平台顯示 220，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @neilia.global 補充使用 Claude Pro（年訂 USD 200）、Opus＋中等 effort，非 Max
+- @neilia.global 另一篇自述：45 天做 212 支影片、觀看超過 13,000 小時、新增訂閱 2,500 多人（未查證）
+- @neilia.global 稱曾讓 Claude 全部產音樂與動畫（約 10 分鐘長片），音樂悅耳度仍不滿意
+- @leeunhn 質疑 99 種風格是同一套程式模板換皮，觀眾看幾支就認得出
+- 以上留言內容為個人說法，未另行查證。

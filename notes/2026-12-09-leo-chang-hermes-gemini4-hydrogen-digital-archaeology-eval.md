@@ -11,10 +11,12 @@ analyzed_at: "2026-12-09"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-09"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 4
-source_replies: 9
-source_review_note: "2026-12-09 透過未登入瀏覽器完整讀取貼文主體（2026-12-09 05:07 發表，250 讚、48 留言、47 分享）與全部 4/4 張附圖（ChatGPT 對話截圖 2 張、Google 街景圖 1 張、49-50 輪推理操作圖 1 張）；留言區因 Facebook 登入牆僅讀取 9/14 串頂層留言，且所有子回覆皆無法展開。"
+source_replies: 49
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 49 則／平台顯示 55，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-09 透過未登入瀏覽器完整讀取貼文主體（2026-12-09 05:07 發表，250 讚、48 留言、47 分享）與全部 4/4 張附圖（ChatGPT 對話截圖 2 張、Google 街景圖 1 張、49-50 輪推理操作圖 1 張）；留言區因 Facebook 登入牆僅讀取 9/14 串頂層留言，且所有子回覆皆無法展開。"
 status: archived
 cluster: 1
 cluster_role: "時間錨點反查個案"
@@ -61,3 +63,13 @@ tags:
    - 高輪數（`49–50` 輪）、多工具試錯任務若能維持高前綴快取命中率（本案 `93.4%`），使用輕量探索模型能把 `730 萬` Token 壓在約 `$1.42 USD`，印證本庫 [`docs/model-burn-rate-routing-matrix.md`](../docs/model-burn-rate-routing-matrix.md) 之分級與前綴快取原則。
 3. **日常已登入瀏覽器之安全邊界（不可套用於通用開發／外部任務）**：
    - 本案能成立的前提是讓本機 Agent 直接存取使用者本人已登入 Google 活動紀錄的日常 Chrome Profile；依本庫零信任與憑證隔離硬閘門，**一般開發、爬蟲與第三方外部來源讀取嚴禁掛載含真實個人登入 Cookie／活動紀錄的日常瀏覽器**，本案例僅供維護者明確授權之個人資料輔助情境參考。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 49 則／平台顯示 55，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 作者：成果靠 computer use 操作他的 Chrome 看搜尋紀錄、用時間反推地標，強調與是否 Google 生態系無關，只有最後截圖用到看圖
+- 留言者：能找到是因為先前已同意 Google 收集定位資料，屬隱私邊界提醒
+- 作者：同一代 Carbon 與 Neon 實用上幾乎無差，但 Carbon 慢很多
+- 留言者：稱 Ultra Business 自九月起開發工具配額被終止、被導向 GCP（個人說法，未查證）
+- 以上留言內容為個人說法，未另行查證。

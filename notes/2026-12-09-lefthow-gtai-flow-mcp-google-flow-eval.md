@@ -11,12 +11,13 @@ author: "lefthow (@lefthow) / GTAI-1"
 analyzed_at: "2026-12-09"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-13"
-source_review: partial
-source_reviewed_at: "2026-12-09"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 18
-source_review_note: "2026-12-09 透過瀏覽器完整讀取主貼文（DgrtGVGmHTx，3.0 萬瀏覽、318 讚、31 留言）與全部 2 則作者續串（DgrtGUZGG1q、DgrtGULmJq6，正文 0 附圖／0 影片），並讀取登入牆前 10 條主留言串共 18 則可視留言與回覆（剩餘留言受 Threads 強制登入牆阻擋）。另唯讀檢閱 GTAI-1/flow-mcp（25be19999742534bd3a066202f86e22acac8ddc7，1,153 stars）並執行 verify_agent_skill_pack_safety.py --pack（EXIT=0，49 檔、FAIL 0、REVIEW 8）。"
+source_replies: 35
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 35 則／平台顯示 33。先前紀錄：2026-12-09 透過瀏覽器完整讀取主貼文（DgrtGVGmHTx，3.0 萬瀏覽、318 讚、31 留言）與全部 2 則作者續串（DgrtGUZGG1q、DgrtGULmJq6，正文 0 附圖／0 影片），並讀取登入牆前 10 條主留言串共 18 則可視留言與回覆（剩餘留言受 Threads 強制登入牆阻擋）。另唯讀檢閱 GTAI-1/flow-mcp（25be19999742534bd3a066202f86e22acac8ddc7，1,153 stars）並執行 verify_agent_skill_pack_safety.py --pack（EXIT=0，49 檔、FAIL 0、REVIEW 8）。"
 status: archived
 cluster: 3
 cluster_role: "Flow自動化MCP"
@@ -64,3 +65,9 @@ tags:
 2. **本機已有更佳替代方案**：
    - 依賴電腦開著螢幕操控 Google Flow 網頁時，作者與社群皆實測 **Antigravity 直接操作更順暢**；本機亦已有 `ffmpeg` 與 RTX 3060 `faster-whisper` 字幕／轉寫管線（[`docs/video-transcript-howto.md`](../docs/video-transcript-howto.md)），無須為此在 Windows 未實測環境額外安裝 `flow-mcp` 與常駐 MCP Server。
 - **歸檔結論**：維持 `archived` 存檔備查，不建立實作待辦。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 35 則／平台顯示 33。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

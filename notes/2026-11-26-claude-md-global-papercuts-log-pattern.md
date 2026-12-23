@@ -7,12 +7,13 @@ author: "Pedram Navid（據 RichChat 轉引圖卡；原貼文未找到）"
 analyzed_at: "2026-11-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/claude-opus-5.5@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen-tiered-high@0f92bdbe-1e0c-4361-bbe7-11f5e56f2136"
-revised_at: "2026-12-03"
+revised_at: "2026-12-23"
 source_review: partial
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_images: 1
 source_replies: 1
-source_reviewed_at: "2026-12-03"
-source_review_note: "依 2026-12-03 審查報告（未自行核對）：Pedram Navid 原貼文未找到，改採 X 轉引貼文（RichChat，2026-09-19，圖卡 1 張、留言 1/1 則、引用 1 則未計入留言）。報告已試搜尋詞：Threads「papercuts.md」、Facebook「papercuts.md Claude」、X「\"papercuts.md\"」（命中轉引）、「\"anything that slowed down development\"」、「papercuts \"all my Claude sessions\"」。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 1 張畫面或圖片、1 則留言／平台顯示 1。先前紀錄：依 2026-12-03 審查報告（未自行核對）：Pedram Navid 原貼文未找到，改採 X 轉引貼文（RichChat，2026-09-19，圖卡 1 張、留言 1/1 則、引用 1 則未計入留言）。報告已試搜尋詞：Threads「papercuts.md」、Facebook「papercuts.md Claude」、X「\"papercuts.md\"」（命中轉引）、「\"anything that slowed down development\"」、「papercuts \"all my Claude sessions\"」。"
 status: archived
 cluster: 1
 cluster_role: "跨會話小問題日誌"
@@ -76,3 +77,12 @@ tags:
     1. 在 `docs/agent-memory-and-prompting-best-practices.md` 新增「按需載入之跨會話故障快查日誌（Papercuts Log）」小節，記錄四欄格式與雙觸發點（卡關耗時即追加、工具莫名失敗優先讀取）。
     2. 說明與常駐全域規則（`CLAUDE.md` / `AGENTS.md`）的上下文預算分層原則：高頻不變紀律放常駐規則，零星環境／工具坑放按需查詢的 `papercuts.md`。
   - **驗收標準（DoD）**：`docs/agent-memory-and-prompting-best-practices.md` 完成上述章節補充，且 `python tools/verify_inbox.py` 驗證通過。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 1 張畫面或圖片、1 則留言／平台顯示 1。
+- 影響：補強原結論，未推翻。
+- Pedram Navid 本人帳號確認為 @pdrmnvd（自介任職 Anthropic），但以 from:pdrmnvd papercuts／papercut／CLAUDE.md 搜尋均未找到原推文，原貼文仍未找到
+- 更早的同類做法：@steveruizok 於 2026-07-10 公開給 agent 用的 papercuts CLI 與 PAPERCUTS.md（https://x.com/steveruizok/status/2075303919664734295），定期叫模型清掉累積項目
+- @corsaren（2026-08-15）：要給 agent 專用的記壞習慣出口，否則細碎心得會跑進產出物；@DiogenicDescent 回報每週彙整 PAPERCUTS.md 後重複錯誤變少（個人說法）
+- @richardchang 轉引貼文本身仍是目前唯一查到的 Pedram 規則來源；本次讀到留言 1 則

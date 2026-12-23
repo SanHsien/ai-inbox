@@ -11,12 +11,13 @@ author: "青小蛙"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-13"
-source_review: partial
-source_reviewed_at: "2026-12-08"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 4
-source_replies: 0
-source_review_note: "2026-12-08 透過瀏覽器完整讀取 appinn.com 正文與全部 4 張配圖，並透過 gh api 查證 openssh/openssh-portable commit fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94 與執行本機 Windows 11 ssh -Q key 唯讀實測；僅文章底部外連至 meta.appinn.net/t/topic/97930 的 7 則社區評論（文章頁未內嵌）未展開讀取。因屬尚未正式發布／預設未啟用的上游演算法追蹤，且已有同系列 PQC 筆記承接後續遷移評估，本篇歸檔不重複開立待辦。"
+source_replies: 7
+source_review_note: "2026-12-23 補讀後共看過 4 張畫面或圖片、7 則留言／平台顯示 7。先前紀錄：2026-12-08 透過瀏覽器完整讀取 appinn.com 正文與全部 4 張配圖，並透過 gh api 查證 openssh/openssh-portable commit fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94 與執行本機 Windows 11 ssh -Q key 唯讀實測；僅文章底部外連至 meta.appinn.net/t/topic/97930 的 7 則社區評論（文章頁未內嵌）未展開讀取。因屬尚未正式發布／預設未啟用的上游演算法追蹤，且已有同系列 PQC 筆記承接後續遷移評估，本篇歸檔不重複開立待辦。"
 status: archived
 cluster: 3
 cluster_role: "PQC簽章追蹤"
@@ -61,3 +62,13 @@ tags:
 
 - **無須立即更換現有 SSH 金鑰**：`ssh-mldsa87-p384` 仍屬剛合入開發版、預設未啟用的草案實作（`draft-ietf-sshm-composite-sigs-01`），且遠端託管平台（如 GitHub）與常見伺服器 LTS 發行版尚需時間跟進支援。
 - **與既有 PQC 路線銜接**：相較 KEX（`ML-KEM`，防禦「現在側錄、未來量子解密」的立即風險），簽章防線主要防禦量子電腦普及後的即時冒充攻擊；本機後續遷移評估仍統一由 [`2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`](2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md) 的既有待辦承接，本篇歸檔留存實測基準即可。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 4 張畫面或圖片、7 則留言／平台顯示 7。
+- 影響：補強原結論，未推翻。
+- meta.appinn.net 評論（Florian）：新產生 mldsa87-p384 金鑰不會讓 ed25519 失效；伺服器不認得新類型時只提供該把會登入失敗，兩端支援前 ed25519 與 authorized_keys 舊行別刪
+- meta.appinn.net（Florian）：身分金鑰與金鑰交換是兩回事、不能互相替代，換身分金鑰不改變會話金鑰協商
+- meta.appinn.net（qianlongzt）：Debian 可用 apt install -t trixie-backports ssh 取得 10.6p2（個人回報，未查證）
+- meta.appinn.net（RachelSherman）：目前發行版釋出版本多半還用不了，含先前的 mldsa44-ed25519，可能要到 10.6 左右
+- 其餘為作者回應補時間表與換金鑰閒聊

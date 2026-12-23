@@ -7,12 +7,13 @@ author: "Albert Chen (Claude Taiwan)"
 analyzed_at: "2026-12-01"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-01"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 11
-source_review_note: "2026-12-01 透過未登入瀏覽器切換至『所有留言』讀取完整貼文正文、留言附圖 1 張（Webber Hsu 的 Muse 截圖）及 11/18 則可見留言（10 則主留言＋1 則回覆）；未登入狀態僅顯示相對時間『2天』，且另有 7 則留言／回覆未顯示。"
+source_replies: 18
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 18 則／平台顯示 22，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-01 透過未登入瀏覽器切換至『所有留言』讀取完整貼文正文、留言附圖 1 張（Webber Hsu 的 Muse 截圖）及 11/18 則可見留言（10 則主留言＋1 則回覆）；未登入狀態僅顯示相對時間『2天』，且另有 7 則留言／回覆未顯示。"
 status: archived
 cluster: 2
 cluster_role: "Threads海巡風險"
@@ -64,3 +65,9 @@ tags:
 ## 2. 行動清單（Action Items）
 
 無新增獨立任務（歸檔備查；相關模式併入既有 `T-20261130-01` 參考）。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 18 則／平台顯示 22，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

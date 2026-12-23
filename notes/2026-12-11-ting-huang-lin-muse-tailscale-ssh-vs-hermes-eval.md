@@ -9,12 +9,13 @@ author: "丁煌霖"
 analyzed_at: "2026-12-11"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-13"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-11"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 9
-source_review_note: "2026-12-11 透過未登入瀏覽器完整讀取社團貼文全文（頁面顯示相對時間 2 天，推算約 2026-12-09 發表；107–112 讚、25 留言、46 分享，0 外部 repo URL，含 tailscale.com 連結）與 1/1 張五步驟圖卡；受 Facebook 強制登入牆限制，貼文頁僅展開 6/17 則主留言＋2 則子回覆，圖片頁另見 1 則主留言（合計 9 筆可見留言／回覆），無法取得作者帳號連結與精確時間戳記。"
+source_replies: 22
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 22 則／平台顯示 27，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-11 透過未登入瀏覽器完整讀取社團貼文全文（頁面顯示相對時間 2 天，推算約 2026-12-09 發表；107–112 讚、25 留言、46 分享，0 外部 repo URL，含 tailscale.com 連結）與 1/1 張五步驟圖卡；受 Facebook 強制登入牆限制，貼文頁僅展開 6/17 則主留言＋2 則子回覆，圖片頁另見 1 則主留言（合計 9 筆可見留言／回覆），無法取得作者帳號連結與精確時間戳記。"
 status: archived
 cluster: 1
 cluster_role: "Muse+SSH遠控評估"
@@ -59,3 +60,13 @@ tags:
    - 在 Windows 11 原生執行 **Hermes / Antigravity / Claude Code / Codex** 等本機工具，可直接調用本機 GPU（如 Whisper 轉寫、影片渲染），並免去「Meta 雲端 → Tailscale → 本機 OpenSSH」多跳開放連入埠的遠端通道，同時保留模型端點選擇與控制權。
    - 但須明確區分：**本機安裝執行並不等於自動具備完整作業系統目錄隔離或資料不出境**。以 [Hermes 官方安全文件](https://hermesagent.com/docs/user-guide/security)與 [模型設定文件](https://hermesagent.com/docs/user-guide/configuring-models)為例，檔案寫入防護不等於完整沙盒，終端仍以同一作業系統帳號執行，且若設定使用雲端模型端點，上下文仍會送往對應供應商。受限工作區與本地模型隔離須另行配置與實機驗證，未驗證前不當作既成安全保證。
 - **歸檔結論**：維持 `archived` 存檔備查，不建立待辦任務。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 22 則／平台顯示 27，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 留言者：已照做讓 Muse 走 SSH 執行本機指令，並把 Muse、Hermes、Codex 接進同一個 Slack 頻道，由 Muse 指揮
+- 留言者：Muse 資安嚴格、出處要授權，沒有 YOLO 模式
+- 多位留言者：質疑把雲端 agent 加進 Tailscale 權限過大，存銀行往來資料的筆電尤其不該接
+- 留言者：不舒服之後所有 token 消費都交給 Meta；留言者 認為依賴的人多了必然收費
+- 以上留言內容為個人說法，未另行查證。

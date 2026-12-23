@@ -15,10 +15,11 @@ revised_at: "2026-12-23"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_reviewed_at: "2026-12-23"
 source_images: 12
-source_replies: 36
-source_review_note: "2026-12-21 透過未登入瀏覽器讀取 27_e.e 主貼文（DbyUBGvGhVV，2026-08-09 00:39 UTC+8，124.1 萬瀏覽／6,859 讚／919 留言）與登入牆前可見之 21 則留言及 6 張附圖；2026-12-23 補讀 @iamraven.tw 主貼文（DhRWhm_DuwT，2026-12-23 08:34 UTC+8，7.4 萬瀏覽／779 讚／21 留言）、1 則作者自回、6 張輪播圖卡（第 4 張左側微裁切）與登入牆前可見 14 則社群留言（X 原文未另開）；所有營收數字均屬自述、未獨立查證。"
+source_replies: 194
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 194 則／平台顯示 934，其餘未繼續讀。先前紀錄：2026-12-21 透過未登入瀏覽器讀取 27_e.e 主貼文（DbyUBGvGhVV，2026-08-09 00:39 UTC+8，124.1 萬瀏覽／6,859 讚／919 留言）與登入牆前可見之 21 則留言及 6 張附圖；2026-12-23 補讀 @iamraven.tw 主貼文（DhRWhm_DuwT，2026-12-23 08:34 UTC+8，7.4 萬瀏覽／779 讚／21 留言）、1 則作者自回、6 張輪播圖卡（第 4 張左側微裁切）與登入牆前可見 14 則社群留言（X 原文未另開）；所有營收數字均屬自述、未獨立查證。"
 status: archived
 cluster: 3
 cluster_role: "AI變現案例匯整"
@@ -102,3 +103,14 @@ tags:
 - **整併歸檔為 `archived`**：台灣 `27_e.e` 討論串與海外 `@densancar` 8 路徑案例互為對照，共同印證**「AI 本質是放大既有業務／領域優勢／分發管道，而非零門檻從零變現」**。
 - **不另開重複任務**：既有 [`2026-10-31-global-solopreneur-case-study-and-video-intelligence-pipeline.md`](2026-10-31-global-solopreneur-case-study-and-video-intelligence-pipeline.md) 之 `T-20261031-28` 已標記為不做（商業案例手冊難以機械驗證），`T-20261031-30` 已產出 [`templates/solopreneur-48h-validation-canvas.md`](../templates/solopreneur-48h-validation-canvas.md)。
 - 若未來評估個人數位商品方向，應優先檢驗**既有領域優勢、非單一平台分潤依賴、扣除平台抽成與 API/訂閱後淨毛利、以及既有分發管道**四項條件，而非單看社群營收截圖。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 194 則／平台顯示 934，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- @yyyy888837 自述認真做半年後店家於 9 月被封，屬平台風險實例
+- @lifetrails5566 自述用 Google AI Pro 半價方案上線日文學習網站，賺約 1 萬、成本 650（未查證）
+- @ktknight1314 自述用 AI 建 3D 形象網站接案創造 15 萬收入，但導客流程靠自己設計
+- @jermini_0050 自述靠後端底子加 Claude Max 接案，累計快破百萬（未查證）
+- @rayray_9601 自述 AI 驅動的股市資訊站以訂閱分攤 AI 費用，逾百人訂閱（未查證）
+- 以上留言內容為個人說法，未另行查證。

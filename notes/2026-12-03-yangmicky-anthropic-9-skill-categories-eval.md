@@ -7,12 +7,13 @@ author: "Micky Yang (@yangmicky)"
 analyzed_at: "2026-12-03"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
-source_review: partial
-source_reviewed_at: "2026-12-03"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 9
-source_replies: 6
-source_review_note: "2026-12-03 透過未登入瀏覽器讀取完整貼文正文、媒體檢視器全部 9/9 張輪播圖卡與 6/7 則可見回覆（含作者首則附官方連結回覆）；剩餘 1 則未登入不顯示。文內所引 Anthropic 原文（claude.com/blog/lessons-from-building-claude-code-how-we-use-skills）待任務階段直接開啟核對。"
+source_replies: 7
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 7 則／平台顯示 7。先前紀錄：2026-12-03 透過未登入瀏覽器讀取完整貼文正文、媒體檢視器全部 9/9 張輪播圖卡與 6/7 則可見回覆（含作者首則附官方連結回覆）；剩餘 1 則未登入不顯示。文內所引 Anthropic 原文（claude.com/blog/lessons-from-building-claude-code-how-we-use-skills）待任務階段直接開啟核對。"
 status: done
 cluster: 3
 cluster_role: "9類Skill分類"
@@ -84,3 +85,9 @@ tags:
   - **驗收標準（DoD）**：更新 `docs/agent-skills-curation-and-context-budget-spec.md`，附官方原文查證日期與網址，包含九類職責參考與自訂政策標註、觸發式描述準則與 `Gotchas`／目錄清理規範，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：更新 docs/agent-skills-curation-and-context-budget-spec.md 第 13 節補入 Anthropic 九類職責參考與自訂政策標註、觸發式描述正反例、Gotchas 與目錄衛生條款；verify_inbox.py 通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 7 則／平台顯示 7。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

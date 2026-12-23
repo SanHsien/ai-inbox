@@ -7,12 +7,13 @@ author: "Casper Lu"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
-source_review: partial
-source_reviewed_at: "2026-11-29"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 9
-source_review_note: "已讀取完整貼文、1 張附圖與 9/13 則可見留言（7 則主留言＋2 則回覆）；其餘 4 則留言與精確發佈時分秒因 Facebook 未登入限制未展開。"
+source_replies: 15
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 15 則／平台顯示 15。先前紀錄：已讀取完整貼文、1 張附圖與 9/13 則可見留言（7 則主留言＋2 則回覆）；其餘 4 則留言與精確發佈時分秒因 Facebook 未登入限制未展開。"
 tags:
   - claude-code
   - hooks
@@ -107,3 +108,13 @@ short_title: "DIRECTOR-WORK防呆"
   - **驗收標準（DoD）**：產出 `docs/director-work-hooks-eval.md`（無論採納與否皆以此檔為共同驗收產物，記錄採納決定、`~/.gemini/config/skills/agent-handoff/SKILL.md` 變更證據或不採納理由、題數／通過門檻／答案與結果分存位置，以及一次模擬交接問答實測結果），且 `python tools/verify_inbox.py` 通過。
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：於 docs/director-work-hooks-eval.md 第 4 節完成 Open-book Quiz 與狀態檔 8 KiB 上限評估、題數/門檻/分存規格、未直改目錄外 Skill 之理由及 4/4 模擬實測；verify_inbox.py 通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 15 則／平台顯示 15。
+- 影響：補強原結論，未推翻。
+- 留言者：交接開卷考他改為先答三題（需求邊界、不能碰的檔案、驗收方式），答對才動手
+- 留言者：建議 CLAUDE.md 用 @ 分層分類指向下游文件，再配合 hook
+- 留言者：質疑已有 plan mode 是否還需要 hook（無人回覆）
+- 留言者 問審查是否叫同一個 AI，可見留言中仍無作者回覆
+- 以上留言內容為個人說法，未另行查證。

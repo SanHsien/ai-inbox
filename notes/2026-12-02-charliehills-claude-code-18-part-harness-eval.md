@@ -7,12 +7,13 @@ author: "Charlie Hills (@charliehills)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-12-05"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-02"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 12
-source_review_note: "2026-12-02 透過未登入瀏覽器讀取完整主貼文、3 則作者續串、1 張資訊圖卡（1080x1350）與 9 則外部主留言（共 12/18 則可見回覆）；其餘 6 則（含 3 則巢狀子回覆）未登入不顯示。文內導流連結 charliehills.ai/guides/claude-code-power-stack 與 charliehills.ai/aios 未點開註冊。"
+source_replies: 22
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 22 則／平台顯示 29，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-02 透過未登入瀏覽器讀取完整主貼文、3 則作者續串、1 張資訊圖卡（1080x1350）與 9 則外部主留言（共 12/18 則可見回覆）；其餘 6 則（含 3 則巢狀子回覆）未登入不顯示。文內導流連結 charliehills.ai/guides/claude-code-power-stack 與 charliehills.ai/aios 未點開註冊。"
 status: archived
 cluster: 1
 cluster_role: "18元件Harness"
@@ -69,3 +70,14 @@ tags:
 ## 2. 行動清單（Action Items）
 
 無新增獨立任務。`T-20261201-01` 涵蓋 Hook 版本、Windows 相容性、Linter 規則與繞過矩陣，未涵蓋效能量測。本篇將 Hook 效能留作日後評估，暫不另立任務。獨立 DoD 驗證可參照 [`tools/generate_dod_verifier.py`](../tools/generate_dod_verifier.py)。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 22 則／平台顯示 29，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @muvonhq 回覆 @diegopartida22：重疊的檢查走單一分派器，明定優先序並記錄哪條規則勝出及原因
+- @owntheblueprint 回覆 @ayanami_hobbes：自寫檢查器的重點是獨立性不是作者身分，要從輸入規格重新推導答案
+- @engrsaimaa 認為常被低估的是「不准做什麼」的規則檔（如不刪檔、安裝前先問、每件任務收尾三點摘要）
+- @theproductchannel1 認為最常被略過的是指示層：一份簡短資料告訴模型它猜不到的事
+- @ko_ngo_yu 稱 Freehand 展示單一 bash 工具的 harness 勝過 Codex／Claude Code 且便宜 45%（轉述，未查證）
+- 以上留言內容為個人說法，未另行查證。

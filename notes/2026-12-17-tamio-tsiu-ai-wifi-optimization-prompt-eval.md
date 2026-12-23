@@ -13,10 +13,12 @@ analyzed_at: "2026-12-17"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-17"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 8
-source_review_note: "2026-12-17 透過未登入瀏覽器完整讀取主貼文（DgyBdqmE4Un，2026-12-11 04:34 +08:00，124.6 萬瀏覽、9,957 讚、583 留言、1.0 萬分享）、1 張 FAST 測速對比圖、作者連續兩則完整 Prompt 串文（DgyBeZjE_yP、DgyBe5lk_tk）與頂部作者回覆／高互動留言；受 Threads 登入牆限制未展開全數 583 則留言，無外部 GitHub 倉庫。"
+source_replies: 181
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 181 則／平台顯示 590，其餘未繼續讀。先前紀錄：2026-12-17 透過未登入瀏覽器完整讀取主貼文（DgyBdqmE4Un，2026-12-11 04:34 +08:00，124.6 萬瀏覽、9,957 讚、583 留言、1.0 萬分享）、1 張 FAST 測速對比圖、作者連續兩則完整 Prompt 串文（DgyBeZjE_yP、DgyBe5lk_tk）與頂部作者回覆／高互動留言；受 Threads 登入牆限制未展開全數 583 則留言，無外部 GitHub 倉庫。"
 status: archived
 cluster: 3
 cluster_role: "AI調校WiFi工程"
@@ -58,3 +60,12 @@ tags:
 3. **內網管理頁（`192.168.0.1`）交給 AI 瀏覽器的風險**：
    - 雖然流程強調密碼親手輸入與斷網變更先詢問，但路由器屬於高權限內網閘道——若同一 AI 瀏覽器工作階段同時開啟外部不信任網頁，可能面臨跨分頁提示注入或誤開遠端管理／UPnP 的風險。
    - **安全實務建議**：操作內網路由器或 NAS 後台時應使用**獨立隔離視窗（無其他外部網頁分頁）**，或僅由 AI 判讀截圖／匯出設定，由人類親手在管理介面套用，且建議依 `@fastnews.hk` 留言建議在每次改動前後多測幾次延遲尖峰取中位數與最差值。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 181 則／平台顯示 590，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- @ultralab.tw 提醒：讓 AI 改路由器前先讓它記下目前網段與防火牆規則，否則重開後可能直接斷網
+- @hmkrl39、@david1314 指出：線路若是 1G，Wi-Fi 原本只跑 400 本就異常，翻倍幅度取決於原方案與硬體
+- 作者 @tamio.tsiu 留言：AI 調整途中踩過一些坑但自行修好，Prompt 是事後請它回答「一開始該給什麼指令」所得
+- 以上留言內容為個人說法，未另行查證。

@@ -14,10 +14,12 @@ analyzed_at: "2026-12-13"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; antigravity/gemini-4-carbon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-13"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 11
-source_review_note: "2026-12-13 完整讀取維護者提供之兩份本機 Markdown 檔（`Muse_實用功能_應用場景與__muse.ai_信箱全攻略.md` 93 行；`humanizer-zh-tw-整合提示詞.md` 260 行，整合自 2026-12-12 唯讀稽核後安裝之 MIT 授權 `humanizer-zh-tw` 技能並排除浮水印清理功能，全文收錄於 `templates/muse-humanizer-zh-tw-prompt.md`）。同日並透過瀏覽器完整讀取凱文大叔（@cai.chengkai）Threads 雙段串文（Part 1 `Dg1chkskg36` 於 2026-12-12 12:28 +08:00 發布，7.6 萬瀏覽、427 讚、68 留言；Part 2 `Dg1dit2EkBX` 於 2026-12-12 12:37 +08:00 發布，17 讚、1 留言；正文 0 附圖，受未登入牆限制僅讀取頂部 3 串共 11/69 則留言與回覆），並對兩座推薦 GitHub 倉庫進行隔離唯讀檢閱與靜態安檢：`kevintsai1202/muse-find-a-way`（HEAD `1cd80f6f1790eb74ad7983b1a5e10422246b69e9`，MIT，`verify_agent_skill_pack_safety.py --pack` EXIT=0、22 檔、FAIL 0、REVIEW 2）與 `kevintsai1202/Humanizer-zh-TW`（HEAD `51d4c48f9469ac35d30d9aae35bb82690c9593f9`，MIT，EXIT=0、35 檔、FAIL 0、REVIEW 2）。"
+source_replies: 61
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 61 則／平台顯示 91，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-13 完整讀取維護者提供之兩份本機 Markdown 檔（`Muse_實用功能_應用場景與__muse.ai_信箱全攻略.md` 93 行；`humanizer-zh-tw-整合提示詞.md` 260 行，整合自 2026-12-12 唯讀稽核後安裝之 MIT 授權 `humanizer-zh-tw` 技能並排除浮水印清理功能，全文收錄於 `templates/muse-humanizer-zh-tw-prompt.md`）。同日並透過瀏覽器完整讀取凱文大叔（@cai.chengkai）Threads 雙段串文（Part 1 `Dg1chkskg36` 於 2026-12-12 12:28 +08:00 發布，7.6 萬瀏覽、427 讚、68 留言；Part 2 `Dg1dit2EkBX` 於 2026-12-12 12:37 +08:00 發布，17 讚、1 留言；正文 0 附圖，受未登入牆限制僅讀取頂部 3 串共 11/69 則留言與回覆），並對兩座推薦 GitHub 倉庫進行隔離唯讀檢閱與靜態安檢：`kevintsai1202/muse-find-a-way`（HEAD `1cd80f6f1790eb74ad7983b1a5e10422246b69e9`，MIT，`verify_agent_skill_pack_safety.py --pack` EXIT=0、22 檔、FAIL 0、REVIEW 2）與 `kevintsai1202/Humanizer-zh-TW`（HEAD `51d4c48f9469ac35d30d9aae35bb82690c9593f9`，MIT，EXIT=0、35 檔、FAIL 0、REVIEW 2）。"
 status: done
 cluster: 1
 cluster_role: "Muse攻略與雙技能"
@@ -142,3 +144,13 @@ tags:
   - **驗收標準（DoD）**：完成 `docs/muse-find-a-way-fallback-eval.md`，含台灣公開路由對照表、防編造對帳檢核項、安全紅線分析與完整 MIT 授權聲明，未更動全域 `AGENTS.md` 或外部倉庫，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-18
   - **實作紀錄 / 證據**：Codex 產出 `docs/muse-find-a-way-fallback-eval.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 61 則／平台顯示 91，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 作者 @cai.chengkai 回覆 @tobyamit：併入 AGENTS-addon.md「只是保險，不加其實也沒關係」
+- 作者 @cai.chengkai 回覆 @stnlee_sw：技能裝好後，寫入 agent.md 時會要求再確認一次，需明確允許才寫入
+- @dingyuan_17 追問權限怎麼開，回報一直遇到安全檢查失敗（子串未見回覆）
+- 作者 @cai.chengkai 回覆 @wu.bingsheng（Part 2 子串）：不同模型的 Humanizer 技能需微調，且要強制在產文前先檢查
+- 以上留言內容為個人說法，未另行查證。

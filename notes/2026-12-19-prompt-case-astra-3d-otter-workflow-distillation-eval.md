@@ -10,11 +10,13 @@ author: "Prompt Case (@prompt_case)"
 analyzed_at: "2026-12-19"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-19"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 1
-source_review_note: "2026-12-19 透過未登入瀏覽器完整讀取主貼文（Dg-b3yNjdnn，2026-12-16 00:16 +08:00，7,514 瀏覽、190 讚、2 留言、129 分享）、影片關鍵字幕畫面及頂層留言；無外部 GitHub 倉庫或可下載 Skill，另 1 則子回覆受登入牆限制未渲染。"
+source_replies: 4
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 4 則／平台顯示 2。先前紀錄：2026-12-19 透過未登入瀏覽器完整讀取主貼文（Dg-b3yNjdnn，2026-12-16 00:16 +08:00，7,514 瀏覽、190 讚、2 留言、129 分享）、影片關鍵字幕畫面及頂層留言；無外部 GitHub 倉庫或可下載 Skill，另 1 則子回覆受登入牆限制未渲染。"
 status: archived
 cluster: 2
 cluster_role: "3D動畫工作流蒸餾"
@@ -51,3 +53,9 @@ tags:
 
 - **實務執行邊界**：若僅將高階宣傳短片直接丟給通用模型，缺少的實作細節（例如 Blender Python API 版本、著色器節點參數、rigging 權重與渲染採樣）仍會導致模型腦補；較穩健的落地路徑是先用 [`JuneYaooo/rea-video`](2026-12-05-robonuggets-rea-video-shot-forensics-eval.md) 類工具產出結構化鏡頭規格，再搭配可驗證渲染靜幀的 [`GPT 6.3 Astra` 動態工作室工作流](2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md) 進行閉環蒸餾。
 - **無待辦事項**：貼文未附原始影片出處、專案程式碼或已編譯 Skill，列為方法論歸檔參考。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 4 則／平台顯示 2。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

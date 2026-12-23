@@ -7,12 +7,13 @@ author: "mason276752 (@mason276752)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.2-sol@01a23d56-b5dc-7f40-ac1e-a17bc7826408"
-revised_at: "2026-12-04"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-11-28"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 4
-source_replies: 25
-source_review_note: "已完整讀取原貼文、4 張網友實證附圖（uni.islandwork 1 張、yt_red_cat 1 張、agares_zhou 2 張）、2 張連結卡與登入牆前可見之 25 則一級回覆串（含作者子回覆）；總計 101 則回覆中其餘部分受 Threads「登入即可查看更多回覆」牆阻擋無法載入，亦未另行開啟留言外連網站。"
+source_replies: 74
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 74 則／平台顯示 101，其餘未繼續讀。先前紀錄：已完整讀取原貼文、4 張網友實證附圖（uni.islandwork 1 張、yt_red_cat 1 張、agares_zhou 2 張）、2 張連結卡與登入牆前可見之 25 則一級回覆串（含作者子回覆）；總計 101 則回覆中其餘部分受 Threads「登入即可查看更多回覆」牆阻擋無法載入，亦未另行開啟留言外連網站。"
 tags:
   - ai-monetization
   - micro-saas
@@ -68,3 +69,13 @@ short_title: "AI自動賺錢實態討論"
 
 - **結論（限於可見 25/101 則樣本之分析者歸納推論）**：在本次可見的 25 則回覆樣本中，具名分享的實務案例多偏向「**以 AI 壓低開發成本後經營工具站**」或「**B2B 半自動代操／專案交付**」，並伴隨長等待期、業務開發、售後維護或人工修正成本（其餘 76 則未登入不可見回覆尚未檢閱，不作全串或普遍市場之絕對存在性斷言）；另 `@agares_zhou` 展示的「開工前先檢核需求／定價／交付」思路可作內部篩選點子參考。無開源工具或 repo 規格缺口，歸檔至集群 4 備查。
 - **待辦事項**：無。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 74 則／平台顯示 101，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- @jeffyu520 回覆 @forseti28963 詢問時稱工具箱網站（Toolkit.tw）廣告收入約台幣 1800-2500 區間（提問問的是一個月；自述，未查證）
+- @unscriptedlife.nick 稱研究 AI 創業後，真正願意付錢的客戶才是最難找的
+- @richardchen9868 自述策略自 3 月測試至今賺錢，但只能純手動，想全自動化找不到人（未查證）
+- @xautraing 自述量化交易跑半年、日均 3%（未附佐證，數字可信度低）；@techalphainside 回應量化能不虧就算贏
+- 以上留言內容為個人說法，未另行查證。

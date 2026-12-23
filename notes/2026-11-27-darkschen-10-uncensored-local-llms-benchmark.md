@@ -7,12 +7,13 @@ author: "陳盟升 (@darkschen)"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; codex/gpt-6.2-sol@01a21765-3f7c-7ed1-93a3-ae4311b8a38b"
-revised_at: "2026-12-05"
+revised_at: "2026-12-23"
 source_review: partial
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_images: 1
-source_replies: 40
-source_reviewed_at: "2026-11-27"
-source_review_note: "貼文全文、1 張終端機基準測試圖與 13 串頂層留言皆已展開讀取；40 則總留言中實見 35 則（13 頂層＋22 回覆），其餘 5 則回覆於未登入狀態未渲染"
+source_replies: 42
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 42 則／平台顯示 45，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：貼文全文、1 張終端機基準測試圖與 13 串頂層留言皆已展開讀取；40 則總留言中實見 35 則（13 頂層＋22 回覆），其餘 5 則回覆於未登入狀態未渲染"
 status: archived
 cluster: 3
 cluster_role: "地端無審查模型選型"
@@ -87,3 +88,10 @@ tags:
   2. `SC117/occamy-1.0-abliterated-FIT-GGUF`（`FIT-BALANCED-14G-IQ3_S.gguf` 14.82 GB + `mmproj` 0.90 GB，合計 `15.72 GB`）
   3. `jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF`（`IQ3_S-mtp.gguf` 12.12 GB + `mmproj` 0.93 GB 等，合計 `13.05 GB`，作為通用 GGUF 替代原 DGX-Spark NVFP4 版）
 - **已依本機體積門檻略過**：`Nemotron-3.5-Bolt-74B`（實佔 ~29 GB）、`Qwen3.8-Flash-Next`（66 GB+）、`Hy4-Flash`（62 GB+）及 Mac MLX 版。詳見 `C:\AgentData\uncensored-open-models\MANIFEST.md`。符合 `<= 22 GB` 篩選條件之候選權重**下載與 SHA-256 檔案完整性校驗已完成**；**本機推論引擎相容性、實際載入記憶體用量與生成輸出尚未執行驗證**。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 42 則／平台顯示 45，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 作者：DeepSeek 最新 700B 級模型在 128GB 上只能跑 Q1，作者覺得不如貼文這 10 個
+- 以上留言內容為個人說法，未另行查證。

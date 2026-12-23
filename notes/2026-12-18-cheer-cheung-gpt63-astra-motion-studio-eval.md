@@ -10,11 +10,13 @@ author: "林悦己Cheer (@cheer_cheung_)"
 analyzed_at: "2026-12-18"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-18"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 4
-source_replies: 8
-source_review_note: "2026-12-18 透過未登入瀏覽器完整讀取主貼文（Dg_ssYjAHiu，9.3 萬瀏覽、1,294 讚、20 留言、2,284 分享）、全部 4/4 張提示詞圖卡全文與可見 17/20 則留言；貼文未附原始設計主管身分或外部 URL 出處。"
+source_replies: 20
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 20 則／平台顯示 20。先前紀錄：2026-12-18 透過未登入瀏覽器完整讀取主貼文（Dg_ssYjAHiu，9.3 萬瀏覽、1,294 讚、20 留言、2,284 分享）、全部 4/4 張提示詞圖卡全文與可見 17/20 則留言；貼文未附原始設計主管身分或外部 URL 出處。"
 status: archived
 cluster: 2
 cluster_role: "Astra動態工作室"
@@ -60,3 +62,11 @@ tags:
 1. **「驗收看像素，不看紀錄」極具泛用價值**：圖卡強調「渲染紀錄乾淨不代表畫面正確，沒看過的幀不得出片」，以及每輪必設「通過」與「碰上限（標記失敗）」雙停止規則——與本庫 `verification-protocol` 嚴禁僅憑 `exit code 0` 宣告 UI/視覺任務完成的原則完全一致。
 2. **「先出 3 套靜幀挑方向」降低長片返工成本**：留言區（`@designtian`、`@xiaotan.mouse`）共鳴指出，先定分鏡與關鍵靜幀能避免 AI 一口氣跑完整片卻方向全歪。
 3. **出處保留註記**：原貼文未附該位設計主管姓名或原文 URL，且 `GPT-6.3 Astra` 計價細節與功能屬於該貼文圖卡自述，僅作為工作流設計參考，不當作外部官方定價基準文件引用。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 20 則／平台顯示 20。
+- 影響：補強原結論，未推翻。
+- @ncueaul.ai.artist 分享用 Codex 一次生成 MV 的做法：分鏡、生圖、運鏡、字幕交給 Codex，中途只回覆一次（同意下載 WAV），實際生成約 27 分 30 秒（自述）
+- @ncueaul.ai.artist 稱已把流程做成公開 Skill：GitHub 搜尋 oneprompt-mv（作者 mikelily）；本次未開啟查核
+- 以上留言內容為個人說法，未另行查證。

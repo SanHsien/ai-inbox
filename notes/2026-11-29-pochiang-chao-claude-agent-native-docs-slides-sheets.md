@@ -7,12 +7,13 @@ author: "Po-chiang Chao"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
-source_review: partial
-source_reviewed_at: "2026-11-29"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 3
-source_review_note: "LinkedIn 未登入僅讀取完整貼文（無附圖）與前 3 則公開留言（含作者 2026-11-25 補充撞牆回饋）；其餘 3 則留言與作者職稱頭銜需登入後展開讀取。"
+source_replies: 6
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 6 則／平台顯示 6。先前紀錄：LinkedIn 未登入僅讀取完整貼文（無附圖）與前 3 則公開留言（含作者 2026-11-25 補充撞牆回饋）；其餘 3 則留言與作者職稱頭銜需登入後展開讀取。"
 tags:
   - agent-native-ui
   - claude
@@ -79,3 +80,12 @@ short_title: "Claude 原生文件架構思考"
 
 - **結論**：本篇屬於產品設計與 Agent-native 架構思維參考，與目前 `ai-inbox`（Markdown SSOT + `verify_inbox.py` Schema 邊界 + `render_artifact_html.py` 匯出）設計方向相符，無須新增本機程式開發或規則修改任務，歸檔至集群 3 備查；未登入缺漏之 3 則 LinkedIn 留言待 Chrome 道補讀（若需）。
 - **待辦事項**：無。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 6 則／平台顯示 6。
+- 影響：補強原結論，未推翻。
+- 留言者：Claude 把結構放在受控內置容器讓 agent 直接改節點狀態，人與 AI 共用單一來源，需要對外時才單向匯出 .pptx（個人解讀，無一手證據）
+- 留言者（反方）：MS 365 與 Google Docs 本就能共編，agent 呼叫 Office API 當 Skill 即可，不會有轉檔問題
+- 作者：MS Office 一般文件不會存太多不顯示的資料；關鍵不在技術做不做得到，而是從 agent 出發的整合範圍更廣，並舉依課綱改投影片、補講者備忘與來源的指令為例
+- 以上留言內容為個人說法，未另行查證。

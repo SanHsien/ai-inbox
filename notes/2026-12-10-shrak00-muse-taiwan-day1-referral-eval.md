@@ -10,12 +10,13 @@ author: "Hikaru (@shrak00)"
 analyzed_at: "2026-12-10"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-13"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-10"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 10
-source_review_note: "2026-12-10 透過未登入瀏覽器完整讀取主貼文（DgwMrwojso0，2026-12-10 11:33 發表，6.1 萬瀏覽、348 讚、103 留言）與 1/1 張資訊圖卡，無作者續串與無外部 GitHub repo；受 Threads 登入牆限制，僅讀到 6 組主留言串共 10/103 則公開留言與回覆。因屬閉源 SaaS 推廣引流與社群分享，直接歸檔不開待辦。"
+source_replies: 17
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 17 則／平台顯示 123，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-10 透過未登入瀏覽器完整讀取主貼文（DgwMrwojso0，2026-12-10 11:33 發表，6.1 萬瀏覽、348 讚、103 留言）與 1/1 張資訊圖卡，無作者續串與無外部 GitHub repo；受 Threads 登入牆限制，僅讀到 6 組主留言串共 10/103 則公開留言與回覆。因屬閉源 SaaS 推廣引流與社群分享，直接歸檔不開待辦。"
 status: archived
 cluster: 1
 cluster_role: "Muse推廣與帳密風險"
@@ -56,3 +57,11 @@ tags:
    - 依 Meta 官方說明，Muse 宣稱透過 [Secure Credentials Store（安全憑證庫）](https://www.meta.com/help/superintelligence/1047255454427887/)儲存憑證、使模型不直接看見密碼，並於購買等[重要操作提供確認機制與權限控制](https://www.meta.com/help/superintelligence/2124746764949121/)。惟官方設計聲明不等於獨立安全驗證；在雲端憑證託管邊界、權限設定與誤操作風險尚未完全驗證前，**本機工作流仍維持「不將主要消費／金融平台帳密交由閉源第三方雲端代理託管」之保守政策**（貼文第 1 點「開專用信箱」亦僅能隔離收信，不等同隔離電商／金融平台登入授權）。
 2. **社群導流性質**：主要分享「養信任→私訊兌換邀請碼」推廣策略；對個人排程／電商比價需求，本機已有自建 Hermes／Antigravity 排程與隔離瀏覽器路線，無須依賴 Muse。
 - **歸檔結論**：維持 `archived` 存檔備查。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 17 則／平台顯示 123，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @michaelwu71 反映蝦皮好像無法連接，與貼文列出可連蝦皮的清單有出入（單一回報，未驗證）
+- @suzukazeharuka 反映除了 Klook 之外找不到其他可連接的地方
+- 以上留言內容為個人說法，未另行查證。

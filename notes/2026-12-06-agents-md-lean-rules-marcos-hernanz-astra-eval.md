@@ -8,12 +8,13 @@ author: "Marcos Hernanz (@MarcosHernanz)；達小編（電腦王阿達轉述 Ope
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-06"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 6
-source_replies: 3
-source_review_note: "2026-12-06 以無頭瀏覽器開啟 X 貼文，讀取主貼文全文與代碼截圖（1張）、作者自引貼文（2083011475346510240）及截圖（1張）、登入牆前可見之 3 則回覆（含作者補充免責聲明與規則圖 1 張，及 @Shelkeni 引介 DietrichGebert/ponytail 與預覽卡圖 1 張），共 153 則回覆的其餘部分受 X 未登入牆阻擋；另完整讀取電腦王阿達全文（2026-09-15，無留言區）及全部 2 張配圖，並查核 ponytail 當前 GitHub 星數（205,658 stars）。"
+source_replies: 95
+source_review_note: "2026-12-23 補讀後共看過 6 張畫面或圖片、95 則留言／平台顯示 153。先前紀錄：2026-12-06 以無頭瀏覽器開啟 X 貼文，讀取主貼文全文與代碼截圖（1張）、作者自引貼文（2083011475346510240）及截圖（1張）、登入牆前可見之 3 則回覆（含作者補充免責聲明與規則圖 1 張，及 @Shelkeni 引介 DietrichGebert/ponytail 與預覽卡圖 1 張），共 153 則回覆的其餘部分受 X 未登入牆阻擋；另完整讀取電腦王阿達全文（2026-09-15，無留言區）及全部 2 張配圖，並查核 ponytail 當前 GitHub 星數（205,658 stars）。"
 status: archived
 cluster: 1
 cluster_role: "AGENTS極簡規約"
@@ -74,3 +75,12 @@ tags:
 2. **「禁留向後相容層」必須加上生產環境開關**：
    - 不可將 Marcos 第 1 條直接放進全域常駐規則，僅適合標註為「Side Project／原型重構階段才明確啟用之局部策略」，否則與「避免單向門破壞風險」衝突。
 3. **兩組來源皆無須重複開票**：技術落地分別銜接既有 **`T-20261128-01`**（`docs/cross-platform-skill-spec.md`）與 **`T-20261128-04`**（`docs/agent-memory-and-prompting-best-practices.md`）。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 6 張畫面或圖片、95 則留言／平台顯示 153。
+- 影響：補強原結論，未推翻。
+- @samvfolo、@SpinFlowStudio、@redpasture12675 指出規則彼此打架（第2條對第7條、第1條對第3條），矛盾指令會污染脈絡
+- @SlavaOPs：讓自主 agent 自行刪「過時路徑」很危險，它認定的過時可能仍有東西依賴
+- @MarcosHernanz 追問回覆的三條心得：不必逐行看完所有程式碼、迭代很便宜、品味為王
+- 其餘多為附和、要文字版、推自家工具；未見實測數據

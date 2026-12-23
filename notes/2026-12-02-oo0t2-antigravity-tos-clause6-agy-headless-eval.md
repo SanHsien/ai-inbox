@@ -7,12 +7,13 @@ author: "0t2 (@oo0t2)"
 analyzed_at: "2026-12-02"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
-source_review: partial
-source_reviewed_at: "2026-12-02"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 17
-source_review_note: "2026-12-02 透過未登入瀏覽器讀取完整主貼文、1 張主文附圖（Varun Mohan X 貼文截圖）、2 張留言附圖（Antigravity ToS 第 6 條中英對照截圖、帳號停權錯誤截圖）及 17/21 則可見回覆；剩餘 4 則未登入不顯示。圖內提及之 X 原文（x.com/_mohansolo/status/2127598572006744189）待任務階段直接開啟官方條款頁與 X 核對。"
+source_replies: 20
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 20 則／平台顯示 20。先前紀錄：2026-12-02 透過未登入瀏覽器讀取完整主貼文、1 張主文附圖（Varun Mohan X 貼文截圖）、2 張留言附圖（Antigravity ToS 第 6 條中英對照截圖、帳號停權錯誤截圖）及 17/21 則可見回覆；剩餘 4 則未登入不顯示。圖內提及之 X 原文（x.com/_mohansolo/status/2127598572006744189）待任務階段直接開啟官方條款頁與 X 核對。"
 status: done
 cluster: 1
 cluster_role: "AGY條款第6條更新"
@@ -91,3 +92,12 @@ tags:
   - **驗收標準（DoD）**：更新 `docs/multi-agent-parallel-dispatch-spec.md`，附官方條款查證日期與網址（清楚區分 ToS 紅線、合法呼叫介面與本機派工偏好），並完整納入多 Worktree SPEC／`pnpm` 省碟／本地解衝突與 Review 友善 PR 交付規範，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
   - **實作紀錄 / 證據**：docs/multi-agent-parallel-dispatch-spec.md 新增 2.1 條款邊界(2026-12-08 查官方 ToS/FAQ)與第 9 節 worktree 交付；X 公告 HTTP 402 未查證；未實測 agy/pnpm；verify_inbox 通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 20 則／平台顯示 20。
+- 影響：補強原結論，未推翻。
+- @akqazk 回覆 @grim_reaper19222：同樣莫名被鎖，申訴表單沒用
+- @iamjojo1225 表示被誤鎖後申請解鎖一直沒下文，不知何時能人工解鎖
+- @oo0t2 在串內自貼 Varun Mohan 的 X 原文連結（x.com/_mohansolo/status/2127598572006744189）
+- 以上留言內容為個人說法，未另行查證。

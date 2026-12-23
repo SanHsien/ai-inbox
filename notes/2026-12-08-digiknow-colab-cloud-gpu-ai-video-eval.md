@@ -12,11 +12,13 @@ author: "九黎月"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-08"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 0
-source_review_note: "2026-12-08 透過瀏覽器完整讀取就享知 DigiKnow 正文（2,777 字元、無登入牆）與全部 3 張插圖；頁面顯示 16 則留言與外連原始長文 jiuliyue.com/blog/colab-a100-singing 未另外展開讀取。因屬無開源程式的個人 Colab 工作台實作紀錄且本庫已有 Colab GPU 部署與長片驗收筆記，直接歸檔留存驗收與風險提醒。"
+source_replies: 16
+source_review_note: "2026-12-23 補讀後共看過 3 張畫面或圖片、16 則留言／平台顯示 16。先前紀錄：2026-12-08 透過瀏覽器完整讀取就享知 DigiKnow 正文（2,777 字元、無登入牆）與全部 3 張插圖；頁面顯示 16 則留言與外連原始長文 jiuliyue.com/blog/colab-a100-singing 未另外展開讀取。因屬無開源程式的個人 Colab 工作台實作紀錄且本庫已有 Colab GPU 部署與長片驗收筆記，直接歸檔留存驗收與風險提醒。"
 status: archived
 cluster: 3
 cluster_role: "Colab影片實作紀錄"
@@ -63,3 +65,12 @@ tags:
 ## 1. 對現有系統的啟發與歸檔決議
 
 - **無須另開待辦**：本庫已有 [`2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md`](2026-12-06-chadchenyu-colab-pro-comfyui-zit-v7-eval.md) 與 [`2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md`](2026-12-05-k13080215-antigravity-colab-gpu-provisioning-eval.md) 涵蓋 Colab GPU 工作台實作與 SSD／Drive 分層；本篇無開源程式碼釋出，歸檔留存「尾幀接續長片於後段累積失真的反例」與「4 項全片驗收清單」供後續影片管線參考。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 3 張畫面或圖片、16 則留言／平台顯示 16。
+- 影響：補強原結論，未推翻。
+- digiknow.com.tw 16 則留言全為稱讚或打卡，無資訊量
+- jiuliyue.com 原文：引 Google 方案每月 Colab 運算單位（截至 2026-10-14）AI Plus 50、Pro 200、Ultra 1,000 或 2,000（原文引述，未另核官方頁）；免費試用不含
+- jiuliyue.com 原文：未列影片生成模型名稱、單次生成耗時、實際消耗單位、花費與授權條款，只給「剩餘單位÷每小時消耗」估算法
+- jiuliyue.com 原文：後段麥克風彩色紋理與人物漂移僅推測為尾幀接續累積，明言無證據歸因硬體，與筆記一致

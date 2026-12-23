@@ -7,12 +7,13 @@ author: "Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-23"
 source_review: partial
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_images: 0
 source_replies: 0
-source_reviewed_at: "2026-11-25"
-source_review_note: "已核對使用者提供摘要並透過 search_web 查證原論文 arXiv:2609.09153（作者群、三元組圖譜架構、2-hop 局部導引與 EnterpriseArena 81.8% 環境資訊工具呼叫降幅）及社群重實作 vikm2o/proceduralgraph；未下載全文 PDF 或執行第三方程式碼。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 0 張畫面或圖片、0 則留言。先前紀錄：已核對使用者提供摘要並透過 search_web 查證原論文 arXiv:2609.09153（作者群、三元組圖譜架構、2-hop 局部導引與 EnterpriseArena 81.8% 環境資訊工具呼叫降幅）及社群重實作 vikm2o/proceduralgraph；未下載全文 PDF 或執行第三方程式碼。"
 status: done
 cluster: 1
 cluster_role: "程序圖譜自我演化"
@@ -75,3 +76,13 @@ tags:
   - **驗收標準（DoD）**：`docs/harness2-recursive-agent-harnessing-spec.md` 完成上述對照節補充，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：更新 docs/harness2-recursive-agent-harnessing-spec.md 第 6 節補入 Procedural Graphs 2-hop 局部導引、Validation Gating 與 Rejection Memory 對照；verify_inbox.py 通過
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 0 張畫面或圖片、0 則留言。
+- 影響：補強原結論，未推翻。
+- arXiv 全文：主比較（50 回合測試）中 Gemini 3.5 Flash 加 PG 的完整存活率仍是 0%；85%（17/20）只來自第 5.4 節 20/20/20 小配置的十輪自演化，筆記宜並列
+- arXiv §5.2：Flash 主比較的每月總工具呼叫 18.94→12.53（約降 34%），與 81.8%（17.23→3.08，僅環境資訊查詢）是不同量測；最終回傳的第 9 輪 Tools/Mo 同為 3.08
+- arXiv：局部導引總 token 比無圖基線多 33.4%（GDPval）與 55.4%（ALFWorld）；作者自承每分割僅 20 回合、跨模型與工具介面遷移未測
+- arXiv：主比較 24 組模型×基準中 21 組第一或並列；Claude Sonnet 4.6／Gemini 3.1 Pro 的工具呼叫反而增加（0.13→0.36、0.89→3.18）
+- arXiv v1 全文未見官方程式碼聲明，與筆記一致

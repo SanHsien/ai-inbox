@@ -12,10 +12,12 @@ cluster: 2
 cluster_role: "Agent原生簡報框架"
 short_title: "open-slide簡報框架"
 source_review: partial
-source_reviewed_at: "2026-12-05"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 0
-source_review_note: "2026-12-05 已透過瀏覽器讀取 Threads 貼文全文（原 share 連結導向 @1weiho/post/DghipGADqqz，計 2,179 讚、61 留言、8.0 萬瀏覽）與檢視唯一附圖縮圖（全黑幀，應為影片首幀未含額外文字）；因未登入展開 61 則留言標記為 partial，技術事實與架構均已直連官方 GitHub 倉庫 open-slide/open-slide（10,266 stars）與官網 open-slide.dev 一手核對。"
+source_replies: 61
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 61 則／平台顯示 64，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-05 已透過瀏覽器讀取 Threads 貼文全文（原 share 連結導向 @1weiho/post/DghipGADqqz，計 2,179 讚、61 留言、8.0 萬瀏覽）與檢視唯一附圖縮圖（全黑幀，應為影片首幀未含額外文字）；因未登入展開 61 則留言標記為 partial，技術事實與架構均已直連官方 GitHub 倉庫 open-slide/open-slide（10,266 stars）與官網 open-slide.dev 一手核對。"
 tags:
   - slides
   - agent-native-ui
@@ -108,3 +110,12 @@ tags:
   - **驗收標準（DoD）**：`docs/open-slide-windows-export-eval.md` 建立完成，內含 Windows 11 實測指令結果、HTML/PDF/PPTX 結構檢查表與三條簡報路線對照建議，無本機私密帳號路徑洩漏，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
   - **實作紀錄 / 證據**：產出 docs/open-slide-windows-export-eval.md（唯讀檢閱 open-slide/open-slide 匯出實作 export-html.ts/export-pdf.ts/export-pptx.ts 與 CHANGELOG Windows 修復紀錄，對照 claude-artifact-slides-export-test.md 提供三方選型表）；未實測，僅唯讀檢閱（依安全指示未安裝或執行 @open-slide/cli）；待 batch verify_inbox 與 unittest 驗證
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 61 則／平台顯示 64，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @digitalteacherhk 希望匯出 PPTX 時能保留動畫，作者 @1weiho 回「已筆記」：顯示目前 PPTX 匯出可能不保留動畫（使用者回饋，未實測）
+- @simonliuyuwei 推薦替代／相關專案 github.com/simonliu-ai-product/open-doc，@1weiho 回覆同推
+- 使用回饋：@vincent__qq 公司週報直接用它做、@rafaelalove_018 用於碩士口試、@larry_o6zz 稱已完全取代工作中做投影片的方式
+- 以上留言內容為個人說法，未另行查證。

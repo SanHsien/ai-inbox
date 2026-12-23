@@ -9,11 +9,13 @@ author: "易安说AI"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-08"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 0
-source_review_note: "2026-12-08 透過瀏覽器完整讀取全文（3,960 字、無登入牆，內文含 0 個超連結）與全部 3 張插圖；頁面統計顯示 1 則評論未展開讀取。因核心「五層洋蔥架構」與「單 Agent 四道硬牆」與既有 2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md 高度重疊，僅補充留存 Org Graph vs Work Graph 分離與 6 類 HITL 觸發清單後歸檔，不重複開立待辦。"
+source_replies: 1
+source_review_note: "2026-12-23 補讀後共看過 3 張畫面或圖片、1 則留言／平台顯示 1。先前紀錄：2026-12-08 透過瀏覽器完整讀取全文（3,960 字、無登入牆，內文含 0 個超連結）與全部 3 張插圖；頁面統計顯示 1 則評論未展開讀取。因核心「五層洋蔥架構」與「單 Agent 四道硬牆」與既有 2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md 高度重疊，僅補充留存 Org Graph vs Work Graph 分離與 6 類 HITL 觸發清單後歸檔，不重複開立待辦。"
 status: archived
 cluster: 1
 cluster_role: "Org與Work圖分離"
@@ -59,3 +61,9 @@ tags:
 ## 1. 對現有系統的啟發與歸檔決議
 
 - 本篇的 `Org Graph`（靜態角色與權限邊界）vs. `Work Graph`（動態任務拓撲）分離，以及 6 類預設 HITL 邊界清單，與本庫 [`2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md`](2026-12-06-woshipm-graph-engineering-vs-agent-loop-eval.md) 互補但無須另立重複待辦，維持 `archived` 存檔。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 3 張畫面或圖片、1 則留言／平台顯示 1。
+- 影響：補強原結論，未推翻。
+- woshipm.com 唯一評論（王蒙）：很多人把共享狀態當垃圾桶，圖一複雜狀態本身成瓶頸；建議像設計 API 一樣設計節點間資料契約，每個節點只消費該消費的——呼應筆記「小圖起步與狀態瘦身」

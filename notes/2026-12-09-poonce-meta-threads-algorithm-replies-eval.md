@@ -10,12 +10,13 @@ author: "PoOnce (@poonce_official)"
 analyzed_at: "2026-12-09"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-13"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-09"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 6
-source_replies: 5
-source_review_note: "2026-12-09 透過瀏覽器完整讀取主貼文（DgsAfaokb5O，34 萬瀏覽、5,911 讚、507 回覆）、2 則作者續串（DgsAgqukdtq、DgsAiETm-up）與全部 6/6 張資訊圖卡；留言區受未登入牆限制僅讀到前 5 則一級留言。已透過 search_web 核對 Meta 官方 about.fb.com 說明（Replies as Standalone Posts、價值導向分發與 Dear Algo 用戶控制）核心口徑相符；圖卡中「50/50 時間分配」與「60-120 字」屬作者操作建議。"
+source_replies: 219
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 219 則／平台顯示 622，其餘未繼續讀。先前紀錄：2026-12-09 透過瀏覽器完整讀取主貼文（DgsAfaokb5O，34 萬瀏覽、5,911 讚、507 回覆）、2 則作者續串（DgsAgqukdtq、DgsAiETm-up）與全部 6/6 張資訊圖卡；留言區受未登入牆限制僅讀到前 5 則一級留言。已透過 search_web 核對 Meta 官方 about.fb.com 說明（Replies as Standalone Posts、價值導向分發與 Dear Algo 用戶控制）核心口徑相符；圖卡中「50/50 時間分配」與「60-120 字」屬作者操作建議。"
 status: archived
 cluster: 4
 cluster_role: "Threads演算法規則"
@@ -57,3 +58,13 @@ tags:
   - [Meta 官方 Threads 推薦說明](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/)明確鼓勵能推進討論的實質回覆（該推薦說明未涉及自動化風險判定，亦未公開具體權重數值）；結合本庫先前對低資訊量自動回覆與平台合規的風險考量（見 [`2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md)），仍維持**不採自動罐頭巡邏回覆**之保守政策。
   - 若未來以輔助寫作工具（如 [`2026-11-30-hao0321-editkin-social-post-integration-eval.md`](2026-11-30-hao0321-editkin-social-post-integration-eval.md)）協助經營 Threads，應優先輔助整理「**具第一手實戰細節或不同視角的討論型回覆草稿**」，並配合與內容相關之社群／主題標籤（單一垂直主題則作為作者建議之待驗證操作假設，不當作官方技術限制寫死），再由人工審閱發布。
 - **歸檔結論**：維持 `archived` 存檔備查。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 219 則／平台顯示 622，其餘未繼續讀。
+- 影響：補強原結論，未推翻。
+- 作者 @poonce_official 於 12-10 留言推自家工具 Po Once 的 Threads 關鍵字海巡（免費版限 1 組關鍵字，Starter NT$600／月、7 天試用），其海巡回覆建議帶商業利益
+- @darkseoking 另發 16 段長文對照官方說法，判斷骨架沒錯但屬「選擇性揭露」的公關版教學（個人分析）
+- @theblindspot.official 指出 Meta 原文有一句圖卡沒放：不保證單篇貼文能被多少人看到
+- @tsai_gloria 補充：原文提到系統會看對方過去與你互動的次數，有人回覆就接著回
+- 以上留言內容為個人說法，未另行查證。

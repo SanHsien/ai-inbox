@@ -6,11 +6,14 @@ source_platform: "woshipm (人人都是產品經理)"
 author: "易安说AI"
 analyzed_at: "2026-11-18"
 analyzed_by: "antigravity"
-source_review: partial
-source_images: 2
-source_replies: 0
-source_reviewed_at: "2026-11-21"
-source_review_note: "2026-11-21 獨立重審：正文讀完、評論 0／0 則、圖 2 與圖 3 開原圖逐格比對；圖 1（文首題圖，站方註明 Unsplash CC0，與內容無關）瀏覽器截圖多次逾時，沒能重看，待補看後改 full"
+source_review: full
+written_by: "legacy/unknown@pre-review; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_images: 3
+source_replies: 1
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 3 張畫面或圖片、1 則留言／平台顯示 1。先前紀錄：2026-11-21 獨立重審：正文讀完、評論 0／0 則、圖 2 與圖 3 開原圖逐格比對；圖 1（文首題圖，站方註明 Unsplash CC0，與內容無關）瀏覽器截圖多次逾時，沒能重看，待補看後改 full"
 status: done
 cluster: 1
 cluster_role: "Carbon模型路由"
@@ -93,3 +96,10 @@ tags:
   - **驗收標準（DoD）**：`docs/model-burn-rate-routing-matrix.md` 已新增 Gemini 4 Carbon / Argon 路由與反作弊對照章節，且執行 `python tools/verify_inbox.py` 通過契約驗證。
   - **完成日期**：2026-11-19
   - **實作紀錄 / 證據**：docs/model-burn-rate-routing-matrix.md 新增第 11 節：Gemini 4 Carbon／Argon 官方基準、API 價格時間窗（12-01 兩者同步翻倍）與作弊率對照，數字附 Google 官方網址與查閱日 2026-11-19；第 1–10 節未動
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 3 張畫面或圖片、1 則留言／平台顯示 1。
+- 影響：補強原結論，未推翻。
+- 圖1（文首題圖）已補看：彩色霓虹燈管拼出的 Google 字樣，無任何數據，三張圖至此全看過
+- woshipm.com 評論區現在是 1 則（筆記記 0 則，屬事後新增）：王蒙指多 Agent 拆成架構／實作／審查／測試四角要各備一份上下文、還需協調節點合併，任務邊界不清時單一 Agent 反而省對齊成本

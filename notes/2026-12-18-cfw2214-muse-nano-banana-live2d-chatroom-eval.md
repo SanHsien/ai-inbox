@@ -11,10 +11,12 @@ analyzed_at: "2026-12-18"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-18"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 8
-source_review_note: "2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhBBvVtk4QA，2026-12-17 00:27 +08:00，2.2 萬瀏覽、212 讚、21 留言、552 分享）、實機演示螢幕錄影關鍵畫面及作者全部 3 則補充回覆；受 Threads 登入牆限制未展開深層子串，無外部 GitHub 倉庫。"
+source_replies: 14
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 14 則／平台顯示 22，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhBBvVtk4QA，2026-12-17 00:27 +08:00，2.2 萬瀏覽、212 讚、21 留言、552 分享）、實機演示螢幕錄影關鍵畫面及作者全部 3 則補充回覆；受 Threads 登入牆限制未展開深層子串，無外部 GitHub 倉庫。"
 status: archived
 cluster: 1
 cluster_role: "MuseLive2D室"
@@ -59,3 +61,9 @@ tags:
 
 - **優點**：把 Live2D 製作中原本最耗時的「Photoshop 手動拆層」與「前端互動／語音介面編寫」交給免費網頁版 Gemini＋Muse 串起來，且留言區已有其他創作者（`@lgsrton301`）實測復現成功。
 - **邊界提醒**：未公開實際提示詞與圖層數、亦未附原始碼（需額外注意手機端瀏覽器對語音輸入相容性，演示畫面顯示「該瀏覽器不支援語音輸入，用打字的也可以」）；適合個人角色互動原型，作為歸檔案例留存。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 14 則／平台顯示 22，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

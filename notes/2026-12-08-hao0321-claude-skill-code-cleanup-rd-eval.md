@@ -12,10 +12,12 @@ analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-08"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 25
-source_review_note: "2026-12-08 透過瀏覽器讀取完整貼文正文（無截斷、0 張本文附圖，總計 380 心情、33 則留言、81 次分享）與置頂留言 GitHub 連結；登入牆（「在 Facebook 查看更多」）前已讀 20 則主留言＋5 則展開回覆（共 25 則），其餘約 8 則留言與 Bright Chen／林志賢回覆串受未登入牆阻擋。另透過 GitHub API 唯讀檢閱 Hao0321/claude-skill-code-cleanup（v0.25.0，commit 3e049468）全倉檔案樹與核心 SKILL.md，並對暫存複本執行 verify_agent_skill_pack_safety.py --pack（EXIT=0，225 檔、FAIL 0、REVIEW 2）。"
+source_replies: 35
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 35 則，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-08 透過瀏覽器讀取完整貼文正文（無截斷、0 張本文附圖，總計 380 心情、33 則留言、81 次分享）與置頂留言 GitHub 連結；登入牆（「在 Facebook 查看更多」）前已讀 20 則主留言＋5 則展開回覆（共 25 則），其餘約 8 則留言與 Bright Chen／林志賢回覆串受未登入牆阻擋。另透過 GitHub API 唯讀檢閱 Hao0321/claude-skill-code-cleanup（v0.25.0，commit 3e049468）全倉檔案樹與核心 SKILL.md，並對暫存複本執行 verify_agent_skill_pack_safety.py --pack（EXIT=0，225 檔、FAIL 0、REVIEW 2）。"
 status: done
 cluster: 1
 cluster_role: "技術債稽核與R&D閘門"
@@ -97,3 +99,12 @@ tags:
   - **驗收標準（DoD）**：產出 `docs/code-cleanup-and-rd-skill-patterns.md`，含固定 commit SHA、`verify_agent_skill_pack_safety.py` 安檢摘要、四項機制對照表與不整包安裝之邊界聲明，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-09
   - **實作紀錄 / 證據**：docs/code-cleanup-and-rd-skill-patterns.md (commit 3e049468, safety scan EXIT=0)
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 35 則，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 作者回 留言者：網址直接給 Claude Code 或 Codex 就可以安裝
+- 原先未讀的 兩位留言者的回覆串已展開：僅為「燒一堆 token 的總結」與安裝方式，無反例或實測數據
+- 留言者 稱已用很久、「燒 token 好用」（筆記已記）
+- 以上留言內容為個人說法，未另行查證。

@@ -7,12 +7,13 @@ author: "OpenAI Developers (@OpenAIDevs) / Eric Provencher"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-11-29"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-11-28"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 3
-source_review_note: "已完整讀取原 X 貼文、連結預覽卡、OpenAI Developers 官方部落格英文全文（https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra?site_locale=en）及前 3 則公開回覆；其餘回覆（總計 283 則）受 X 未登入牆阻擋無法載入。"
+source_replies: 89
+source_review_note: "2026-12-23 補讀後共看過 1 張畫面或圖片、89 則留言／平台顯示 283。先前紀錄：已完整讀取原 X 貼文、連結預覽卡、OpenAI Developers 官方部落格英文全文（https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra?site_locale=en）及前 3 則公開回覆；其餘回覆（總計 283 則）受 X 未登入牆阻擋無法載入。"
 tags:
   - gpt-6-astra
   - agents-md
@@ -106,3 +107,13 @@ short_title: "GPT-6 Astra規則優化指南"
   - **驗收標準（DoD）**：`docs/agent-memory-and-prompting-best-practices.md` 完成補充，且執行 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 1 張畫面或圖片、89 則留言／平台顯示 283。
+- 影響：補強原結論，未推翻。
+- @johnhelmuth_ 附實例：Astra 因 skill 內「對外發布前須再取得明確授權」字句而停下；建議讓 Astra 自查 skills 找出並改掉停頓點
+- @Johan_vd_Meer 指 openai-docs skill 觸發過度，已在 config.toml 停用；@yp0c5t 也質疑 openai/skills 自動載入耗額度（未查證）
+- @StevenShawX：每刪一條指令都要拿當初促成它的失敗案例回測，否則檔案變短卻悄悄丟掉控制
+- @SubhashY0310：「完成定義」要含證據（產物存在、測試過、副作用已驗、無未決核准），不只輸出形狀
+- 其餘多為額度抱怨與附和；@cbratschi 回報 Astra 提早停、同設定在 5.6 Sol 正常

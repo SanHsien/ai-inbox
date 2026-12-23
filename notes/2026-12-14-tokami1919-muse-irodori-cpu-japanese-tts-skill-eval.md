@@ -14,10 +14,12 @@ analyzed_at: "2026-12-14"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-14"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 10
-source_review_note: "2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg3FOVJExZB，2026-12-13 03:43 +08:00，約 5.2 萬瀏覽、557 讚、55 回覆、960 分享）、1 張 GitHub README 截圖、作者補充串文（Dg3FPJPE85Y）及頂部 10 筆公開留言；受 Threads 登入牆阻擋深層回覆。另已完成 shino369/kyoten-skills（3697aef）與 nyosegawa/irodori-cpu（659f24e）兩座 GitHub 倉庫唯讀 shallow clone 與安全掃描。"
+source_replies: 32
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 32 則／平台顯示 57，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg3FOVJExZB，2026-12-13 03:43 +08:00，約 5.2 萬瀏覽、557 讚、55 回覆、960 分享）、1 張 GitHub README 截圖、作者補充串文（Dg3FPJPE85Y）及頂部 10 筆公開留言；受 Threads 登入牆阻擋深層回覆。另已完成 shino369/kyoten-skills（3697aef）與 nyosegawa/irodori-cpu（659f24e）兩座 GitHub 倉庫唯讀 shallow clone 與安全掃描。"
 status: archived
 cluster: 1
 cluster_role: "Muse日語可愛TTS"
@@ -97,3 +99,9 @@ SHINO（`@tokami1919`）推薦將 [`shino369/kyoten-skills`](https://github.com/
    - **語言不相容**：Irodori-TTS v5 專精日語語音合成，無法解決中文／台灣華語口播需求。
    - **平台限制**：`irodori-cpu` 僅限 Linux x86-64（專為 Muse 雲端容器等無 GPU Linux VM 設計），無法在原生 Windows 11 執行；若未來真的有本地日語可愛 TTS 需求，應直接評估 Windows Vulkan 版的 `nyosegawa/speech.cpp`，而非 `irodori-cpu`。
 2. **可借鏡做法**：`SKILL.md` 針對語音合成品質的兩項工程防線值得參考——以 `50 ms` 尾端 RMS 能量（與峰值相差 `35 dB` 內）自動抓出 Irodori 句子半途截斷問題並換 seed 重試，以及固定 `.voice.gguf` 參考音色檔確保多句語調一致。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 32 則／平台顯示 57，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

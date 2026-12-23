@@ -7,12 +7,13 @@ author: "李厂长来了 (@lichangzhanglaile)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374e-97de-7760-9cc4-e87eb827dc79"
-revised_at: "2026-12-02"
-source_review: partial
-source_images: 0
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_images: 16
 source_replies: 83
-source_reviewed_at: "2026-11-24"
-source_review_note: "已完整解析影片資訊欄（含 4 組指令詞與 7 段章節）、全片 15:29 音訊 Whisper 逐字稿（607 段）及全部 83 則 YouTube 留言；未擷取影片畫面截圖。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 16 張畫面或圖片、83 則留言／平台顯示 83。先前紀錄：已完整解析影片資訊欄（含 4 組指令詞與 7 段章節）、全片 15:29 音訊 Whisper 逐字稿（607 段）及全部 83 則 YouTube 留言；未擷取影片畫面截圖。"
 status: archived
 cluster: 1
 cluster_role: "單代理四角色工作流"
@@ -105,3 +106,12 @@ tags:
     2. 補入「開工前一次性追問（別自己猜）」前置防返工句式。
     3. 補入「『幫我找（強制出處＋待確認）』vs『幫我讀（禁止摘要、強制輸出 5 欄逐條風險表）』」二元契約與「AI 董事會跨模型分歧點稽核」模式，並明確標註影片中的「四個員工」實為單代理角色分工而非平行 Multi-Agent。
   - **驗收標準（DoD）**：`docs/agent-memory-and-prompting-best-practices.md` 新增上述 3 項實戰提示詞模式與邊界說明，若引用影片轉述統計須標註未獨立查證，且 `python tools/verify_inbox.py` 驗證通過。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 16 張畫面或圖片、83 則留言／平台顯示 83。
+- 影響：補強原結論，未推翻。
+- 畫面：Google 授權頁顯示「Claude for Gmail」要求「查看電子郵件及設定」與「管理草稿和發送電子郵件」，直接佐證筆記 1.1 的寄信權限警告
+- 畫面：示範用 Claude Cowork、模型選單為 Opus 5 Max、權限模式 Manual
+- 畫面：多數示範只拍到輸入提示詞與素材附件，抽看的畫面未見四個流程的完整產出成果，成效無畫面佐證
+- 畫面：「幫我讀」提示詞確為逐條讀完、不要摘要、輸出五列表格；片尾行動清單為 Gmail 先跑第一條、滿一週再加日曆、久未完成事項交給製作人助手

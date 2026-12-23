@@ -7,12 +7,13 @@ author: "SHUHAO CHANG (@eric_chang_tinyamzseller)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-11-28"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 0
 source_replies: 12
-source_review_note: "已完整讀取原貼文正文、作者與 @alert.human 全部 5 則技術往返對話、登入牆前可見共 12 則回覆，並以 gh api 唯讀查證 4 個 GitHub 倉庫 metadata 與 README；貼文總回覆計數 13 則中尚有部分列位遭 Threads 登入彈窗遮擋無法往下捲動。"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 12 則／平台顯示 13，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：已完整讀取原貼文正文、作者與 @alert.human 全部 5 則技術往返對話、登入牆前可見共 12 則回覆，並以 gh api 唯讀查證 4 個 GitHub 倉庫 metadata 與 README；貼文總回覆計數 13 則中尚有部分列位遭 Threads 登入彈窗遮擋無法往下捲動。"
 tags:
   - claude-code
   - skillspector
@@ -94,3 +95,9 @@ short_title: "Claude四外掛與Skill安檢"
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補並寫明授權核對結果，`python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 12 則／平台顯示 13，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

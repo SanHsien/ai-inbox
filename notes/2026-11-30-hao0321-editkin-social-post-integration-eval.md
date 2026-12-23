@@ -7,12 +7,13 @@ author: "@hao0321_studio"
 analyzed_at: "2026-11-30"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
-source_review: partial
-source_reviewed_at: "2026-11-30"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 10
-source_review_note: "2026-11-30 透過未登入瀏覽器讀取完整貼文正文、1 張附圖及 10/11 則公開留言（5 串）；頁面標示共 11 則回覆，剩餘 1 則未登入不顯示。另透過 GitHub API 核對 Hao0321/Editkin（v0.32.0 / 474 stars / GPL-3.0）與 Hao0321/claude-skill-social-post（v2.6.1 / 911 stars / MIT）README。"
+source_replies: 11
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 11 則／平台顯示 11。先前紀錄：2026-11-30 透過未登入瀏覽器讀取完整貼文正文、1 張附圖及 10/11 則公開留言（5 串）；頁面標示共 11 則回覆，剩餘 1 則未登入不顯示。另透過 GitHub API 核對 Hao0321/Editkin（v0.32.0 / 474 stars / GPL-3.0）與 Hao0321/claude-skill-social-post（v2.6.1 / 911 stars / MIT）README。"
 status: done
 cluster: 2
 cluster_role: "自動剪輯與發布"
@@ -99,3 +100,9 @@ Editkin + Social Post                       1. Editkin (v0.32.0): 閉源安裝�
   - **驗收標準（DoD）**：產出 `docs/social-post-skill-and-actuator-patterns.md`，附固定 commit SHA、安檢工具結果、三項確定性架構模式與證據邊界聲明，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-11
   - **實作紀錄 / 證據**：docs/social-post-skill-and-actuator-patterns.md；依任務信改為唯讀檢閱；未跑雙重安檢；intake／actuator 指定原始碼不可讀，實作未查證；不安裝／發布；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 11 則／平台顯示 11。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

@@ -11,11 +11,13 @@ author: "@rain.snoopy"
 analyzed_at: "2026-12-08"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-08"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 14
-source_review_note: "2026-12-08 透過瀏覽器讀取完整主串文 4 則（DgHypuMG7Iu 及 3 則作者續串）、1 張主圖（Jay E 影片縮圖）、YouTube 預覽卡（C9XzsJF-FNY）與登入牆前 14 則完整留言（12 主留言＋2 子回覆；第 15 則 @hibiscus.dev 遭截斷）；總計 52 則回覆受 Threads 登入彈窗（「透過 Threads 暢所欲言」）阻擋無法全數展開。已透過 search_web 核對 Barry Zhang/Mahesh Murag 演講與 Boris Cherny YC Startup School 訪談原始脈絡；轉介之 YouTube 影片本體未觀看逐字稿。"
+source_replies: 52
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 52 則／平台顯示 52。先前紀錄：2026-12-08 透過瀏覽器讀取完整主串文 4 則（DgHypuMG7Iu 及 3 則作者續串）、1 張主圖（Jay E 影片縮圖）、YouTube 預覽卡（C9XzsJF-FNY）與登入牆前 14 則完整留言（12 主留言＋2 子回覆；第 15 則 @hibiscus.dev 遭截斷）；總計 52 則回覆受 Threads 登入彈窗（「透過 Threads 暢所欲言」）阻擋無法全數展開。已透過 search_web 核對 Barry Zhang/Mahesh Murag 演講與 Boris Cherny YC Startup School 訪談原始脈絡；轉介之 YouTube 影片本體未觀看逐字稿。"
 status: done
 cluster: 3
 cluster_role: "Skill架構與消融"
@@ -83,3 +85,14 @@ tags:
   - **驗收標準（DoD）**：`docs/agent-skills-curation-and-context-budget-spec.md` 完成上述增補且明確區分可消融鷹架與不可消融硬閘門，`python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-09
   - **實作紀錄 / 證據**：docs/agent-skills-curation-and-context-budget-spec.md §13.5 Anti-Hobbling
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 52 則／平台顯示 52。
+- 影響：補強原結論，未推翻。
+- @tokami1919：subagent 的乾淨脈絡仍然有價值（對「少建 agent」的補充反點）
+- @murphychen_tw 反例：聽聞美國 tier one 公司召喚上千個 agent，幾小時完成原需數人週的工具（二手傳聞，未查證）
+- @kyh_0604：每多一個 agent 就多一組 token 與權限要盯，建議把 skill 與最小權限範圍綁在一起設計
+- @neil.lu123：agent 各記各的規則時改一條要改十處，收斂成 skill 後規則只寫一次
+- @fourthstreamer：手刻的 agent 艦隊在模型更新後整組變成負資產
+- 以上留言內容為個人說法，未另行查證。

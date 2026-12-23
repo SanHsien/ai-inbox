@@ -12,10 +12,12 @@ analyzed_at: "2026-12-18"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-18"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
 source_replies: 6
-source_review_note: "2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhAxMDDiKm8，2026-12-16 22:00 +08:00，3.9 萬瀏覽、237 讚、7 留言、273 分享）、附圖 8 段 Prompt 原文與頂部 6 則留言；無外部 GitHub 倉庫。"
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 6 則／平台顯示 8，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-18 透過未登入瀏覽器完整讀取主貼文（DhAxMDDiKm8，2026-12-16 22:00 +08:00，3.9 萬瀏覽、237 讚、7 留言、273 分享）、附圖 8 段 Prompt 原文與頂部 6 則留言；無外部 GitHub 倉庫。"
 status: archived
 cluster: 3
 cluster_role: "8步數位品Prompt"
@@ -59,3 +61,9 @@ tags:
 1. **並非「新能力」亦非「自動賣貨」**：8 段 Prompt 皆為純文字產出框架，無法自行完成真實 Reddit 抓網計頻（無搜尋工具時易產生偽統計）、網站與金流串接（Stripe／Gumroad／電子報系統）、實際流量取得與轉換數據收集。
 2. **核心瓶頸在於第一步的真實需求**：留言區 `@vwrks` 一語中的——「`prompt one is the whole business, the other seven just package whatever demand you found`」。若第 1 步依賴 AI 臆測而非真實受眾驗證，後續 7 步只是快速包裝無需求的產品。
 3. **免費敘事邊界**：`Claude Code` 與對應高階模型／API 本身即有訂閱或用量成本，所謂 `100% free` 僅指該份 Prompt 文字本身無償公開。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 6 則／平台顯示 8，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

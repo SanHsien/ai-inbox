@@ -11,10 +11,12 @@ analyzed_at: "2026-12-10"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-10"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 0
-source_replies: 4
-source_review_note: "2026-12-10 透過未登入瀏覽器完整讀取純文字貼文全文（2026-12-10 15:03 發表，88 讚、3 留言、12 分享，0 附圖與 0 外部連結）及可見 2 則主留言＋2 則回覆（共 4 筆）；留言區下方「查看隱藏的留言」因未登入無法展開。因屬概念橋接構想且本庫已決議不導入 Muse Bot，直接歸檔不開待辦。"
+source_replies: 12
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 12 則，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-10 透過未登入瀏覽器完整讀取純文字貼文全文（2026-12-10 15:03 發表，88 讚、3 留言、12 分享，0 附圖與 0 外部連結）及可見 2 則主留言＋2 則回覆（共 4 筆）；留言區下方「查看隱藏的留言」因未登入無法展開。因屬概念橋接構想且本庫已決議不導入 Muse Bot，直接歸檔不開待辦。"
 status: archived
 cluster: 1
 cluster_role: "遠端MCP橋接風險"
@@ -57,3 +59,12 @@ tags:
    - 本機已具備 **Claude Code / Codex / Antigravity / Hermes + `agent-relay`**，可直接於受限工作目錄內以文字／API／工具呼叫驅動本地影音管線，無須經由雲端 Muse 繞一圈再透過遠端桌面或全權 Windows MCP 回控本機。
    - 若未來確實需要遠端觸發剪輯或檔案處理，應採**僅暴露受限工作目錄與固定指令白名單之本機服務**（或隔離 VM），而非整機 GUI＋PowerShell MCP。
 - **歸檔結論**：維持 `archived` 存檔備查，不建立實作待辦。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 12 則，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 留言者：Muse 自己也建議這種 Windows MCP 加 Tailscale 的做法（尚未實測）
+- 留言者：先前已用 Codex 遠端操作 Editkin
+- 兩位留言者：兩個 Facebook 帳號造成 Muse 登入衝突，建議把 Meta 各服務的信箱與電話分開
+- 以上留言內容為個人說法，未另行查證。

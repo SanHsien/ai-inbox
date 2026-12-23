@@ -12,10 +12,12 @@ analyzed_at: "2026-12-13"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-13"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 5
-source_replies: 14
-source_review_note: "2026-12-13 透過未登入瀏覽器完整讀取主貼文（Dg4WatLmC2o，2026-12-13 15:32 +08:00，2.2 萬瀏覽、318 讚、27 回覆、41 轉發、328 分享）、作者續串（Dg4WiZEGHYV，15:33 +08:00）與全部 5/5 張 Roy's notes 資訊圖卡；受 Threads 登入牆限制僅讀到頂部 9 串共 14/27 則回覆與作者補充（確認使用 ChatGPT Plus）；無外部程式碼倉庫連結。"
+source_replies: 62
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 62 則／平台顯示 76，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-13 透過未登入瀏覽器完整讀取主貼文（Dg4WatLmC2o，2026-12-13 15:32 +08:00，2.2 萬瀏覽、318 讚、27 回覆、41 轉發、328 分享）、作者續串（Dg4WiZEGHYV，15:33 +08:00）與全部 5/5 張 Roy's notes 資訊圖卡；受 Threads 登入牆限制僅讀到頂部 9 串共 14/27 則回覆與作者補充（確認使用 ChatGPT Plus）；無外部程式碼倉庫連結。"
 status: archived
 cluster: 2
 cluster_role: "Astra雲端MV省點"
@@ -63,3 +65,12 @@ tags:
 2. **未獨立驗證之邊界**：
    - 本串文未公開任何 ChatGPT 對話紀錄、C++ 原始碼或 `FFmpeg` 指令，`8` 場景／`64` 頻段／Plus 額度足敷使用等數據皆屬**作者圖卡自述**，無法驗證雲端沙盒編譯耗時與實際錯誤率。
 3. **不另開待辦理由**：本機已有可控的 `code-as-video-studio` 與 RTX 3060 / 本機 `FFmpeg` / Whisper 管線可實作同類「靜態關鍵幀＋音訊節奏分析＋雙語字幕＋多比例匯出」工作流，無須依賴 ChatGPT 雲端沙盒或 Suno MCP；維持 `archived` 作為結構化 Prompt 與 MV 省點架構參考。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 62 則／平台顯示 76，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @lethal_fait 照同方法復現：由 GPT-6.3 Astra Ultra 操作 Suno 寫歌並逐幕做 PV，中途只要求修改幾次
+- @cicadana_ya 依步驟做出第一支 MV（附 YouTube 成品）
+- @a49149a.a49 指出此法只能用靜態圖片，做不出對嘴的 MV
+- 以上留言內容為個人說法，未另行查證。

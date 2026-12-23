@@ -11,10 +11,12 @@ analyzed_at: "2026-12-14"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-14"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 5
-source_review_note: "2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg4KEPxGUmQ，2026-12-13 13:44 +08:00，4.7 萬瀏覽、302 讚、39 留言、27 轉發、646 分享）、示範影片、3/3 張對話截圖及頂部 5 串公開留言；受 Threads 登入牆阻擋深層回覆，貼文無外部 GitHub 倉庫。"
+source_replies: 30
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 30 則／平台顯示 41，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-14 透過未登入瀏覽器完整讀取主貼文（Dg4KEPxGUmQ，2026-12-13 13:44 +08:00，4.7 萬瀏覽、302 讚、39 留言、27 轉發、646 分享）、示範影片、3/3 張對話截圖及頂部 5 串公開留言；受 Threads 登入牆阻擋深層回覆，貼文無外部 GitHub 倉庫。"
 status: archived
 cluster: 1
 cluster_role: "Muse控Colab片"
@@ -63,3 +65,12 @@ tags:
    - **開機前先確認拆段與成本**：對話中明確要求 Agent 在開 Colab 機器前先評估「哪一段上 Colab、哪一段留 Muse 本機」，避免閒置燒單位。
    - **先手動跑通閉環再做 Skill**：明確遵循「先單次驗證完整端到端流程（含關機與對帳）→ 再封裝為 Skill」的工程順序，避免把尚未驗證的半成品腳本固化。
    - **角色資產庫為前提**：留言區其他用戶反映角色變形，作者亦強調需先備齊角色資產表（多角度參考圖＋聲音檔），與既有 `MiniMax H3` 實測結論一致。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 30 則／平台顯示 41，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- @airo0215 指出 Colab 高階卡很難搶，常掉到 T4，A100 大概要深夜才搶得到
+- @ys91lt 反映取不到 GPU
+- @yaochouchun 嘗試時 Muse 提醒：驗證碼貼進對話視窗可能外洩，要使用者自行確認安全問題
+- 以上留言內容為個人說法，未另行查證。

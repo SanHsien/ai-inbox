@@ -8,12 +8,13 @@ github_repo: "https://github.com/ChadChenYu/ComfyUI-ZIT-V7-Colab"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-13"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-06"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 3
-source_replies: 19
-source_review_note: "2026-12-06 已透過瀏覽器讀取完整貼文正文（原分享連結 https://www.facebook.com/share/p/1ExTMr1CLv/ ；538 互動、26 則留言、233 次分享）、視覺判讀全部 3/3 張附圖、B1 留言連結（GitHub 與 Colab），並透過所有留言／由新到舊雙視圖擷取 12/15 串頂層討論與 7 則回覆（共 19 則）；其餘 3 串中段留言與 Ian Wong 的 1 則回覆因未登入狀態觸發登入彈窗（LOGIN_REQUIRED）未展開。另已唯讀檢閱 ChadChenYu/ComfyUI-ZIT-V7-Colab 完整程式碼。"
+source_replies: 22
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 22 則／平台顯示 24，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-06 已透過瀏覽器讀取完整貼文正文（原分享連結 https://www.facebook.com/share/p/1ExTMr1CLv/ ；538 互動、26 則留言、233 次分享）、視覺判讀全部 3/3 張附圖、B1 留言連結（GitHub 與 Colab），並透過所有留言／由新到舊雙視圖擷取 12/15 串頂層討論與 7 則回覆（共 19 則）；其餘 3 串中段留言與 Ian Wong 的 1 則回覆因未登入狀態觸發登入彈窗（LOGIN_REQUIRED）未展開。另已唯讀檢閱 ChadChenYu/ComfyUI-ZIT-V7-Colab 完整程式碼。"
 status: archived
 cluster: 3
 cluster_role: "Colab生圖工作流"
@@ -109,3 +110,12 @@ tags:
     2. 針對「如何安全存取 Colab Web UI（如 ComfyUI）」建立風險防線對照表：禁止未加驗證的公開 `trycloudflare.com` 搭配全盤 `drive.mount` 與 `ComfyUI-Manager` 暴露；優先規範採用受 Google 帳號保護的 Colab `serve_kernel_port_as_iframe`（移除已棄用之 `serve_kernel_port_as_window`，註明 ComfyUI iframe 相容性待實測）或 `google-colab-cli` 受驗證通道，並要求固定 `custom_nodes` commit hash 與核對模型 SHA-256。
     3. 記錄 Google AI Pro `200` 運算單元在尖峰時段 L4/A100 遭降階為 `12.7 GB` 標準 T4 時的前置資源檢核點（啟動推論前先檢視 RAM 門檻再決定是否保留或釋放執行階段，避免空燒額度）。
   - **驗收標準（DoD）**：`docs/google-colab-cli-gpu-workflow.md` 包含完整 SSD／Drive 分層與 PyTorch `uv` 版本限制檢查條款、Web UI 無驗證公網隧道禁止邊界與替代受保護存取方式、以及開跑前 RAM 降階檢核條件，且 `python tools/verify_inbox.py` 驗證通過。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 22 則／平台顯示 24，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：補強原結論，未推翻。
+- 留言者：Colab 都連不上，已退訂
+- 留言者：認為太多人分享 Colab 筆記本，導致現在超難搶到 GPU
+- 作者：換模型只要改筆記本下載連結，或掛載 Google Drive 讀新模型
+- 以上留言內容為個人說法，未另行查證。

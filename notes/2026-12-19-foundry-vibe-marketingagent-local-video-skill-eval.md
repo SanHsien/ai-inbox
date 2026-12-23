@@ -11,11 +11,11 @@ author: "VibeFoundry (@foundry.vibe)"
 analyzed_at: "2026-12-19"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-19"
+source_review: full
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 0
-source_review_note: "2026-12-19 透過已連線瀏覽器讀取主貼文（DhAusA6CNZl，2026-12-16 21:39 +08:00，709 瀏覽、10 讚、2 回覆但受系統隱藏未顯示）與 19.4 秒展示影片；並對 avivgerz-hue/MarketingAgent（main@2786691）完成唯讀 shallow clone、SKILL.md／doctor.ts／install.ps1／audio.md 檢閱及安全掃描。"
+source_replies: 2
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 2 則／平台顯示 2。先前紀錄：2026-12-19 透過已連線瀏覽器讀取主貼文（DhAusA6CNZl，2026-12-16 21:39 +08:00，709 瀏覽、10 讚、2 回覆但受系統隱藏未顯示）與 19.4 秒展示影片；並對 avivgerz-hue/MarketingAgent（main@2786691）完成唯讀 shallow clone、SKILL.md／doctor.ts／install.ps1／audio.md 檢閱及安全掃描。"
 status: done
 cluster: 2
 cluster_role: "本地行銷影片CLI"
@@ -28,7 +28,7 @@ tags:
   - codex
   - agent-skill
   - threads
-revised_at: "2026-12-22"
+revised_at: "2026-12-23"
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 ---
 
@@ -76,3 +76,9 @@ revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
   - **驗收標準（DoD）**：完成 `docs/marketingagent-critique-and-video-json-eval.md`，完整記錄確定性 `video.json`、`critique` 視覺／音訊檢驗模式與 `recorded` 中文配音對接可行性，未執行未授權安裝腳本，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-22
   - **實作紀錄 / 證據**：docs/marketingagent-critique-and-video-json-eval.md：video.json 版控、critique 與 0.5 秒抽幀比較、recorded 中文配音逐行追碼結論為不可行；唯讀核對 avivgerz-hue/MarketingAgent@2786691，未安裝或執行第三方程式
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 2 則／平台顯示 2。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

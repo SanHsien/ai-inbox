@@ -12,10 +12,12 @@ analyzed_at: "2026-12-10"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-10"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 1
-source_replies: 1
-source_review_note: "2026-12-10 透過未登入瀏覽器完整讀取社團貼文主文（2026-12-10 19:48 發表）、轉分享粉專原文、1/1 張封面拼接圖與社團全部 1/1 則留言（作者補上 YouTube 影片 jcUevW06fhQ），並以 yt-dlp + 本機 Whisper (RTX 3060 CUDA) 完成 703 秒影片逐字稿轉寫（192 行）；受未登入限制，社團發文者個人連結、獨立相片頁與原粉專 1 則隱藏留言無法取得，且影片畫面未抽格檢視。"
+source_replies: 3
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 3 則／平台顯示 3（留言已齊；影片畫面仍未抽看）。先前紀錄：2026-12-10 透過未登入瀏覽器完整讀取社團貼文主文（2026-12-10 19:48 發表）、轉分享粉專原文、1/1 張封面拼接圖與社團全部 1/1 則留言（作者補上 YouTube 影片 jcUevW06fhQ），並以 yt-dlp + 本機 Whisper (RTX 3060 CUDA) 完成 703 秒影片逐字稿轉寫（192 行）；受未登入限制，社團發文者個人連結、獨立相片頁與原粉專 1 則隱藏留言無法取得，且影片畫面未抽格檢視。"
 status: archived
 cluster: 1
 cluster_role: "Muse台灣上線實測"
@@ -62,3 +64,9 @@ tags:
 
 - **不改變既定不導入決議**：儘管 Meta Muse AI 已解除台灣地區限制並提供高免費額度與便捷的 OAuth 連接器，但其仍屬閉源雲端託管 SaaS。依本庫資料與憑證隔離原則，**不將個人主要 Gmail、Google Drive、GitHub 寫入權限授權給閉源雲端 Agent**；中文影片口播與程式化影音生產仍維持本機可控方案（Seedance／ElevenLabs／Remotion／本機 Whisper）。
 - **歸檔結論**：維持 `archived` 作為 Meta Muse AI 台灣區上線時間點（`2026-12-10`）與實測優缺點存檔，不建立待辦任務。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 3 則／平台顯示 3（留言已齊；影片畫面仍未抽看）。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

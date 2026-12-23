@@ -10,11 +10,13 @@ author: "Kopp | Webdesigner (@kopp)"
 analyzed_at: "2026-12-19"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-source_review: partial
-source_reviewed_at: "2026-12-19"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 7
-source_replies: 8
-source_review_note: "2026-12-19 透過未登入瀏覽器完整讀取主貼文（DhAW50EFVt2，4.1 萬瀏覽、406 讚、9 留言、197 分享）、全部 7/7 段輪播示範影片畫面與 8 則公開回覆；貼文無程式碼實作或可點擊外連（僅影片內標註範例網站網域），其中 1 則留言受系統隱藏未顯示。"
+source_replies: 9
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 9 則／平台顯示 9。先前紀錄：2026-12-19 透過未登入瀏覽器完整讀取主貼文（DhAW50EFVt2，4.1 萬瀏覽、406 讚、9 留言、197 分享）、全部 7/7 段輪播示範影片畫面與 8 則公開回覆；貼文無程式碼實作或可點擊外連（僅影片內標註範例網站網域），其中 1 則留言受系統隱藏未顯示。"
 status: archived
 cluster: 2
 cluster_role: "7種Hero動效詞彙"
@@ -58,3 +60,9 @@ tags:
 
 1. **突破「AI 平均臉」的關鍵在明確參考詞庫**：正如留言 `@fatimazehraco`（AI 預設只會交出「紫色漸層＋三張卡片」）與 `@marsi_ygor` 所指，通用模型只會回歸訓練資料的平均值；必須在 Prompt 或 `DESIGN.md`／`SKILL.md` 中直接點名具體轉場詞彙（如 `shrinking hero`、`masked video`），才能避免千篇一律的模版感。
 2. **商業落地與行動端邊界**：`@jabir.designs` 指出 `shrinking hero` 在真實客戶網站最兼顧戲劇張力與首屏可讀性；而 `masked video`、`circle reveal` 等強動畫方案在實作時須補測 **Mobile 響應式、首屏 LCP 載入效能與 `prefers-reduced-motion` 無障礙降級**，避免為了視覺效果犧牲可用性。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 9 則／平台顯示 9。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

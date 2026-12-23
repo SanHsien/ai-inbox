@@ -7,12 +7,13 @@ author: "aiposthub (@aiposthub)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-11-29"
-source_review: partial
-source_reviewed_at: "2026-11-28"
+revised_at: "2026-12-23"
+source_review: full
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 2
-source_replies: 10
-source_review_note: "已完整讀取原貼文正文、4 欄對比影片畫面、作者 2 則回覆串（含釘選課程預覽卡）與未登入頁面可見之 8 則網友回覆；貼文計數 12 則回覆中尚有 2 則未於未登入畫面顯示，亦未另行開啟 academy.aiposthub.com 課程頁。"
+source_replies: 13
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 13 則／平台顯示 12。先前紀錄：已完整讀取原貼文正文、4 欄對比影片畫面、作者 2 則回覆串（含釘選課程預覽卡）與未登入頁面可見之 8 則網友回覆；貼文計數 12 則回覆中尚有 2 則未於未登入畫面顯示，亦未另行開啟 academy.aiposthub.com 課程頁。"
 tags:
   - claude
   - code-as-video
@@ -70,3 +71,9 @@ short_title: "Claude四框架動畫對比"
 ## 2. 拆解待辦事項（Action Items）
 
 > 無新增工程待辦。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 13 則／平台顯示 12。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

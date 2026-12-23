@@ -21,12 +21,13 @@ author: "林鼎淵 (Dean Lin) ＋ 侯智薰 (雷蒙) ＋ 陳盟升 Darks ＋ Aka
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-13"
+revised_at: "2026-12-23"
 source_review: partial
-source_reviewed_at: "2026-12-06"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+source_reviewed_at: "2026-12-23"
 source_images: 22
-source_replies: 0
-source_review_note: "2026-12-06 已完整讀取林鼎淵×雷蒙 4 篇＋1,564 行 YT 字幕（14 圖）、中文社群生態 4 站（Darks 學習站/Portaly、Akashio、Darrell 2.0.0–2.38.1 實測）、以及 T客邦 LINE OA 四篇全文與 8 張畫布圖（22 圖合計）；已同步整併同日兩篇純歸檔 n8n 筆記。"
+source_replies: 13
+source_review_note: "2026-12-23 補讀後共看過 22 張畫面或圖片、13 則留言／平台顯示 19。先前紀錄：2026-12-06 已完整讀取林鼎淵×雷蒙 4 篇＋1,564 行 YT 字幕（14 圖）、中文社群生態 4 站（Darks 學習站/Portaly、Akashio、Darrell 2.0.0–2.38.1 實測）、以及 T客邦 LINE OA 四篇全文與 8 張畫布圖（22 圖合計）；已同步整併同日兩篇純歸檔 n8n 筆記。"
 status: archived
 cluster: 4
 cluster_role: "n8n中文生態總歸檔"
@@ -99,3 +100,12 @@ tags:
 - **可參考之架構與防雷重點**：
   1. 單一 `Webhook POST` 用多個 `Filter`（`image/video/file`、`text contains`、`type == "audio"`）＋ `allowedGroups` 白名單 `Code` 節點可演進為多合一 LINE OA；注意文章 `127750` 原稿第 8 行 `const defaultFolderId = 'folder;` 缺右側單引號（貼上會 `SyntaxError`）。
   2. **`replyToken` 時效限制**：`127839` Apify 爬蟲耗時 2–3 分鐘遠超 `replyToken` 期限，長耗時流程應改走 `Gmail`／`/push`（或先 `/reply` 回應「查詢中」）；走 `/broadcast` 則會消耗官方帳號免費推播則數。因本機 `C:\GitHub\n8n` 實例已停用凍結，均併入歸檔不再開立任務。
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 22 張畫面或圖片、13 則留言／平台顯示 19。
+- 影響：補強原結論，未推翻。
+- youtube.com 嵌入影片 19 則留言讀到 13 則：有人照做「指定節點名稱」仍紅字抓不到（有 1 則回覆未讀到）
+- youtube.com 留言：14 天試用開成 enterprise 後 internal key 受限、問能否改回；另有觀眾認為停用 Code 解法後不需 Merge 節點（均未見作者解答內容）
+- youtube.com 留言：有觀眾指出沒有程式基礎不易上手；其餘為稱讚、問課程與工具
+- 未讀：Medium 兩篇以外的 T客邦等頁留言區，以及影片其餘約 6 則回覆

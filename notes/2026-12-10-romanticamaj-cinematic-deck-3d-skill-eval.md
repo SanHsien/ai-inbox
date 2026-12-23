@@ -13,10 +13,12 @@ analyzed_at: "2026-12-10"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-source_reviewed_at: "2026-12-10"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-23"
+source_reviewed_at: "2026-12-23"
 source_images: 7
-source_replies: 15
-source_review_note: "2026-12-10 透過瀏覽器完整讀取主貼文（DguXsNbkqKM，6.0 萬瀏覽、841 讚、74 留言）與全部 3 則作者續串（DguX4CdkgqY、Dgu3B5lEt17、Dgu9bfqEim-），視覺檢視續串 2 全部 7/7 張輪播截圖與續串 3 之 51 秒實機演示影片畫面；留言區受未登入牆限制僅讀到前 8 串主留言共 15 則訊息。另唯讀 clone romanticamaj/cinematic-deck（5d65edc07b3a1e2ea449d02d4630d390892fc738，MIT，102 stars）並完成安檢（plugins/ 與 engine/tools/ 均 EXIT=0）。"
+source_replies: 67
+source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 67 則／平台顯示 78，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-10 透過瀏覽器完整讀取主貼文（DguXsNbkqKM，6.0 萬瀏覽、841 讚、74 留言）與全部 3 則作者續串（DguX4CdkgqY、Dgu3B5lEt17、Dgu9bfqEim-），視覺檢視續串 2 全部 7/7 張輪播截圖與續串 3 之 51 秒實機演示影片畫面；留言區受未登入牆限制僅讀到前 8 串主留言共 15 則訊息。另唯讀 clone romanticamaj/cinematic-deck（5d65edc07b3a1e2ea449d02d4630d390892fc738，MIT，102 stars）並完成安檢（plugins/ 與 engine/tools/ 均 EXIT=0）。"
 status: done
 cluster: 2
 cluster_role: "3D離線簡報引擎"
@@ -82,3 +84,9 @@ tags:
   - **驗收標準（DoD）**：完成 `docs/cinematic-deck-3d-slides-eval.md`，含固定 commit SHA、安檢摘要、分工對照表與可借鏡工程檢查，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-12
   - **實作紀錄 / 證據**：docs/cinematic-deck-3d-slides-eval.md；固定 5d65edc07b3a1e2ea449d02d4630d390892fc738 唯讀檢閱 README、三份 references 與 verify/perf/e2e/lint/perf-budget 原始碼；build_index.py、verify_inbox.py 退出碼 0，tests.test_inbox 53 tests OK；未實測，僅唯讀檢閱：未安裝、未跑第三方腳本或安檢、未驗建置／離線請求／導覽／視覺／音訊／跨設備效能；既有掃描數字與第四筆 REVIEW 未獨立查證
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：以登入狀態補讀留言，累計讀到 67 則／平台顯示 78，其餘頁面未顯示或計數含未載入的子回覆。
+- 影響：不影響原結論。
+- 沒有新的實質資訊。

@@ -7,12 +7,13 @@ author: "OpenAI / Wiz / Calif（PHP2Shell 揭露）"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+revised_at: "2026-12-23"
 source_review: partial
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_images: 0
 source_replies: 0
-source_reviewed_at: "2026-11-25"
-source_review_note: "已透過 gh api 唯讀檢閱 openai/php2shell-checker（metadata、檔案樹、README.md 與 phpcheck.js），並以 search_web 查證 PHP2Shell（CVE-2026-109618 / CVE-2026-109619）、mrmad.com.tw 報導摘要與 Windows XAMPP 安全加固規範；未以瀏覽器開啟 mrmad.com.tw 與 socradar.io 原頁面，亦未執行本地掃描。"
+source_reviewed_at: "2026-12-23"
+source_review_note: "2026-12-23 補讀後共看過 0 張畫面或圖片、0 則留言。先前紀錄：已透過 gh api 唯讀檢閱 openai/php2shell-checker（metadata、檔案樹、README.md 與 phpcheck.js），並以 search_web 查證 PHP2Shell（CVE-2026-109618 / CVE-2026-109619）、mrmad.com.tw 報導摘要與 Windows XAMPP 安全加固規範；未以瀏覽器開啟 mrmad.com.tw 與 socradar.io 原頁面，亦未執行本地掃描。"
 status: done
 cluster: 2
 cluster_role: "XAMPP架站安全"
@@ -96,3 +97,13 @@ XAMPP 專為本機開發便利設計，官方（Apache Friends）明確不建議
   - **驗收標準（DoD）**：`docs/production-smoke-security-checklist.md` 完成上述兩項安全健檢增補（含版本標頭三態判讀與 PQC 四層唯讀紅線），維持原有結構完整且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
   - **實作紀錄 / 證據**：docs/production-smoke-security-checklist.md 新增第7節(PHP版本/標頭三態)與第8節(PQC四層唯讀健檢,OpenSSH 10.0/OpenSSL 3.5 門檻附一手出處)；verify_inbox exit 0；未安裝或執行 php2shell-checker，僅唯讀檢閱
+
+## 補讀紀錄（2026-12-23）
+
+- 範圍：補讀後共看過 0 張畫面或圖片、0 則留言。
+- 影響：補強原結論，未推翻。
+- mrmad.com.tw 原頁：CVE、CVSS 9.2、修補版本 8.2.35／8.3.36／8.4.27／8.5.12、三態結束碼與筆記一致
+- mrmad.com.tw：Cloudflare 已觀察到相關攻擊流量並部署 WAF 規則（不能取代主機修補）；官方原定 10/22 公開，因細節外流提前到 10/21
+- mrmad.com.tw：主機模式讀到的可能是 CLI 版本，未必是網站實際執行版本，需確認 Apache／PHP-FPM 綁定版本
+- socradar.io 原頁：免註冊、輸入網域即比對版本；預設不嘗試利用，另有勾選才會啟用的「live session check」（每主機多送一個聲稱無害的請求）
+- socradar.io：引 Sansec 稱凡跑 PHP 5.4 以上的網站伺服器皆受影響；8.1 以下無官方修補
