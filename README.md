@@ -58,10 +58,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 322 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 323 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-23 | ⚪ | [Waseem Anjum（@fabwaseem）《FireVoice》離線語音工作室評估：MIT 軟體本體、多款非商用模型權重與 cloud.rs 掃描](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) | `tts`, `voice-cloning`, `dictation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [大叔的Ai新手村（@whybuythis01）《大叔活人感 Skill（v1.0.0＋v1.1.0／2.0 台灣口音版）》評估：Minimal Delta、聲卡分離與安檢結論](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skill` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Mia（@mia_dev_0930）《Muse 值得裝的 12 個技能》盤點：8 個既收錄去重與 4 個新倉庫實測掃描（anatomy / gsap / blender / motion-design）](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Maple Kuo 轉譯 @YourWhitePeach《Claude Duet 12 個使用案例》盤點：多 Agent 分工、高耗額度回饋與社群疑問](./notes/2026-12-21-maplekuo-yourwhitepeach-claude-duet-12-cases-eval.md) | `claude-duet`, `meta-muse`, `multi-agent` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](./notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |
 | 2026-12-18 | ⚪ | [蕭新晟《不給步驟、直接丟 5–8 倍加速目標讓 AI 改首頁（7.11 倍）》評估：目標導向探索與 Reward Hacking 風險](./notes/2026-12-18-hsiaohsincheng-goal-driven-ai-optimization-risk-eval.md) | `prompt-engineering`, `performance-optimization`, `reward-hacking` | 0 / 0 |
 | 2026-12-18 | ⚪ | [林悦己Cheer（@cheer_cheung_）《GPT 6.3 Astra 動態工作室提示詞》評估：先靜幀後動畫、Worktree 平行渲染與像素驗收契約](./notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md) | `gpt-6-3-astra`, `codex`, `motion-graphics` | 0 / 0 |
-| 2026-12-18 | ⚪ | [張峰文（@cfw2214）《Gemini（Nano Banana 3）拆圖層＋Muse 製作 Live2D 虛擬聊天室（接 Azure TTS）》評估：分層拆圖與前置控制台微調法](./notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md) | `muse-bot`, `meta-muse`, `live2d` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -262,6 +262,7 @@
 - 99風格YT實戰：[lemo-opuscar與YT實戰](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md)
 - 影片Skill實測：[HyperFrames對比Remotion實測](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)
 - 蘇格拉底教學Skill：[Jane Street蘇格拉底Skill](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md)
+- 離線語音工作室評估：[FireVoice離線語音與授權核對](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
