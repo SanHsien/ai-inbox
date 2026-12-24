@@ -58,11 +58,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 326 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 327 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-24 | ⚪ | [Kai Lee《本機 MCP 虛擬 AI 辦公室》評估：零月費常開機方案、無法主動喚醒之輪詢限制與 Token 耗損警示](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md) | `mcp-server`, `multi-agent`, `polling` | 0 / 0 |
+| 2026-12-24 | ⚪ | [Boris Cherny（@boris_cherny）《2026 年底我怎麼用 Claude Code（12 點）》一手串文＋蕭上農導讀整併](./notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md) | `claude-code`, `boris-cherny`, `opus-5-6` | 0 / 0 |
 | 2026-12-23 | ⚪ | [PoOnce（@poonce_official）《免費 Sonnet 5.6 + 1 個遠端 MCP》評估：Anthropic 12/22 官方事實核對與第三方託管推廣註記](./notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md) | `claude`, `sonnet-5-6`, `mcp-server` | 0 / 0 |
 | 2026-12-23 | ⚪ | [Eric Li（@liishygo）《讓 ChatGPT / Antigravity / Claude 桌面版互聊》評估：檔案交接契約、未公開本機 API 與權限洗白防線](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md) | `multi-agent`, `antigravity`, `codex` | 0 / 0 |
 | 2026-12-23 | ⚪ | [Waseem Anjum（@fabwaseem）《FireVoice》離線語音工作室評估：MIT 軟體本體、多款非商用模型權重與 cloud.rs 掃描](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) | `tts`, `voice-cloning`, `dictation` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-19 | 🟢 | ⏳ 待獨立審查｜[VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | `video-editing`, `hyperframes`, `kokoro-tts` | 1 / 1 |
 | 2026-12-19 | ⚪ | [Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本](./notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md) | `agent-harness`, `claude-md`, `declarative-prompting` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
-| 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -199,6 +199,7 @@
 - Muse12技能盤點：[Muse 12技能與4新倉庫掃描](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md)
 - 活人感Skill：[Muse大叔活人感Skill](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)
 - 桌面AI互聊橋接：[三桌面AI本機互聊與檔案交接](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md)
+- CC12點新流程：[Boris 2026底ClaudeCode12點](./notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md)
 - 本機MCP辦公室：[本機MCP虛擬辦公室與輪詢坑](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
