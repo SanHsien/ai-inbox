@@ -58,10 +58,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 325 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 326 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-24 | ⚪ | [Kai Lee《本機 MCP 虛擬 AI 辦公室》評估：零月費常開機方案、無法主動喚醒之輪詢限制與 Token 耗損警示](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md) | `mcp-server`, `multi-agent`, `polling` | 0 / 0 |
 | 2026-12-23 | ⚪ | [PoOnce（@poonce_official）《免費 Sonnet 5.6 + 1 個遠端 MCP》評估：Anthropic 12/22 官方事實核對與第三方託管推廣註記](./notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md) | `claude`, `sonnet-5-6`, `mcp-server` | 0 / 0 |
 | 2026-12-23 | ⚪ | [Eric Li（@liishygo）《讓 ChatGPT / Antigravity / Claude 桌面版互聊》評估：檔案交接契約、未公開本機 API 與權限洗白防線](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md) | `multi-agent`, `antigravity`, `codex` | 0 / 0 |
 | 2026-12-23 | ⚪ | [Waseem Anjum（@fabwaseem）《FireVoice》離線語音工作室評估：MIT 軟體本體、多款非商用模型權重與 cloud.rs 掃描](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) | `tts`, `voice-cloning`, `dictation` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-19 | ⚪ | [Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本](./notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md) | `agent-harness`, `claude-md`, `declarative-prompting` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](./notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
 | 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](./notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
-| 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](./notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -199,6 +199,7 @@
 - Muse12技能盤點：[Muse 12技能與4新倉庫掃描](./notes/2026-12-21-mia-dev-0930-muse-12-skills-4-new-repos-eval.md)
 - 活人感Skill：[Muse大叔活人感Skill](./notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)
 - 桌面AI互聊橋接：[三桌面AI本機互聊與檔案交接](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md)
+- 本機MCP辦公室：[本機MCP虛擬辦公室與輪詢坑](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
