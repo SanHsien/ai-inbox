@@ -58,10 +58,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 329 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 330 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-24 | ⚪ | [Yihui（@yihui_indie）《獨立開發者研究 Higgsfield 行銷 3–6 個月》討論串：資本燒錢不可複製性、流量與轉換拆解](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md) | `marketing`, `solopreneur`, `growth` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Macaca Liu（@macaca_0325）《Claude Opus 5.6 用 Python 生成 CAD 別墅圖》評估：繞過 GUI 的檔案層路線與建築簽證現實邊界](./notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md) | `claude-opus-5-6`, `cad`, `dxf` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Kai Lee《本機 MCP 虛擬 AI 辦公室》評估：零月費常開機方案、無法主動喚醒之輪詢限制與 Token 耗損警示](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md) | `mcp-server`, `multi-agent`, `polling` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-19 | ⚪ | [雷蒙三十（@raymond0917）《一人＋AI 做出五人專題新聞團隊（班森說 @bensonprobro）》評估：全公開資料彙整、策展判斷與內容轉影音工作流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md) | `content-pipeline`, `solopreneur`, `video-workflow` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](./notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](./notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
-| 2026-12-19 | 🟢 | ⏳ 待獨立審查｜[VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界](./notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | `video-editing`, `hyperframes`, `kokoro-tts` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -355,6 +355,7 @@
 - Orca對比Muse：[OrcaBots對比Muse與Herdr](./notes/2026-12-21-hujiaxi-orca-ide-bots-vs-muse-herdr-eval.md)
 - 免費Sonnet5.6：[免費Sonnet5.6與遠端MCP核對](./notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md)
 - Token耗損思辨：[Token耗損與認知負荷辯論](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md)
+- HF行銷策略辨：[Higgsfield行銷策略與反例](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
