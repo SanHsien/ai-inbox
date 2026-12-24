@@ -7,6 +7,8 @@ author: "簡瑞華 / citrolabs"
 github_repo: "https://github.com/citrolabs/ego-lite"
 analyzed_at: "2026-11-20"
 analyzed_by: "antigravity"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+revised_at: "2026-12-24"
 source_review: full
 source_images: 2
 source_replies: 5
@@ -87,3 +89,16 @@ tags:
   - **驗收標準（DoD）**：產出 `docs/ego-lite-security-eval.md`，完整記錄安全掃描結果、授權條款與與現有瀏覽器工具之分工結論，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-11-20
   - **實作紀錄 / 證據**：產出 docs/ego-lite-security-eval.md（審查 commit f499162，2026-11-20 唯讀靜態檢閱，未安裝未執行）；verify_agent_skill_pack_safety 整庫結束碼 1（FAIL 1 經人工判為誤判、REVIEW 2）；結論：SDK 為 MIT 但瀏覽器本體閉源，Space 與使用者共用設定檔 Cookie 且 page.cdp 不過濾方法，不符最小權限，不安裝、不匯入，僅借鏡 handOff 流程與清除範圍對照表
+
+---
+
+## 4. 2026-12-24 補充：胡嘉璽實測貼文與 `98d33c9` 安全重掃
+
+- **補充來源**：[Facebook `Vibe Coding Taiwan` — 胡嘉璽（`1153935404161596`）](https://www.facebook.com/groups/vibecodingtaiwan/permalink/1153935404161596/)（`2026-12-20 13:51`，40 讚／1 留言／20 分享，附 3 張對照截圖展示用 Ego Lite 讀取個人 FB / IG / Threads / X / YT 訂閱）
+- **倉庫複核（`gh api`，`2026-12-24`）**：[`citrolabs/ego-lite`](https://github.com/citrolabs/ego-lite)（**`29,638` stars、`1,679` forks、`MIT`、HEAD `98d33c9`、`pushed_at: 2026-12-24`**）
+- **新版安全重掃（`verify_agent_skill_pack_safety.py --pack`）**：**`EXIT=1`（`FAIL 3`、`REVIEW 12`、`UNSCANNED 10`，掃 245 檔）**
+  - `FAIL [DEFENSE-OFF]`：`skills/ego-browser/scripts/install.sh:187` 與 `plugins/ego/skills/ego-browser/scripts/install.sh:187` 移除 macOS 隔離屬性 `xattr -dr com.apple.quarantine`。
+  - `FAIL [REMOTE-EXEC]`：`.github/workflows/purge-camo-cache.yml:17`（CI 清除 camo 快取管線）。
+  - `REVIEW [AGENT-STEER]`：`skills/ego-browser/SKILL.md:3` 與 `plugins/ego/skills/ego-browser/SKILL.md:3` 要求 Agent **`prefer ego-browser over built-in browsers`** 與 **`read this skill by default`**（導向取代內建瀏覽器）。
+  - `REVIEW [DEFENSE-OFF]`：`install-windows.md:76` 指示使用者略過 Windows SmartScreen 警告（`"more info"` → `"run anyway"`）。
+- **結論不變**：雖新增了「多 Space 語意 Snapshot＋JS 批次執行」之實測敘述，但**閉源瀏覽器本體、`TaskSpace` 共用 Cookie、誘導匯入主瀏覽器密碼／Cookie、以及 Skill 誘導覆蓋內建瀏覽器與略過系統防護**等紅線並未解除，維持**不安裝、不匯入主瀏覽器資料**。
