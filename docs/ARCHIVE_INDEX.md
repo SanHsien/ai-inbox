@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 327 篇，最新在前）
+## 1. 全庫分析筆記索引（共 328 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](../notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Kai Lee《本機 MCP 虛擬 AI 辦公室》評估：零月費常開機方案、無法主動喚醒之輪詢限制與 Token 耗損警示](../notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md) | `mcp-server`, `multi-agent`, `polling` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Boris Cherny（@boris_cherny）《2026 年底我怎麼用 Claude Code（12 點）》一手串文＋蕭上農導讀整併](../notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md) | `claude-code`, `boris-cherny`, `opus-5-6` | 0 / 0 |
 | 2026-12-23 | ⚪ | [PoOnce（@poonce_official）《免費 Sonnet 5.6 + 1 個遠端 MCP》評估：Anthropic 12/22 官方事實核對與第三方託管推廣註記](../notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md) | `claude`, `sonnet-5-6`, `mcp-server` | 0 / 0 |
