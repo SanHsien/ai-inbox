@@ -382,3 +382,21 @@ Skill 是完整能力目錄（`SKILL.md` + `references/` + `scripts/` + `assets/
 | **流程型微管理鷹架、為舊模型弱點寫的繁複提醒、重複性風格叮嚀** | **允許** | 建立對照組先暫時移除或縮減，以 3–5 個真實代表任務測試；僅對「實際反覆失敗」的項目條件性補回（優先以 `Gotchas` 單條記錄而非長篇教學） |
 | **安全硬閘門（憑證隔離、禁止目錄外讀寫、第三方零信任安檢、破壞性操作人工審批、禁止偷跑遠端腳本）** | **明文豁免（禁止消融）** | 不得因模型變聰明或追求省 Token 而移除或弱化；安全與權限邊界屬系統防線而非模型能力補償 |
 | **證據與驗證硬閘門（回報前實跑檢查、禁止假通過／吞例外、`NOT_CHECKED` 誠實聲明）** | **明文豁免（禁止消融）** | 持續保留，防止高自主模型過度自信跳過驗證 |
+
+---
+
+## 14. 機器可讀工具總索引與繁中技能審查規格（2026-12 增補）
+
+### 14.1 `romanticamaj/awesome-hub-gh`（Schema v3 跨領域索引）
+
+來源：[`notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md`](../notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md)（`CC0-1.0`、`main@73da2c6`）。
+
+- **定位**：總索引與 7 份領域子表（`ui-motion`、`video`、`music-gen`、`voice`、`image-gen`、`agent`、`audio-dev`），README 標示去重後 `378` 個工具；採中英雙語與統一 `schema/v3/tools.schema.json`，提供 `api/tools.json`、`api/by-task.json` 直接查詢，並以 `candidate → listed → watch → deprecated → removed` 標註生命週期。
+- **安檢與採用邊界**：`verify_agent_skill_pack_safety.py --pack` 掃描 `26` 個檔案結果 `FAIL 0`、`REVIEW 1`（`.git/hooks/pre-receive.sample`）、`UNSCANNED 0`（`EXIT=0`）。`CC0-1.0` 僅涵蓋索引資料本身；從清單挑出欲安裝或執行之第三方工具／Skill，仍須各自確認授權並獨立安檢。
+
+### 14.2 `maplestar0729/haruka-ai-skills`（Scope Audit 與反合理化紅線）
+
+來源：[`notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md`](../notes/2026-12-15-maplestar0729-haruka-ai-skills-20-workflow-eval.md) 與 [`docs/haruka-ai-skills-review-spec-eval.md`](./haruka-ai-skills-review-spec-eval.md)（`MIT`、`main@ffc2b7e`，純 Markdown 規格集）。
+
+- **結構重點**：涵蓋規劃與研究（5）、實作與交付（6）、審查／驗收與重構（5）、專案與文件治理（4）共 20 個繁體中文技能；`_shared/review-spec.md` 建立 **Scope Audit 五分類**（`REQUIRED`、`PRESERVE`、`NECESSARY`、`EXTRA`、`UNVERIFIED`）與「反合理化紅線」，禁止審查 AI 以「算防禦性設計」合理化未授權限制，並單獨列出範圍外改動清單。
+- **安檢結果**：`verify_agent_skill_pack_safety.py --pack` 掃描 `52` 個檔案結果 `FAIL 0`、`REVIEW 3`、`UNSCANNED 0`（`EXIT=0`）；3 項 `REVIEW` 經人工覆核分別為 Git 預設範例檔與兩處否定句誤報。

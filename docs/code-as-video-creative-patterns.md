@@ -162,3 +162,27 @@ Step 5: 渲染引擎與驗收約束標記 (Rendering Engine & DoD Constraints)
 - 採用高對比深色科研儀表板配色（深藍黑底 `#0B0F19`、青色幾何線 `#38BDF8`、琥珀色警示／強調線 `#F59E0B`、翠綠色合成結果 `#10B981`）。
 - 底部提供時間軸進度條、Act 1~4 分鏡切換鈕，以及 1~2 個即時物理參數控制滑桿（如：改變入射角或間隙大小）。
 ```
+
+---
+
+## 5. 渲染引擎實測與本地確定性管線增補（2026-12）
+
+### 5.1 `heygen-com/hyperframes` vs `Remotion` 三組對照實測
+
+來源：[`notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md`](../notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)（Grok CLI Agent 模式 + `gemini-4-argon-medium`，10 秒直式宣傳片與 8 秒橫式發表片；`2026-12-21` 查核 `hyperframes` 採 `Apache-2.0`）。以下為來源作者實測數據，本 repo 未重測：
+
+| 指標 | HyperFrames（有裝 Skill） | HyperFrames（沒裝 Skill） | Remotion |
+| --- | --- | --- | --- |
+| **基礎驗收（文字重疊／黑畫面／秒數）** | 滿分（9/9） | 滿分（9/9） | 滿分（9/9） |
+| **直式社群安全區（TikTok / Reels 遮擋）** | 通過（按鈕縮進安全框） | 超出右下邊界易被遮擋 | 未特別處理安全區 |
+| **Token 消耗（直式 / 橫式）** | `129 萬` / `171 萬` | `53 萬` / `72 萬` | 低於有裝 Skill 組 |
+| **10 秒轉檔中位數（5 次）** | `6.83 秒`（`v0.10.46`，5 worker） | 同左 | `6.42 秒` |
+
+- **環境與隱私邊界**：須 `Node.js >= 22.19` 與 `FFmpeg`；設定 `HYPERFRAMES_NO_TELEMETRY=1` 可關閉預設使用紀錄提示。建議僅於批次製作直式社群短片時載入官方 Skill 以守住安全框，橫式或一般影片可省下一半以上 Token。
+
+### 5.2 `MarketingAgent` 確定性 `video.json` 與自檢設計邊界
+
+來源：[`notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md`](../notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) 與 [`docs/marketingagent-critique-and-video-json-eval.md`](./marketingagent-critique-and-video-json-eval.md)（`avivgerz-hue/MarketingAgent@2786691`，底層 `hyperframes`，未安裝執行第三方程式）。
+
+- **可借鏡結構**：動畫限定為時間純函式，`edit` 指令套用後保留 `video.json` 快照與 JSON Patch（`--dry-run` 不寫檔）；`critique` 產出 `sheet.png`、`timeline.png`、頻譜圖 `audio.png` 與 `strips/` 供 Agent 視覺／音訊自查（門檻 0 error 且平均 rubric ≥ 8.5/10）。
+- **語言與安全限制**：原生**僅支援英文**，且自備音檔強制對齊（`align.py`）使用 PocketSphinx `en-us` 與 Latin 子集字型，不適用於中文配音。隔離安檢為 `EXIT=1`（`FAIL 5`、`REVIEW 15`、`UNSCANNED 341`）；若日後本機試用，禁止執行 `irm | iex` 一行流安裝腳本。
