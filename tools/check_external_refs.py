@@ -5,6 +5,7 @@ Exit 0: no errors (offline: not checked), 1: missing/unverifiable reference,
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -112,6 +114,26 @@ def validate_result(url: str, result: object) -> None:
             raise ValueError('invalid GitHub metadata')
 
 
+CACHE_FLUSH_INTERVAL = 25
+MAX_WORKERS = 16
+
+
+def _save_cache(path: Path, cache: dict) -> None:
+    """Atomically persist cache snapshot so interrupted runs keep progress."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=path.name + '.', suffix='.tmp', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+            handle.write(json.dumps({'version': 1, 'results': cache}, indent=2) + '\n')
+        os.replace(tmp_name, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def main(argv=None, *, query=None) -> int:
     reconfigure = getattr(sys.stdout, 'reconfigure', None)
     if reconfigure:
@@ -123,7 +145,12 @@ def main(argv=None, *, query=None) -> int:
                         help='Explicit urllib fallback when installed gh is unusable')
     parser.add_argument('--cache', type=Path,
                         help='Explicit snapshot; delete to refresh. No expiry.')
+    parser.add_argument('--workers', type=int, default=6,
+                        help=f'Concurrent queries for uncached URLs (1-{MAX_WORKERS})')
     args = parser.parse_args(argv)
+    if not 1 <= args.workers <= MAX_WORKERS:
+        print(f'INPUT ERROR: --workers must be between 1 and {MAX_WORKERS}')
+        return 2
     query = query or (lambda url: query_ref(url, transport=args.transport))
     try:
         refs = collect_refs(args.notes)
@@ -140,13 +167,64 @@ def main(argv=None, *, query=None) -> int:
                     raise ValueError('invalid cache URL')
                 validate_result(url, result)
         errors = warnings = 0
-        for url, sources in refs.items():
-            if args.offline:
+        if args.offline:
+            for url in refs:
                 print(f'NOT CHECKED {url}')
-                continue
+        else:
+            outcomes: dict[str, tuple[dict | None, Exception | None]] = {}
+            pending = []
+            for url in refs:
+                if url in cache:
+                    outcomes[url] = (cache[url], None)
+                else:
+                    pending.append(url)
+            dirty = False
+            completed_new = 0
+
+            def fetch(target_url: str) -> tuple[dict | None, Exception | None]:
+                try:
+                    result = query(target_url)
+                    validate_result(target_url, result)
+                    return result, None
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    return None, exc
+
             try:
-                result = cache[url] if url in cache else query(url)
-                validate_result(url, result)
+                if pending and args.workers > 1:
+                    with ThreadPoolExecutor(max_workers=min(args.workers, len(pending))) as pool:
+                        futures = {pool.submit(fetch, url): url for url in pending}
+                        for future in as_completed(futures):
+                            url = futures[future]
+                            result, exc = future.result()
+                            outcomes[url] = (result, exc)
+                            if exc is None and result is not None and result['status'] in (200, 301, 302, 307, 308):
+                                cache[url] = result
+                                dirty = True
+                                completed_new += 1
+                                if args.cache and completed_new % CACHE_FLUSH_INTERVAL == 0:
+                                    _save_cache(args.cache, cache)
+                else:
+                    for url in pending:
+                        result, exc = fetch(url)
+                        outcomes[url] = (result, exc)
+                        if exc is None and result is not None and result['status'] in (200, 301, 302, 307, 308):
+                            cache[url] = result
+                            dirty = True
+                            completed_new += 1
+                            if args.cache and completed_new % CACHE_FLUSH_INTERVAL == 0:
+                                _save_cache(args.cache, cache)
+            finally:
+                if args.cache and dirty:
+                    _save_cache(args.cache, cache)
+
+            for url, sources in refs.items():
+                result, exc = outcomes[url]
+                if exc is not None or result is None:
+                    errors += 1
+                    # Do not print exception details: transports may include credentials.
+                    name = type(exc).__name__ if exc is not None else 'NoneResult'
+                    print(f'ERROR unverifiable ({name}) {url}')
+                    continue
                 status = result['status']
                 if status not in (200, 301, 302, 307, 308):
                     errors += 1
@@ -164,14 +242,6 @@ def main(argv=None, *, query=None) -> int:
                     warnings += 1
                     print(f'WARNING {message} {url}')
                 print(f'OK HTTP {status} {url}')
-                cache[url] = result
-            except (OSError, ValueError, subprocess.SubprocessError) as error:
-                errors += 1
-                # Do not print exception details: transports may include credentials.
-                print(f'ERROR unverifiable ({type(error).__name__}) {url}')
-        if args.cache and not args.offline:
-            args.cache.write_text(json.dumps(
-                {'version': 1, 'results': cache}, indent=2) + '\n', encoding='utf-8')
         mode = 'offline, NOT CHECKED' if args.offline else 'online'
         print(f'SUMMARY total={len(refs)} errors={errors} warnings={warnings} {mode}')
         return 1 if errors else 0

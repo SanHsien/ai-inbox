@@ -1,13 +1,13 @@
 # 路線圖
 
 > 本 repo 後續工作的單一真相源。做完一項，就在同一個 commit 刪掉那一列；新工作只加在這裡。
-> 現況段的數字是 2026-12-25 依 `main`（`2b33c3a`）查的快照，開工前先重查 GitHub。
+> 現況段的數字是 2026-12-25 依 `main`（`65c7ded` 基準加本批新增 `docs/evidence/external-refs-check-2026-12.md`）查的快照，開工前先重查 GitHub。
 
 ## 現況
 
 2026-12-17：審查改為開工前要求、審＋修合一；取消隨機抽查、逾期警告與自動補審，只保留非強模型 audit。
 
-public、非 fork 的個人 AI 情報筆記與跨 Agent 任務總管（2026-12-25 依 `main` `2b33c3a` 快照：`notes/` 330 篇、`tools/` 32 支 Python 工具（另 1 支 PowerShell 巡檢腳本）、`docs/` 144 份、`templates/` 26 份、`assets/` 7 組、`tests/` 40 支 Python 測試檔與 1 支 PowerShell 測試檔；任務數與狀態以 README 任務總表為準，現行 344 項任務：未做 0／進行中 0／已做 245／不做 99），維護者持續直推 main 新增筆記與任務。健康：open issue 0、open PR 0、Dependabot 告警 0、Code scanning 告警 0（皆 2026-12-25 以 `gh` 查），`CI Contract Verification`、`CodeQL` 最近一次皆 success（`2b33c3a`）；沒有 release。`main` 已有分支保護（必要檢查：`Verify Notes & Task Dashboard Contract (windows-latest)`、`Analyze (python)`），`allow_force_pushes` 仍為 `true`。獨立審查管線（2026-12-17 `8c0963f` 改為開工前按需審修合一；2026-12-25 `python tools/review_pipeline.py queue` 待派 0 項）；來源重審統計：`full` 251 篇、`partial` 66 篇、`unavailable` 13 篇。`README.md` 的任務總表、文章索引、四大知識圖譜與全庫產出物導覽以及 `docs/ARCHIVE_INDEX.md` 皆由 `tools/build_index.py` 自動生成，並由 `tools/verify_inbox.py` 執行契約、同步與覆蓋率校驗。沒有依賴宣告檔，freshness 以 `.github/dependabot.yml:3` 的 `fleet-waiver` 登記為刻意不適用。
+public、非 fork 的個人 AI 情報筆記與跨 Agent 任務總管（2026-12-25 快照：`notes/` 330 篇、`tools/` 32 支 Python 工具（另 1 支 PowerShell 巡檢腳本）、`docs/` 145 份、`templates/` 26 份、`assets/` 7 組、`tests/` 40 支 Python 測試檔與 1 支 PowerShell 測試檔；任務數與狀態以 README 任務總表為準，現行 344 項任務：未做 0／進行中 0／已做 245／不做 99），維護者持續直推 main 新增筆記與任務。健康：open issue 0、open PR 0、Dependabot 告警 0、Code scanning 告警 0（皆 2026-12-25 以 `gh` 查），`CI Contract Verification`、`CodeQL` 最近一次皆 success（`65c7ded`，其中 CodeQL 首次遇 GitHub Actions API 暫時性 404，重跑 attempt 2 success）；沒有 release。`main` 已有分支保護（必要檢查：`Verify Notes & Task Dashboard Contract (windows-latest)`、`Analyze (python)`），`allow_force_pushes` 仍為 `true`。獨立審查管線（2026-12-17 `8c0963f` 改為開工前按需審修合一；2026-12-25 `python tools/review_pipeline.py queue` 待派 0 項）；來源重審統計：`full` 251 篇、`partial` 66 篇、`unavailable` 13 篇。`README.md` 的任務總表、文章索引、四大知識圖譜與全庫產出物導覽以及 `docs/ARCHIVE_INDEX.md` 皆由 `tools/build_index.py` 自動生成，並由 `tools/verify_inbox.py` 執行契約、同步與覆蓋率校驗。沒有依賴宣告檔，freshness 以 `.github/dependabot.yml:3` 的 `fleet-waiver` 登記為刻意不適用。
 
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
@@ -22,6 +22,7 @@ public、非 fork 的個人 AI 情報筆記與跨 Agent 任務總管（2026-12-2
 | 重新確認 `av>=14,<17` 固定版本是否還需要 | `faster-whisper` 發布高於 1.2.1 的版本（2026-12-25 `pip index versions faster-whisper` 最新仍為 1.2.1） | 2026-11-27 已在乾淨 venv 以 `av` 19.0.2 實跑 `tools/video_transcript.py`：exit 0，執行期 patch 有效；未 patch 的 `decode_audio()` 仍報 `metadata_errors` 錯，故 pin 保留給直接使用 `faster-whisper` 的情境，說明已更新於 `docs/video-transcript-howto.md`。新版 `faster-whisper` 發布後，在乾淨 venv 不經 patch 直接呼叫 `decode_audio()`，通過就刪 pin 與 patch | Claude Sonnet | `2ce397d`、`docs/video-transcript-howto.md` 陷阱表；freshness 深掃報告（2026-10-28）「未處理／留意」 |
 | 新增依賴宣告檔時改用 dependency-freshness workflow | repo 新增 requirements／pyproject，或 `assets/inbox-band-mod` 補上 package.json | 加上含 `check_dependency_freshness` 的 workflow，並在同一 commit 刪掉 `.github/dependabot.yml:3` 的 `fleet-waiver`；`python -m fleet_ops audit`（repo-fleet-ops）該 repo freshness 欄不再是 `w` | Claude Sonnet | `.github/dependabot.yml:3`；freshness 深掃報告（2026-10-28） |
 | 編輯器匯出 JSON 轉驗證器輸入的轉換工具 | 維護者決定要讓 target-story 編輯器與驗證器串成一條流程 | 新工具把 `assets/target-story-editor` 的匯出餵進 `tools/verify_story_structure.py` 且 exit 0（至少一份編輯器匯出檔）、並有一個測試以固定匯出檔釘住輸出；`docs/target-story-generative-ui-spec.md` 第 3 節改寫並有測試對照 | 維護者 | 深掃報告（2026-10-26）缺陷 9 與「刻意不修」 |
+| 已審筆記 `minimax-official/MiniMax` 404 連結更正 | 該筆記下次因任務或內容需求送審／改稿 | `notes/2026-11-15-audio-first-greenscreen-ai-commercial-pipeline.md:58` 改指向 `https://github.com/MiniMax-AI`（2026-12-25 核實官方組織，避免單獨改動使 `governed=True` 審查雜湊失效）；並重跑 `review_pipeline.py` 與 `verify_inbox.py` | 維護者／Codex | [2026-12 外部連結巡檢證據](docs/evidence/external-refs-check-2026-12.md) |
 
 ## 刻意不做
 | 不做什麼 | 理由 | 什麼情況下重新考慮 |

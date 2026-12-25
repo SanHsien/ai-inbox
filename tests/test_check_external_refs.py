@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from urllib.error import HTTPError
 from unittest.mock import patch
@@ -185,6 +186,56 @@ class ExternalRefsTest(unittest.TestCase):
                 gc.collect()
             res_warns = [w for w in caught if issubclass(w.category, ResourceWarning)]
             self.assertEqual(res_warns, [])
+
+    def test_parallel_workers_preserve_sorted_output(self):
+        (self.notes / 'a.md').write_text(
+            'https://github.com/owner/zeta\n'
+            'https://github.com/owner/alpha\n'
+            'https://github.com/owner/middle\n', encoding='utf-8')
+        delays = {'zeta': 0.0, 'middle': 0.02, 'alpha': 0.04}
+
+        def slow_query(url):
+            name = url.rsplit('/', 1)[-1]
+            time.sleep(delays[name])
+            return {'status': 200, 'full_name': f'owner/{name}', 'archived': False}
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = refs.main(['--notes', str(self.notes), '--workers', '3'], query=slow_query)
+        self.assertEqual(code, 0)
+        ok_lines = [line for line in out.getvalue().splitlines() if line.startswith('OK HTTP')]
+        self.assertEqual(ok_lines, [
+            'OK HTTP 200 https://github.com/owner/alpha',
+            'OK HTTP 200 https://github.com/owner/middle',
+            'OK HTTP 200 https://github.com/owner/zeta',
+        ])
+
+    def test_invalid_workers_exit_two(self):
+        for bad in ('0', '17', '-1'):
+            with self.subTest(bad=bad), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(refs.main(['--notes', str(self.notes), '--workers', bad]), 2)
+
+    def test_partial_cache_persisted_on_interrupt_and_error_excluded(self):
+        cache = self.root / 'partial.json'
+        (self.notes / 'a.md').write_text(
+            'https://github.com/owner/aaa\n'
+            'https://github.com/owner/bbb\n'
+            'https://github.com/owner/ccc\n', encoding='utf-8')
+
+        def interrupting_query(url):
+            if url.endswith('/aaa'):
+                return {'status': 200, 'full_name': 'owner/aaa', 'archived': False}
+            if url.endswith('/bbb'):
+                return {'status': 404}
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            with contextlib.redirect_stdout(io.StringIO()):
+                refs.main(['--notes', str(self.notes), '--workers', '1', '--cache', str(cache)],
+                          query=interrupting_query)
+        saved = json.loads(cache.read_text(encoding='utf-8'))
+        self.assertEqual(list(saved['results']), ['https://github.com/owner/aaa'])
+        self.assertEqual(list(self.root.glob('partial.json.*.tmp')), [])
 
 
 if __name__ == '__main__':

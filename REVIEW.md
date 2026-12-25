@@ -1,4 +1,6 @@
-# REVIEW — 全庫覆核（latest-only）
+# REVIEW — 全庫覆核紀錄
+
+- 2026-12-25（第二批）：`tools/check_external_refs.py` 新增 `--workers`（預設 `6`，上限 `16`）平行查詢並維持排序輸出，快取改為每 25 筆與 `finally` 原子寫入（補 3 項測試，19/19 通過）；實跑全庫 369 條外部連結（首輪 109.1s、同快取補查 6 條逾時 23s），結果 `365` OK（GitHub `355`／arXiv `10`）、`4` HTTP 404（3 筆刻意記錄、1 筆非預期失效連結 `minimax-official/MiniMax` 已核實官方組織為 `MiniMax-AI` 並登記 `ROADMAP.md` 中期待重審一併修正）、`14` WARNING（9 改名、5 封存），證據見 [`docs/evidence/external-refs-check-2026-12.md`](docs/evidence/external-refs-check-2026-12.md)。同步調整本檔標題（移除與 23 段歷史不符的 `latest-only`）、`tools/verify_inbox.py` 的 `session_texts` 改以 `templates/**/*.md` 遞迴涵蓋子目錄、`docs/source-review-sop.md` 更正 `AGENTS.md` 第 3 節標題引用與第 5 節跨 Agent 瀏覽器敘述，並修正 `zhtw-vocab-guard` 檢出之 3 處非台灣用語（`x-post-reader-fxembed-eval.md:36` 及 2 篇免審封存筆記）。另核對 `65c7ded` 首次 CodeQL 失敗係 GitHub Actions API 暫時性 404（`workflow-runs#get-a-workflow-run`），`gh run rerun --failed` 重跑後 `Analyze (python)` 與 `Analyze (actions)` 皆 success（`code-scanning/alerts` 0 open）。
 
 - 2026-12-25：全庫健檢與優化（見本批 commit）：`tools/verify_inbox.py` 補驗 `docs/ARCHIVE_INDEX.md` 同步、根目錄治理文件相對連結與異常 ASCII 控制字元（`0x00–0x08/0x0b/0x0c/0x0e–0x1f`）；`tools/check_external_refs.py` 修復 Python 3.14 `HTTPError` 未關閉產生的 `ResourceWarning` 並整理目錄摘要（同步修正 `verify_tool_fallback_matrix.py`、`verify_agent_lean_rules.py` 檔頭）；`assets/target-story-editor/index.html` 伏筆跨度對齊為 `2–4` 剛好、`≥5` 太鬆；修復本檔第 409、417 行未跳脫反斜線導致的控制字元損毀與補註 `8c0963f`；清理 4 份文件與 1 篇免審封存筆記之簡體殘字；更新 `ROADMAP.md` 現況快照與 4 份彙整文件（`ai-monetization-playbook-and-index.md`、`ego-lite-security-eval.md`、`agent-dispatch.md`、`model-burn-rate-routing-matrix.md`）。
 

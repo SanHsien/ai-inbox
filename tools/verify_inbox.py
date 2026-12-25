@@ -346,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
 
     session_texts = {
         p: texts[p]
-        for p in [bi.README_FILE, *(n.path for n in notes), *sorted((bi.REPO_ROOT / "templates").glob("*.md"))]
+        for p in [bi.README_FILE, *(n.path for n in notes), *sorted((bi.REPO_ROOT / "templates").rglob("*.md"))]
     }
 
     scan = tracked_texts()

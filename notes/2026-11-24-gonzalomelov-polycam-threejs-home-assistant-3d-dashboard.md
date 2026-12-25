@@ -90,7 +90,7 @@ tags:
 | **空間採集端** | 自寫 iOS App（LiDAR + RoomPlan + `frames.json` 相機內參） | 現成商業工具 **Polycam** 掃描 + 每房 4 張照片 |
 | **生成模型與做法** | GPT-6 Astra + `scan-to-threejs` Skill（含 `cmp.sh` 同位姿比對閉環） | GPT-6 Astra 依一頁規格與照片撰寫程序化 Three.js |
 | **核心目標** | 高擬真可漫遊 3D 空間模型（Dollhouse / Walking / Overlay） | **IoT 數位孿生監控與控制介面**（作者主張每個物件皆為真實裝置；影片只示範單一 WiZ 燈控制卡與介面狀態變化，未證明所有物件連線且未拍到實體燈） |
-| **開源與可重現性** | 程式碼與技能採 MIT，展示素材另有條款（`LICENSE` 排除 `data/` 與宣傳縮圖，見 [`ASSETS-LICENSE.md`](https://raw.githubusercontent.com/wesbos/3d-model-anything/main/ASSETS-LICENSE.md)） | **無開源代碼**（僅 43 秒演示影片與概念驗證） |
+| **開源與可重現性** | 程式碼與技能採 MIT，展示素材另有條款（`LICENSE` 排除 `data/` 與宣傳縮圖，見 [`ASSETS-LICENSE.md`](https://raw.githubusercontent.com/wesbos/3d-model-anything/main/ASSETS-LICENSE.md)） | **無開源程式碼**（僅 43 秒演示影片與概念驗證） |
 
 - **對本專案空間資產的具體補強點**：
   - 本儲存庫既有 [`docs/scan-to-threejs-spatial-agent-spec.md`](../docs/scan-to-threejs-spatial-agent-spec.md) 已涵蓋「LiDAR / RoomPlan → Three.js 坐標契約與視覺比對閉環」，但尚未定義**「3D 場景網格節點（Mesh）如何與外部感測器／智慧家電 Entity 綁定（Metadata Binding & Raycasting）」**。
@@ -105,5 +105,5 @@ tags:
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\scan-to-threejs-spatial-agent-spec.md`（收錄於集群 2；僅擴充規格，不強制引入 Home Assistant 實機部署）
   - **執行步驟**：
     1. 參照 `@gonzalomelov` 示範的裝置標籤（開關狀態、色溫／亮度、功耗 `W`、離線警告）與點擊控制卡互動模式，定義 Three.js 裝置 Mesh 的 `userData` 綁定欄位（`entityId`、`domain`、`deviceClass`、`labelAnchor`）。畫面也有顯示人物名稱的標籤，人員定位與追蹤功能尚未查證。
-    2. 規範「狀態只讀訂閱（State Sync）」與「點擊觸發控制回呼（Raycasting `onEntitySelect`）」的隔離邊界，明確標註本案原貼文無開源代碼、屬概念驗證參考。
+    2. 規範「狀態只讀訂閱（State Sync）」與「點擊觸發控制回呼（Raycasting `onEntitySelect`）」的隔離邊界，明確標註本案原貼文無開源程式碼、屬概念驗證參考。
   - **驗收標準（DoD）**：`docs/scan-to-threejs-spatial-agent-spec.md` 新增數位孿生裝置綁定與 Raycasting 互動契約章節，明註概念驗證邊界，且 `python tools/verify_inbox.py` 驗證通過。
