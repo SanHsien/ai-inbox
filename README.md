@@ -58,11 +58,12 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 339 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 340 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-26 | ⚪ | [suki_bb22《AI9app × Antigravity 短劇續貼》補驗：官方定價拆解、Meta AI 報價勘誤與 Skill 安全掃描](./notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md) | `ai-video`, `ai9app`, `seedance` | 0 / 0 |
+| 2026-12-26 | ⚪ | [訊馳（@chi.xun）《Muse 接 LINE 事件快速觸發版》評估：SSH 5 秒長輪詢實況、延遲自承落差與官方 Webhook 防線缺口](./notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) | `line-messaging-api`, `webhook`, `long-polling` | 0 / 0 |
 | 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
 | 2026-12-25 | ⚪ | [Tonny Liu（@tonnylotus）《AI 分身「小柳」投標評估》案例評估：標案平行決策單流程與自評「九成」風險指標之證據邊界](./notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md) | `bidding-evaluation`, `multi-agent`, `parallel-workflow` | 0 / 0 |
 | 2026-12-25 | ⚪ | [偉剛《台灣 ICD-10 外傷代碼快查》案例評估：單檔離線人體圖、資料／規則／入口分離排查與不預選防呆設計](./notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md) | `codex`, `offline-html`, `medical-coding` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-21 | ⚪ | [Frank（haunchen）《把 Antigravity CLI 作為 Claude Code 子代理》實測：gemini-plugin-cc 掃描、Hydrogen/Neon 基準與 6 個 headless 靜默坑](./notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md) | `antigravity`, `agy`, `headless-cli` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
-| 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -364,6 +364,7 @@
 - 品牌知識庫工作流：[KOOK品牌Wiki與公開隔離](./notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md)
 - 單檔AI協作站：[Catlendar與JSON鏡像模式](./notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md)
 - 規格問答小工具：[brainstorm本機鬧鐘輪播](./notes/2026-12-25-lifehacker-timyang-class-break-timer-eval.md)
+- LINE長輪詢觸發：[Muse接LINE長輪詢與防線缺口](./notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
