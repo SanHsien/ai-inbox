@@ -58,7 +58,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 337 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 338 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -69,6 +69,7 @@
 | 2026-12-25 | ⚪ | [抹抹《Catlendar 離線單檔任務工作站》案例評估：AI 產 JSON 單向匯入鏡像、三層備份與 barefooty/catlendar-app 實查](./notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) | `claude-code`, `offline-html`, `local-storage` | 0 / 0 |
 | 2026-12-25 | ⚪ | [kokotseng《KOOK Living 品牌知識庫》案例評估：保留第一人稱原稿、區分暫定與定案及公開／私人隔離輸出](./notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md) | `personal-wiki`, `knowledge-management`, `brand-kb` | 0 / 0 |
 | 2026-12-25 | ⚪ | [Julia《自動血壓紀錄 LINE AI 機器人》案例評估：零元隱私選型核對、Gemma 4 thinking 吃光上限與不亂猜防呆](./notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md) | `line-bot`, `cloudflare-workers-ai`, `gemma-4` | 0 / 0 |
+| 2026-12-25 | ⚪ | [imchars《Seed 雷達法》評估：本地游標差集先掃再喚醒 AI 的省算力架構、CDC 用詞邊界與量化宣稱核驗](./notes/2026-12-25-imchars-seed-radar-cdc-polling-eval.md) | `polling`, `watermark`, `token-cost` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Yihui（@yihui_indie）《獨立開發者研究 Higgsfield 行銷 3–6 個月》討論串：資本燒錢不可複製性、流量與轉換拆解](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md) | `marketing`, `solopreneur`, `growth` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Macaca Liu（@macaca_0325）《Claude Opus 5.6 用 Python 生成 CAD 別墅圖》評估：繞過 GUI 的檔案層路線與建築簽證現實邊界](./notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md) | `claude-opus-5-6`, `cad`, `dxf` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-21 | ⚪ | [Charlie（@charliecl_006）《Muse + HireReady》求職履歷 Skill 評估：三階段流程、自動填表邊界與安全掃描](./notes/2026-12-21-charliecl-006-muse-hireready-resume-skill-eval.md) | `muse-bot`, `meta-muse`, `agent-skills` | 0 / 0 |
 | 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [AI 變現案例盤點：27_e.e 台灣討論串（124 萬瀏覽）與 Raven 轉述 Deniz Sancar 8 種路徑（$514K 自述查核）](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
-| 2026-12-20 | 🟢 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -358,6 +358,7 @@
 - 免費Sonnet5.6：[免費Sonnet5.6與遠端MCP核對](./notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md)
 - Token耗損思辨：[Token耗損與認知負荷辯論](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md)
 - HF行銷策略辨：[Higgsfield行銷策略與反例](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md)
+- 差集雷達省算力：[Seed雷達法差集觸發省算力](./notes/2026-12-25-imchars-seed-radar-cdc-polling-eval.md)
 - 零元隱私自動化：[LINE血壓辨識零元隱私架構](./notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md)
 - 品牌知識庫工作流：[KOOK品牌Wiki與公開隔離](./notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md)
 - 單檔AI協作站：[Catlendar與JSON鏡像模式](./notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md)

@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 337 篇，最新在前）
+## 1. 全庫分析筆記索引（共 338 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -13,6 +13,7 @@
 | 2026-12-25 | ⚪ | [抹抹《Catlendar 離線單檔任務工作站》案例評估：AI 產 JSON 單向匯入鏡像、三層備份與 barefooty/catlendar-app 實查](../notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) | `claude-code`, `offline-html`, `local-storage` | 0 / 0 |
 | 2026-12-25 | ⚪ | [kokotseng《KOOK Living 品牌知識庫》案例評估：保留第一人稱原稿、區分暫定與定案及公開／私人隔離輸出](../notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md) | `personal-wiki`, `knowledge-management`, `brand-kb` | 0 / 0 |
 | 2026-12-25 | ⚪ | [Julia《自動血壓紀錄 LINE AI 機器人》案例評估：零元隱私選型核對、Gemma 4 thinking 吃光上限與不亂猜防呆](../notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md) | `line-bot`, `cloudflare-workers-ai`, `gemma-4` | 0 / 0 |
+| 2026-12-25 | ⚪ | [imchars《Seed 雷達法》評估：本地游標差集先掃再喚醒 AI 的省算力架構、CDC 用詞邊界與量化宣稱核驗](../notes/2026-12-25-imchars-seed-radar-cdc-polling-eval.md) | `polling`, `watermark`, `token-cost` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Yihui（@yihui_indie）《獨立開發者研究 Higgsfield 行銷 3–6 個月》討論串：資本燒錢不可複製性、流量與轉換拆解](../notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md) | `marketing`, `solopreneur`, `growth` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](../notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Macaca Liu（@macaca_0325）《Claude Opus 5.6 用 Python 生成 CAD 別墅圖》評估：繞過 GUI 的檔案層路線與建築簽證現實邊界](../notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md) | `claude-opus-5-6`, `cad`, `dxf` | 0 / 0 |
