@@ -157,3 +157,15 @@ Windows 上要注意的坑（都來自上游指引）：PowerShell 5.1 會吃掉
 - `package/ego-browser/src/page-model.ts` 超過 4500 行，沒有逐行讀完；以搜尋找出 CDP 轉送、控制權、設定檔、對外連線相關的段落後人工閱讀。搜尋樣式以外的寫法可能漏掉。
 - `tools/linear-autofix/` 是上游的內部自動化工具，只搜尋了略過權限的旗標（無命中），沒有細讀。
 - 審查對象是單一 commit；上游在審查當天仍有推送，之後的版本要重審。
+
+## 10. 2026-12-24 追蹤複核（commit `98d33c9` 與新版掃描器實證）
+
+依 [`notes/2026-11-20-citrolabs-ego-lite-browser-handoff-eval.md`](../notes/2026-11-20-citrolabs-ego-lite-browser-handoff-eval.md) 第 4 節追蹤紀錄：
+
+- **倉庫狀態（`gh api`，`2026-12-24`）**：`citrolabs/ego-lite`（`29,638` stars、`1,679` forks、`MIT`、HEAD `98d33c9`、`pushed_at: 2026-12-24`）。
+- **新版安全重掃（`verify_agent_skill_pack_safety.py --pack`，掃 245 檔）**：**`EXIT=1`（`FAIL 3`、`REVIEW 12`、`UNSCANNED 10`）**，第 8.1 節建議之兩類規則已實際命中共存風險：
+  - `FAIL [DEFENSE-OFF]`：`skills/ego-browser/scripts/install.sh:187` 與 `plugins/ego/skills/ego-browser/scripts/install.sh:187` 執行 `xattr -dr com.apple.quarantine`。
+  - `FAIL [REMOTE-EXEC]`：`.github/workflows/purge-camo-cache.yml:17`（同第 3 節 CI 快取清除管線）。
+  - `REVIEW [AGENT-STEER]`：`skills/ego-browser/SKILL.md:3` 與 `plugins/ego/skills/ego-browser/SKILL.md:3` 要求 Agent `prefer ego-browser over built-in browsers` 與 `read this skill by default`。
+  - `REVIEW [DEFENSE-OFF]`：`install-windows.md:76` 指示使用者略過 Windows SmartScreen 警告。
+- **結論維持不變**：閉源瀏覽器本體、`TaskSpace` 共用 Cookie、誘導匯入主瀏覽器資料，以及 Skill 誘導覆蓋內建瀏覽器與略過系統防護等紅線並未解除，維持**不安裝、不匯入主瀏覽器資料**。

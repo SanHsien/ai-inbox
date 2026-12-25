@@ -279,6 +279,32 @@ def check_readme(notes: list[bi.Note]) -> list[str]:
     return []
 
 
+def check_archive_index(notes: list[bi.Note]) -> list[str]:
+    if not bi.ARCHIVE_INDEX_FILE.exists():
+        return ["docs/ARCHIVE_INDEX.md 不存在，請執行：python tools/build_index.py"]
+    current = bi.ARCHIVE_INDEX_FILE.read_text(encoding="utf-8")
+    expected = bi.render_archive_index(notes)
+    if current != expected:
+        return ["docs/ARCHIVE_INDEX.md 自動產生區塊已過期，請執行：python tools/build_index.py"]
+    return []
+
+
+CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def check_control_chars(scan: dict[Path, str]) -> list[str]:
+    errors = []
+    for path, text in scan.items():
+        for lineno, line in enumerate(text.splitlines(), 1):
+            m = CONTROL_CHAR_RE.search(line)
+            if m:
+                code = ord(m.group(0))
+                errors.append(
+                    f"[!] {rel(path)}:{lineno}: 偵測到異常 ASCII 控制字元 (0x{code:02x})，請檢查是否有未跳脫的反斜線序列"
+                )
+    return errors
+
+
 def check_reviews(notes: list[bi.Note]) -> tuple[list[str], list[str]]:
     """獨立審查紀錄（tools/review_ledger.py）：回傳 (錯誤, 警告)。待審在寬限內只警告。"""
     import review_ledger as rl
@@ -305,7 +331,11 @@ def main(argv: list[str] | None = None) -> int:
 
     md_files = [
         bi.README_FILE,
-        *(p for p in (bi.REPO_ROOT / "AGENTS.md", bi.REPO_ROOT / "ROADMAP.md") if p.exists()),
+        *(
+            bi.REPO_ROOT / name
+            for name in ("AGENTS.md", "ROADMAP.md", "REVIEW.md", "CONTRIBUTING.md", "SECURITY.md")
+            if (bi.REPO_ROOT / name).exists()
+        ),
         *(n.path for n in notes),
         *sorted((bi.REPO_ROOT / "docs").rglob("*.md")),
         *sorted((bi.REPO_ROOT / "templates").rglob("*.md")),
@@ -328,10 +358,12 @@ def main(argv: list[str] | None = None) -> int:
         *check_task_ids(notes, {**readme_texts, **note_texts}),
         *check_idless_checkboxes(notes, note_texts),
         *check_readme(notes),
+        *check_archive_index(notes),
         *check_catalog_coverage(texts[bi.README_FILE]),
         *check_links(texts),
         *check_secrets(session_texts),  # 文件（含 Session 連結檢查）
         *check_secrets(scan, skip_labels=(SESSION_LINK_LABEL,)),  # 全部會提交的文字檔（docs/、assets/、tools/ 等）
+        *check_control_chars(scan),
         *check_self_references(scan),
         # tests/ 用假帳號當測試資料，不納入
         *check_home_paths({p: s for p, s in scan.items() if p.relative_to(bi.REPO_ROOT).parts[0] != "tests"}),

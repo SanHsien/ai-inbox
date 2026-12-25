@@ -44,4 +44,4 @@
 | --- | --- | --- | --- | --- |
 | **`web_extract`**（Agent 內建） | 零本機建置、即時呼叫 | 單頁快速抽取正文與摘要，零設定成本 | 不支援整站 `map`／遞迴 `crawl`、遇嚴格 JS/WAF 易失效 | **首選日常單頁閱讀**（官方部落格、單篇文件、新聞） |
 | **`Scrapling`**（Python + MCP，已實測） | Python 生態（見 [`2026-11-17` 筆記](../notes/2026-11-17-scrapling-python-mcp-crawler-eval.md)） | 模擬瀏覽器指紋與反爬突破能力強，Windows 原生可用 | 相對較重，非 Firecrawl v2 API 相容介面 | **單頁／小批高反爬目標**（需擬真指紋或 DOM 結構化萃取） |
-| **`Firecrawl Local`**（**未實測，僅唯讀檢閱**） | 單一 Rust 二進位（閒置記憶體約 `11 MB`）＋選配 Chrome/Node 22+ | 高速整站 `map`/`crawl` 轉乾淨 Markdown、解析 PDF/Office、原生提供 Firecrawl v2 API（`:3002`）與 MCP | `AGPL-3.0`；Windows 無預編譯 `.exe` 且編譯 `aws-lc-rs` 門檻高；無反爬指紋對抗、預設 `FIRECRAWL_CLOUD=auto` 会部分上雲 | **整份公開技術文件站批次轉 Markdown**（必須設 `FIRECRAWL_CLOUD=off` ＋ `--limit` ＋ `--public-only`） |
+| **`Firecrawl Local`**（**未實測，僅唯讀檢閱**） | 單一 Rust 二進位（閒置記憶體約 `11 MB`）＋選配 Chrome/Node 22+ | 高速整站 `map`/`crawl` 轉乾淨 Markdown、解析 PDF/Office、原生提供 Firecrawl v2 API（`:3002`）與 MCP | `AGPL-3.0`；Windows 無預編譯 `.exe` 且編譯 `aws-lc-rs` 門檻高；無反爬指紋對抗、預設 `FIRECRAWL_CLOUD=auto` 會部分上雲 | **整份公開技術文件站批次轉 Markdown**（必須設 `FIRECRAWL_CLOUD=off` ＋ `--limit` ＋ `--public-only`） |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Agent Lean Rules Auditor (verify_agent_lean_rules.py)
+麥克風 8 條防過度設計規約稽核器：檢查單次修改 300 行預算說明與規則檔淨零增長 (verify_agent_lean_rules.py)
 -----------------------------------------------------
 落實麥克風 8 條極簡規約：
 1. 300 行預算制：單次程式碼修改若預計超過 300 行，必須帶有說明理由（EXPLANATION）。

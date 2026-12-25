@@ -469,7 +469,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/audit_fullstack_security.py`](./tools/audit_fullstack_security.py) | 全端商業網站上線前資安與架構自檢工具 | [`tests/test_audit_fullstack_security.py`](./tests/test_audit_fullstack_security.py) |
 | [`tools/audit_skills_context_budget.py`](./tools/audit_skills_context_budget.py) | Agent Skills 上下文預算稽核工具 | [`tests/test_audit_skills_context_budget.py`](./tests/test_audit_skills_context_budget.py) |
 | [`tools/audit_surgical_diff.py`](./tools/audit_surgical_diff.py) | 外科手術式修改（Surgical Changes）的 Git 變更範圍審查。唯讀，不改任何檔案、不改 git 狀態 | [`tests/test_audit_surgical_diff.py`](./tests/test_audit_surgical_diff.py) |
-| [`tools/check_external_refs.py`](./tools/check_external_refs.py) | Manual GitHub/arXiv inspection. Exit 0: no errors (offline: not checked), | [`tests/test_check_external_refs.py`](./tests/test_check_external_refs.py) |
+| [`tools/check_external_refs.py`](./tools/check_external_refs.py) | 巡檢 notes/*.md 引用的公開 GitHub 倉庫與 arXiv 論文連結有效性（預設唯讀呼叫 gh api，支援 --offline 與快照快取） | [`tests/test_check_external_refs.py`](./tests/test_check_external_refs.py) |
 | [`tools/cli_to_skill.py`](./tools/cli_to_skill.py) | Agent-Native CLI to SKILL.md 自動轉換工具 | [`tests/test_cli_to_skill.py`](./tests/test_cli_to_skill.py) |
 | [`tools/generate_dod_verifier.py`](./tools/generate_dod_verifier.py) | 從任務的 DoD（驗收標準）文字或 JSON 規格，產生一支獨立、可執行的驗收腳本 verify_delivery.py | [`tests/test_generate_dod_verifier.py`](./tests/test_generate_dod_verifier.py) |
 | [`tools/public_apis_indexer.py`](./tools/public_apis_indexer.py) | Public APIs 本地離線索引與免金鑰 API 篩選工具 | [`tests/test_public_apis_indexer.py`](./tests/test_public_apis_indexer.py) |
@@ -479,7 +479,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/toml_validator.py`](./tools/toml_validator.py) | TOML 設定檔輕量校驗工具（只用標準庫 tomllib，需要 Python 3.11+） | [`tests/test_toml_validator.py`](./tests/test_toml_validator.py) |
 | [`tools/verify_a11y_tree_snapshot.py`](./tools/verify_a11y_tree_snapshot.py) | Windows UI Automation (UIA) 與 OS 級無障礙樹快照與 Ref 點擊驗證工具 | [`tests/test_verify_a11y_tree_snapshot.py`](./tests/test_verify_a11y_tree_snapshot.py) |
 | [`tools/verify_academic_and_latex_guard.py`](./tools/verify_academic_and_latex_guard.py) | 學術論文雙語翻譯「LaTeX 公式與引用零竄改保護」及「5W1H-CQR-KSU 結構」之外部裁判驗證器（純 Python stdlib） | [`tests/test_verify_academic_and_latex_guard.py`](./tests/test_verify_academic_and_latex_guard.py) |
-| [`tools/verify_agent_lean_rules.py`](./tools/verify_agent_lean_rules.py) | Agent Lean Rules Auditor | [`tests/test_verify_agent_lean_rules.py`](./tests/test_verify_agent_lean_rules.py) |
+| [`tools/verify_agent_lean_rules.py`](./tools/verify_agent_lean_rules.py) | 麥克風 8 條防過度設計規約稽核器：檢查單次修改 300 行預算說明與規則檔淨零增長 | [`tests/test_verify_agent_lean_rules.py`](./tests/test_verify_agent_lean_rules.py) |
 | [`tools/verify_agent_reach_and_data_specs.py`](./tools/verify_agent_reach_and_data_specs.py) | Agent-Reach 16 平台路由範本、Public APIs 檢索技能之「外部裁判」結構驗證器（純 Python stdlib） | [`tests/test_verify_agent_reach_and_data_specs.py`](./tests/test_verify_agent_reach_and_data_specs.py) |
 | [`tools/verify_autoloop_dispatch_guard.py`](./tools/verify_autoloop_dispatch_guard.py) | Agent Autoloop 事件溯源派工與四層安全防線驗證器 | [`tests/test_verify_autoloop_dispatch_guard.py`](./tests/test_verify_autoloop_dispatch_guard.py) |
 | [`tools/verify_claude_security_config.py`](./tools/verify_claude_security_config.py) | Claude 資安審查與閒置壓縮設定之外部裁判機械驗證器 | [`tests/test_verify_claude_security_config.py`](./tests/test_verify_claude_security_config.py) |
@@ -492,7 +492,7 @@ Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [
 | [`tools/verify_re_and_android_specs.py`](./tools/verify_re_and_android_specs.py) | 逆向工程流水線（REA + CLI-Anything）與 Android 官方 Skills（2026-11-16 盤點為 37 個）防幻覺規範之「外部裁判」結構驗證器（純 Python stdlib） | [`tests/test_verify_re_and_android_specs.py`](./tests/test_verify_re_and_android_specs.py) |
 | [`tools/verify_spatial_alignment.py`](./tools/verify_spatial_alignment.py) | 空間幾何契約校驗：量測 vs 模型、單位/軸向、物體與房間邊界、相機內參投影誤差 | [`tests/test_verify_spatial_alignment.py`](./tests/test_verify_spatial_alignment.py) |
 | [`tools/verify_story_structure.py`](./tools/verify_story_structure.py) | 故事因果與三伏三冒檢驗器 | [`tests/test_verify_story_structure.py`](./tests/test_verify_story_structure.py) |
-| [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：五條產出路徑都要有主力與合格備援， | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
+| [`tools/verify_tool_fallback_matrix.py`](./tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：驗證五條產出路徑的主力／異質備援、數字白名單與外發人類確認旗標 | [`tests/test_verify_tool_fallback_matrix.py`](./tests/test_verify_tool_fallback_matrix.py) |
 | [`tools/video_transcript.py`](./tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](./tests/test_video_transcript.py) |
 
 ### 2. 技術規範與實測報告（`docs/`，共 144 份）

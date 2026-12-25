@@ -1,6 +1,8 @@
 # REVIEW — 全庫覆核（latest-only）
 
-- 2026-12-17：審修隔離副本以唯一暫存目錄取代秒級名稱，避免同一秒重跑撞名；審修只回寫指定筆記，驗證失敗還原且不入帳。修復 commit：待 agent-relay 提交後由 commander 補註（工單禁止工人 commit）。
+- 2026-12-25：全庫健檢與優化（見本批 commit）：`tools/verify_inbox.py` 補驗 `docs/ARCHIVE_INDEX.md` 同步、根目錄治理文件相對連結與異常 ASCII 控制字元（`0x00–0x08/0x0b/0x0c/0x0e–0x1f`）；`tools/check_external_refs.py` 修復 Python 3.14 `HTTPError` 未關閉產生的 `ResourceWarning` 並整理目錄摘要（同步修正 `verify_tool_fallback_matrix.py`、`verify_agent_lean_rules.py` 檔頭）；`assets/target-story-editor/index.html` 伏筆跨度對齊為 `2–4` 剛好、`≥5` 太鬆；修復本檔第 409、417 行未跳脫反斜線導致的控制字元損毀與補註 `8c0963f`；清理 4 份文件與 1 篇免審封存筆記之簡體殘字；更新 `ROADMAP.md` 現況快照與 4 份彙整文件（`ai-monetization-playbook-and-index.md`、`ego-lite-security-eval.md`、`agent-dispatch.md`、`model-burn-rate-routing-matrix.md`）。
+
+- 2026-12-17：審修隔離副本以唯一暫存目錄取代秒級名稱，避免同一秒重跑撞名；審修只回寫指定筆記，驗證失敗還原且不入帳。修復 commit：`8c0963f`（2026-12-17）。
 
 - 2026-12-05：`86ec121` 修正剩餘七篇退修。Will 保哥區分台灣化檢查與電子書發布。DocHUB 區分滾動擷取和一般截圖，限縮替代範圍。Polycam 改為人物名稱標籤。長對話意圖漂移同步封存狀態。GPT-6 Astra 拆分整合權限與操作核准。地端模型短標題改為六種模型、十組量化配置。Charlie Hills 釐清既有任務未含效能量測。七篇各有一份獨立複審通過紀錄。
 - 2026-12-05：`bc56991` 套用六篇的實質更正。JioHotstar 修正 Sourcebot 授權、評測對照與未公布的重跑數據。Windows SSH 修正演算法版本、Git 呼叫來源與設定／協商證據。Anthropic Trust Center 更新 BAA 適用條件與資料保留起算點。NiceKate 兩篇釐清定價與評測範圍。Gemini 4 Neon 更正對照配置及其因果解讀。後續複審均通過：JioHotstar `daf5dd4`、Windows SSH `c63703e`、Trust Center `b004c4c`。
@@ -406,7 +408,7 @@
   - **四個 Claude 外掛與 SkillSpector**（1 處）：Cloudflare security-audit-skill #144 改標為第三方回報者認為可能誤報、本庫未執行 SkillSpector 重現。
   - **Anthropic 五大官方倉庫**（1 處）：分開列出 claude-code-playground（非最佳實踐標準、無支援保證）與 launch-your-agent（參考實作、不維護、教學模式較耗 Token）各自的 README 聲明，跨倉採納判斷另標分析者評估。
   - **Claude＋Blender＋Edimakor MV**（2 處）：區分歌曲 MV 與 Blender 兩條路徑，完整端到端耗時標為未量測；灰盒影片＋角色資料卡移植改標為待驗證方向（限支援影片與圖片共同參考之模型）。
-- **已歸檔（rchived）之 6 篇筆記**：
+- **已歸檔（`archived`）之 6 篇筆記**：
   - **Codex Plus 額度自動喚醒**（3 處）：區分 codex queue 排入與 --resume 續跑語義；既有元件標為候選整合方案（尚未串聯部署）；原工具送訊機制標為未查證。
   - **AstrBot 多平台 IM 框架**（2 處）：CLI 適配器支援度限縮為公開 README 未列、未掃全庫固定 commit 原始碼與市集插件；首選框架改標為作者建議候選。
   - **10 款無審查地端模型**（2 處）：測速標為社群二手實測、首選與品質排序標為貼文作者主觀意見；第 4 節結案限縮為權重下載與 SHA-256 校驗完成，本機引擎載入與推論尚未驗證。
@@ -414,7 +416,7 @@
   - **Claude 四動畫框架對比**（1 處）：補齊 Motion Canvas、Three.js、Blender 官方來源、架構特點與安裝指引，第一欄 Python 具體套件標為未查證。
   - **AI 自動賺錢實況討論**（3 處）：限縮為可見 25/101 則樣本之分析者歸納；各案例改列網友自述／展示（實際獲利未查證）；社群海巡服務改為附官方條款之條件式風險評估。
 - **Craft Anything 補充退修**（`044c8f9`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-aiposthub-craft-anything-rust-cleanroom-rebuild/2026-11-29-02-review-codex.md)，1 處）：對照 docs/reverse-engineering-pipeline-spec.md 第 3.4 節，將既有 REA 實測改述為「功能重寫與比對實測（同一 Agent／對話完成，未達嚴格 Cleanroom 角色與脈絡隔離）」。
-- **PHP2Shell 與 XAMPP 加固退修**（`627268d`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-11-29-01-review-codex.md)，5 處＋	ask_impact 1 處）：更正 CVE-2026-109619 根因為跨請求殘留全域狀態生命週期（關閉上傳進度僅降單一路徑暴露）、CVE-2026-109618 取消記憶體上限仍存底層配置失敗觸及漏洞之殘餘風險、URL 三態與發行版回補之區別、C:\xampp\phpMyAdmin 預設本機限制路徑、以及 llow_url_fopen 屬遠端資源存取而非版本洩漏；同步更新 [docs/xampp-php2shell-hardening-checklist.md](docs/xampp-php2shell-hardening-checklist.md) 第 1.2、2.1、2.2 節。
+- **PHP2Shell 與 XAMPP 加固退修**（`627268d`，2026-11-29，[Codex 審查](reviews/reports/2026-11-25-openai-php2shell-checker-xampp-hardening/2026-11-29-01-review-codex.md)，5 處＋`task_impact` 1 處）：更正 CVE-2026-109619 根因為跨請求殘留全域狀態生命週期（關閉上傳進度僅降單一路徑暴露）、CVE-2026-109618 取消記憶體上限仍存底層配置失敗觸及漏洞之殘餘風險、URL 三態與發行版回補之區別、`C:\xampp\phpMyAdmin` 預設本機限制路徑、以及 `allow_url_fopen` 屬遠端資源存取而非版本洩漏；同步更新 [docs/xampp-php2shell-hardening-checklist.md](docs/xampp-php2shell-hardening-checklist.md) 第 1.2、2.1、2.2 節。
 
 ## 23. 四篇筆記 fix 道修正（2026-12-01，Chrome 道審查）
 

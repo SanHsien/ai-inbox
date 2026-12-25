@@ -34,7 +34,7 @@ tags:
 - **作者文章**：[`frankchen.tw/claude-code-antigravity-cli-subagent/`](https://frankchen.tw/claude-code-antigravity-cli-subagent/)（`2026-12-03`，Windows 11、`agy 1.5.22`、`Claude Code 2.1.335` 實測）
 - **開源倉庫**：[`haunchen/gemini-plugin-cc`](https://github.com/haunchen/gemini-plugin-cc)（`1` star、`MIT`、HEAD `a728e8c`、`pushed_at: 2026-12-21`）
 - **分析日期**：`2026-12-21`
-- **當前狀態**：`⚫ 已歸檔 (Archived)`（條款第 6 條本身已於前篇结案；本篇補齊 `agy -p` 在 Windows 實戰的 6 個靜默坑與模型選型基準，不預裝插件）
+- **當前狀態**：`⚫ 已歸檔 (Archived)`（條款第 6 條本身已於前篇結案；本篇補齊 `agy -p` 在 Windows 實戰的 6 個靜默坑與模型選型基準，不預裝插件）
 - **相關交叉參照**：
   - [`notes/2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md`](2026-12-02-oo0t2-antigravity-tos-clause6-agy-headless-eval.md)（Antigravity ToS 第 6 條官方核對與 `T-20261202-02` 已結案）
   - [`docs/multi-agent-parallel-dispatch-spec.md`](../docs/multi-agent-parallel-dispatch-spec.md)（本機派工政策與 Desktop 可見對話偏好）

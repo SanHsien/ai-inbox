@@ -91,7 +91,7 @@
 
 ### 3.4 關鍵規則
 
-1. **cwd 用 `pane split --cwd`，不要事後 `cd`**：Herdr 的 `pane split` 可在建立時直接指定工作目錄；比起起 pane 後再送 `cd` 指令，减少「CLI 已經啟動但 cwd 不對」的時序問題。
+1. **cwd 用 `pane split --cwd`，不要事後 `cd`**：Herdr 的 `pane split` 可在建立時直接指定工作目錄；比起起 pane 後再送 `cd` 指令，減少「CLI 已經啟動但 cwd 不對」的時序問題。
 2. **第一個 Prompt 永遠是讀 AGENTS.md，不是任務本身**：即使某個 CLI 宣稱原生自動讀取，仍先用一個輕量 Prompt 驗證「它真的讀到了」，因為官方文件寫的讀取規則不等於這台機器、這個版本真的讀到了（3.2 表的 Grok 與 Antigravity 兩列都沒實機測過）。
 3. **用 `--wait --until idle` 而非固定 sleep**：Herdr 的狀態偵測取代盲目等待秒數；若 CLI 卡在 `blocked`（例如要求確認），要先用 `herdr agent read <name>` 看清楚再決定。
 4. **一個 pane 只對應一個專案 cwd**：不要在同一個 pane 裡切換專案目錄後繼續對話，否則該 CLI 的上下文會混雜兩個專案的規範。

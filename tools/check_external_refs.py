@@ -1,6 +1,7 @@
-"""Manual GitHub/arXiv inspection. Exit 0: no errors (offline: not checked),
-1: missing/unverifiable reference, 2: invalid input/cache or local I/O failure.
-Only the standard library and optional installed gh are used.
+"""巡檢 notes/*.md 引用的公開 GitHub 倉庫與 arXiv 論文連結有效性（預設唯讀呼叫 gh api，支援 --offline 與快照快取）。
+
+Exit 0: no errors (offline: not checked), 1: missing/unverifiable reference,
+2: invalid input/cache or local I/O failure. Only the standard library and optional installed gh are used.
 """
 
 import argparse
@@ -10,6 +11,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -93,6 +95,7 @@ def query_ref(url: str, *, transport: str = 'auto') -> dict:
                         'archived': data.get('archived')}
             return {'status': response.status, 'final_url': response.url}
     except HTTPError as error:
+        error.close()
         return {'status': error.code}
 
 
@@ -110,6 +113,9 @@ def validate_result(url: str, result: object) -> None:
 
 
 def main(argv=None, *, query=None) -> int:
+    reconfigure = getattr(sys.stdout, 'reconfigure', None)
+    if reconfigure:
+        reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--notes', type=Path, default=Path('notes'))
     parser.add_argument('--offline', action='store_true')

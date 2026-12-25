@@ -21,7 +21,9 @@ AI 變現相關資產（ai-inbox）
   │
   ├── 路線 B：微 SaaS / 工具訂閱 / 生態分發 / 開源資助
   │     ├── 48h 預售驗證畫布          ──▶ templates/solopreneur-48h-validation-canvas.md
-  │     ├── 實況調查（微 SaaS / 工具箱）──▶ mason276752、chia-hsun301 筆記
+  │     ├── 實況調查（微 SaaS / 工具箱）──▶ mason276752、chia-hsun301、27ee（＋Deniz 8 路徑）筆記
+  │     ├── 行銷策略與一人影音流      ──▶ raymond0917、yihui_indie（Higgsfield）筆記
+  │     ├── 本地確定性腳本對帳        ──▶ sspai-120090 筆記
   │     ├── OpenAI Plugins 分發檢核   ──▶ docs/openai-plugin-submission-feasibility.md（結論：暫不開發）
   │     ├── 電商聯盟分潤查證          ──▶ amazon-associates-shopee-affiliate-fact-check 筆記
   │     └── 開源資助（Codex for OSS） ──▶ charliermarsh-openai-codex-for-oss-round2 筆記
@@ -29,6 +31,7 @@ AI 變現相關資產（ai-inbox）
   └── 路線 C：內容與課程變現／誇大話術避坑查證
         ├── AI 網紅口播商用授權與成本查證 ──▶ docs/ai-influencer-claims-check.md
         ├── 8 條提示詞 90 天變現拆解      ──▶ jackiechin073 筆記
+        ├── 8 步數位商品 Prompt 查核      ──▶ laeshaai 筆記
         ├── AI 短劇／漫劇課程導流話術查證 ──▶ ai-comic-drama、comfyui-seedance 筆記
         └── Pi Agent 付費課程分層拆解     ──▶ darkschen-ai-agent-school-curriculum-eval 筆記
 ```
@@ -68,6 +71,7 @@ AI 變現相關資產（ai-inbox）
 | `notes/2026-11-08-ccckmit-cloudflare-wrangler-deploy-serverless-stack.md` | 4 | `done` | Cloudflare Workers/KV/D1/R2 免主機上線與 Wrangler 機密稽核 |
 | `notes/2026-11-15-ai-native-agency-retainer-and-org-playbook.md` | 1 | `done` | 建置＋月費維運（Retainer）與一人 Agency 系統：已交付營運總綱與雙階段參數化提案範本 |
 | `notes/2026-11-29-darkschen-claude-higgsfield-7day-agency-eval.md` | 2 | `archived` | 7 天冷開發打樣覆盤（影片作者自述 50 封信 3 家付款；含 Higgsfield 推廣連結且未計工時） |
+| `notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md` | 3 | `archived` | 一人電商營運之口徑文件、本地確定性腳本與雙版本逐行對帳工作流（提醒僅以 schema／假樣本給 AI，真實資料留在本地） |
 
 ### 3.2 一人公司變現實況、微 SaaS、分潤與生態資助
 
@@ -79,6 +83,9 @@ AI 變現相關資產（ai-inbox）
 | `notes/2026-11-15-chatgpt-apps-mcp-proactive-discovery-and-dsh.md` | 4 | `done` | OpenAI Plugins / MCP 主動推薦分發檢核（已交付可行性檢核表，結論暫不開發） |
 | `notes/2026-11-15-amazon-associates-shopee-affiliate-fact-check.md` | 4 | `archived` | Amazon 聯盟與台灣電商分潤機制查證（高瀏覽量前提、Cookie 視窗與抽成上限） |
 | `notes/2026-11-26-charliermarsh-openai-codex-for-oss-round2.md` | 4 | `archived` | OpenAI 第二輪 Codex for OSS 資助計畫（10,000 名額、半年 ChatGPT Pro 100 訂閱） |
+| `notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md` | 2 | `archived` | 一人＋AI 建立專題影音工作流（核心價值在公開資料策展判斷；留言區提醒版權與肖像授權邊界） |
+| `notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md` | 3 | `archived` | `27_e.e` 台灣討論串與 Raven 轉述 Deniz Sancar 8 種變現路徑查核（`$514,453.62 USD` 自述／未獨立查證；`Virlo` 與代理商早於 Claude） |
+| `notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md` | 3 | `archived` | Higgsfield 行銷討論串拆解：區分 VC 燒錢不可複製性、黑箱分發、爆款曝光與註冊轉換落差，建議按週迭代並先訂止損 |
 
 ### 3.3 變現話術查證與商業課程拆解
 
@@ -89,6 +96,7 @@ AI 變現相關資產（ai-inbox）
 | `notes/2026-11-15-ai-comic-drama-novel-adaptation-fact-check.md` | 4 | `archived` | 「小說改編 AI 真人短劇全流程」課程導流話術查證 |
 | `notes/2026-11-26-comfyui-seedance-ai-comic-drama-fact-check.md` | 4 | `archived` | 「ComfyUI + Seedance 2.5 全流程自動化 AI 漫劇」私域引流查證 |
 | `notes/2026-11-29-darkschen-ai-agent-school-curriculum-eval.md` | 3 | `archived` | AI Agent 自學網（Pi Agent）五階段課綱與一次買斷四層定價結構拆解 |
+| `notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md` | 3 | `archived` | 8 步數位商品提示詞鏈查核：屬純文字行銷框架，關鍵瓶頸在真實需求驗證與分發（`100% free` 僅指提示詞本身） |
 
 ---
 

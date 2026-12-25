@@ -1,6 +1,7 @@
 """External reference checks use injected responses, never the network."""
 
 import contextlib
+import gc
 import io
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import tempfile
 import unittest
 from urllib.error import HTTPError
 from unittest.mock import patch
+import warnings
 
 from tools import check_external_refs as refs
 
@@ -175,8 +177,14 @@ class ExternalRefsTest(unittest.TestCase):
             request = open_url.call_args.args[0]
             self.assertEqual(request.method, 'HEAD')
             self.assertIsNone(request.get_header('Authorization'))
-            open_url.side_effect = HTTPError(response.url, 404, 'missing', {}, None)
-            self.assertEqual(refs.query_ref(response.url)['status'], 404)
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter('always', ResourceWarning)
+                open_url.side_effect = HTTPError(response.url, 404, 'missing', {}, None)
+                self.assertEqual(refs.query_ref(response.url)['status'], 404)
+                open_url.side_effect = None
+                gc.collect()
+            res_warns = [w for w in caught if issubclass(w.category, ResourceWarning)]
+            self.assertEqual(res_warns, [])
 
 
 if __name__ == '__main__':

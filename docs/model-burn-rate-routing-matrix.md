@@ -805,3 +805,15 @@ GDPval v2 是 **OpenAI 內部基準**（顧問、金融、設計等長程專案�
 - GPT-6.2 系統說明卡沒有讀；ExploitBench、FrontierMath、Epoch AI、SWE-Atlas-QnA-AA 的說法都只在轉載文。
 - O2 是 AI 翻譯的中文頁（頁面自己註明以英文原文為準）；表格數字與 O1、O3、O4 互相對得上。
 - Codex 方案的額度數字是估計區間，官方說實際用量依任務而定；價格與額度都是動態資料，使用前看用量儀表板。
+
+## 13. 2026-12 月底跨平台額度與預設路由更新彙整
+
+> 保持第 0～12 節既有快照原文不動；本節彙整 2026-12-21～12-24 新收錄之官方政策異動與社群個案參考，使用前仍以各平台當下用量儀表板為準。
+
+- **OpenAI 合併 ChatGPT 與 Codex 額度池**【官方】（[`notes/2026-12-21-gnimnek-wang-gemini-rdc-remote-mcp-eval.md`](../notes/2026-12-21-gnimnek-wang-gemini-rdc-remote-mcp-eval.md)）：自 `2026-12-14` 起，Plus／Pro／Business 方案之 ChatGPT 與 Codex（含 Work／進階推理／語音／生圖）陸續併入單一共用 token 池（Free／Go／Enterprise／Edu 除外），一般 `Instant` 即時對話維持不限額。
+- **Anthropic 免費預設 `Sonnet 5.6`、限時 2 倍額度與 `Opus 5.6 · Medium` 經驗**【官方／作者補充】（[`notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md`](../notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md)、[`notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md`](../notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md)）：
+  - `claude.ai` 免費版預設升至 `Sonnet 5.6`，並允許手動掛載 1 個公開 HTTPS 自訂遠端 MCP。
+  - `2026-12-21`～`2027-01-03`（台北時間 `12/22 03:00 → 1/4 08:00`）符合資格之付費方案（Pro／Max／Ultra／Team／席次制 Enterprise）享 2 倍額度；免費版與 API 不適用。
+  - Claude Code 產品負責人 Boris Cherny 補充其幾乎所有任務皆用 `Opus 5.6 · Medium`（TTC 曲線中 `medium` 逼近 `high` 但成本較低），並訂有「審查達第 3 輪未收斂即退回作者重新設計」止損規則。
+- **Antigravity `agy -p` 四模型 51 缺陷審查個案參考**【單一來源自述】（[`notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md`](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)）：作者（Windows 11、`agy 1.5.22`）固定 51 缺陷 eval 中，`gemini-4-hydrogen-high` 召回 `36/51`（約 `31s`）、`gemini-4-neon-high` `39/51`（約 `73s`）、`gemini-4-carbon-high` `39/51`（約 `270s`）、`gemini-4-argon-high` `23/51`；僅作單一作者基準參考，升級後須以 `agy models` 與自家任務重驗。
+- **高 Token 耗損診斷二分法**【社群討論歸納】（[`notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md`](../notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md)）：不可單憑總金額判斷效率，應區分合理剛性支出（`eval`／回測／mutation testing／獨立審查、平行探索、3D／長脈絡）與應止血浪費（未裁剪上下文、超過 5 小時冷卻導致 prompt cache 失效重讀、規格模糊之 Do Loop、無人檢視的 AI 垃圾）。

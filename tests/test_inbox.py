@@ -413,6 +413,42 @@ tags:
         finally:
             bi.README_FILE = old
 
+    def test_stale_archive_index_detected(self):
+        n = make_note(self.tmp)
+        archive = self.tmp / "ARCHIVE_INDEX.md"
+        old = bi.ARCHIVE_INDEX_FILE
+        bi.ARCHIVE_INDEX_FILE = archive
+        try:
+            missing_errs = vi.check_archive_index([n])
+            self.assertEqual(len(missing_errs), 1)
+            self.assertIn("docs/ARCHIVE_INDEX.md", missing_errs[0])
+
+            archive.write_text(bi.render_archive_index([n]), encoding="utf-8")
+            self.assertEqual(vi.check_archive_index([n]), [])
+
+            archive.write_text(archive.read_text(encoding="utf-8").replace("共 1 篇", "共 99 篇"), encoding="utf-8")
+            stale_errs = vi.check_archive_index([n])
+            self.assertEqual(len(stale_errs), 1)
+            self.assertIn("docs/ARCHIVE_INDEX.md", stale_errs[0])
+        finally:
+            bi.ARCHIVE_INDEX_FILE = old
+
+    def test_control_chars_detected_and_whitespace_allowed(self):
+        ok = {self.tmp / "ok.md": "正常繁體中文\t含 Tab 與 Emoji 🟢\r\n第二行\n"}
+        self.assertEqual(vi.check_control_chars(ok), [])
+
+        bad = {
+            self.tmp / "bel.md": "第一行正常\n第二行（\x07rchived）未跳脫\n",
+            self.tmp / "bs.md": "退格\x08字元\n",
+            self.tmp / "nul.md": "空位元組\x00測試\n",
+            self.tmp / "esc.md": "ANSI \x1b[31m紅字\n",
+        }
+        errs = vi.check_control_chars(bad)
+        self.assertEqual(len(errs), 4, errs)
+        joined = "\n".join(errs)
+        for expected in ("bel.md:2", "0x07", "bs.md:1", "0x08", "nul.md:1", "0x00", "esc.md:1", "0x1b"):
+            self.assertIn(expected, joined)
+
     def test_build_readme_requires_markers(self):
         with self.assertRaises(SystemExit):
             bi.build_readme("沒有標記", [])

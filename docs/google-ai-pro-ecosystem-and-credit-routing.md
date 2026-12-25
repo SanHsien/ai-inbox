@@ -73,7 +73,7 @@
 2. **不累計、不遞延原則**：
    - Flow 每日 50 點隔日歸零重置，每月 1,000 點跨月不遞延。若有影片素材產出需求，應優先於當日／當月週期內使用完畢。
 3. **Antigravity 超額點數保護開關（`Settings > Models`）**：
-   - 依 [Antigravity 設定文件](https://antigravity.google/docs/settings)，控制 Antigravity 在基本配額用盡後是否自動扣減購買的 AI credits，其開關位於 **Antigravity 應用程式內的 `Settings > Models`（切换 `AI credit overages`）**，而非在 Google One 設定。
+   - 依 [Antigravity 設定文件](https://antigravity.google/docs/settings)，控制 Antigravity 在基本配額用盡後是否自動扣減購買的 AI credits，其開關位於 **Antigravity 應用程式內的 `Settings > Models`（切換 `AI credit overages`）**，而非在 Google One 設定。
    - **操作規範**：在執行長時程自動化任務、多子代理並行（Swarm / Subagents）或大型重構迴圈前，**必須先檢查 `Settings > Models` 中的超額扣點開關狀態**，防止背景迴圈意外燒光購買的 AI 點數。
 4. **AI Studio / Gemini API 限流按「Google Cloud 專案」計算，而非按 API Key**：
    - 依 [Gemini API 限流文件](https://aistudio.google.com/docs/rate-limits) 與 [價格頁](https://aistudio.google.com/docs/pricing)（2026-11-25 查證），RPM（每分鐘請求數）、TPM（每分鐘 Token 數）、RPD（每日請求數）等配額上限是綁定在 **Google Cloud Project（專案層級）**，同一專案下建立多把 API Key 會共用同一個配額池，無法透過「多開幾把 Key」突破限流。API 計費與 AI Studio 訂閱權益須分開說明：付費 API 依模型與功能採不同計價單位，不能一概寫成輸入／輸出 token 計費；例如文字模型採每百萬 token，部分圖片項目列每張價格，Lyria 音樂生成按首計費，工具另可能按請求計價，均以所用項目的官方價目為準。

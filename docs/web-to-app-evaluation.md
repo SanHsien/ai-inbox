@@ -217,7 +217,7 @@ mFocusedApp=ActivityRecord{6dc269a u0 com.webtoapp/.ui.MainActivity t8}
    在 WebToApp 中新建應用，設定應用名稱為 `WebToAppSample`，網站地址為 `http://127.0.0.1:8080/index.html`。
 3. **網頁特徵提取**：
    點擊「分析網站」，WebToApp 成功解析頁面並提取基礎信息（`未检测到 PWA 配置，已从页面提取基本信息`），一鍵套用生成配置。
-4. **設備端 APK 构建**：
+4. **設備端 APK 建置**：
    進入「构建 APK」頁面，自動分配獨立包名 `com.w2a.rybz`，選擇「系统 WebView」引擎，點擊「构建」。
    - 打包進度實況：`Repacking base template... 63%` -> `100%`。
    - 生成產物目錄：`/storage/emulated/0/Android/data/com.webtoapp/files/built_apks/WebToAppSample_v1.0.0.APK`。
