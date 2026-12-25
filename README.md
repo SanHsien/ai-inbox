@@ -58,12 +58,13 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 341 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 342 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2026-12-26 | ⚪ | [suki_bb22《AI9app × Antigravity 短劇續貼》補驗：官方定價拆解、Meta AI 報價勘誤與 Skill 安全掃描](./notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md) | `ai-video`, `ai9app`, `seedance` | 0 / 0 |
 | 2026-12-26 | ⚪ | [Google Gemini DemoLab（google-gemini/demolab）評估：4 大官方 Demo 技能拆解、安全掃描、Nano Banana 3 官方定價與混裝衝突警示](./notes/2026-12-26-google-gemini-demolab-4-skills-eval.md) | `google-gemini`, `demolab`, `agent-skills` | 0 / 0 |
+| 2026-12-26 | ⚪ | [林鼎淵（@deanlin5288）4 款自製 AI 工作流工具評估：auto-edit-workspace、data-deidentification、multicam-recorder 與雙倉庫靜態掃描](./notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md) | `video-editing`, `hyperframes`, `pii-redaction` | 0 / 0 |
 | 2026-12-26 | ⚪ | [訊馳（@chi.xun）《Muse 接 LINE 事件快速觸發版》評估：SSH 5 秒長輪詢實況、延遲自承落差與官方 Webhook 防線缺口](./notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) | `line-messaging-api`, `webhook`, `long-polling` | 0 / 0 |
 | 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
 | 2026-12-25 | ⚪ | [Tonny Liu（@tonnylotus）《AI 分身「小柳」投標評估》案例評估：標案平行決策單流程與自評「九成」風險指標之證據邊界](./notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md) | `bidding-evaluation`, `multi-agent`, `parallel-workflow` | 0 / 0 |
@@ -91,7 +92,6 @@
 | 2026-12-21 | ⚪ | [Gnimnek Wang《Orca 多 Agent 協作調度》評估：stablyai/orca 架構、記憶／調度／Token 三限制與協調者選型回饋](./notes/2026-12-21-gnimnek-wang-orca-orchestration-limits-eval.md) | `orca`, `multi-agent`, `agent-orchestration` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Gnimnek Wang《Gemini + Remote Desktop Commander（RDC）》評估：OpenAI 12/14 合併額度查核、第三方中繼資安邊界](./notes/2026-12-21-gnimnek-wang-gemini-rdc-remote-mcp-eval.md) | `gemini`, `mcp-server`, `remote-desktop-commander` | 0 / 0 |
 | 2026-12-21 | ⚪ | [Frank（haunchen）《把 Antigravity CLI 作為 Claude Code 子代理》實測：gemini-plugin-cc 掃描、Hydrogen/Neon 基準與 6 個 headless 靜默坑](./notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md) | `antigravity`, `agy`, `headless-cli` | 0 / 0 |
-| 2026-12-21 | ⚪ | [Chia-cheng Hsu（@chiachengh）《LINE 接 AI 的 4 種方式》與 Saxo0213/LineBridge 實查：非純 UIA 混合架構、DPAPI/sqlite3mc 掃描與授權更新](./notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md) | `line-mcp`, `windows-uia`, `dpapi` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -269,6 +269,7 @@
 - 離線語音工作室評估：[FireVoice離線語音與授權核對](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md)
 - 程式生CAD圖評估：[Opus5.6程式生DXF建築圖](./notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md)
 - 教材遊戲化案例：[龜山島職安六關闖關教材](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md)
+- 口播剪輯工作流：[林鼎淵4款AI創作工作流工具](./notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md)
 - 官方Demo技能庫：[Gemini DemoLab四技能評估](./notes/2026-12-26-google-gemini-demolab-4-skills-eval.md)
 - SaaS定價補驗：[AI9app續貼定價與掃描補驗](./notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md)
 
