@@ -55,7 +55,7 @@ revised_at: "2026-12-06"
   - **Audio-First 配音層**：ElevenLabs v4（先出音檔，支援如 `[tired, sighing]` 語氣標籤控制情緒與停頓）。
   - **綠幕角色生成層**：GPT Image（純綠幕分鏡底圖）$\rightarrow$ Kling AI Avatar 2.0（吃音檔直接對嘴）／Hailuo 2.3（生成動作鏡頭）。
   - **配樂層**：Pixabay Music。
-  - **採用限制**：Kling 是[快手](https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-kling-ai-integrates-deepseek-lowering-entry-barrier-ai?mobile=1)的產品、Hailuo 是 [MiniMax](https://github.com/minimax-official/MiniMax) 的產品，都是中國服務，而且整條管線要多個付費訂閱；維護者不照這條管線執行，只取 Audio-First 與圖層解耦這兩個本機做得到的技巧。
+  - **採用限制**：Kling 是[快手](https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-kling-ai-integrates-deepseek-lowering-entry-barrier-ai?mobile=1)的產品、Hailuo 是 [MiniMax](https://github.com/MiniMax-AI) 的產品，都是中國服務，而且整條管線要多個付費訂閱；維護者不照這條管線執行，只取 Audio-First 與圖層解耦這兩個本機做得到的技巧。
 - **Why（為解決什麼核心痛點）**：
   - 傳統 AI 影片模型若直接生「人物＋真實產品 UI＋中文字幕」，容易文字亂碼、UI 變形、時間節奏失控。
   - 若先做畫面再配音，常發生「畫面秒數固定但旁白唸不完」的對齊地獄。
