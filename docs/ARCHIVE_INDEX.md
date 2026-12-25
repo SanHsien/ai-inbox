@@ -2,10 +2,17 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 330 篇，最新在前）
+## 1. 全庫分析筆記索引（共 337 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](../notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
+| 2026-12-25 | ⚪ | [Tonny Liu（@tonnylotus）《AI 分身「小柳」投標評估》案例評估：標案平行決策單流程與自評「九成」風險指標之證據邊界](../notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md) | `bidding-evaluation`, `multi-agent`, `parallel-workflow` | 0 / 0 |
+| 2026-12-25 | ⚪ | [偉剛《台灣 ICD-10 外傷代碼快查》案例評估：單檔離線人體圖、資料／規則／入口分離排查與不預選防呆設計](../notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md) | `codex`, `offline-html`, `medical-coding` | 0 / 0 |
+| 2026-12-25 | ⚪ | [丫打.TimYang《留一點時間：上課休息倒數＋照片輪播》案例評估：brainstorm 規格問答與零外連本機檔案 API 實查](../notes/2026-12-25-lifehacker-timyang-class-break-timer-eval.md) | `codex`, `brainstorm-skill`, `vibe-coding` | 0 / 0 |
+| 2026-12-25 | ⚪ | [抹抹《Catlendar 離線單檔任務工作站》案例評估：AI 產 JSON 單向匯入鏡像、三層備份與 barefooty/catlendar-app 實查](../notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) | `claude-code`, `offline-html`, `local-storage` | 0 / 0 |
+| 2026-12-25 | ⚪ | [kokotseng《KOOK Living 品牌知識庫》案例評估：保留第一人稱原稿、區分暫定與定案及公開／私人隔離輸出](../notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md) | `personal-wiki`, `knowledge-management`, `brand-kb` | 0 / 0 |
+| 2026-12-25 | ⚪ | [Julia《自動血壓紀錄 LINE AI 機器人》案例評估：零元隱私選型核對、Gemma 4 thinking 吃光上限與不亂猜防呆](../notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md) | `line-bot`, `cloudflare-workers-ai`, `gemma-4` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Yihui（@yihui_indie）《獨立開發者研究 Higgsfield 行銷 3–6 個月》討論串：資本燒錢不可複製性、流量與轉換拆解](../notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md) | `marketing`, `solopreneur`, `growth` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](../notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Macaca Liu（@macaca_0325）《Claude Opus 5.6 用 Python 生成 CAD 別墅圖》評估：繞過 GUI 的檔案層路線與建築簽證現實邊界](../notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md) | `claude-opus-5-6`, `cad`, `dxf` | 0 / 0 |

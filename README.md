@@ -58,10 +58,17 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 30 篇（全庫共 330 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 30 篇（全庫共 337 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
+| 2026-12-25 | ⚪ | [Tonny Liu（@tonnylotus）《AI 分身「小柳」投標評估》案例評估：標案平行決策單流程與自評「九成」風險指標之證據邊界](./notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md) | `bidding-evaluation`, `multi-agent`, `parallel-workflow` | 0 / 0 |
+| 2026-12-25 | ⚪ | [偉剛《台灣 ICD-10 外傷代碼快查》案例評估：單檔離線人體圖、資料／規則／入口分離排查與不預選防呆設計](./notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md) | `codex`, `offline-html`, `medical-coding` | 0 / 0 |
+| 2026-12-25 | ⚪ | [丫打.TimYang《留一點時間：上課休息倒數＋照片輪播》案例評估：brainstorm 規格問答與零外連本機檔案 API 實查](./notes/2026-12-25-lifehacker-timyang-class-break-timer-eval.md) | `codex`, `brainstorm-skill`, `vibe-coding` | 0 / 0 |
+| 2026-12-25 | ⚪ | [抹抹《Catlendar 離線單檔任務工作站》案例評估：AI 產 JSON 單向匯入鏡像、三層備份與 barefooty/catlendar-app 實查](./notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) | `claude-code`, `offline-html`, `local-storage` | 0 / 0 |
+| 2026-12-25 | ⚪ | [kokotseng《KOOK Living 品牌知識庫》案例評估：保留第一人稱原稿、區分暫定與定案及公開／私人隔離輸出](./notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md) | `personal-wiki`, `knowledge-management`, `brand-kb` | 0 / 0 |
+| 2026-12-25 | ⚪ | [Julia《自動血壓紀錄 LINE AI 機器人》案例評估：零元隱私選型核對、Gemma 4 thinking 吃光上限與不亂猜防呆](./notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md) | `line-bot`, `cloudflare-workers-ai`, `gemma-4` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Yihui（@yihui_indie）《獨立開發者研究 Higgsfield 行銷 3–6 個月》討論串：資本燒錢不可複製性、流量與轉換拆解](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md) | `marketing`, `solopreneur`, `growth` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Will 保哥《為何有人燒光 $500–$1,000 Token？》討論串：認知負荷與 AI 垃圾 vs 驗證／多代理／3D 剛性耗損](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md) | `token-cost`, `cognitive-load`, `ai-slop` | 0 / 0 |
 | 2026-12-24 | ⚪ | [Macaca Liu（@macaca_0325）《Claude Opus 5.6 用 Python 生成 CAD 別墅圖》評估：繞過 GUI 的檔案層路線與建築簽證現實邊界](./notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md) | `claude-opus-5-6`, `cad`, `dxf` | 0 / 0 |
@@ -85,13 +92,6 @@
 | 2026-12-21 | ⚪ | [AI極簡析（@aipruner1991）《HyperFrames vs Remotion 三組實測》：安全區取捨、Token 暴增兩倍與遙測關閉參數](./notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md) | `hyperframes`, `remotion`, `video-generation` | 0 / 0 |
 | 2026-12-21 | ⚪ | [AI 變現案例盤點：27_e.e 台灣討論串（124 萬瀏覽）與 Raven 轉述 Deniz Sancar 8 種路徑（$514K 自述查核）](./notes/2026-12-21-27ee-ai-monetization-cases-taiwan-eval.md) | `ai-monetization`, `side-hustle`, `digital-product` | 0 / 0 |
 | 2026-12-20 | 🟢 | [Will 保哥《GitHub Next × Microsoft Research 釋出 PDD Kit（Proof-Driven Development）》評估：雙對抗審查、四級證據標籤與語言邊界](./notes/2026-12-20-will-fans-githubnext-pdd-kit-eval.md) | `formal-verification`, `proof-driven-development`, `github-next` | 1 / 1 |
-| 2026-12-20 | ⚪ | [少數派《2026 年個人淘寶店經營報告＆AI 輔助工作流》評估：口徑文件、本地確定性腳本與雙版本逐行對帳](./notes/2026-12-20-sspai-120090-ai-local-script-reconciliation-eval.md) | `workflow`, `data-reconciliation`, `local-script` | 0 / 0 |
-| 2026-12-20 | ⚪ | [Gary Hsieh（@romanticamaj）《awesome-hub-gh 雙語機器可讀 AI 工具索引家族（7 子表／378 工具）》評估：Schema v3 JSON 查詢與安全檢驗邊界](./notes/2026-12-20-romanticamaj-awesome-hub-gh-7-toolkits-eval.md) | `awesome-list`, `json-schema`, `open-source` | 0 / 0 |
-| 2026-12-20 | ⚪ | [NEILIA（@neilia.global）《Claude＋lemo-opuscar 99 種影片風格與 300+ 部 YT 實戰》評估：選題留存、台灣腔配音勘誤與授權邊界](./notes/2026-12-20-neilia-global-claude-lemo-opuscar-youtube-eval.md) | `claude-code`, `lemo-opuscar`, `youtube` | 0 / 0 |
-| 2026-12-20 | ⚪ | [Facebook 教學圖卡《在 ChatGPT／Codex 使用 3D 影片製作核心 Skills》評估：Blender Python＋Remotion 工具鏈與授權核實](./notes/2026-12-20-fb-3d-video-skills-codex-infographic-eval.md) | `3d-animation`, `blender`, `remotion` | 0 / 0 |
-| 2026-12-19 | ⚪ | [雷蒙三十（@raymond0917）《一人＋AI 做出五人專題新聞團隊（班森說 @bensonprobro）》評估：全公開資料彙整、策展判斷與內容轉影音工作流](./notes/2026-12-19-raymond0917-bensonprobro-one-person-ai-newsroom-eval.md) | `content-pipeline`, `solopreneur`, `video-workflow` | 0 / 0 |
-| 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](./notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
-| 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](./notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -201,6 +201,7 @@
 - 桌面AI互聊橋接：[三桌面AI本機互聊與檔案交接](./notes/2026-12-23-liishygo-desktop-agent-mutual-chat-eval.md)
 - CC12點新流程：[Boris 2026底ClaudeCode12點](./notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md)
 - 本機MCP辦公室：[本機MCP虛擬辦公室與輪詢坑](./notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md)
+- 標案平行評估案例：[AI分身小柳4案投標評估](./notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](./notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](./notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)
@@ -267,6 +268,7 @@
 - 蘇格拉底教學Skill：[Jane Street蘇格拉底Skill](./notes/2026-12-21-janestreet-socratic-tutor-skill-eval.md)
 - 離線語音工作室評估：[FireVoice離線語音與授權核對](./notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md)
 - 程式生CAD圖評估：[Opus5.6程式生DXF建築圖](./notes/2026-12-24-macaca-0325-claude-opus56-python-cad-dxf-eval.md)
+- 教材遊戲化案例：[龜山島職安六關闖關教材](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
 - 跨網情報與知識檢索：[Agent-Reach](./notes/2026-10-17-agent-reach-social-intelligence.md)、[XERJ Corpus Hub](./notes/2026-10-17-xerj-corpus-hub.md)、[Public APIs 免費 API 資源庫](./notes/2026-10-20-public-apis-free-open-resources.md)、[Gemini Notebook MCP 預覽評估](./notes/2026-11-07-gemini-notebook-official-api-mcp-preview.md)
@@ -356,6 +358,10 @@
 - 免費Sonnet5.6：[免費Sonnet5.6與遠端MCP核對](./notes/2026-12-23-poonce-claude-sonnet56-free-mcp-eval.md)
 - Token耗損思辨：[Token耗損與認知負荷辯論](./notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md)
 - HF行銷策略辨：[Higgsfield行銷策略與反例](./notes/2026-12-24-yihui-indie-higgsfield-marketing-indie-eval.md)
+- 零元隱私自動化：[LINE血壓辨識零元隱私架構](./notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md)
+- 品牌知識庫工作流：[KOOK品牌Wiki與公開隔離](./notes/2026-12-25-lifehacker-kook-living-brand-wiki-eval.md)
+- 單檔AI協作站：[Catlendar與JSON鏡像模式](./notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md)
+- 規格問答小工具：[brainstorm本機鬧鐘輪播](./notes/2026-12-25-lifehacker-timyang-class-break-timer-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](./notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](./notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](./notes/2026-10-17-moonlight-bilingual-paper-reader.md)
@@ -377,6 +383,7 @@
 - ChatGPT團隊分工：[ChatGPT多員工團隊分工](./notes/2026-12-06-playpcesor-chatgpt-ai-team-employees-workflow-eval.md)
 - Agent產品PM轉型：[Agent時代PM三重轉變](./notes/2026-12-06-woshipm-agent-era-pm-three-shifts-eval.md)
 - Threads演算法規則：[Meta Threads演算法拆解](./notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md)
+- 離線單檔工具：[ICD-10外傷快查離線案例](./notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md)
 <!-- END GENERATED: clusters -->
 
 ---
