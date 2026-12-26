@@ -327,9 +327,13 @@ tags:
         a = make_note(self.tmp, slug="2026-10-20-a")
         b = make_note(self.tmp, slug="2026-10-20-b")
         b.meta["short_title"] = "第二篇"
-        out = bi.render_clusters([a, b])
+        summary = bi.render_clusters([a, b])
+        self.assertIn("docs/CLUSTERS.md", summary)
+        self.assertIn("| 集群 1 |", summary)
+        self.assertIn("| 2 |", summary)
+        out = bi.render_clusters_doc([a, b])
         self.assertIn("**集群 1：", out)
-        self.assertIn("- 訊息傳輸：[測試短標題](./notes/2026-10-20-a.md)、[第二篇](./notes/2026-10-20-b.md)", out)
+        self.assertIn("- 訊息傳輸：[測試短標題](../notes/2026-10-20-a.md)、[第二篇](../notes/2026-10-20-b.md)", out)
         self.assertIn("**集群 4：", out)
         self.assertIn("*（尚無筆記）*", out)
 
@@ -386,16 +390,18 @@ tags:
         n.meta["cluster_role"] = "這是一個超過十二個字元的過長角色名稱"
         errs = vi.check_notes([n])
         self.assertTrue(any("cluster_role" in e and "超過上限" in e for e in errs), errs)
-        cat = bi.render_catalog()
-        self.assertIn("tools/build_index.py", cat)
-        self.assertEqual(vi.check_catalog_coverage("<!-- BEGIN GENERATED: catalog -->\n" + cat), [])
-        self.assertTrue(len(vi.check_catalog_coverage("<!-- BEGIN GENERATED: catalog -->\n")) > 0)
+        summary = "<!-- BEGIN GENERATED: catalog -->\n" + bi.render_catalog()
+        cat_doc = bi.render_catalog_doc()
+        self.assertIn("docs/CATALOG.md", summary)
+        self.assertIn("../tools/build_index.py", cat_doc)
+        self.assertEqual(vi.check_catalog_coverage(summary, cat_doc), [])
+        self.assertTrue(len(vi.check_catalog_coverage(summary, "")) > 0)
 
     def test_catalog_orders_mixed_case_document_names_consistently(self):
-        cat = bi.render_catalog()
+        cat = bi.render_catalog_doc()
         self.assertLess(
-            cat.index("(./docs/academic-bilingual-paper-reader-guide.md)"),
-            cat.index("(./docs/ARCHIVE_INDEX.md)"),
+            cat.index("(./academic-bilingual-paper-reader-guide.md)"),
+            cat.index("(./ARCHIVE_INDEX.md)"),
         )
 
     def test_stale_readme_detected(self):
@@ -432,6 +438,29 @@ tags:
             self.assertIn("docs/ARCHIVE_INDEX.md", stale_errs[0])
         finally:
             bi.ARCHIVE_INDEX_FILE = old
+
+    def test_stale_clusters_and_catalog_docs_detected(self):
+        n = make_note(self.tmp)
+        clusters_p = self.tmp / "CLUSTERS.md"
+        catalog_p = self.tmp / "CATALOG.md"
+        old_cl, old_ca = bi.CLUSTERS_FILE, bi.CATALOG_FILE
+        bi.CLUSTERS_FILE, bi.CATALOG_FILE = clusters_p, catalog_p
+        try:
+            self.assertEqual(len(vi.check_clusters_doc([n])), 1)
+            self.assertEqual(len(vi.check_catalog_doc([n])), 1)
+            clusters_p.write_text(bi.render_clusters_doc([n]), encoding="utf-8")
+            catalog_p.write_text(bi.render_catalog_doc([n]), encoding="utf-8")
+            self.assertEqual(vi.check_clusters_doc([n]), [])
+            self.assertEqual(vi.check_catalog_doc([n]), [])
+            clusters_p.write_text(clusters_p.read_text(encoding="utf-8") + "\ndrift\n", encoding="utf-8")
+            catalog_p.write_text(catalog_p.read_text(encoding="utf-8") + "\ndrift\n", encoding="utf-8")
+            self.assertIn("docs/CLUSTERS.md", vi.check_clusters_doc([n])[0])
+            self.assertIn("docs/CATALOG.md", vi.check_catalog_doc([n])[0])
+        finally:
+            bi.CLUSTERS_FILE, bi.CATALOG_FILE = old_cl, old_ca
+
+    def test_recent_index_limit_is_compact(self):
+        self.assertEqual(bi.RECENT_INDEX_LIMIT, 10)
 
     def test_control_chars_detected_and_whitespace_allowed(self):
         ok = {self.tmp / "ok.md": "正常繁體中文\t含 Tab 與 Emoji 🟢\r\n第二行\n"}

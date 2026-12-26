@@ -183,22 +183,30 @@ def check_links(texts: dict[Path, str]) -> list[str]:
     return errors
 
 
-def check_catalog_coverage(readme_text: str) -> list[str]:
+def check_catalog_coverage(readme_text: str, catalog_text: str | None = None) -> list[str]:
     errors = []
     if "<!-- BEGIN GENERATED: catalog -->" not in readme_text:
         errors.append("README.md: 缺少 <!-- BEGIN GENERATED: catalog --> 標記")
         return errors
+    if "docs/CATALOG.md" not in readme_text:
+        errors.append("README.md: 缺少指向 docs/CATALOG.md 的連結")
+    if catalog_text is None:
+        if not bi.CATALOG_FILE.exists():
+            return [*errors, "docs/CATALOG.md 不存在，請執行：python tools/build_index.py"]
+        catalog_text = bi.CATALOG_FILE.read_text(encoding="utf-8")
+    docs_dir = bi.REPO_ROOT / "docs"
     for p in sorted((bi.REPO_ROOT / "tools").glob("*.py")):
-        if not p.name.startswith("_") and f"./tools/{p.name}" not in readme_text:
-            errors.append(f"README.md: 產出物導覽漏列 tools/{p.name}")
-    for p in sorted((bi.REPO_ROOT / "docs").rglob("*.md")):
+        if not p.name.startswith("_") and f"../tools/{p.name}" not in catalog_text:
+            errors.append(f"docs/CATALOG.md: 產出物導覽漏列 tools/{p.name}")
+    for p in sorted(docs_dir.rglob("*.md")):
         rel_doc = p.relative_to(bi.REPO_ROOT).as_posix()
-        if f"./{rel_doc}" not in readme_text:
-            errors.append(f"README.md: 產出物導覽漏列 {rel_doc}")
+        rel_from_docs = p.relative_to(docs_dir).as_posix()
+        if f"./{rel_from_docs}" not in catalog_text:
+            errors.append(f"docs/CATALOG.md: 產出物導覽漏列 {rel_doc}")
     for p in sorted([*(bi.REPO_ROOT / "templates").glob("*.md"), *(bi.REPO_ROOT / "templates").glob("*/SKILL.md")]):
         rel_tpl = p.relative_to(bi.REPO_ROOT).as_posix()
-        if f"./{rel_tpl}" not in readme_text:
-            errors.append(f"README.md: 產出物導覽漏列 {rel_tpl}")
+        if f"../{rel_tpl}" not in catalog_text:
+            errors.append(f"docs/CATALOG.md: 產出物導覽漏列 {rel_tpl}")
     return errors
 
 
@@ -289,6 +297,26 @@ def check_archive_index(notes: list[bi.Note]) -> list[str]:
     return []
 
 
+def check_clusters_doc(notes: list[bi.Note]) -> list[str]:
+    if not bi.CLUSTERS_FILE.exists():
+        return ["docs/CLUSTERS.md 不存在，請執行：python tools/build_index.py"]
+    current = bi.CLUSTERS_FILE.read_text(encoding="utf-8")
+    expected = bi.render_clusters_doc(notes)
+    if current != expected:
+        return ["docs/CLUSTERS.md 自動產生區塊已過期，請執行：python tools/build_index.py"]
+    return []
+
+
+def check_catalog_doc(notes: list[bi.Note]) -> list[str]:
+    if not bi.CATALOG_FILE.exists():
+        return ["docs/CATALOG.md 不存在，請執行：python tools/build_index.py"]
+    current = bi.CATALOG_FILE.read_text(encoding="utf-8")
+    expected = bi.render_catalog_doc(notes)
+    if current != expected:
+        return ["docs/CATALOG.md 自動產生區塊已過期，請執行：python tools/build_index.py"]
+    return []
+
+
 CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
@@ -359,7 +387,9 @@ def main(argv: list[str] | None = None) -> int:
         *check_idless_checkboxes(notes, note_texts),
         *check_readme(notes),
         *check_archive_index(notes),
-        *check_catalog_coverage(texts[bi.README_FILE]),
+        *check_clusters_doc(notes),
+        *check_catalog_doc(notes),
+        *check_catalog_coverage(texts[bi.README_FILE], texts.get(bi.CATALOG_FILE)),
         *check_links(texts),
         *check_secrets(session_texts),  # 文件（含 Session 連結檢查）
         *check_secrets(scan, skip_labels=(SESSION_LINK_LABEL,)),  # 全部會提交的文字檔（docs/、assets/、tools/ 等）

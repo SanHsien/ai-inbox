@@ -34,7 +34,9 @@ def repo_today(now: dt.datetime | None = None) -> dt.date:
 NOTES_DIR = REPO_ROOT / "notes"
 README_FILE = REPO_ROOT / "README.md"
 ARCHIVE_INDEX_FILE = REPO_ROOT / "docs" / "ARCHIVE_INDEX.md"
-RECENT_INDEX_LIMIT = 30  # README.md 只顯示最新 30 篇，全庫歷史索引與已完成任務表拆至 docs/ARCHIVE_INDEX.md
+CLUSTERS_FILE = REPO_ROOT / "docs" / "CLUSTERS.md"
+CATALOG_FILE = REPO_ROOT / "docs" / "CATALOG.md"
+RECENT_INDEX_LIMIT = 10  # README.md 只顯示最新 10 篇，全庫歷史索引與已完成任務表拆至 docs/ARCHIVE_INDEX.md
 
 TASK_ID = r"T-\d{8}-\d{2}"
 PRIORITIES = ("高", "中", "低")
@@ -397,7 +399,7 @@ def render_archive_index(notes: list[Note]) -> str:
     out = [
         "# AI Inbox 全庫歷史索引與已結案任務（自動產生）",
         "",
-        "> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。",
+        f"> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 {RECENT_INDEX_LIMIT} 篇以節省 Agent 讀取 token。",
         "",
         f"## 1. 全庫分析筆記索引（共 {len(notes)} 篇，最新在前）",
         "",
@@ -490,8 +492,69 @@ CLUSTER_ROLES: dict[str, tuple[str, ...]] = {
 MAX_CLUSTER_ROLE_LEN = 12
 
 
+PHASE_ROADMAP_DOC = """---
+
+## 🛠️ 多 Agent 派工與驗收閉環流水線（Phase 1–4，已完成）
+
+目標：各 Agent 能自動互傳訊息，由指揮者開新 Session 派工、驗收。從全庫任務挑出 9 項分三階段落地；每項的可復用 Repo 與驗收標準見 [AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md) 第 1.3 節。
+
+實作集中在 **[SanHsien/agent-relay](https://github.com/SanHsien/agent-relay)**：協定規格（[SPEC.md](https://github.com/SanHsien/agent-relay/blob/main/SPEC.md)）、參考 CLI，以及全部 21 個相關 repo 的總目錄（各 repo README 也連回 agent-relay）。
+
+```text
+Phase 1 訊息通道   T-20261019-01  A2A 寄信協議與 CLI Mailbox
+                   T-20261019-02  dropoff/pickup 跨機器門鈴
+        │ 通道就緒
+        ▼
+Phase 2 派工契約   T-20261018-15  終端開新 Session（Windows 原生控制平面）
+                   T-20261017-31  跨 CLI 子代理派工契約
+                   T-20261019-08  交接單跨 Session 上下文同步
+                   T-20261019-07  集中庫打卡與簽出鎖
+                   T-20261018-16  額度感知分派與斷線續跑
+        │ 施工完成回報
+        ▼
+Phase 3 驗收閉環   T-20261018-18  強制 TDD 與執行期驗證
+                   T-20261017-32  雙軌回流升級除錯
+        │ 前三階段已完成（2026-10-20）
+        ▼
+Phase 4 檢討補強   T-20261021-03  Hermes 接成派工 runtime
+與補齊閉環         T-20261021-07  寄件者 SSH 簽章驗證＋senders 預設拒絕
+                   T-20261021-08  指定施工起點＋結構化回信
+                   T-20261021-05  結果分支回傳與指揮者驗收合併
+                   T-20261021-04  Codex runtime 實際派工
+                   T-20261021-09  並發／花費上限與防重跑
+                   T-20261021-10  relay status 總覽與心跳
+                   T-20261021-11  relay gc 清理
+        │ Phase 4 已完成（2026-10-21）；真兩台實測與 MiniMax 實測經維護者決定不執行
+```
+
+Phase 4 的前三階段檢討、缺口盤點與 DoD（每項都附反例）見 [Phase 4 計畫](../notes/2026-10-21-agent-relay-pipeline-phase4.md)。
+"""
+
+
 def render_clusters(notes: list[Note]) -> str:
-    out = ["全庫筆記圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：", ""]
+    """README.md 精簡集群計數摘要；完整圖譜見 docs/CLUSTERS.md。"""
+    out = [
+        f"> 完整四大主題知識圖譜（共 {len(notes)} 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。",
+        "",
+        "| 集群 | 主題 | 篇數 |",
+        "| :---: | :--- | :---: |",
+    ]
+    for key, name in CLUSTERS.items():
+        count = sum(1 for n in notes if n.meta.get("cluster") == key)
+        out.append(f"| 集群 {key} | {name} | {count} |")
+    return "\n".join(out) + "\n"
+
+
+def render_clusters_doc(notes: list[Note]) -> str:
+    """完整四大主題集群知識圖譜（存於 docs/CLUSTERS.md，由 build_index.py 自動產生）。"""
+    out = [
+        "# AI Inbox 核心知識圖譜與四大主題集群（自動產生）",
+        "",
+        "> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。",
+        "",
+        f"全庫筆記（共 {len(notes)} 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：",
+        "",
+    ]
     for key, name in CLUSTERS.items():
         out.append(f"**集群 {key}：{name}**")
         roles: dict[str, list[Note]] = {}
@@ -502,13 +565,16 @@ def render_clusters(notes: list[Note]) -> str:
                 roles.setdefault(n.meta.get("cluster_role") or "其他", []).append(n)
         roles = {r: members for r, members in roles.items() if members}
         for role, members in roles.items():
-            links = "、".join(f"[{_cell(n.meta.get('short_title') or n.meta.get('title', n.slug))}]({n.link})"
-                             for n in members)
+            links = "、".join(
+                f"[{_cell(n.meta.get('short_title') or n.meta.get('title', n.slug))}](../notes/{n.path.name})"
+                for n in members
+            )
             out.append(f"- {role}：{links}")
         if not roles:
             out.append("- *（尚無筆記）*")
         out.append("")
-    return "\n".join(out)
+    out.append(PHASE_ROADMAP_DOC.rstrip("\n"))
+    return "\n".join(out) + "\n"
 
 
 def _extract_py_summary(path: Path) -> str:
@@ -544,9 +610,15 @@ def _catalog_path_order(path: Path) -> tuple[str, str]:
     return name.casefold(), name
 
 
-def render_catalog(notes: list[Note] | None = None) -> str:
+GENERATED_DOC_TITLES = {
+    "ARCHIVE_INDEX.md": "AI Inbox 全庫歷史索引與已結案任務（自動產生）",
+    "CLUSTERS.md": "AI Inbox 核心知識圖譜與四大主題集群（自動產生）",
+    "CATALOG.md": "AI Inbox 全庫工具與產出物導覽（自動產生）",
+}
+
+
+def _collect_catalog_items() -> tuple[list[Path], list[Path], list[Path], list[tuple[str, str]]]:
     tools_dir = REPO_ROOT / "tools"
-    tests_dir = REPO_ROOT / "tests"
     docs_dir = REPO_ROOT / "docs"
     templates_dir = REPO_ROOT / "templates"
     assets_dir = REPO_ROOT / "assets"
@@ -557,34 +629,11 @@ def render_catalog(notes: list[Note] | None = None) -> str:
         key=lambda p: (core_order.index(p.name) if p.name in core_order else 99, p.name),
     )
 
-    out = [
-        f"### 1. CLI 工具與驗證器（`tools/`，共 {len(tool_files)} 支）",
-        "| 腳本 | 用途 | 對應測試 |",
-        "| :--- | :--- | :--- |",
-    ]
-    for p in tool_files:
-        rel_tool = f"./tools/{p.name}"
-        summary = _cell(_extract_py_summary(p))
-        test_file = tests_dir / f"test_{p.stem}.py"
-        if not test_file.exists():
-            test_file = tests_dir / "test_inbox.py"
-        rel_test = f"./tests/{test_file.name}"
-        out.append(f"| [`tools/{p.name}`]({rel_tool}) | {summary} | [`tests/{test_file.name}`]({rel_test}) |")
-
-    doc_files = sorted(docs_dir.rglob("*.md"), key=_catalog_path_order)
-    out += [
-        "",
-        f"### 2. 技術規範與實測報告（`docs/`，共 {len(doc_files)} 份）",
-        f"<details><summary>展開查看全部 {len(doc_files)} 份技術規範與實測報告</summary>",
-        "",
-        "| 文件路徑 | 主題 |",
-        "| :--- | :--- |",
-    ]
-    for p in doc_files:
-        rel_doc = p.relative_to(REPO_ROOT).as_posix()
-        title = _cell(_extract_md_title(p))
-        out.append(f"| [`{rel_doc}`](./{rel_doc}) | {title} |")
-    out += ["", "</details>"]
+    doc_set = set(docs_dir.rglob("*.md"))
+    for gen_file in (ARCHIVE_INDEX_FILE, CLUSTERS_FILE, CATALOG_FILE):
+        if gen_file.parent == docs_dir:
+            doc_set.add(gen_file)
+    doc_files = sorted(doc_set, key=_catalog_path_order)
 
     tpl_files = sorted(
         [*templates_dir.glob("*.md"), *templates_dir.glob("*/SKILL.md")], key=_catalog_path_order
@@ -604,15 +653,75 @@ def render_catalog(notes: list[Note] | None = None) -> str:
                 target = next((f for f in files if f.is_file()), d)
             rel_asset = target.relative_to(REPO_ROOT).as_posix()
             asset_entries.append((d.name, rel_asset))
+    return tool_files, doc_files, tpl_files, asset_entries
+
+
+def render_catalog(notes: list[Note] | None = None) -> str:
+    """README.md 精簡產出物數量摘要；完整清冊見 docs/CATALOG.md。"""
+    tool_files, doc_files, tpl_files, asset_entries = _collect_catalog_items()
+    out = [
+        f"> 完整工具、技術規範、範本與互動資產清冊已拆分至 [`docs/CATALOG.md`](./docs/CATALOG.md)（歷史筆記與已結案任務見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。",
+        "",
+        "| 類別 | 目錄 | 數量 | 說明 |",
+        "| :--- | :--- | :---: | :--- |",
+        f"| CLI 工具與驗證器 | `tools/` | {len(tool_files)} 支 | 任務 CLI、索引建置、契約驗證與各項審計腳本 |",
+        f"| 技術規範與實測報告 | `docs/` | {len(doc_files)} 份 | 含自動產生索引與各項架構規格／證據報告 |",
+        f"| Prompt 與 Skill 範本 | `templates/` | {len(tpl_files)} 份 | 可重用分析模板、Skill 與工作流範本 |",
+        f"| 互動展示與擴充資產 | `assets/` | {len(asset_entries)} 組 | 互動網頁展示、編輯器與外掛資產 |",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def render_catalog_doc(notes: list[Note] | None = None) -> str:
+    """全庫工具、文件、範本與資產完整導覽（存於 docs/CATALOG.md，由 build_index.py 自動產生）。"""
+    tests_dir = REPO_ROOT / "tests"
+    docs_dir = REPO_ROOT / "docs"
+    tool_files, doc_files, tpl_files, asset_entries = _collect_catalog_items()
+
+    out = [
+        "# AI Inbox 全庫工具與產出物導覽（自動產生）",
+        "",
+        "> 本檔由 `python tools/build_index.py` 自動產生，禁止手改。`README.md` 只保留數量摘要與已獨立倉庫表以節省 Agent 讀取 token。",
+        "",
+        f"## 1. CLI 工具與驗證器（`tools/`，共 {len(tool_files)} 支）",
+        "",
+        "| 腳本 | 用途 | 對應測試 |",
+        "| :--- | :--- | :--- |",
+    ]
+    for p in tool_files:
+        rel_tool = f"../tools/{p.name}"
+        summary = _cell(_extract_py_summary(p))
+        test_file = tests_dir / f"test_{p.stem}.py"
+        if not test_file.exists():
+            test_file = tests_dir / "test_inbox.py"
+        rel_test = f"../tests/{test_file.name}"
+        out.append(f"| [`tools/{p.name}`]({rel_tool}) | {summary} | [`tests/{test_file.name}`]({rel_test}) |")
 
     out += [
         "",
-        f"### 3. 可重用 Prompt 與 Skill 範本（`templates/`，共 {len(tpl_files)} 份）及互動展示（`assets/`，共 {len(asset_entries)} 組）",
+        f"## 2. 技術規範與實測報告（`docs/`，共 {len(doc_files)} 份）",
+        "",
+        "| 文件路徑 | 主題 |",
+        "| :--- | :--- |",
+    ]
+    for p in doc_files:
+        rel_doc = p.relative_to(REPO_ROOT).as_posix()
+        rel_from_docs = p.relative_to(docs_dir).as_posix()
+        if p.exists():
+            title = _cell(_extract_md_title(p))
+        else:
+            title = _cell(GENERATED_DOC_TITLES.get(p.name, p.stem))
+        out.append(f"| [`{rel_doc}`](./{rel_from_docs}) | {title} |")
+
+    out += [
+        "",
+        f"## 3. 可重用 Prompt 與 Skill 範本（`templates/`，共 {len(tpl_files)} 份）及互動展示（`assets/`，共 {len(asset_entries)} 組）",
+        "",
         "- **範本（`templates/`）**：" + " ｜ ".join(
-            f"[{_cell(_extract_md_title(p))}](./{p.relative_to(REPO_ROOT).as_posix()})" for p in tpl_files
+            f"[{_cell(_extract_md_title(p))}](../{p.relative_to(REPO_ROOT).as_posix()})" for p in tpl_files
         ),
         "- **互動展示與擴充資產（`assets/`）**：" + " ｜ ".join(
-            f"[`{name}`](./{rel_path})" for name, rel_path in asset_entries
+            f"[`{name}`](../{rel_path})" for name, rel_path in asset_entries
         ),
     ]
     return "\n".join(out) + "\n"
@@ -648,31 +757,39 @@ def main(argv: list[str]) -> int:
     ensure_utf8_stdout()
     import argparse
 
-    parser = argparse.ArgumentParser(description="從 notes/ 重產 README.md 的任務表、文章索引與知識圖譜")
-    parser.add_argument("--check", action="store_true", help="只檢查 README 是否過期，不寫檔（過期時 exit 1）")
+    parser = argparse.ArgumentParser(description="從 notes/ 重產 README.md 與 docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md")
+    parser.add_argument("--check", action="store_true", help="只檢查 README 與自動產生索引是否過期，不寫檔（過期時 exit 1）")
     args = parser.parse_args(argv)  # 先解析：--help 只印說明，不可重寫 README
     notes = load_notes()
-    archive_expected = render_archive_index(notes)
-    archive_current = ARCHIVE_INDEX_FILE.read_text(encoding="utf-8") if ARCHIVE_INDEX_FILE.exists() else ""
+    generated_docs = (
+        (ARCHIVE_INDEX_FILE, render_archive_index(notes)),
+        (CLUSTERS_FILE, render_clusters_doc(notes)),
+        (CATALOG_FILE, render_catalog_doc(notes)),
+    )
+    stale_docs = []
     changed = False
-    if not args.check and archive_current != archive_expected:
-        ARCHIVE_INDEX_FILE.write_text(archive_expected, encoding="utf-8", newline="\n")
-        changed = True
+    for path, expected_doc in generated_docs:
+        current_doc = path.read_text(encoding="utf-8") if path.exists() else ""
+        if current_doc != expected_doc:
+            stale_docs.append(path.relative_to(REPO_ROOT).as_posix())
+            if not args.check:
+                path.write_text(expected_doc, encoding="utf-8", newline="\n")
+                changed = True
     current = README_FILE.read_text(encoding="utf-8")
     expected = build_readme(current, notes)
     if args.check:
-        if current != expected or archive_current != archive_expected:
-            print("[FAIL] README.md 或 docs/ARCHIVE_INDEX.md 自動產生區塊已過期，請執行：python tools/build_index.py")
+        if current != expected or stale_docs:
+            print("[FAIL] README.md 或 docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md 自動產生區塊已過期，請執行：python tools/build_index.py")
             return 1
-        print("[PASS] README.md 與 docs/ARCHIVE_INDEX.md 皆與 notes/ 同步。")
+        print("[PASS] README.md 與 docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md 皆與 notes/ 同步。")
         return 0
     if current != expected:
         README_FILE.write_text(expected, encoding="utf-8", newline="\n")
         changed = True
     if changed:
-        print("[*] README.md 與 docs/ARCHIVE_INDEX.md 已更新。")
+        print("[*] README.md 與 docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md 已更新。")
     else:
-        print("[*] README.md 與 docs/ARCHIVE_INDEX.md 已是最新。")
+        print("[*] README.md 與 docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md 已是最新。")
     return 0
 
 

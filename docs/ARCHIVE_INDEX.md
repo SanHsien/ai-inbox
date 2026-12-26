@@ -1,6 +1,6 @@
 # AI Inbox 全庫歷史索引與已結案任務（自動產生）
 
-> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 30 篇以節省 Agent 讀取 token。
+> 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
 ## 1. 全庫分析筆記索引（共 342 篇，最新在前）
 

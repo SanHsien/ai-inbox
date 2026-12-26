@@ -378,7 +378,9 @@ class Snapshot:
 
 def entry_files(slug: str, entry: dict) -> list[str]:
     """這次入帳寫入的檔案（相對 repo 根目錄）：紀錄檔與新報告。"""
-    return [f"{rl.REVIEWS_DIRNAME}/{slug}.json", entry["report"]] + ([f"notes/{slug}.md", "docs/ARCHIVE_INDEX.md"] if entry.get("revision") else [])
+    return [f"{rl.REVIEWS_DIRNAME}/{slug}.json", entry["report"]] + (
+        [f"notes/{slug}.md", "docs/ARCHIVE_INDEX.md", "docs/CLUSTERS.md"] if entry.get("revision") else []
+    )
 
 
 def ingest(slug: str, report_text: str, reviewer: str, lane: str, role: str, scopes: list[str], sha: str,
@@ -677,7 +679,7 @@ def accept_review(order, report, reviewer, revised, root, snapshot, source_ref="
     if rl.content_hash(before) != order.sha:
         raise PipelineError("審查期間筆記已變更，結果作廢")
     local = Snapshot(root)
-    for name in (rel, "README.md", "docs/ARCHIVE_INDEX.md"):
+    for name in (rel, "README.md", "docs/ARCHIVE_INDEX.md", "docs/CLUSTERS.md"):
         local.track(name)
     revision = None
     try:

@@ -8,13 +8,13 @@
 
 ```text
 notes/YYYY-MM-DD-<slug>.md   ★ 唯一資料來源（筆記分析 + 待辦任務狀態）
-  ├── tools/build_index.py  ──▶ README.md（Active Queue + 最近 30 篇）+ docs/ARCHIVE_INDEX.md（全庫歷史）
+  ├── tools/build_index.py  ──▶ README.md（Active Queue + 最近 10 篇 + 摘要）+ docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md
   ├── tools/verify_inbox.py ──▶ 契約驗證（格式、ID 唯一、連結、機密、家目錄、DoD 產出檔、審查紀錄）
   ├── tools/task_cli.py     ──▶ next / show / claim / complete / close（優先使用，勿手改狀態行）
   └── tools/review_pipeline.py ─▶ 獨立審查派工（queue / prompt / run / ingest），紀錄存 reviews/
 ```
 
-- `README.md` 的 `<!-- BEGIN GENERATED -->` 區塊與 `docs/ARCHIVE_INDEX.md` 一律由 `tools/build_index.py` 產生，禁止手改。
+- `README.md` 的 `<!-- BEGIN GENERATED -->` 區塊與 `docs/{ARCHIVE_INDEX,CLUSTERS,CATALOG}.md` 一律由 `tools/build_index.py` 產生，禁止手改。
 - `ROADMAP.md` 是後續工作單一真相源；完成或新增工作時同一個 commit 更新。
 - 已獨立移出的專案工具不放本 repo：`health-bank-toolkit`、`code-as-video-studio`、`sticker-forge`、`claude-context-audit`、`agent-safety-checks`、`zhtw-vocab-guard`。
 
