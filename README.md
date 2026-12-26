@@ -39,14 +39,14 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 344 項任務：🔴 未做 0／🟡 進行中 0／🟢 已做 245／⚪ 不做 99
+> 共 345 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 245／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
 
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| *（目前沒有未完成任務）* | - | - | - | - | - | - |
+| `T-20261226-01` | 🔴 未做 | 低 | 以 Clean-Room 方式（不複製 `aicut.mov`／`kevintsai1202/ai-video-advisor` 專有程式碼與權重）設計並實作本機離線《AI 剪輯工作流選型診斷器》 | `C:\GitHub\ai-inbox\assets\ai-video-workflow-advisor\`（或維護者指定之獨立 repo），附 `README.md` 註明靈感來源、授權區隔與引用基準；**動工前須由維護者確認存放位置與是否需要**。 | [2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval](./notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md) | 2026-12-26 |
 
 ### 🟢 已做（245 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -58,7 +58,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 345 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 346 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -69,9 +69,9 @@
 | 2026-12-26 | ⚪ | [Dennysora《YubiKey＋PQC 兩層套娃、Bitwarden、git-crypt 與 AI Bot 機密管理》貼文查證與風險評估](./notes/2026-12-26-dennysora-yubikey-pqc-bitwarden-ai-bot-security-eval.md) | `yubikey`, `bitwarden`, `git-crypt` | 0 / 0 |
 | 2026-12-26 | ⚪ | [林鼎淵（@deanlin5288）4 款自製 AI 工作流工具評估：auto-edit-workspace、data-deidentification、multicam-recorder 與雙倉庫靜態掃描](./notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md) | `video-editing`, `hyperframes`, `pii-redaction` | 0 / 0 |
 | 2026-12-26 | ⚪ | [訊馳（@chi.xun）《Muse 接 LINE 事件快速觸發版》評估：SSH 5 秒長輪詢實況、延遲自承落差與官方 Webhook 防線缺口](./notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) | `line-messaging-api`, `webhook`, `long-polling` | 0 / 0 |
+| 2026-12-26 | 🔴 | ⏳ 待獨立審查｜[AI Cut Movie（aicut.mov/advisor/）原始碼分析、授權盤點與自建 Clean-Room 剪輯路線診斷器評估](./notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md) | `video-editing`, `advisor`, `hyperframes` | 0 / 1 |
 | 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
 | 2026-12-25 | ⚪ | [Tonny Liu（@tonnylotus）《AI 分身「小柳」投標評估》案例評估：標案平行決策單流程與自評「九成」風險指標之證據邊界](./notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md) | `bidding-evaluation`, `multi-agent`, `parallel-workflow` | 0 / 0 |
-| 2026-12-25 | ⚪ | [偉剛《台灣 ICD-10 外傷代碼快查》案例評估：單檔離線人體圖、資料／規則／入口分離排查與不預選防呆設計](./notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md) | `codex`, `offline-html`, `medical-coding` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -79,12 +79,12 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 345 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 346 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 126 |
-| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 76 |
+| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 77 |
 | 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 116 |
 | 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 27 |
 <!-- END GENERATED: clusters -->
