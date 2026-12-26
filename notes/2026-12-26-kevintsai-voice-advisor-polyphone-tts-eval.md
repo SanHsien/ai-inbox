@@ -11,12 +11,14 @@ author: "凱文大叔教你寫程式 (@kevintsai1202)"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: full
 source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 5
 source_review_note: "2026-12-26 透過已登入瀏覽器完整讀取主貼文（122235006248471257，2026-12-23 11:47，16 互動／3 留言／7 分享）、1/1 張資訊圖卡全文與全部留言（3 則頂層留言含展開之隱藏留言，加 2 則巢狀回覆，共 5 則）。另透過 GitHub API 與淺層 clone 對 kevintsai1202/voice-advisor@b1e4438 執行 verify_agent_skill_pack_safety.py 靜態掃描（PASS，39/39 檔），並檢閱 README.md、SKILL.md、method.md、va.py、va_audio.py、calibration.json 與資料表筆數（未於本機重跑 TTS 音檔評測）。"
-status: archived
+status: pending
 cluster: 2
 cluster_role: "中文破音字把關"
 short_title: "voice-advisor破音字驗證"
@@ -36,7 +38,7 @@ tags:
 - **來源貼文**：[Facebook `凱文大叔教你寫程式`（`122235006248471257`）](https://www.facebook.com/permalink.php?story_fbid=pfbid02e3WZVhweUC8MuCbZY3ba2AdZEo9nSSxwVyvtoAt5Q8QWiHkuexzz2RCwmD96b8ESl&id=61564137718583)（`2026-12-23 11:47`，`16` 互動／`3` 留言／`7` 分享；含 `1` 張資訊圖卡）
 - **開源倉庫**：[`kevintsai1202/voice-advisor`](https://github.com/kevintsai1202/voice-advisor)（**`MIT`**、`7`★／`2` forks、`0` open issues、`31` 檔案、HEAD `b1e4438ffcf4f73710634f87571f46e221472910`、建倉／推送 `2026-12-23`）
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（靜態掃描 **`PASS`**、程式碼工程品質高，且方法論極具參考價值；暫不擅自全域安裝，留作後續中文配音／`code-as-video` 旁白管線按需選用）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：已建立個人 fork `SanHsien/voice-advisor`，其 `va_audio.py` 仍寫死 CPU INT8 且尚未接入既有中文旁白影片管線，改開 `T-20261227-01` 補齊 CUDA 加速與整合規格）
 - **相關交叉參照**：
   - [`notes/2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md`](2026-12-14-luckyday-films-muse-tts-1098-voices-taiwan-accent-eval.md)（台灣口音 TTS 與 Muse 配音評估）
   - [`notes/2026-12-23-fabwaseem-firevoice-offline-tts-eval.md`](2026-12-23-fabwaseem-firevoice-offline-tts-eval.md)（離線 TTS 工具評估）
@@ -83,6 +85,14 @@ tags:
 
 ---
 
-## 3. 歸檔決議
+## 3. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：屬於品質極高、誠實揭露侷限且靜態安檢 `PASS` 的 `MIT` 台灣中文配音 QA 技能；其「**非詞同音代表字 `model.align()`＋扣除靜音偏置**」做法可直接解決本 repo 既有影片旁白轉寫 QA 盲區。後續若有中文旁白自動化產製需求，建議直接以獨立 venv 按需試用並核對 `VOICE_ADVISOR_HOME` 持久化路徑，暫不全域安裝。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：個人 fork [`SanHsien/voice-advisor`](https://github.com/SanHsien/voice-advisor)（`MIT`）已存在且其 `ROADMAP.md` 近期為空，而 `va_audio.py` 仍寫死 CPU INT8（每句 `15–20` 秒），尚未善用本機 NVIDIA GPU CUDA 加速，亦未與既有中文旁白影片管線（`video-autopilot-kit`／`code-as-video-studio`）定義低耦合驗證掛勾。重啟並開立高優先級任務直接補齊。
+
+- [ ] **`T-20261227-01`**｜**[優先級：高]** 為 `SanHsien/voice-advisor` 補上可選 CUDA 推論（含安全 CPU 回退）並整理中文旁白影片管線接入規格
+  - **目標範圍**：`SanHsien/voice-advisor`（`skills/voice-advisor/scripts/va_audio.py`、`va.py` 與測試檔）＋對接 `SanHsien/video-autopilot-kit`／`SanHsien/code-as-video-studio` 之旁白 QA 整合說明
+  - **具體做法**：
+    1. 參考 `ai-inbox/tools/video_transcript.py` 的 `_register_cuda_dlls()` 與安全回退模式，為 `va_audio.py`／`va.py` 新增 `--device auto|cuda|cpu`（預設 `auto`，無 CUDA 或驅動不符時自動降回 `cpu`＋`int8` 並印出明確提示）。
+    2. 在本機 Windows 11 環境以合成測試音檔與 `tools/holdout.json` 樣本實跑 CPU vs CUDA 對照，驗證 `margin` 分數偏差與 `pass/review/fail` 裁決一致性，記錄單句平均耗時提升幅度。
+    3. 補寫獨立 venv 呼叫與 `VOICE_ADVISOR_HOME` 持久化路徑範本，說明如何在 `video-autopilot-kit`／`code-as-video-studio` 旁白合成後串接單向只讀審核（預設不自動重抽付費 TTS，避免無上限消耗額度），並於 `SanHsien/voice-advisor` 標註上游出處與修改點。
+  - **驗收標準（DoD）**：`SanHsien/voice-advisor` 新增 `--device` 參數與單元／冒煙測試通過，實測紀錄明載 CPU vs CUDA 耗時與裁決一致率，且不觸發全域安裝或未授權付費 TTS 呼叫。

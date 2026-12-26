@@ -17,12 +17,14 @@ author: "林鼎淵 (@deanlin5288)"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-26 透過未登入瀏覽器完整讀取父貼文（@outerspaceleo/DhXO9tRx9Op）、本則回覆貼文（@deanlin5288/DhXgM9FGrui，9,021 瀏覽／85 讚／12 轉發／198 分享）與 YouTube 連結預覽縮圖；數秒後出現無關閉按鈕登入彈窗，無法捲動確認是否有隱藏回覆（DOM 無留言數或展開字樣）。另已查驗 4 個 GitHub 倉庫 API、2 個網頁工具 HTTP／外連特徵、YouTube 6XuU0K1WHOk 說明欄與中繼資料（該片無官方或自動字幕軌，未下載轉寫），並對 multicam-recorder@72f6db3 與 auto-edit-workspace@605b9f5 執行 verify_agent_skill_pack_safety.py --pack 靜態掃描。"
-status: archived
+status: pending
 cluster: 2
 cluster_role: "口播剪輯工作流"
 short_title: "林鼎淵4款AI創作工作流工具"
@@ -41,7 +43,7 @@ tags:
 - **來源貼文**：[Threads `@deanlin5288`（`DhXgM9FGrui`）](https://www.threads.com/@deanlin5288/post/DhXgM9FGrui)（原短網址 [`threads.com/share/FQ2NpShU7`](https://www.threads.com/share/FQ2NpShU7)；回覆 `@outerspaceleo` 提問「你們想拿 AI 來做什麼酷事情呢？」；`2026-12-25 17:54 UTC+8`，`9,021` 瀏覽／`85` 讚／`12` 轉發／`198` 分享）
 - **伴隨影片**：[`工程師下班有約` — `6XuU0K1WHOk`](https://youtu.be/6XuU0K1WHOk)（`2026-12-01`，`18:43`，`5,595` 觀看；無內建字幕軌）＋配套文章 [`minimax-code-ai-video-editing`](https://deanlin.net/blog/202611/minimax-code-ai-video-editing/)（HTTP `200`）
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（作者開源品質極高，尤以 `auto-edit-workspace` 與 `data-deidentification` 最具借鏡價值；但本機已有獨立影音／隱私工具鏈，暫不搬運安裝，僅歸檔存參與留存掃描紀錄）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：`data-deidentification` 尚未做全庫靜態掃描，且其台灣個資規則／PDF 文字重建／Excel `sharedStrings.xml` 清除與 `auto-edit-workspace` 七停點契約可直接對照 `health-bank-toolkit`、`agent-safety-checks` 與 `video-autopilot-kit`，開立 `T-20261227-05`）
 - **相關交叉參照**：
   - [`notes/2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md`](2026-12-06-deanlin-git-worktree-agent-skills-collab-eval.md)（同作者 Git Worktree × Agent Skills 協作筆記）
   - [`notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md`](2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)（`HyperFrames` vs `Remotion` 實測與遙測關閉參數）
@@ -86,6 +88,14 @@ tags:
 
 ---
 
-## 3. 歸檔決議
+## 3. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：作者 4 款工具均採 `MIT` 授權、結構嚴謹且高度契合台灣開發與創作場景；本次僅完成盤點、雙庫掃描與授權／平台差異核對，未安裝至本機亦未新增無授權待辦。若後續欲試用 `data-deidentification` 或參考 `auto-edit-workspace` 之 7 停點設計，建議先針對 `data-deidentification` 補跑全庫掃描，且 `auto-edit-workspace` 改搭非中國 Agent 並跳過 `curl|bash` 步驟。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：跨 repo 盤點顯示本機已維護多條台灣在地文件／畫面去識別化防線（`SanHsien/health-bank-toolkit`、`SanHsien/agent-safety-checks` 的 `screen_privacy.py`）與口播剪輯管線（`SanHsien/video-autopilot-kit`），而原評估僅對 `multicam-recorder` 與 `auto-edit-workspace` 跑了全庫安全掃描，尚未對 `dean9703111/data-deidentification`（`MIT`）補掃，也未將其 9 類台灣個資規則／PDF 文字重建／Excel `sharedStrings.xml` 清除與 `auto-edit-workspace` 7 停點契約拿來和既有專案逐項比對缺口。重啟並開立唯讀對照與缺口盤點任務。
+
+- [ ] **`T-20261227-05`**｜**[優先級：中]** 補跑 `data-deidentification` 全庫安全掃描，並產出台灣個資脫敏缺口矩陣與 `auto-edit-workspace` 七停點對照報告
+  - **目標範圍**：本庫 `docs/` 新增安全掃描與對照報告（例如 `docs/tw-pii-redaction-and-video-checkpoints-gap-audit.md`）；唯讀檢閱 `dean9703111/data-deidentification`、`SanHsien/health-bank-toolkit`、`SanHsien/agent-safety-checks` 與 `SanHsien/video-autopilot-kit`
+  - **具體做法**：
+    1. 淺層 clone `dean9703111/data-deidentification`（停用 hooks 與 symlinks），執行 `verify_agent_skill_pack_safety.py --pack` 全庫掃描與人工複核 `REVIEW`／`UNSCANNED` 項目（完成即刪除暫存 clone）。
+    2. 僅使用**合成假資料**（嚴禁使用真實個資），比對 `data-deidentification` 的 9 類台灣個資規則、PDF 文字重建與 Excel `sharedStrings.xml` 清除能力，與 `health-bank-toolkit`、`agent-safety-checks/screen_privacy.py` 的現行覆蓋率與繞過邊界（含跳脫字串、PDF 隱藏層與試算表共用字串表）。
+    3. 比對 `auto-edit-workspace` 的 7 道人工停點契約（剪輯清單→構圖→分鏡表→預覽→剪輯台→配樂→補錄台）與 `SanHsien/video-autopilot-kit` 現行流程，列出可直接複用的停點 JSON／Markdown 契約與 Windows 端欠缺之輸出前畫面隱私檢查補齊建議（標註原作者與 MIT／CC BY 4.0 出處）。
+  - **驗收標準（DoD）**：報告包含 `data-deidentification` 精確 SHA 與掃描統計、合成假資料對照表（零真實個資）、明確的「採納／補丁／不搬運」決策表，且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`。

@@ -6,15 +6,15 @@
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
-| 2026-12-26 | ⚪ | [Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估：官方規格基準核對、原生音視閉環、carl-3d-ppt 與 MOV2RIG 安全掃描](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md) | `openai`, `gpt-6-3-astra`, `persistent-mode` | 0 / 0 |
+| 2026-12-26 | 🔴 | [Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估：官方規格基準核對、原生音視閉環、carl-3d-ppt 與 MOV2RIG 安全掃描](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md) | `openai`, `gpt-6-3-astra`, `persistent-mode` | 0 / 1 |
 | 2026-12-26 | ⚪ | [suki_bb22《AI9app × Antigravity 短劇續貼》補驗：官方定價拆解、Meta AI 報價勘誤與 Skill 安全掃描](../notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md) | `ai-video`, `ai9app`, `seedance` | 0 / 0 |
 | 2026-12-26 | ⚪ | [維護者實測紀錄：Muse 兩段式提示詞手搓「九宮格分鏡提示詞＋拼圖切割批次 ZIP／高清工具站」評估](../notes/2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) | `muse-bot`, `meta-muse`, `nine-grid` | 0 / 0 |
-| 2026-12-26 | ⚪ | [凱文大叔《voice-advisor》中文破音字配音把關技能評估：Whisper 強制對齊聲學評分、安全掃描與實測邊界](../notes/2026-12-26-kevintsai-voice-advisor-polyphone-tts-eval.md) | `tts`, `polyphone`, `zh-tw` | 0 / 0 |
+| 2026-12-26 | 🔴 | [凱文大叔《voice-advisor》中文破音字配音把關技能評估：Whisper 強制對齊聲學評分、安全掃描與實測邊界](../notes/2026-12-26-kevintsai-voice-advisor-polyphone-tts-eval.md) | `tts`, `polyphone`, `zh-tw` | 0 / 1 |
 | 2026-12-26 | ⚪ | [凱文大叔《immersive-web-skills》沉浸式網頁技能包評估：純文件安全掃描、捲動防禦閘門與視覺風格落差](../notes/2026-12-26-kevintsai-immersive-web-skills-eval.md) | `immersive-web`, `gsap`, `scrolltrigger` | 0 / 0 |
 | 2026-12-26 | 🔴 | [凱文大叔 8 則 AI 剪輯 Reels 彙整：轉場紀律、12 種程式化片頭原理與 25 種 VFX 預覽（含待辦 T-20261226-02）](../notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md) | `video-editing`, `remotion`, `code-as-video` | 0 / 1 |
-| 2026-12-26 | ⚪ | [Google Gemini DemoLab（google-gemini/demolab）評估：4 大官方 Demo 技能拆解、安全掃描、Nano Banana 3 官方定價與混裝衝突警示](../notes/2026-12-26-google-gemini-demolab-4-skills-eval.md) | `google-gemini`, `demolab`, `agent-skills` | 0 / 0 |
+| 2026-12-26 | 🔴 | [Google Gemini DemoLab（google-gemini/demolab）評估：4 大官方 Demo 技能拆解、安全掃描、Nano Banana 3 官方定價與混裝衝突警示](../notes/2026-12-26-google-gemini-demolab-4-skills-eval.md) | `google-gemini`, `demolab`, `agent-skills` | 0 / 1 |
 | 2026-12-26 | ⚪ | [Dennysora《YubiKey＋PQC 兩層套娃、Bitwarden、git-crypt 與 AI Bot 機密管理》貼文查證與風險評估](../notes/2026-12-26-dennysora-yubikey-pqc-bitwarden-ai-bot-security-eval.md) | `yubikey`, `bitwarden`, `git-crypt` | 0 / 0 |
-| 2026-12-26 | ⚪ | [林鼎淵（@deanlin5288）4 款自製 AI 工作流工具評估：auto-edit-workspace、data-deidentification、multicam-recorder 與雙倉庫靜態掃描](../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md) | `video-editing`, `hyperframes`, `pii-redaction` | 0 / 0 |
+| 2026-12-26 | 🔴 | [林鼎淵（@deanlin5288）4 款自製 AI 工作流工具評估：auto-edit-workspace、data-deidentification、multicam-recorder 與雙倉庫靜態掃描](../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md) | `video-editing`, `hyperframes`, `pii-redaction` | 0 / 1 |
 | 2026-12-26 | ⚪ | [訊馳（@chi.xun）《Muse 接 LINE 事件快速觸發版》評估：SSH 5 秒長輪詢實況、延遲自承落差與官方 Webhook 防線缺口](../notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) | `line-messaging-api`, `webhook`, `long-polling` | 0 / 0 |
 | 2026-12-26 | 🔴 | [AI Cut Movie（aicut.mov/advisor/）原始碼分析、授權盤點與自建 Clean-Room 剪輯路線診斷器評估](../notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md) | `video-editing`, `advisor`, `hyperframes` | 0 / 1 |
 | 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](../notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
@@ -56,7 +56,7 @@
 | 2026-12-19 | ⚪ | [Prompt Case（@prompt_case）《OpenAI 6.3 Astra 3D 水獺教學影片→Codex 工作流蒸餾為 Agent Skill》評估：程式化 3D 資產管線與逆向復刻](../notes/2026-12-19-prompt-case-astra-3d-otter-workflow-distillation-eval.md) | `gpt-6-3-astra`, `codex`, `3d-animation` | 0 / 0 |
 | 2026-12-19 | ⚪ | [Kopp（@kopp）《AI 想不到的 7 種網頁 Hero 動態版型》評估：跳脫紫色漸層三卡片與前端參考詞庫](../notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | `frontend-design`, `hero-section`, `ui-animation` | 0 / 0 |
 | 2026-12-19 | 🟢 | [VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界](../notes/2026-12-19-foundry-vibe-marketingagent-local-video-skill-eval.md) | `video-editing`, `hyperframes`, `kokoro-tts` | 1 / 1 |
-| 2026-12-19 | ⚪ | [Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本](../notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md) | `agent-harness`, `claude-md`, `declarative-prompting` | 0 / 0 |
+| 2026-12-19 | 🔴 | [Dustin GMAT（@dustin_gmat）《Harness 規則瘦身：不可逆保留硬步驟／可自動化寫腳本／其餘改最終狀態宣告式》評估：降 Hook 阻擋與子代理成本](../notes/2026-12-19-dustin-gmat-harness-imperative-to-declarative-eval.md) | `agent-harness`, `claude-md`, `declarative-prompting` | 0 / 1 |
 | 2026-12-18 | ⚪ | [Manthan Patel（@leadgenman）《10 個免費影片剪輯 Claude Code Skills 清單》核實：星數／授權／活躍度實查與選型對照](../notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md) | `video-editing`, `claude-code`, `agent-skill` | 0 / 0 |
 | 2026-12-18 | ⚪ | [ESHA（@laeshaai）《Claude 100% 免費從零打造被動收入數位商品的 8 個 Prompt》查核：通用行銷框架與實務落地落差](../notes/2026-12-18-laeshaai-8-prompts-digital-product-fact-check.md) | `prompt-engineering`, `digital-product`, `fact-check` | 0 / 0 |
 | 2026-12-18 | ⚪ | [Jelena AIGC（@jelenaaigc）《Antigravity 串接 Colab 200 點跑 MiniMax H3 2 分鐘動畫》評估：定妝鎖定、自癒封裝與算力替代補充](../notes/2026-12-18-jelenaaigc-antigravity-colab-minimax-h3-eval.md) | `antigravity`, `google-colab`, `google-ai-pro` | 0 / 0 |

@@ -20,12 +20,14 @@ author: "卡尔的AI沃茨 / 数字生命卡兹克 / 萤柳"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
 source_images: 5
 source_replies: 0
 source_review_note: "2026-12-26 擷取三篇 woshipm 正文全文與 JSON-LD（三篇 commentCount 皆為 0）；正文共含 44 張唯一 wp-files/sha256 圖片（6510510 共 21 張、6510450 共 9 張、6510234 共 14 張），本次抽檢 5 張文章圖片（6510510 四張與 6510450 一張）並另直接檢視 LearnPrompt/carl-3d-ppt 倉庫內 4 張對照圖（docs/images/v25/*.jpg），其餘文章圖片未逐張檢視。另直連核對 7 份 OpenAI 官方頁面（皆 HTTP 200），並透過 GitHub API 與淺層 clone 執行 verify_agent_skill_pack_safety.py 靜態掃描 LearnPrompt/carl-3d-ppt@003db6c 與 dextune/mov2rig@281a6af。"
-status: archived
+status: pending
 cluster: 2
 cluster_role: "Astra音視3D閉環"
 short_title: "GPT-6.3 Astra三文與3D-PPT"
@@ -52,7 +54,7 @@ tags:
   - [API 模型頁 `gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)／[API 定價頁](https://developers.openai.com/api/docs/pricing)／[ChatGPT／Codex 定價頁](https://learn.chatgpt.com/docs/pricing)
   - [Persistent reasoning 指南](https://developers.openai.com/api/docs/guides/persistent-reasoning)／[Audio understanding 指南](https://developers.openai.com/api/docs/guides/audio-understanding)／[Video understanding 工具指南](https://developers.openai.com/api/docs/guides/tools-video-understanding)
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（已完成 OpenAI 一手規格與基準對照、兩座開源 Skill 倉庫靜態掃描與程式審閱；本機不主動安裝未經評估需求之外部 Skill，也不另開無授權待辦）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：`docs/model-burn-rate-routing-matrix.md` 尚未補入 GPT-6.3 Astra 與 Nano Banana 3 官方定價與風險，且 `SanHsien/carl-3d-ppt` 尚缺 Windows 11 瀏覽器與 ANGLE D3D11 實跑驗收，改開 `T-20261227-02`）
 - **相關交叉參照**：
   - [`notes/2026-11-20-gpt-6-2-astra-sol-routing-eval.md`](2026-11-20-gpt-6-2-astra-sol-routing-eval.md)（上一代 GPT-6.2 Astra／Sol 價格與安全門檻對照）
   - [`notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md`](2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md)（GPT-6.3 Astra × Suno MCP 雲端 MV 省額度管線）
@@ -139,6 +141,14 @@ tags:
 
 ---
 
-## 5. 歸檔決議
+## 5. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：完成三篇文章與 OpenAI 官方一手規格／基準的完整比對，並完成 `LearnPrompt/carl-3d-ppt` 與 `dextune/mov2rig` 的靜態安全掃描與程式審閱。兩座倉庫目前皆屬按需取用參考，不擅自全域安裝（且 `carl-3d-ppt` 尚有 Windows `swiftshader` 渲染與 `gstack` 路徑耦合限制；`mov2rig` 含 GPL-3.0-or-later Blender adapter 需留意授權邊界）。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：核對本庫主路由手冊 `docs/model-burn-rate-routing-matrix.md`（現行止於 §13），尚缺 **GPT-6.3 Astra**（`$8/$40`、逾 `272K` 全請求 `$16/$60`、`20` tok/s 音訊、`24h` Persistent Mode、Preparedness Critical/High 與官方明載之對齊退步警示）與 **Nano Banana 3**（`$0.0336–$0.3402`/張、無免費層）最新一手基準；同時個人 fork [`SanHsien/carl-3d-ppt`](https://github.com/SanHsien/carl-3d-ppt)（`MIT`）之 `ROADMAP.md` 仍有 Windows 11 瀏覽器冒煙實測未落地，且非 macOS 預設回退 `swiftshader`。重啟並開立高優先級任務一次收斂兩項缺口。
+
+- [ ] **`T-20261227-02`**｜**[優先級：高]** 補齊 `docs/model-burn-rate-routing-matrix.md` 之 GPT-6.3 Astra／Nano Banana 3 一手基準，並實測 `SanHsien/carl-3d-ppt` Windows 11 瀏覽器與 ANGLE D3D11 渲染
+  - **目標範圍**：`docs/model-burn-rate-routing-matrix.md`（新增 §14）＋`SanHsien/carl-3d-ppt`（`shoot.mjs`／`record.mjs` 與 `ROADMAP.md`）
+  - **具體做法**：
+    1. 在 `docs/model-burn-rate-routing-matrix.md` 增補 §14：整理 GPT-6.3 Astra 官方定價（含 `>272K` 全請求跳價與 Fast `2×`）、ChatGPT／Codex `3×` 額度區間（`18–150`）、原生音訊 `20` tok/s 與影片工具上限、`24h` Persistent Mode 停止條件，以及官方揭露之對齊退步警示（搭配既有防線）；同節補錄 Nano Banana 3 官方付費層單張定價表（取自 `2026-12-26-google-gemini-demolab-4-skills-eval.md`）。
+    2. 於本機 Windows 11 針對 `SanHsien/carl-3d-ppt` 實跑 `shoot.mjs`／`record.mjs` 冒煙測試：解開對 `$HOME/.claude/skills/gstack/` 的寫死依賴（改讀環境變數或本機 Playwright），並對照 `--use-angle=d3d11` 與預設 `swiftshader` 的截圖可用性、WebGL 穩定度與渲染耗時。
+    3. 將實測結果與必要補丁提交至 `SanHsien/carl-3d-ppt`（明載上游出處與修改點），並更新該 repo `ROADMAP.md` 對應項目；`dextune/mov2rig` 維持唯讀參考（含 GPL-3.0-or-later adapter），不納入本任務。
+  - **驗收標準（DoD）**：`docs/model-burn-rate-routing-matrix.md` 完成 §14 且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`；`SanHsien/carl-3d-ppt` 完成 Windows 11 冒煙實測並留存 D3D11 vs SwiftShader 實測證據。

@@ -13,12 +13,14 @@ author: "Po Yuan (@poyuanhsiao) / 菲莉 AI 快報 / Google Gemini"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 5
 source_review_note: "2026-12-26 透過未登入瀏覽器讀取主貼文（DhW9_oyEkAy，2.6 萬瀏覽／190 讚／6 回覆／19 轉發／381 分享）、YouTube 連結預覽縮圖與 5/6 則回覆（捲動查看第 6 則時遇無關閉鈕登入彈窗而停止）；並透過 yt-dlp 擷取 YouTube SMQQuLLRCVw（6:31，官方中文字幕 538 行，畫面未逐幀觀看）、直連 GitHub API 查驗 google-gemini/demolab@19edd06、執行 verify_agent_skill_pack_safety.py --pack 靜態掃描（PASS）與腳本審閱，以及核對 aistudio.google.com/docs/pricing 官方價格。"
-status: archived
+status: pending
 cluster: 2
 cluster_role: "官方Demo技能庫"
 short_title: "Gemini DemoLab四技能評估"
@@ -40,7 +42,7 @@ tags:
 - **官方倉庫**：[`google-gemini/demolab`](https://github.com/google-gemini/demolab)（`10,069` stars、`631` forks、`10` open issues、**`Apache-2.0`**、plugin `v1.3.0`、HEAD `19edd061dae1c4d792928177b7b8a16f0de8e7b6`、建倉 `2026-10-20`、最近推送 `2026-12-24`；官方聲明非正式支援產品）
 - **定價核對**：[Google AI Studio 定價頁](https://aistudio.google.com/docs/pricing)（`2026-12-26` 直連核對）
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（高品質官方開源技能庫、靜態掃描 `PASS`；但目前本機已有相近前端與研究流程且兩項視覺技能依賴付費 `GEMINI_API_KEY`，暫不全域混裝，僅歸檔留作按需選用參考）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：維持不全域混裝前端 Skill，但將 `demolab` 與 `immersive-web-skills` 的零 API 金鑰實渲染視覺 QA 閘門抽成獨立檢核工具，開立 `T-20261227-03`）
 - **相關交叉參照**：
   - [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)（Level 1/2/3 上下文預算與避免多技能描述衝突）
   - [`docs/claude-code-domain-skill-packs-and-mcp-audit.md`](../docs/claude-code-domain-skill-packs-and-mcp-audit.md)（同類前端／領域技能包盤點）
@@ -94,6 +96,14 @@ tags:
 
 ---
 
-## 4. 歸檔決議
+## 4. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：確認為安全乾淨且工程品質極高的 `Apache-2.0` 官方技能庫；惟是否導入 `deep-research`／`gemini-frontend-design`／`research-visuals`（或僅取用其 Playwright 像素對比 QA 腳本）屬維護者偏好與全域技能治理決策，不擅自修改本機設定或建立無授權待辦。若後續需於單一展示專案試用，建議採單獨專案安裝而非全域混裝。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：本庫現有 `tools/verify_no_slop.py` 僅做靜態正則檢查（`SLOP-01..05`），對實際瀏覽器渲染後的對比度、手機版爆版與捲動錯位零防線；個人已 fork [`SanHsien/demolab`](https://github.com/SanHsien/demolab)（`Apache-2.0`）與 [`SanHsien/immersive-web-skills`](https://github.com/SanHsien/immersive-web-skills)（`MIT`，參見 [`notes/2026-12-26-kevintsai-immersive-web-skills-eval.md`](2026-12-26-kevintsai-immersive-web-skills-eval.md)）。維持「不全域混裝多套設計 Skill、不動用付費生圖 API」原則，僅抽取兩庫最硬核的**零 API 金鑰實渲染視覺 QA 閘門**落地成可選工具。
+
+- [ ] **`T-20261227-03`**｜**[優先級：中]** 抽取零 API 金鑰「實渲染前端視覺 QA 閘門」（整合 `demolab` 像素對比度與 `immersive-web-skills` 版面穩態斷言）
+  - **目標範圍**：`ai-inbox/tools/`（新增可選 Playwright 視覺 QA 腳本與單元測試）或 `SanHsien/code-as-video-studio` 通用檢核模組
+  - **具體做法**：
+    1. 借鏡 `google-gemini/demolab`（`Apache-2.0`）`qa_capture.mjs`＋`layer_pipeline.mjs check-contrast` 與 `kevintsai1202/immersive-web-skills`（`MIT`）版面不變式，實作免付費 API 金鑰的輕量視覺 QA 腳本：覆蓋 `1440×900`、`1366×768`、`390×844` 與 `prefers-reduced-motion: reduce` 截圖、WCAG 2.1 像素對比度（正文 `≥4.5:1`／大字 `≥3.0:1`）、水平溢位（`scrollWidth <= innerWidth`）與 `0px` 版面位移檢查。
+    2. 設計為 CI 安全的可選旗標（例如透過 `AI_INBOX_BROWSER_TESTS=1` 或獨立 CLI 觸發），不破壞既有無瀏覽器預設測試流程；於程式碼與說明檔完整標註 `google-gemini/demolab`（`Apache-2.0`）與 `kevintsai1202/immersive-web-skills`（`MIT`）出處、授權與改寫範圍。
+    3. 以本庫既有前端示範（如 `assets/shader-hero-demo/` 等靜態頁面）實跑一次端到端截圖與對比度檢核，並補上至少一組「刻意低對比／橫向溢位必攔」的負向測試。
+  - **驗收標準（DoD）**：腳本於 Windows 11 本機實跑通過（含正向通過與負向必攔案例），授權致謝齊全，且既有 `python -m unittest discover -s tests` 與 `python tools/verify_inbox.py` 維持全綠。
