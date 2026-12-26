@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 345 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 245／⚪ 不做 99
+> 共 346 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 245／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -47,6 +47,7 @@
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 | `T-20261226-01` | 🔴 未做 | 低 | 以 Clean-Room 方式（不複製 `aicut.mov`／`kevintsai1202/ai-video-advisor` 專有程式碼與權重）設計並實作本機離線《AI 剪輯工作流選型診斷器》 | `C:\GitHub\ai-inbox\assets\ai-video-workflow-advisor\`（或維護者指定之獨立 repo），附 `README.md` 註明靈感來源、授權區隔與引用基準；**動工前須由維護者確認存放位置與是否需要**。 | [2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval](./notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md) | 2026-12-26 |
+| `T-20261226-02` | 🔴 未做 | 低 | 將轉場紀律（`1` 主＋`1` 強調、`0.3–0.8s` 推移／甩鏡）、`12` 種程式化片頭原理表與 `30/90/170` 幀抽檢規則整合入 `docs/code-as-video-creative-patterns.md` | `C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（可於 `T-20261226-01` 之後或獨立執行） | [2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval](./notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md) | 2026-12-26 |
 
 ### 🟢 已做（245 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -58,7 +59,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 347 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 348 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -66,12 +67,12 @@
 | 2026-12-26 | ⚪ | [suki_bb22《AI9app × Antigravity 短劇續貼》補驗：官方定價拆解、Meta AI 報價勘誤與 Skill 安全掃描](./notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md) | `ai-video`, `ai9app`, `seedance` | 0 / 0 |
 | 2026-12-26 | ⚪ | [維護者實測紀錄：Muse 兩段式提示詞手搓「九宮格分鏡提示詞＋拼圖切割批次 ZIP／高清工具站」評估](./notes/2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) | `muse-bot`, `meta-muse`, `nine-grid` | 0 / 0 |
 | 2026-12-26 | ⚪ | [凱文大叔《immersive-web-skills》沉浸式網頁技能包評估：純文件安全掃描、捲動防禦閘門與視覺風格落差](./notes/2026-12-26-kevintsai-immersive-web-skills-eval.md) | `immersive-web`, `gsap`, `scrolltrigger` | 0 / 0 |
+| 2026-12-26 | 🔴 | ⏳ 待獨立審查｜[凱文大叔 8 則 AI 剪輯 Reels 彙整：轉場紀律、12 種程式化片頭原理與 25 種 VFX 預覽（含待辦 T-20261226-02）](./notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md) | `video-editing`, `remotion`, `code-as-video` | 0 / 1 |
 | 2026-12-26 | ⚪ | [Google Gemini DemoLab（google-gemini/demolab）評估：4 大官方 Demo 技能拆解、安全掃描、Nano Banana 3 官方定價與混裝衝突警示](./notes/2026-12-26-google-gemini-demolab-4-skills-eval.md) | `google-gemini`, `demolab`, `agent-skills` | 0 / 0 |
 | 2026-12-26 | ⚪ | [Dennysora《YubiKey＋PQC 兩層套娃、Bitwarden、git-crypt 與 AI Bot 機密管理》貼文查證與風險評估](./notes/2026-12-26-dennysora-yubikey-pqc-bitwarden-ai-bot-security-eval.md) | `yubikey`, `bitwarden`, `git-crypt` | 0 / 0 |
 | 2026-12-26 | ⚪ | [林鼎淵（@deanlin5288）4 款自製 AI 工作流工具評估：auto-edit-workspace、data-deidentification、multicam-recorder 與雙倉庫靜態掃描](./notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md) | `video-editing`, `hyperframes`, `pii-redaction` | 0 / 0 |
 | 2026-12-26 | ⚪ | [訊馳（@chi.xun）《Muse 接 LINE 事件快速觸發版》評估：SSH 5 秒長輪詢實況、延遲自承落差與官方 Webhook 防線缺口](./notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) | `line-messaging-api`, `webhook`, `long-polling` | 0 / 0 |
 | 2026-12-26 | 🔴 | ⏳ 待獨立審查｜[AI Cut Movie（aicut.mov/advisor/）原始碼分析、授權盤點與自建 Clean-Room 剪輯路線診斷器評估](./notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md) | `video-editing`, `advisor`, `hyperframes` | 0 / 1 |
-| 2026-12-25 | ⚪ | [鍾誠華《龜山島職安闖關教材》案例評估：心智圖先看骨架、指畫面改隱喻與主動砍掉方向鍵操控](./notes/2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md) | `gamification`, `occupational-safety`, `interactive-learning` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -79,12 +80,12 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 347 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 348 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 126 |
-| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 78 |
+| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 79 |
 | 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 116 |
 | 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 27 |
 <!-- END GENERATED: clusters -->
