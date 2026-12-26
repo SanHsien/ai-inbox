@@ -1,0 +1,63 @@
+# `data-deidentification` 安全掃描、台灣個資脫敏缺口矩陣與 `auto-edit-workspace` 七停點對照報告
+
+- **對應任務**：`T-20261227-05`
+- **盤點日期**：`2026-12-27`
+- **來源筆記**：[`notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md`](../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md)
+- **合規邊界**：全程僅使用**合成假資料**實測，嚴禁接觸任何真實個人資料；暫存 clone 於掃描完成後立即刪除，未全域安裝任何外部套件。
+
+---
+
+## 1. `dean9703111/data-deidentification` 全庫靜態安全掃描
+
+- **查驗版本**：`https://github.com/dean9703111/data-deidentification`（`MIT`），固定 HEAD SHA **`a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13`**。
+- **掃描工具**：`agent-safety-checks/tools/verify_agent_skill_pack_safety.py --pack`（淺層 clone，停用 `core.symlinks` 與 `core.hooksPath`）。
+- **掃描結果**：**`EXIT=2`（`INCOMPLETE`）— 已掃描 `222` 個檔案，`FAIL 0`、`REVIEW 4`、`UNSCANNED 47`**。
+  - **`REVIEW 4`（人工複核全屬非執行期開發範本）**：
+    1. `.git/hooks/pre-receive.sample`（Git 內建範例）
+    2. `.specify/scripts/bash/check-prerequisites.sh:89`（`eval $_paths_output`，Spec-Kit 開發輔助腳本）
+    3. `.specify/scripts/bash/setup-plan.sh:32`（同上）
+    4. `.specify/scripts/bash/setup-tasks.sh:27`（同上）
+    - 應用程式主體 `src/**`（`src/core/*`、`src/formats/*`、`src/ui/*`）**`FAIL 0`、`REVIEW 0`**。
+  - **`UNSCANNED 47`**：全數為文件截圖（`.playwright-mcp/*.png`、`docs/screenshots/*.png`）、範例與測試二進位檔案（`examples/`、`public/samples/*.{docx,pdf,xlsx}`、`tests/fixtures/*.{docx,pdf,xlsx}`、`scripts/assets/scan/*.{png,jpg}`）。
+
+---
+
+## 2. 合成假資料實測：台灣個資脫敏覆蓋率與缺口矩陣
+
+使用 11 組**純合成假資料**（虛構字號、假門號、假地址、`example.invalid`），直接執行 `SanHsien/health-bank-toolkit/tools/health_bank_parser.py`（`anonymize_text(..., addresses=True)`）與 `SanHsien/agent-safety-checks/tools/screen_privacy.py`（`redact_text`／`inspect_ocr_text`），並對照 `data-deidentification@a2b4b82` 實作能力：
+
+| 合成測試項目 | `health-bank-toolkit` 實測結果 | `agent-safety-checks/screen_privacy.py` 實測結果 | `data-deidentification` 架構能力 | 缺口與處理判斷 |
+| --- | --- | --- | --- | --- |
+| 台灣身分證（帶標籤／裸字串／JSON 內） | **全遮**（`[ID_REDACTED]`） | **全遮**（`[身分證]`＋`drop_image`） | 支援＋檢查碼驗證（`twid.ts`） | 三者皆已覆蓋 |
+| 台灣手機 `09xx-xxx-xxx` | **遮蔽**（`[PHONE_REDACTED]`） | **遮蔽**（`[手機]`） | 支援（`libphonenumber-js`） | 三者皆已覆蓋 |
+| **國際格式台灣手機 `+886-9xx`** | **遮蔽**（`[PHONE_REDACTED]`） | **漏遮**（原樣輸出 `+886-912-345-678`） | 支援 | **實質缺口**：建議於 `screen_privacy.py` 補上 `+886-?0?9\d{2}` 規則 |
+| 台灣市話 `(02)2345-6789` | **遮蔽**（`[PHONE_REDACTED]`） | 不遮（設計刻意控誤報） | 支援 | `screen_privacy.py` 維持低誤報定位即可 |
+| 台灣地址（縣市區路號） | **遮蔽**（`[ADDRESS_REDACTED]`） | 不遮（註：僅 NFKC 轉半形冒號） | 支援 | 文件類走 `data-deidentification`／`health-bank-toolkit` |
+| 民國生日（`民國80年05月12日`） | **遮蔽**（`[BIRTHDATE_REDACTED]`） | 不遮 | 支援 | 維持領域分工 |
+| Email（`demo.user@example.invalid`） | 不遮（健保表單少見） | **遮蔽**（`[email]`） | 支援 | 依用途互補 |
+| 統一編號／車牌號碼 | 不遮 | 不遮 | 支援（9 類台灣個資） | 合約／報價單場景由 `data-deidentification` 補位 |
+| **銀行帳號 `012-1234-5678-9012`** | **部分誤中市話正則**（變成 `[PHONE_REDACTED]-9012`，殘留末 4 碼） | 不遮 | 支援 | 記為 `health-bank-toolkit` 邊界案例（醫事文件少見但須留意正則順序） |
+| **PDF／DOCX／XLSX 結構層脫敏** | 僅支援健保 HTML／ZIP | 僅純文字 OCR 檢核 | **PDF 文字重建（`pdf.ts`＋`ttf-subset.ts`）＋清 Excel `sharedStrings.xml`（`xlsx.ts`）＋DOCX XML（`docx.ts`）＋離線 OCR** | **最大互補價值**：非 HTML 辦公文件脫敏目前為本機空白 |
+
+---
+
+## 3. `auto-edit-workspace` 七停點契約 vs `SanHsien/video-autopilot-kit`
+
+| `auto-edit-workspace` 七道人工停點（MIT / CC BY 4.0） | `SanHsien/video-autopilot-kit` 現行模組對照 | 差異與可借鏡處 |
+| --- | --- | --- |
+| ① 剪輯清單（粗剪刪段確認） | `src/longform_maker/plan_gate.py`、`script_gate.py` | 已有程式閘門；可補「人類一眼核對之精簡 Markdown 清單＋單向覆寫鎖」 |
+| ② 構圖／比例 | `src/silent_vlog_maker/shorts_vertical.py` | 已覆蓋直式裁切 |
+| ③ 分鏡表 | `src/capcut_helpers/caption_broll_matcher.py`、`broll_audit.py` | 已覆蓋 B-roll 配對與稽核 |
+| ④ 預覽／⑤ 剪輯台（修改單迴圈） | `src/longform_maker/gate_core.py`、`path1_core.py` | `auto-edit-workspace` 將中間檔留於 `work/` 並以結構化「修改單」驅動局部重跑，值得納入 `video-autopilot-kit` 迭代文件 |
+| ⑥ 背景／配樂／⑦ 補錄台 | `src/audio_first_compositor.py`、`src/capcut_helpers/mute.py` | 補錄與破音字把關可直接銜接 `SanHsien/voice-advisor`（見 `T-20261227-01`） |
+| **輸出前逐格 OCR 螢幕錄影個資檢查** | `src/silent_vlog_maker/frame_audit.py`、`src/longform_maker/screen_clean.py` | `auto-edit-workspace` 該功能**僅限 macOS（Windows 缺失）**；`video-autopilot-kit` 在 Windows 11 可直接串接本機 `agent-safety-checks/tools/screen_privacy.py` 補上跨平台螢幕錄影隱私檢核 |
+
+---
+
+## 4. 採納／補丁／不搬運決策表
+
+| 項目 | 決策 | 具體理由與下一步 |
+| --- | :---: | --- |
+| `dean9703111/data-deidentification` 作為辦公文件（PDF／DOCX／XLSX）脫敏候選 | **按需使用（不搬運改寫）** | `MIT`、`src/**` 靜態安檢零警報，且 PDF 文字重建與 `sharedStrings.xml` 清除難以短期重寫；有合約／報價單脫敏需求時優先於隔離環境本機啟用 |
+| `agent-safety-checks/tools/screen_privacy.py` 補 `+886-9xx` 台灣國際手機規則 | **建議補丁** | 合成實測已證明 `+886-912-345-678` 漏遮，補上正則成本低、誤報率極低 |
+| `video-autopilot-kit` 吸收「`work/` 中間檔＋修改單」與 Windows 螢幕錄影隱私檢核 | **文件／設計借鏡（不整包搬運 `auto-edit-workspace`）** | `auto-edit-workspace` 綁定 `hyperframes@0.9.28` 且內含多份二進位模型與 macOS 腳本；只提取停點契約與結合本機 `screen_privacy.py`，並標註原作者林鼎淵（`MIT`／`CC BY 4.0`）出處 |

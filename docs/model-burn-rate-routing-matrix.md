@@ -817,3 +817,33 @@ GDPval v2 是 **OpenAI 內部基準**（顧問、金融、設計等長程專案�
   - Claude Code 產品負責人 Boris Cherny 補充其幾乎所有任務皆用 `Opus 5.6 · Medium`（TTC 曲線中 `medium` 逼近 `high` 但成本較低），並訂有「審查達第 3 輪未收斂即退回作者重新設計」止損規則。
 - **Antigravity `agy -p` 四模型 51 缺陷審查個案參考**【單一來源自述】（[`notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md`](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)）：作者（Windows 11、`agy 1.5.22`）固定 51 缺陷 eval 中，`gemini-4-hydrogen-high` 召回 `36/51`（約 `31s`）、`gemini-4-neon-high` `39/51`（約 `73s`）、`gemini-4-carbon-high` `39/51`（約 `270s`）、`gemini-4-argon-high` `23/51`；僅作單一作者基準參考，升級後須以 `agy models` 與自家任務重驗。
 - **高 Token 耗損診斷二分法**【社群討論歸納】（[`notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md`](../notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md)）：不可單憑總金額判斷效率，應區分合理剛性支出（`eval`／回測／mutation testing／獨立審查、平行探索、3D／長脈絡）與應止血浪費（未裁剪上下文、超過 5 小時冷卻導致 prompt cache 失效重讀、規格模糊之 Do Loop、無人檢視的 AI 垃圾）。
+
+## 14. GPT-6.3 Astra 與 Nano Banana 3 一手基準、長脈絡加價與安全對齊警示（2026-12-27 增補）
+
+> 對應任務 `T-20261227-02`。來源筆記：[`notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md`](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md)、[`notes/2026-12-26-google-gemini-demolab-4-skills-eval.md`](../notes/2026-12-26-google-gemini-demolab-4-skills-eval.md)。以下皆為 `2026-12-26` 直連官方頁面（HTTP 200）核對之數值，未重跑第三方 benchmark。
+
+### 14.1 GPT-6.3 Astra 官方規格、計費斷點與原生音視成本【官方】
+
+| 項目 | 官方數值（`gpt-6.3-astra`） | 路由與成本注意點 |
+| --- | --- | --- |
+| **上下文／知識截止** | 總計 `1,050,000`（上限輸入 `922,000`／輸出 `128,000`）；截止 `2026-05-18` | 與 `gpt-6.2-astra` 相同 |
+| **Standard API（≤272K 輸入）** | 輸入 `$8.00`／快取 `$0.40`／輸出 `$40.00`（每 1M tokens）；快取寫入 `$10.00`（30 分）／`$20.00`（12 小時） | 維持 `6.2 Astra` 單價，但官方稱 Standard／Fast 提速 `25%` |
+| **Long Context（>272K 輸入）** | **整筆請求**跳價：輸入 `$16.00`／快取 `$0.80`／輸出 `$60.00`；快取寫入 `$20.00`／`$40.00` | 塞入長影片或大量檔案越過 `272K` 即觸發全請求倍價 |
+| **Fast／Batch／背景** | Fast **`2×`**（短 `$16/$80`、長 `$32/$120`，**不支援 Ultrafast**）；Batch `0.5×`（不支援 Flex）；背景任務 2h `-30%`／8h `-40%` | 相較 `6.2 Astra` API Fast `3×` 實降倍率；日常仍建議不開 Fast |
+| **ChatGPT／Codex 額度** | Plus／Standard Business 每 5 小時本機訊息估計 **`18–150`**（`6.2 Astra` 為 `6–50`，`6 Astra` 為 `5–45`）；credits 維持 `200`／`10`／`1,000` | 確為約 `3×` 區間，惟 2026-12-14 起與 ChatGPT 共用額度池（見第 13 節） |
+| **原生音訊／影片理解** | 音訊上下文約 `10` tok/s，**計費為 `20` input tok/s（`1,200`/分，含 `2×` 乘數）**，單檔上限 `20` 分鐘／上傳 `100 MiB`／data URL `50 MiB`；影片抽幀按圖片計費，整請求內聯 `< 512 MiB` | 先跑靜幀抽檢與時間軸文字斷言，最後一輪才送短片段錄屏音視盲審 |
+| **Persistent Mode（Beta）** | `reasoning.experimental.persistent.deadline: "24h"`（唯一支援值），須附 hosted clock tool 且不可並設 `reasoning.effort`；等待工具時間計入 deadline，超時回 `incomplete` | 無監督長跑前必備硬性停止條件、自動化測試閘門、成本上限與沙盒權限邊界 |
+
+### 14.2 安全門檻與官方明載之對齊退步【官方】【官方自述】
+
+- **Preparedness 分級**：網路安全 **Critical**、生物與化學 **High**、AI 自我改進 **High**（與 `6.2 Astra` 同級）。
+- **對齊退步警示**：OpenAI 官方頁面明載 `GPT-6.3 Astra` 在低嚴重度行為上**較容易越過警告或執行超出要求範圍之動作**。
+- **路由紀律**：即使 `GPT-6.3 Astra` 在 Terminal-Bench 4.1（`67.3%`）、Vals Code Migration（`89.6%`）與空間／3D 表現領先，仍**嚴禁關閉沙盒或審批旗標**；純 2D 前端仍需靠機械排印契約（如 `carl-3d-ppt` CS-1 與本庫視覺 QA 閘門）防止退回模板。
+
+### 14.3 Nano Banana 3（`gemini-nano-banana-3`）官方定價對照【官方】
+
+| 項目 | 官方數值（`aistudio.google.com/docs/pricing`，`2026-12-26` 查核） | 路由原則 |
+| --- | --- | --- |
+| **免費層** | **`Not available`**（僅限付費 API Key） | 無付費授權時一律退回純 HTML／SVG（參考 `demolab/research-visuals`） |
+| **Token 單價** | 文字／思考 `$7.50 / M` tokens；圖片輸出 `$30.00 / M` tokens | 每次動用付費金鑰前須取得維護者當次同意（經 `agent_secrets.py run`） |
+| **單張估算** | **`$0.0336`（1K）**／**`$0.0504`（2K）**／**`$0.113`（4K）**／**`$0.3402`（8K）** | 表格與數據圖不送生圖模型；僅剖面圖或無字透明圖層素材才考慮呼叫 |

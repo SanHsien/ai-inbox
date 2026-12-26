@@ -186,3 +186,48 @@ Step 5: 渲染引擎與驗收約束標記 (Rendering Engine & DoD Constraints)
 
 - **可借鏡結構**：動畫限定為時間純函式，`edit` 指令套用後保留 `video.json` 快照與 JSON Patch（`--dry-run` 不寫檔）；`critique` 產出 `sheet.png`、`timeline.png`、頻譜圖 `audio.png` 與 `strips/` 供 Agent 視覺／音訊自查（門檻 0 error 且平均 rubric ≥ 8.5/10）。
 - **語言與安全限制**：原生**僅支援英文**，且自備音檔強制對齊（`align.py`）使用 PocketSphinx `en-us` 與 Latin 子集字型，不適用於中文配音。隔離安檢為 `EXIT=1`（`FAIL 5`、`REVIEW 15`、`UNSCANNED 341`）；若日後本機試用，禁止執行 `irm | iex` 一行流安裝腳本。
+
+---
+
+## 6. 轉場收斂紀律、`12` 種程式化片頭原理與延伸創作索引（2026-12-27 增補）
+
+> 對應任務 `T-20261226-02`。主要來源：[`notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md`](../notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md)（靈感出處與致謝：凱文大叔教你寫程式／YouTube `dySF-Yj1Gpo`，本節僅提煉通用動態設計原理，不複製課程版型或講義）。
+
+### 6.1 轉場收斂紀律與常用參數
+
+1. **全片轉場收斂規則**：每支片只定 **`1` 種主轉場**，最多加 **`1` 種強調轉場**（僅用於重點段落切換）；其餘鏡頭切換一律硬切（hard cut），避免 AI 亂塞浮誇預設特效。
+2. **清單式教學推移轉場**：下一點從同一方向推入、上一點順勢推出；**全程方向一致**，長度控制在 **`0.3–0.8` 秒**。
+3. **快節奏換場甩鏡（Whip Pan）**：鏡頭沿同方向高速甩出與甩入，**必須疊加方向模糊**（否則視覺上只像跳剪），長度同樣壓在 **`0.3–0.8` 秒**。
+4. **交付前靜幀抽檢規則**：輸出完整 MP4 之前，先以 `npx remotion still`（或等效截幀指令）抽第 **`30`、`90`、`170` 幀**（以 `1920×1080`、`30fps`、`180` 幀 `6` 秒片頭為例）目視確認排版、字型與對比無誤再渲染全片；所有動畫禁用等速線性，一律採 `interpolate`／`spring` 緩動。
+5. **授權選型提醒**：`Remotion` 免費授權涵蓋個人、非營利與 **≤ `3` 人營利團隊**；**`4` 人以上**商業團隊須另購 Company License，無商業人數限制之開源替代路線為 `heygen-com/hyperframes`（`Apache-2.0`，見第 5.1 節）或原生 HTML5 Canvas＋FFmpeg。
+
+### 6.2 `12` 種程式化電影感片頭原理速查表
+
+| 編號 | 片頭類型 | 必要素材 | 核心實作原理與防翻車要點 |
+| :---: | --- | --- | --- |
+| **`E01`** | 漫威式高速翻頁 | `20–30` 張同主題 `16:9` 圖＋短標題 | 單頁由 `2` 幀漸慢至 `8` 幀、以上緣為軸翻下留殘影，末段以標題遮罩收斂進金屬字掃高光；忌混雜風格不一致雜圖 |
+| **`02`** | 2.5D 多圖層視差推進 | `1` 張主體明確劇照 | 先去背並 inpaint 補齊背景，拆前中後三層異速推進，焦點由遠拉近 |
+| **`03`** | 衝刺縮放穿字 | 含封閉空洞字元（如 `O`）標題＋首幕片 | 縮放錨點鎖死空洞圓心（`1× → 60×`），極速幀疊放射模糊與紅藍色散 |
+| **`E04`** | 3D 動力學排版矩陣 | `3–6` 個核心關鍵詞 | 排於立體畫布（部分轉 `90°`），鏡頭彈簧跳焦且失焦詞壓暗模糊；只留會講的詞、轉速需可讀 |
+| **`05`** | 雙重曝光水墨暈染 | 人物去背 PNG＋`2` 段流動感短片 | 人物輪廓作遮罩嵌入影片，以雜訊＋放射漸層門檻下降自中心暈開 |
+| **`E06`** | 光稜色散條紋展開 | 短標題 | 文字逐欄取樣拉長成發光色帶（加法混色），收束回字高轉白；背景壓暗、展開方向與進場一致 |
+| **`07`** | 膠片灼燒漏光 | `3–5` 段短片 | 剪接點疊橘紅漏光、高光紅暈、微抖與顆粒，外框加齒孔日期 |
+| **`08`** | 像素拉伸與 RGB 故障 | 背景片＋標題 | 拆分 RGB 錯位、帶狀撕裂、像素拉長，**全段僅限 `3` 個爆發點** |
+| **`09`** | 粒子流體聚散成形 | 標題或單色 Logo | **不做即時物理模擬**：先於字形採樣約 `1 萬` 目標點再倒推粒子軌跡 |
+| **`10`** | 3D 地圖霓虹飛線 | 地圖＋`2–4` 地點 | 俯視透視＋貝茲曲線分段繪製，雙層發光線（粗模糊＋細高亮）跟隨線頭彈標籤 |
+| **`11`** | 液態玻璃折射標題 | 粗體標題＋高彩背景片 | 預先以 Python 產文字位移貼圖（displacement map）折射背景並做紅藍邊緣色散 |
+| **`12`** | 懸疑調查紅線連集 | `3–6` 張圖＋短句＋標題 | 拍立得／剪報之字形排布於底板，紅線帶自然下垂弧度，線頭抵達時素材才落下 |
+
+- **已目視查證之 VFX 延伸樣本（Reel 2 接觸表可確認項）**：`SAM` 主體去背／追蹤、平面追蹤螢幕置換（`PLANAR TRACK`）、`Depth Anything V2` 深度圖 2.5D 視差、OCR 自動對齊文件螢光高亮、動態排行長條圖（bar chart race）與 KPI 跳數圓環。
+
+### 6.3 延伸創作、動效詞庫、表演鏈與配樂速查索引
+
+以下將本庫相關封存筆記收斂為單一索引，供 `SanHsien/code-as-video-studio`、`SanHsien/video-spec-builder` 與 `SanHsien/AI-drama-pound` 按需查閱：
+
+| 主題類別 | 來源筆記 | 核心可複用資產 | 建議對應 repo |
+| --- | --- | --- | --- |
+| **網頁與前端動效詞庫** | [`2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md`](../notes/2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md)、[`2026-12-05-cz88422-368-motion-prompt-wall-eval.md`](../notes/2026-12-05-cz88422-368-motion-prompt-wall-eval.md)、[`2026-12-19-kopp-7-ai-hero-section-patterns-eval.md`](../notes/2026-12-19-kopp-7-ai-hero-section-patterns-eval.md) | 300+／368 種動效描述詞彙、7 種跳脫紫藍漸層之 Hero 動態版型詞庫 | `code-as-video-studio`、`html-anything` |
+| **四框架選型與拼貼動圖** | [`2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md`](../notes/2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)、[`2026-11-15-runway-mcp-collage-motion-graphics-prompt.md`](../notes/2026-11-15-runway-mcp-collage-motion-graphics-prompt.md) | Python／Motion Canvas／Three.js／Blender 視覺對比；Runway MCP 圖資＋程式化拼貼短片分權提示 | `code-as-video-studio` |
+| **多格分鏡與角色一致性** | [`2026-11-15-keyframe-grid-sheet-dance-video-prompt.md`](../notes/2026-11-15-keyframe-grid-sheet-dance-video-prompt.md)、[`2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md`](../notes/2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) | `4×4` 關鍵幀動作表與 `3×3` 九宮格分鏡母模板（含語意衝突修正：改「景別與機位鏡頭」） | `video-spec-builder`、`AI-drama-pound`、`sticker-forge` |
+| **角色表演因果鏈** | [`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](../notes/2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) | `Reference First — Minimal Delta`（不重複描述參考圖既有特徵）、可觀察行為取代抽象形容詞、六步因果表演鏈 | `AI-drama-pound`、`video-spec-builder` |
+| **本機免費 AI 配樂** | [`2026-11-19-eason13419-codex-ace-step-1-5-local-music.md`](../notes/2026-11-19-eason13419-codex-ace-step-1-5-local-music.md) | ACE-Step 1.5 ＋ FFmpeg 本機配樂工作流（作為付費配樂之離線替代參考） | `video-autopilot-kit`、`code-as-video-studio` |

@@ -73,3 +73,27 @@ LINE 記憶體 -> 本機金鑰 -> 唯讀解密資料庫
 - 筆記、索引、ROADMAP、claim／complete 與提交：交 commander 合併後統一處理。本庫驗證以工人回報的實際輸出為準；本檔不預先宣稱全部 gate 通過。
 
 建議 complete evidence：`docs/line-summary-mcp-readonly-eval.md：已完成指定 SHA 的四項安全模式對照、離線測試靜態盤點及授權／隱私邊界；依安全規則未執行第三方程式碼，Windows 11／Python 3.14 實測未查證；本庫驗證另附合併後結果。`
+
+---
+
+## LINE 整合四路線選型矩陣與 Webhook／防呆檢查清單（2026-12-27 增補）
+
+> 對應任務 `T-20261227-09`。彙整 4 篇 LINE 整合評估筆記：[`2026-12-21-chiachengh-linebridge-4-ways-eval.md`](../notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md)、[`2026-12-13-sung-tsan-line-desktop-mcp-eval.md`](../notes/2026-12-13-sung-tsan-line-desktop-mcp-eval.md)、[`2026-12-26-chixun-muse-line-webhook-longpoll-eval.md`](../notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md)、[`2026-12-25-lifehacker-julia-line-bp-bot-eval.md`](../notes/2026-12-25-lifehacker-julia-line-bp-bot-eval.md)。
+
+### 1. 四路線選型對照
+
+| 路線 | 代表方案／對應 repo | 優點 | 核心風險與限制 |
+| --- | --- | --- | --- |
+| **A. 官方 Messaging API Webhook（無伺服器／自架）** | `SanHsien/gpt-ai-assistant`、Cloudflare Worker 方案 | 完全符合 LINE ToS、免費 `replyToken` 回覆不扣推播額度 | 須實作驗簽、`webhookEventId` 去重、逾時改 `push` 計帳與獨立告警通道 |
+| **B. 本機 Webhook＋零 LLM 主機長輪詢等待層** | `chixun` SSH `520s` 等待迴圈思路 | NAT 後免公開 Agent 端點、無事件時 LLM 空轉為 `0` | 非 OS 推播（仍有 5s 掃描間隔）；若缺 SSH `restrict,command=` 即交出整機 shell |
+| **C. 桌面無障礙／截圖 OCR 唯讀橋接** | `SanHsien/line-desktop-mcp`、`sung-tsan` 分支 | 可讀取個人既有聊天室（免 OA），支援只讀脈絡整理 | 依賴本機視窗焦點與 UI 改版；截圖前後必過 `screen_privacy.py` 隱私閘門 |
+| **D. 本機加密媒體／資料庫唯讀保存** | `SanHsien/line-vault`、`line-summary` 設計參考 | 離線保存防過期媒體與 FTS5 搜尋，減少重複送雲端 | 本機唯讀不等於不出境；送入雲端模型前必做白名單範圍限制與去識別化 |
+
+### 2. LINE Webhook 與 AI Bot 上線前必查 6 項防線
+
+1. **常數時間簽章驗證**：對 **raw request body** 以 `channel secret` 計算 `HMAC-SHA256`＋`Base64`，並用 `hmac.compare_digest`／`timingSafeEqual` 比對 `X-Line-Signature`（於 JSON 解析前完成）。
+2. **`webhookEventId` 與 `isRedelivery` 去重**：不可僅靠 append-only 行數推進；須記錄已處理 `webhookEventId`（含 TTL），防止 LINE 逾時重送觸發重複扣款或重複寫入。
+3. **白名單鎖 `userId`＋`replyToken` 優先／`push` 記帳**：拒絕非授權 `userId`；僅在 `replyToken` 過期時降級計費 `push` 並設每月配額上限。
+4. **SSH 最小權限強制命令**：若採遠端等待腳本，主機 `authorized_keys` 必設 `restrict,command="..."` 與專用唯讀帳號；暫存媒體檔不可置於可猜測之公開靜態目錄。
+5. **異質通道死人開關**：斷線告警不可只走同一條 LINE 通道（通道斷裂即失明），須配置外部健康檢查或第二通知路徑。
+6. **數值與欄位「不亂猜防呆」**（取自 `julia-line-bp-bot`）：AI 解析圖片／訊息抽取數值（如醫療／帳務數字）遇模糊或欄位不齊時，一律回報「無法確認請重傳」，嚴禁靜默腦補填值；且需控制 reasoning／thinking token 上限避免吃光回覆額度。

@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 自動產生，禁止手改。`README.md` 只保留數量摘要與已獨立倉庫表以節省 Agent 讀取 token。
 
-## 1. CLI 工具與驗證器（`tools/`，共 32 支）
+## 1. CLI 工具與驗證器（`tools/`，共 33 支）
 
 | 腳本 | 用途 | 對應測試 |
 | :--- | :--- | :--- |
@@ -37,9 +37,10 @@
 | [`tools/verify_spatial_alignment.py`](../tools/verify_spatial_alignment.py) | 空間幾何契約校驗：量測 vs 模型、單位/軸向、物體與房間邊界、相機內參投影誤差 | [`tests/test_verify_spatial_alignment.py`](../tests/test_verify_spatial_alignment.py) |
 | [`tools/verify_story_structure.py`](../tools/verify_story_structure.py) | 故事因果與三伏三冒檢驗器 | [`tests/test_verify_story_structure.py`](../tests/test_verify_story_structure.py) |
 | [`tools/verify_tool_fallback_matrix.py`](../tools/verify_tool_fallback_matrix.py) | 檢查「產出導向工具流矩陣」設定檔（JSON）：驗證五條產出路徑的主力／異質備援、數字白名單與外發人類確認旗標 | [`tests/test_verify_tool_fallback_matrix.py`](../tests/test_verify_tool_fallback_matrix.py) |
+| [`tools/verify_visual_qa.py`](../tools/verify_visual_qa.py) | 零 API 金鑰「實渲染前端視覺 QA 閘門」（Rendered Frontend Visual QA Gate） | [`tests/test_inbox.py`](../tests/test_inbox.py) |
 | [`tools/video_transcript.py`](../tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](../tests/test_video_transcript.py) |
 
-## 2. 技術規範與實測報告（`docs/`，共 147 份）
+## 2. 技術規範與實測報告（`docs/`，共 149 份）
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -125,6 +126,7 @@
 | [`docs/google-ai-pro-ecosystem-and-credit-routing.md`](./google-ai-pro-ecosystem-and-credit-routing.md) | Google AI Pro 八大工具分工、點數路由與 Antigravity 權限安全規範 |
 | [`docs/google-colab-cli-gpu-workflow.md`](./google-colab-cli-gpu-workflow.md) | Google Colab CLI GPU 工作流與遠端推論安全規範 |
 | [`docs/grok-herdr-agents-bootstrap.md`](./grok-herdr-agents-bootstrap.md) | Grok Bot + Herdr 統一工作目錄進入點與 AGENTS.md 起步驅動規範 |
+| [`docs/harness-rule-slimming-and-cdc-prefilter-audit.md`](./harness-rule-slimming-and-cdc-prefilter-audit.md) | 多 Agent 規則與定時巡檢唯讀瘦身盤點（三分桶宣告式分類＋本機水位線預過濾提案） |
 | [`docs/harness2-recursive-agent-harnessing-spec.md`](./harness2-recursive-agent-harnessing-spec.md) | Harness² 雙層遞迴與 8 大模組演進及防弊規範 |
 | [`docs/haruka-ai-skills-review-spec-eval.md`](./haruka-ai-skills-review-spec-eval.md) | Haruka AI Skills：Scope Audit 與分層驗收評估 |
 | [`docs/hidden-dom-prompt-injection-and-memory-taint-defense.md`](./hidden-dom-prompt-injection-and-memory-taint-defense.md) | 隱藏 DOM 提示注入與長期記憶污染防禦規範 |
@@ -179,6 +181,7 @@
 | [`docs/system-one-decision-model-landscape.md`](./system-one-decision-model-landscape.md) | System One 決策模型全景與 Agent 守門／路由架構手冊 |
 | [`docs/target-story-generative-ui-spec.md`](./target-story-generative-ui-spec.md) | 靶心人故事編輯器 Generative UI 互動規格 (Target Story Generative UI Spec) |
 | [`docs/toml-config-engineering-spec.md`](./toml-config-engineering-spec.md) | TOML v1.0 vs v1.1 規格差異與 AI Agent 設定檔工程指引 |
+| [`docs/tw-pii-redaction-and-video-checkpoints-gap-audit.md`](./tw-pii-redaction-and-video-checkpoints-gap-audit.md) | `data-deidentification` 安全掃描、台灣個資脫敏缺口矩陣與 `auto-edit-workspace` 七停點對照報告 |
 | [`docs/video-transcript-howto.md`](./video-transcript-howto.md) | 影片逐字稿 SOP：字幕取不到時，用 yt-dlp 抓音訊 + Whisper 本機 GPU 轉寫 |
 | [`docs/video-use-and-design-md-eval.md`](./video-use-and-design-md-eval.md) | `browser-use/video-use`、`VoltAgent/awesome-design-md` 與 `alchaincyf/huashu-design` 唯讀評析與合規 `DESIGN.md` 範本 |
 | [`docs/visual-agent-artifacts-engineering-spec.md`](./visual-agent-artifacts-engineering-spec.md) | AI Agent 視覺化工件輸出規範與 Token 節流工程指引 |
