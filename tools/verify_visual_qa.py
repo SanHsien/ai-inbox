@@ -7,7 +7,7 @@
   layer_pipeline.mjs check-contrast）。
 - 水平溢位（scrollWidth <= innerWidth）與 0px 版面位移穩態斷言借鏡
   kevintsai1202/immersive-web-skills（MIT）。
-- 本工具以純 Python + Pillow/NumPy + 可選 Playwright 重新實作，零付費 API 依賴，
+- 本工具以 Python 標準函式庫 + 可選 Playwright 重新實作，零付費 API 依賴，
   CI 預設不強制要求瀏覽器（測試端以 AI_INBOX_BROWSER_TESTS=1 控制）。
 
 用法：
@@ -21,12 +21,12 @@ import argparse
 import json
 import math
 import re
+import statistics
+import struct
 import sys
+import zlib
 from pathlib import Path
 from typing import Any, Sequence
-
-import numpy as np
-from PIL import Image
 
 VIEWPORTS: tuple[dict[str, Any], ...] = (
     {"name": "desktop-1440", "width": 1440, "height": 900, "reduced_motion": False, "audit_contrast": True},
@@ -109,26 +109,78 @@ def required_contrast_ratio(
     return min_large if is_large else min_body
 
 
-def _sample_ring_background(arr: np.ndarray, x0: int, y0: int, x1: int, y1: int) -> np.ndarray:
+def _read_png_rows(path: Path) -> tuple[int, int, int, list[bytes]]:
+    """讀取 8-bit RGB/RGBA 非交錯 PNG（Playwright 截圖格式），回傳 (寬, 高, 每像素位元組, 各列)。"""
+    data = Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError(f"不是 PNG：{path}")
+    pos, idat, header = 8, [], None
+    while pos + 8 <= len(data):
+        length, kind = struct.unpack(">I4s", data[pos : pos + 8])
+        body = data[pos + 8 : pos + 8 + length]
+        if kind == b"IHDR":
+            header = struct.unpack(">IIBBBBB", body)
+        elif kind == b"IDAT":
+            idat.append(body)
+        elif kind == b"IEND":
+            break
+        pos += 12 + length
+    if header is None:
+        raise ValueError(f"PNG 缺少 IHDR：{path}")
+    width, height, depth, color, _, _, interlace = header
+    if depth != 8 or color not in (2, 6) or interlace:
+        raise ValueError(f"只支援 8-bit RGB/RGBA 非交錯 PNG：{path}")
+    bpp = 3 if color == 2 else 4
+    stride = width * bpp
+    raw = zlib.decompress(b"".join(idat))
+    if len(raw) != (stride + 1) * height:
+        raise ValueError(f"PNG 像素資料不完整：{path}")
+
+    rows: list[bytes] = []
+    prev = bytearray(stride)
+    for y in range(height):
+        start = y * (stride + 1)
+        mode = raw[start]
+        row = bytearray(raw[start + 1 : start + 1 + stride])
+        if mode == 1:
+            for i in range(bpp, stride):
+                row[i] = (row[i] + row[i - bpp]) & 255
+        elif mode == 2:
+            row = bytearray((a + b) & 255 for a, b in zip(row, prev))
+        elif mode == 3:
+            for i in range(stride):
+                left = row[i - bpp] if i >= bpp else 0
+                row[i] = (row[i] + (left + prev[i]) // 2) & 255
+        elif mode == 4:
+            for i in range(stride):
+                a, c = (row[i - bpp], prev[i - bpp]) if i >= bpp else (0, 0)
+                b = prev[i]
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                row[i] = (row[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        elif mode != 0:
+            raise ValueError(f"未知的 PNG 濾波類型 {mode}：{path}")
+        rows.append(bytes(row))
+        prev = row
+    return width, height, bpp, rows
+
+
+def _pixels(rows: Sequence[bytes], bpp: int, x0: int, y0: int, x1: int, y1: int) -> list[bytes]:
+    return [row[x * bpp : x * bpp + 3] for row in rows[y0:y1] for x in range(x0, x1)]
+
+
+def _sample_ring_background(
+    rows: Sequence[bytes], w: int, h: int, bpp: int, x0: int, y0: int, x1: int, y1: int
+) -> list[bytes]:
     """優先取文字框外緣 4px 環帶估計背景色（避開文字本身筆畫），無環帶則回退框內像素。"""
-    h, w, _ = arr.shape
     rx0, ry0 = max(0, x0 - 4), max(0, y0 - 4)
     rx1, ry1 = min(w, x1 + 4), min(h, y1 + 4)
-    patches = []
-    if ry0 < y0:
-        patches.append(arr[ry0:y0, rx0:rx1].reshape(-1, 3))
-    if y1 < ry1:
-        patches.append(arr[y1:ry1, rx0:rx1].reshape(-1, 3))
-    if rx0 < x0:
-        patches.append(arr[y0:y1, rx0:x0].reshape(-1, 3))
-    if x1 < rx1:
-        patches.append(arr[y0:y1, x1:rx1].reshape(-1, 3))
-    if patches:
-        ring = np.concatenate([p for p in patches if p.size > 0], axis=0)
-        if ring.shape[0] >= 12:
-            return ring
-    inner = arr[max(0, y0) : min(h, y1), max(0, x0) : min(w, x1)].reshape(-1, 3)
-    return inner
+    ring = (
+        _pixels(rows, bpp, rx0, ry0, rx1, y0)
+        + _pixels(rows, bpp, rx0, y1, rx1, ry1)
+        + _pixels(rows, bpp, rx0, y0, x0, y1)
+        + _pixels(rows, bpp, x1, y0, rx1, y1)
+    )
+    return ring if len(ring) >= 12 else _pixels(rows, bpp, x0, y0, x1, y1)
 
 
 def audit_pixel_contrast_on_image(
@@ -139,9 +191,7 @@ def audit_pixel_contrast_on_image(
     min_large: float = 3.0,
 ) -> dict[str, Any]:
     """對截圖 PNG 逐一檢核每個文字框的 WCAG 2.1 像素對比度（零 API 金鑰）。"""
-    img = Image.open(image_path).convert("RGB")
-    arr = np.asarray(img, dtype=np.float32)
-    h, w, _ = arr.shape
+    w, h, bpp, rows = _read_png_rows(image_path)
 
     checked: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
@@ -158,10 +208,10 @@ def audit_pixel_contrast_on_image(
         if (x1 - x0) < 4 or (y1 - y0) < 4:
             continue
 
-        bg_pixels = _sample_ring_background(arr, x0, y0, x1, y1)
-        if bg_pixels.size == 0:
+        bg_pixels = _sample_ring_background(rows, w, h, bpp, x0, y0, x1, y1)
+        if not bg_pixels:
             continue
-        med_bg = np.median(bg_pixels, axis=0)
+        med_bg = [statistics.median(p[c] for p in bg_pixels) for c in range(3)]
         eff_fg = composite_rgba(fg_rgb, fg_alpha, med_bg)
         ratio = contrast_ratio(eff_fg, med_bg)
 
@@ -375,6 +425,9 @@ def run_browser_visual_qa(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="零 API 金鑰實渲染前端視覺 QA 閘門")
     ap.add_argument("target", help="本機 HTML 路徑或 http(s):// 網址")
     ap.add_argument("--out-dir", default="qa-visual-out", help="截圖與報告輸出資料夾")

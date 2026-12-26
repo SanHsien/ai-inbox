@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import os
+import struct
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
-
-from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "tools") not in sys.path:
@@ -17,7 +17,54 @@ if str(ROOT / "tools") not in sys.path:
 import verify_visual_qa as vqa  # noqa: E402
 
 
+def _write_png(path: Path, pixels: list[list[tuple[int, ...]]], modes: tuple[int, ...] = (0,)) -> None:
+    """Write 8-bit RGB/RGBA rows, cycling through the given PNG filter types."""
+    height, width, bpp = len(pixels), len(pixels[0]), len(pixels[0][0])
+    raw, prev = bytearray(), bytes(width * bpp)
+    for y, line in enumerate(pixels):
+        row = bytes(c for px in line for c in px)
+        mode = modes[y % len(modes)]
+        raw.append(mode)
+        for i, value in enumerate(row):
+            a, c = (row[i - bpp], prev[i - bpp]) if i >= bpp else (0, 0)
+            b = prev[i]
+            paeth = min((a, b, c), key=lambda v: abs(a + b - c - v))
+            raw.append((value - (0, a, b, (a + b) // 2, paeth)[mode]) & 255)
+        prev = row
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+    header = struct.pack(">IIBBBBB", width, height, 8, 2 if bpp == 3 else 6, 0, 0, 0)
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", header)
+        + chunk(b"IDAT", zlib.compress(bytes(raw)))
+        + chunk(b"IEND", b"")
+    )
+
+
 class TestVisualQAMathAndPixelAudit(unittest.TestCase):
+    def test_png_reader_undoes_every_filter_type(self) -> None:
+        for bpp in (3, 4):
+            pixels = [
+                [tuple((x * 37 + y * 91 + c * 53 + x * y) % 256 for c in range(bpp)) for x in range(9)]
+                for y in range(15)
+            ]
+            with self.subTest(bpp=bpp), tempfile.TemporaryDirectory() as td:
+                path = Path(td) / "filters.png"
+                _write_png(path, pixels, modes=(4, 0, 1, 2, 3))
+                w, h, got_bpp, rows = vqa._read_png_rows(path)
+                self.assertEqual((w, h, got_bpp), (9, 15, bpp))
+                self.assertEqual(rows, [bytes(c for px in line for c in px) for line in pixels])
+
+    def test_png_reader_rejects_other_files(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "not.png"
+            path.write_bytes(b"GIF89a")
+            with self.assertRaises(ValueError):
+                vqa._read_png_rows(path)
+
     def test_wcag_contrast_black_on_white_is_21(self) -> None:
         self.assertAlmostEqual(vqa.contrast_ratio((0, 0, 0), (255, 255, 255)), 21.0, places=2)
         self.assertAlmostEqual(vqa.contrast_ratio((128, 128, 128), (128, 128, 128)), 1.0, places=2)
@@ -31,12 +78,15 @@ class TestVisualQAMathAndPixelAudit(unittest.TestCase):
     def test_pixel_contrast_passes_high_contrast_and_fails_low_contrast(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             img_path = Path(td) / "sample.png"
-            img = Image.new("RGB", (400, 200), (15, 23, 42))
-            draw = ImageDraw.Draw(img)
-            # Dark card background around box 1 and light card around box 2
-            draw.rectangle([20, 20, 180, 70], fill=(15, 23, 42))
-            draw.rectangle([20, 100, 180, 150], fill=(220, 220, 220))
-            img.save(img_path)
+            # Dark page around box 1 and a light card around box 2
+            dark, light = (15, 23, 42), (220, 220, 220)
+            _write_png(
+                img_path,
+                [
+                    [light if 20 <= x <= 180 and 100 <= y <= 150 else dark for x in range(400)]
+                    for y in range(200)
+                ],
+            )
 
             good = vqa.audit_pixel_contrast_on_image(
                 img_path,
