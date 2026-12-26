@@ -10,14 +10,14 @@ author: "PoOnce (@poonce_official)"
 analyzed_at: "2026-12-09"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-23"
+revised_at: "2026-12-27"
 source_review: partial
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b; antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
 source_reviewed_at: "2026-12-23"
 source_images: 6
 source_replies: 219
 source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 219 則／平台顯示 622，其餘未繼續讀。先前紀錄：2026-12-09 透過瀏覽器完整讀取主貼文（DgsAfaokb5O，34 萬瀏覽、5,911 讚、507 回覆）、2 則作者續串（DgsAgqukdtq、DgsAiETm-up）與全部 6/6 張資訊圖卡；留言區受未登入牆限制僅讀到前 5 則一級留言。已透過 search_web 核對 Meta 官方 about.fb.com 說明（Replies as Standalone Posts、價值導向分發與 Dear Algo 用戶控制）核心口徑相符；圖卡中「50/50 時間分配」與「60-120 字」屬作者操作建議。"
-status: archived
+status: pending
 cluster: 4
 cluster_role: "Threads演算法規則"
 short_title: "Meta Threads演算法拆解"
@@ -33,7 +33,7 @@ tags:
 
 - **來源貼文**：[PoOnce Threads 串文（`DgsAfaokb5O`）](https://www.threads.com/@poonce_official/post/DgsAfaokb5O)（短網址 `https://www.threads.com/share/BAV7C9LEac`，`2026-12-08 20:30` 發布；含 2 則作者續串與 6 張圖卡；`34 萬`瀏覽、`5,911` 讚、`507` 留言）
 - **分析日期**：`2026-12-09`
-- **當前狀態**：`⚫ 已歸檔 (Archived)`（社群平台分發機制與內容經營指南歸檔，無需建立程式碼待辦）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：個人已維護 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis`，尚未補入 Meta 2026-12 官方推薦更新與「禁自動海巡回覆、僅半自動草稿」防封號紅線，開立 `T-20261227-10`）
 - **相關交叉參照**：
   - [`notes/2026-11-30-hao0321-editkin-social-post-integration-eval.md`](2026-11-30-hao0321-editkin-social-post-integration-eval.md)（社群發文 Skill 整合評估）
   - [`notes/2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md)（Threads 巡邏與自動回覆風險評估）
@@ -68,3 +68,17 @@ tags:
 - @theblindspot.official 指出 Meta 原文有一句圖卡沒放：不保證單篇貼文能被多少人看到
 - @tsai_gloria 補充：原文提到系統會看對方過去與你互動的次數，有人回覆就接著回
 - 以上留言內容為個人說法，未另行查證。
+
+---
+
+## 2. 重評決議與拆解待辦事項（Action Items）
+
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：核對個人社群工具倉庫 [`SanHsien/claude-skill-social-post`](https://github.com/SanHsien/claude-skill-social-post) 與 [`SanHsien/social-ai-scraper-analysis`](https://github.com/SanHsien/social-ai-scraper-analysis)，兩者雖已有 Threads 主題與演算法文檔，但尚未納入 Meta 2026-12 官方「回覆即獨立貼文／Dear Algo」更新與 [`2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) 之防封號半自動草稿紅線。重啟並開立合併任務。
+
+- [ ] **`T-20261227-10`**｜**[優先級：低]** 將 Meta 2026-12 Threads 官方推薦規則與防封號半自動草稿紅線合併至 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis`
+  - **目標範圍**：`SanHsien/claude-skill-social-post`（Threads 規範與回覆草稿護欄）＋`SanHsien/social-ai-scraper-analysis`（互動指標權重／分析維度說明）
+  - **具體做法**：
+    1. 在 `SanHsien/claude-skill-social-post` 補入 Meta 2026-12 官方指引（回覆即獨立貼文、推進討論實質內容優先、明確標記「單一垂直領域／50-50 時間分配」屬待驗證假設而非官方硬規則，並排除商業海巡工具偏見）。
+    2. 併入 [`2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) 的防封號紅線：禁止自動關鍵字海巡發送回覆，僅允許整理「具實戰細節的半自動討論草稿」交由人工審閱與發送。
+    3. 檢視 `SanHsien/social-ai-scraper-analysis` 是否可在報表註解補充「回覆推進度／非罐頭互動」觀察維度（不更動既有資料格式契約）。
+  - **驗收標準（DoD）**：兩座 repo 對應文件與規則更新完成，區分官方事實與社群假設，並通過各 repo 既有測試／驗證腳本。

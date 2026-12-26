@@ -14,12 +14,14 @@ author: "Dennysora 空羽ノ境 - 來點學習筆記"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: full
 source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-26 透過已登入瀏覽器讀取完整展開之主貼文（1158316117056858，顯示發布時間為 12月24日下午9:24，依文內提及 2026-11 事件判定為 2026-12-24；15 互動／0 留言／2 分享）、全部 1/1 張 AI 生成配圖與 0/0 則留言（尚無留言）；無外連網址或 GitHub 倉庫。另直連核對 AGWA/git-crypt README、Bitwarden PQC 部落格、gnupg.org 與 Cloudflare Email Service 官方頁（皆 HTTP 200），並以搜尋查證 Yubico 文件、1Password 2026-11 事件與 Authy 2024 事件。"
-status: archived
+status: pending
 cluster: 3
 cluster_role: "YubiKey與金鑰備份"
 short_title: "YubiKey/Bitwarden與Bot機密"
@@ -39,7 +41,7 @@ tags:
 
 - **來源貼文**：[Facebook `Vibe Coding Taiwan` 社團（`1158316117056858`）](https://www.facebook.com/groups/vibecodingtaiwan/permalink/1158316117056858/)（原短網址 [`share/p/1ACy2Wn6DZ`](https://www.facebook.com/share/p/1ACy2Wn6DZ/)；作者：`Dennysora 空羽ノ境 - 來點學習筆記`，頁面標示 `AI 內容`；`15` 互動／`0` 留言／`2` 分享）
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（個人安全實踐經驗談，無開源工具釋出；部分加密技術與業界事件屬實，但其中「透過 Bitwarden 繞過 LLM 限制＋將密碼庫授權 AI Bot」屬高風險反模式，已記錄更正與邊界，不另開待辦）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：雖不採納 YubiKey 套娃或 Bot 直連 Bitwarden 做法，但其 PQC 生態更新、`git-crypt` 決定性加密與中繼資料未加密風險，以及其餘 4 篇安全反模式筆記可合併進 `docs/windows-ssh-pqc-assessment.md` 與 `SanHsien/agent-safety-checks`／`harness-guard`／`SkillSpector`，開立 `T-20261227-06`）
 - **相關交叉參照**：
   - [`notes/2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md`](2026-12-04-appinn-windows-ssh-post-quantum-cryptography-eval.md)（Windows OpenSSH 後量子加密遷移與四層加密健檢）
   - [`notes/2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md`](2026-12-02-schirano-donotsabotage-claude-research-guard-eval.md)（研究型 Agent 安全護欄與隔離邊界）
@@ -86,6 +88,14 @@ tags:
 
 ---
 
-## 3. 歸檔決議
+## 3. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：貼文涵蓋的「實體金鑰雙備援、密碼庫與 2FA 分離、每站獨立信箱、數位遺產規劃、關注供應鏈事件」大方向具參考價值；惟 `git-crypt` 決定性加密／中繼資料外洩限制、`Authy` 歷史外洩、`Cloudflare Email Service` Free 方案限制與「Bot 直連 Bitwarden 繞過護欄」風險均須明確區隔。無須額外派工或修改本機安全設定。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：不採納外部高風險工具本身，不代表其**威脅模型與反模式檢核規則**無須落地。核對 `docs/windows-ssh-pqc-assessment.md`（止於 `2026-12-09` OpenSSH 實測）與 `SanHsien/agent-safety-checks` 現行文件，皆尚未吸收本篇之 2026-12 PQC 延伸查證與 `git-crypt`／Bitwarden AI Bot 憑證反模式，亦未與本庫另外 4 篇安全封存筆記（審批疲勞、同意疲勞、純文字假防線、ToxicSkills 裝前審查）彙整對照。重啟並開立收斂任務。
+
+- [ ] **`T-20261227-06`**｜**[優先級：中]** 將 2026-12 PQC 延伸生態、`git-crypt` 風險與 AI Bot 憑證／審批疲勞反模式合併至 `docs/windows-ssh-pqc-assessment.md` 與 `agent-safety-checks`／`harness-guard`／`SkillSpector` 檢核清單
+  - **目標範圍**：`docs/windows-ssh-pqc-assessment.md`（新增 §5）＋`SanHsien/agent-safety-checks`／`SanHsien/harness-guard`／`SanHsien/SkillSpector` 之威脅模型與反模式對照筆記
+  - **具體做法**：
+    1. 於 `docs/windows-ssh-pqc-assessment.md` 新增 §5：補錄 `GnuPG 2.5.24`（`ky1024_bp512`）、`Bitwarden`（`XAES-256-GCM`／`ML-KEM`）、YubiKey PQC Beta 硬體世代限制、`git-crypt` 決定性加密與中繼資料（檔名／路徑／commit 訊息）未加密邊界。
+    2. 整合本篇「禁止 AI Bot 直連密碼庫繞過護欄」與另外 4 篇安全封存筆記——[`2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md`](2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)（ToxicSkills 13.4% 裝前審查）、[`2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md`](2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md)（審批疲勞自動核可）、[`2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md`](2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md)（同意疲勞與技術隔離）、[`2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md`](2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md)（純文字規範無法執法）——比對 `SanHsien/agent-safety-checks`、`SanHsien/harness-guard` 與 `SanHsien/SkillSpector` 現行規則覆蓋率，補齊缺漏之檢核條目或規則文件。
+    3. 全程不修改維護者既有本機安全設定、不放寬任何既定閘門，僅強化文件與機械防線對照。
+  - **驗收標準（DoD）**：`docs/windows-ssh-pqc-assessment.md` 完成 §5 且 `verify_inbox.py`、`build_index.py --check` `[PASS]`；產出 `agent-safety-checks`／`harness-guard`／`SkillSpector` 規則對照表與具體缺口修補項（若改動規則腳本須附對應單元測試通過證據）。

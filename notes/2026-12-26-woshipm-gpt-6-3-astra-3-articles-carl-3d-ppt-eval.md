@@ -150,5 +150,12 @@ tags:
   - **具體做法**：
     1. 在 `docs/model-burn-rate-routing-matrix.md` 增補 §14：整理 GPT-6.3 Astra 官方定價（含 `>272K` 全請求跳價與 Fast `2×`）、ChatGPT／Codex `3×` 額度區間（`18–150`）、原生音訊 `20` tok/s 與影片工具上限、`24h` Persistent Mode 停止條件，以及官方揭露之對齊退步警示（搭配既有防線）；同節補錄 Nano Banana 3 官方付費層單張定價表（取自 `2026-12-26-google-gemini-demolab-4-skills-eval.md`）。
     2. 於本機 Windows 11 針對 `SanHsien/carl-3d-ppt` 實跑 `shoot.mjs`／`record.mjs` 冒煙測試：解開對 `$HOME/.claude/skills/gstack/` 的寫死依賴（改讀環境變數或本機 Playwright），並對照 `--use-angle=d3d11` 與預設 `swiftshader` 的截圖可用性、WebGL 穩定度與渲染耗時。
-    3. 將實測結果與必要補丁提交至 `SanHsien/carl-3d-ppt`（明載上游出處與修改點），並更新該 repo `ROADMAP.md` 對應項目；`dextune/mov2rig` 維持唯讀參考（含 GPL-3.0-or-later adapter），不納入本任務。
+    3. 將實測結果與必要補丁提交至 `SanHsien/carl-3d-ppt`（明載上游出處與修改點），並更新該 repo `ROADMAP.md` 對應項目。
   - **驗收標準（DoD）**：`docs/model-burn-rate-routing-matrix.md` 完成 §14 且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`；`SanHsien/carl-3d-ppt` 完成 Windows 11 冒煙實測並留存 D3D11 vs SwiftShader 實測證據。
+- [ ] **`T-20261227-07`**｜**[優先級：中]** 拆解 `dextune/mov2rig` 純 `MIT` 核心解算器與 `GPL-3.0-or-later` Blender adapter 授權邊界，並評估與 Live2D 圖層拆分設計併入 `SanHsien/voxavatar` 之可行性
+  - **目標範圍**：`SanHsien/voxavatar`（新增設計／授權評估筆記，如 `docs/motion-and-expression-bridge-eval.md`）或本庫 `docs/`；跨參照 `notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md`
+  - **具體做法**：
+    1. 檢視 `dextune/mov2rig` 的 `LICENSES/` 與程式相依邊界，確認僅採 `MIT` 核心解算器（`solve.py`／`pipeline.py` 與 `.npz` 動作輸出）而不引用任何 `GPL-3.0-or-later` Blender adapter 程式碼時，授權是否完全潔淨可與 `SanHsien/voxavatar`（VRM 桌面角色）相容。
+    2. 評估 `mov2rig` 純 `MIT` 輸出之骨骼關節資料對應至 VRM 人形骨架（Humanoid Bone Mapping）的轉換規格，並整合 `2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval` 的分層表情／口型驅動設計，產出 `voxavatar` 動作與表情擴充可行性筆記（若需動手實作再拆子任務）。
+    3. 明確列出授權隔離紅線（不混入 GPL adapter 原始碼、不複製未授權示範素材）與上游出處致謝。
+  - **驗收標準（DoD）**：完成純 `MIT` 核心邊界查證與 VRM 對應設計筆記，明確給出「可採納介面／嚴禁碰觸之 GPL 檔清單／下一步是否立項」結論，無授權污染。

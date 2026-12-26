@@ -17,6 +17,8 @@ author: "凱文大叔教你寫程式 (@kevintsai1202)"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
 source_images: 2
@@ -115,4 +117,5 @@ Reel 2（`28.0s`）宣稱整理了 `25` 種常用特效（「以前半天做 `1`
     1. 新增「轉場收斂紀律與常用參數」小節（`1` 主轉場＋最多 `1` 強調轉場、方向一致、`0.3–0.8s`、甩鏡必配方向模糊），並標明靈感出處與致謝（`凱文大叔 / dySF-Yj1Gpo`）。
     2. 收錄 `12` 種程式化片頭原理速查表（`E01`–`E12`：素材需求、非物理倒推／位移貼圖／遮罩等通用技法）與 `30/90/170` 關鍵幀抽檢前置規定；標註「Remotion 免費授權上限 ≤ 3 人公司／替代路線 `HyperFrames`（`Apache-2.0`）」。
     3. 視需要補記 1–2 項可直接對照 `r2_sheet.jpg` 查證之 VFX 類別（平面追蹤螢幕置換、`Depth Anything V2` 視差、OCR 文件高亮），避免把未核對的 25 項寫滿。
+    4. 順手將本庫既有相關創作／動效／分鏡／配樂封存筆記收斂成一節「延伸詞彙與工作流速查索引」（含 [`2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md`](2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md)、[`2026-11-15-keyframe-grid-sheet-dance-video-prompt.md`](2026-11-15-keyframe-grid-sheet-dance-video-prompt.md)、[`2026-11-15-runway-mcp-collage-motion-graphics-prompt.md`](2026-11-15-runway-mcp-collage-motion-graphics-prompt.md)、[`2026-11-19-eason13419-codex-ace-step-1-5-local-music.md`](2026-11-19-eason13419-codex-ace-step-1-5-local-music.md)、[`2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md`](2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)、[`2026-12-05-cz88422-368-motion-prompt-wall-eval.md`](2026-12-05-cz88422-368-motion-prompt-wall-eval.md)、[`2026-12-19-kopp-7-ai-hero-section-patterns-eval.md`](2026-12-19-kopp-7-ai-hero-section-patterns-eval.md)、[`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) 之 Minimal Delta 因果表演鏈與 [`2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md`](2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) 九宮格分鏡母模板），並標註可對應至 `SanHsien/code-as-video-studio`、`SanHsien/video-spec-builder` 與 `SanHsien/AI-drama-pound` 之延伸落點。
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補、引用路徑與授權說明正確，且 `python tools/verify_inbox.py` 與 `python tools/build_index.py --check` 皆 `[PASS]`。

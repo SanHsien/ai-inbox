@@ -13,12 +13,14 @@ author: "訊馳 (@chi.xun)"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 17
 source_review_note: "2026-12-26 透過未登入瀏覽器讀取主貼文（DhW7MJtH-GK，2026-12-25 12:31 UTC+8，2.9 萬瀏覽／166 讚／18 回覆／22 轉發／435 分享）、DOM 內完整文字附件卡片（2,848 字元至「驗收測試」末條）與 17/18 則回覆；其後出現無關閉按鈕之登入彈窗，致無法點入 /media 複核、無法捲動查看其餘 4 張回覆附圖（含作者 DhXv6Y0H47e、@bobopow13_ DhXxVZsmHef、@pyjerry0616 兩張輪播），僅於彈窗後方局部讀取作者第 1 張回覆截圖（DhXJJ9ZH_TG）文字。另缺 1 則未載入回覆。"
-status: archived
+status: pending
 cluster: 3
 cluster_role: "LINE長輪詢觸發"
 short_title: "Muse接LINE長輪詢與防線缺口"
@@ -38,7 +40,7 @@ tags:
 - **外部連結／開源倉庫**：主貼文與附件卡片皆無外部連結或開源倉庫
 - **官方文件查證**：[Receive messages (webhook)](https://developers.line.biz/en/docs/messaging-api/receiving-messages/)、[Verify webhook signature](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)、[Messaging API reference](https://developers.line.biz/en/reference/messaging-api/)（皆於 `2026-12-26` 直連確認 HTTP `200`）
 - **分析日期**：`2026-12-26`
-- **當前狀態**：`⚪ 已封存 (Archived)`（概念與同日 `imchars` 筆記互補，實作上將輪詢下沉至主機端避免 LLM 空轉；但內文「一鍵貼給 Muse」提示詞缺漏多項安全性與冪等防線，僅歸檔存參與核驗，不另開待辦）
+- **當前狀態**：`🟡 待評估 (Pending)`（`2026-12-27` 跨 repo 重評重啟：本庫 `docs/line-summary-mcp-readonly-eval.md` 與 `SanHsien/line-desktop-mcp`、`SanHsien/gpt-ai-assistant` 尚未彙整四篇 LINE 整合筆記之架構對比與 Webhook 防線檢查清單，開立 `T-20261227-09`）
 - **相關交叉參照**：
   - [`notes/2026-12-25-imchars-seed-radar-cdc-polling-eval.md`](2026-12-25-imchars-seed-radar-cdc-polling-eval.md)（客戶端 5 分鐘水位差集前濾）
   - [`notes/2026-12-21-chiachengh-linebridge-4-ways-eval.md`](2026-12-21-chiachengh-linebridge-4-ways-eval.md)（LINE 接 AI 四法與官方帳號免費額度）
@@ -104,6 +106,13 @@ AI 端（NAT 後主動外連 SSH，單次上限 520s）──▶ 主機端等待
 
 ---
 
-## 4. 歸檔決議
+## 4. 重評決議與拆解待辦事項（Action Items）
 
-- **維持 `archived`**：核心設計（**把輪詢下沉到零 LLM 的等待層、白名單鎖 `userId`、優先 `replyToken` 並為 `push` 記帳**）方向正確；但貼文把「主機端 5 秒查行數」包裝成「事件觸發」、端到端回覆並未證實僅需數秒，且缺乏 SSH `forced-command`、`webhookEventId` 去重、靜態媒體存取控制與獨立告警通道。不適合直接複製給 agent 無審查執行，本機無對應需求，不另開待辦。
+- **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：個人已維護多座 LINE 相關專案（`SanHsien/line-desktop-mcp`、`SanHsien/line-vault`、`SanHsien/gpt-ai-assistant`、`SanHsien/jev-chat-jarvis`），而本庫 `docs/line-summary-mcp-readonly-eval.md` 尚未吸收 2026-12 新增之 4 篇 LINE 整合評估（四種串接法、桌面 OCR 閒置排程、Webhook 驗簽與 `webhookEventId` 去重、零元隱私與不亂猜防呆）。重啟並收斂成單一對照與防線整理任務。
+
+- [ ] **`T-20261227-09`**｜**[優先級：低]** 彙整 4 篇 LINE 整合封存筆記之四路線選型矩陣與 Webhook 防線檢查清單至 `docs/line-summary-mcp-readonly-eval.md` 並對照 `line-desktop-mcp`／`gpt-ai-assistant`
+  - **目標範圍**：`docs/line-summary-mcp-readonly-eval.md`（增補 LINE 串接路線與防線對照節）＋於 `SanHsien/line-desktop-mcp`／`SanHsien/gpt-ai-assistant` 文件層對照補註安全檢核點
+  - **具體做法**：
+    1. 合併本篇（`X-Line-Signature` 常數時間驗簽、`webhookEventId` 重送去重、SSH `restrict,command=` 最小權限、異質斷線告警）與 [`2026-12-21-chiachengh-linebridge-4-ways-eval.md`](2026-12-21-chiachengh-linebridge-4-ways-eval.md)（4 種串接路線比較）、[`2026-12-13-sung-tsan-line-desktop-mcp-eval.md`](2026-12-13-sung-tsan-line-desktop-mcp-eval.md)（桌面 OCR 與閒置排程權衡）、[`2026-12-25-lifehacker-julia-line-bp-bot-eval.md`](2026-12-25-lifehacker-julia-line-bp-bot-eval.md)（零元隱私與數值不亂猜防呆），在 `docs/line-summary-mcp-readonly-eval.md` 補成完整選型與防呆矩陣。
+    2. 檢查 `SanHsien/gpt-ai-assistant`（Webhook 驗簽與重送去重）與 `SanHsien/line-desktop-mcp`（文件與唯讀邊界說明）是否已有對應防線，將缺漏項以備忘或待辦列於各 repo 文件（不動外部服務或登入設定）。
+  - **驗收標準（DoD）**：`docs/line-summary-mcp-readonly-eval.md` 完成四路線與防線增補，引用路徑正確且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`。

@@ -94,5 +94,5 @@ tags:
   - **具體做法**：
     1. 參考 `ai-inbox/tools/video_transcript.py` 的 `_register_cuda_dlls()` 與安全回退模式，為 `va_audio.py`／`va.py` 新增 `--device auto|cuda|cpu`（預設 `auto`，無 CUDA 或驅動不符時自動降回 `cpu`＋`int8` 並印出明確提示）。
     2. 在本機 Windows 11 環境以合成測試音檔與 `tools/holdout.json` 樣本實跑 CPU vs CUDA 對照，驗證 `margin` 分數偏差與 `pass/review/fail` 裁決一致性，記錄單句平均耗時提升幅度。
-    3. 補寫獨立 venv 呼叫與 `VOICE_ADVISOR_HOME` 持久化路徑範本，說明如何在 `video-autopilot-kit`／`code-as-video-studio` 旁白合成後串接單向只讀審核（預設不自動重抽付費 TTS，避免無上限消耗額度），並於 `SanHsien/voice-advisor` 標註上游出處與修改點。
+    3. 補寫獨立 venv 呼叫與 `VOICE_ADVISOR_HOME` 持久化路徑範本，說明如何在 `video-autopilot-kit`／`code-as-video-studio` 旁白合成後串接單向只讀審核（預設不自動重抽付費 TTS，避免無上限消耗額度），並附錄對照 [`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)（`Voice Identity` vs `Voice State` 分離與 `BreezyVoice`/`BlueMagpie-TTS` 參考）、[`2026-12-23-fabwaseem-firevoice-offline-tts-eval.md`](2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) 與 [`2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md`](2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) 的離線 TTS 授權邊界，於 `SanHsien/voice-advisor` 標註上游出處與修改點。
   - **驗收標準（DoD）**：`SanHsien/voice-advisor` 新增 `--device` 參數與單元／冒煙測試通過，實測紀錄明載 CPU vs CUDA 耗時與裁決一致率，且不觸發全域安裝或未授權付費 TTS 呼叫。
