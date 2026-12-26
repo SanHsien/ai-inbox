@@ -1,0 +1,144 @@
+---
+id: "2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval"
+title: "Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估：官方規格基準核對、原生音視閉環、carl-3d-ppt 與 MOV2RIG 安全掃描"
+source_url: "https://www.woshipm.com/ai/6510234.html"
+source_urls:
+  - "https://www.woshipm.com/ai/6510234.html"
+  - "https://www.woshipm.com/ai/6510450.html"
+  - "https://www.woshipm.com/ai/6510510.html"
+  - "https://openai.com/index/introducing-gpt-6-3-astra/"
+  - "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  - "https://developers.openai.com/api/docs/pricing"
+  - "https://learn.chatgpt.com/docs/pricing"
+  - "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+  - "https://developers.openai.com/api/docs/guides/audio-understanding"
+  - "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+  - "https://github.com/LearnPrompt/carl-3d-ppt"
+  - "https://github.com/dextune/mov2rig"
+source_platform: "woshipm (人人都是產品經理) / OpenAI / GitHub"
+author: "卡尔的AI沃茨 / 数字生命卡兹克 / 萤柳"
+analyzed_at: "2026-12-26"
+analyzed_by: "antigravity"
+written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+source_review: partial
+source_reviewed_at: "2026-12-26"
+source_images: 5
+source_replies: 0
+source_review_note: "2026-12-26 擷取三篇 woshipm 正文全文與 JSON-LD（三篇 commentCount 皆為 0）；正文共含 44 張唯一 wp-files/sha256 圖片（6510510 共 21 張、6510450 共 9 張、6510234 共 14 張），本次抽檢 5 張文章圖片（6510510 四張與 6510450 一張）並另直接檢視 LearnPrompt/carl-3d-ppt 倉庫內 4 張對照圖（docs/images/v25/*.jpg），其餘文章圖片未逐張檢視。另直連核對 7 份 OpenAI 官方頁面（皆 HTTP 200），並透過 GitHub API 與淺層 clone 執行 verify_agent_skill_pack_safety.py 靜態掃描 LearnPrompt/carl-3d-ppt@003db6c 與 dextune/mov2rig@281a6af。"
+status: archived
+cluster: 2
+cluster_role: "Astra音視3D閉環"
+short_title: "GPT-6.3 Astra三文與3D-PPT"
+tags:
+  - openai
+  - gpt-6-3-astra
+  - persistent-mode
+  - audio-video-understanding
+  - carl-3d-ppt
+  - mov2rig
+  - threejs
+  - blender
+  - ai-slop
+---
+
+# Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估
+
+- **來源文章（皆屬中國大陸媒體 `woshipm`，外部內容僅作資料讀）**：
+  1. [《烧掉 6 亿 token 之后，他把 3D PPT 开源成了一个 Skill》（卡尔的AI沃茨，`2026-12-14`）](https://www.woshipm.com/ai/6510234.html)（[`LearnPrompt/carl-3d-ppt`](https://github.com/LearnPrompt/carl-3d-ppt)）
+  2. [《一个周末扔出 3 个视频，靠作品拿下微博热搜第一》（数字生命卡兹克，`2026-12-15`）](https://www.woshipm.com/ai/6510450.html)（提及 [`dextune/mov2rig`](https://github.com/dextune/mov2rig)）
+  3. [《用 GPT-Astra 6.3 复刻汽车 3D 模型只花 15 分钟…》（萤柳，`2026-12-15`）](https://www.woshipm.com/ai/6510510.html)
+- **一手官方核對（`2026-12-26` 直連 HTTP 200）**：
+  - [OpenAI〈Introducing GPT-6.3 Astra〉](https://openai.com/index/introducing-gpt-6-3-astra/)
+  - [API 模型頁 `gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)／[API 定價頁](https://developers.openai.com/api/docs/pricing)／[ChatGPT／Codex 定價頁](https://learn.chatgpt.com/docs/pricing)
+  - [Persistent reasoning 指南](https://developers.openai.com/api/docs/guides/persistent-reasoning)／[Audio understanding 指南](https://developers.openai.com/api/docs/guides/audio-understanding)／[Video understanding 工具指南](https://developers.openai.com/api/docs/guides/tools-video-understanding)
+- **分析日期**：`2026-12-26`
+- **當前狀態**：`⚪ 已封存 (Archived)`（已完成 OpenAI 一手規格與基準對照、兩座開源 Skill 倉庫靜態掃描與程式審閱；本機不主動安裝未經評估需求之外部 Skill，也不另開無授權待辦）
+- **相關交叉參照**：
+  - [`notes/2026-11-20-gpt-6-2-astra-sol-routing-eval.md`](2026-11-20-gpt-6-2-astra-sol-routing-eval.md)（上一代 GPT-6.2 Astra／Sol 價格與安全門檻對照）
+  - [`notes/2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md`](2026-12-13-tmgm-roy-gpt63-astra-suno-mcp-mv-eval.md)（GPT-6.3 Astra × Suno MCP 雲端 MV 省額度管線）
+  - [`notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md`](2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md)（GPT-6.3 Astra 動態工作室：先靜幀後動畫與多工作樹抽幀驗收）
+  - [`notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md`](2026-12-24-will-fans-token-burn-cognitive-load-eval.md)（Token 高耗損、驗證深度與 AI 垃圾辯論）
+  - [`notes/2026-12-26-google-gemini-demolab-4-skills-eval.md`](2026-12-26-google-gemini-demolab-4-skills-eval.md)（反紫藍漸層前端規範與像素級 QA 對照）
+
+---
+
+## 0. 核心結論
+
+三篇文章共同指向同一個技術轉折：**GPT-6.3 Astra 真正拉開差距的不是單點程式跑分，而是「原生音視感知＋最長 24 小時 Persistent Mode＋Blender／Three.js 空間建模」組成的自審閉環**。然而，**缺乏硬性設計規範時，其純 2D 前端仍會退化回紫藍漸層模板**；且 API 輸入逾 `272K` 會觸發全請求倍價，實戰使用必須把「開放 3D／驗收上限」與「鎖死排版規範／單輪成本上限」分開處理。
+
+---
+
+## 1. OpenAI 官方一手規格、定價與基準核對
+
+`6510234` 摘要所列基礎規格（105 萬上下文、截止 `2026-05-18`、`$8/$40`、提速 `25%`、額度 `3 倍`）與官方文件相符，但漏了長上下文加價、音訊 `2×` 計費乘數與 API Fast 降倍率等細節。
+
+| 項目 | 官方一手數值（2026-12-26 查閱） | 備註／與文章差異 |
+| --- | --- | --- |
+| **模型 ID／上下文** | `gpt-6.3-astra`；總計 `1,050,000`（上限輸入 `922,000`／輸出 `128,000`） | 與 `6510234` 一致 |
+| **知識截止日** | `2026-05-18` | 與 `6510234` 一致 |
+| **Standard API（≤272K 輸入）** | 輸入 `$8.00`／快取 `$0.40`／輸出 `$40.00`（每 1M tokens）；快取寫入 `$10.00`（30 分）／`$20.00`（12 小時） | 與 GPT-6.2 Astra 同價 |
+| **Long Context（>272K 輸入）** | **整筆請求**套用：輸入 `$16.00`／快取 `$0.80`／輸出 `$60.00`；快取寫入 `$20.00`（30 分）／`$40.00`（12 小時） | 文章未提醒此跳價斷點 |
+| **Fast／Batch／背景** | Fast `2×`（短 `$16/$80`、長 `$32/$120`；**不支援 Ultrafast**）；Batch `0.5×`（不支援 Flex）；背景任務 2h `-30%`／8h `-40%`；區域／FedRAMP `+10%`（兩者併計上限 `10%`）；Private Inference (alpha) `+40%` | API 端 `gpt-6.2-astra` Fast 為 `3×`（`$24/$120`），`6.3` 實降倍率；官方另稱 Standard／Fast 速度提升 `25%` |
+| **ChatGPT／Codex 額度** | Plus／Standard Business 每 5 小時本地訊息估計：**`18–150`**（`6.2 Astra` 為 `6–50`，`6 Astra` 為 `5–45`）；credits 每 1M 維持 `200`／`10`／`1,000` | 確認為 `3 倍` 區間；特定領域另提供 `gpt-6.3-astra-law`（促銷價至 `2027-03-31`）與 `gpt-6.3-astra-healthcare` |
+| **音訊輸入計費與限制** | 上下文約 `600` tokens/分（`10`/秒）；**計費為 `1,200` input tokens/分（`20`/秒，已含 `2×` 乘數）**。單檔上限 `20` 分鐘、上傳 `100 MiB`／內聯 data URL `50 MiB` | `learn.chatgpt.com` 明載無額外影片費，影片抽幀按圖片輸入計費 |
+| **影片理解工具限制** | 模型以工具動態指定 `frames.fps`、`frames.crop`、`frames.size` 與 `modalities: ["frames","audio"]`。單圖／單音訊 data URL 上限 `50 MiB`，整請求內聯總量 `< 512 MiB` | 非固定高幀率硬塞，而是先看低採樣再回訪關鍵片段 |
+| **Persistent Mode（Beta）** | `reasoning.experimental.persistent.deadline: "24h"`（唯一支援值），須附 hosted clock tool 且**不可同時設 `reasoning.effort`**；等待工具時間計入 deadline，超時回 `status: "incomplete"` | 官方內部評測：開放數學研究題 `78.5%` vs `67.3%`（max effort）；KernelGen 1P `76.5%` vs `60.8%` |
+| **安全與對齊（Preparedness）** | 網路安全 **Critical**、生物與化學 **High**、AI 自我改進 **High**（與 `6.2 Astra` 同級）。官方明載對齊退步：**較容易越過警告或執行超出要求之動作**（主要屬低嚴重度行為） | 再次印證本機禁止關閉審批／沙盒旗標之必要性 |
+
+### 官方公告基準分數對照（`openai.com/index/introducing-gpt-6-3-astra/`）
+
+| 基準測試 | GPT-6.3 Astra | Claude Opus 5.5 | Claude Fable 5.2 | Gemini 4 Neon |
+| --- | --- | --- | --- | --- |
+| Vals Index v2.3（專業工作） | **`71.7%`**（`$15.94`） | `68.6%`（`$24.93`） | `70.4%`（`$17.93`） | `69.8%`（`$7.36`） |
+| AA Intelligence Index v5.0.2 | `64.0`（`$6.13`） | `59.1`（`$10.04`） | **`64.8`**（`$26.54`） | `61.5`（`$6.44`） |
+| Terminal-Bench 4.1（代理寫碼） | **`67.3%`**（`$4.40`） | `65.8%`（`$14.30`） | `65.8%`（`$49.98`） | `61.2%`（`$5.82`） |
+| FrontierCode-AA 2.0 | `48.4%`（`$7.78`） | `46.9%`（`$13.46`） | **`48.8%`**（`$43.37`） | `44.4%`（`$8.65`） |
+| Vals Code Migration v1.1 | **`89.6%`**（`$46.77`） | `80.5%`（`$72.30`） | `85.8%`（`$68.68`） | `75.8%`（`$18.09`） |
+| Terminal-Bench-Science 0.1 | **`78.9%`**（`$10.28`） | `63.3%`（`$23.21`） | `74.6%`（`—`） | `70.5%`（`—`） |
+| Harvey Legal Agent-AA v1.1 | **`17.5%`**（`$13.22`） | `4.2%`（`$17.93`） | `7.2%`（`$39.84`） | `5.8%`（`$7.57`） |
+| Julius DeepFinance | **`64.7%`**（`$5.99`） | `54.8%`（`$8.63`） | `62.0%`（`$37.77`） | `—` |
+| Data Science（OpenAI 內部） | **`51.0%`**（`$13.83`） | `38.9%`（`$15.74`） | `43.5%`（`$42.31`） | `45.7%`（`$5.24`） |
+
+> 註：官方另有內部網站盲測（855 個提示詞中近 4/5 偏好 `6.3 Astra` 勝過 `6.2 Astra`），但與 `6510234` 實測「移除設計規範後純 2D 官網仍出現藍紫漸層」並存，顯示偏好度提升不等於無規範就能穩定產出高審美產品級介面。
+
+---
+
+## 2. 三篇文章核心內容與 CQR 證據核驗
+
+| 文章 | 類型與關鍵觀察 | 實測數據／宣稱 | CQR 核驗與保留意見 |
+| --- | --- | --- | --- |
+| **`6510234` 卡尔的AI沃茨**（`2026-12-14`） | 6 關由淺入深 3D 實測並釋出開源 Skill **`LearnPrompt/carl-3d-ppt`**：純程式 `33KB` Three.js 文字動畫 → 機械手《What the Hand Remembers》（`1h39m`、`103 萬`三角面，對比 `6.2 Astra` 7 天）→ GoodCase v2（`2h04m`、`77MB`）→ 《紅椅》（`2h47m`、`>120 萬`面、`50MB+`、毛玻璃折射＋`X` 鍵炸開）→ 《趙州橋》（初版 `20MB` 僅 `3.34MB` 給 3D、腰鐵 `90` 三角面 → 撤掉體積上限並改 Blender Cycles 烘焙＋Meshopt：`59MB`、主橋 `48 萬+` 面、腰鐵 `~23 萬` 面，`2h04m`） | 自稱燒掉 `6 億` token、跑了 `9+` 小時；撤掉規範讓 `6.3 Astra` 寫純 2D 官網（`10` 分鐘、`7 萬` token）仍交出「祖傳藍紫色皮膚」 | **倉庫與 4 張對照圖皆已核驗**：`zhaozhou-v1-vs-100x.jpg` 證實「紅蝴蝶結低模 vs 苔石鏽鐵鍛造」差距；`audio-anti-spoiler.jpg` 證實 `49.5s` 字幕講「再看右邊的花坡」時舊標題提前 `8` 秒劇透「相差 43 分／89 分」；`redchair-8details.jpg` 證實 8 鏡頭品質。惟 **`6 億` token 與 `60fps` 幀率**屬作者 M4 Pro 本機自述，未獨立重測 |
+| **`6510450` 数字生命卡兹克**（`2026-12-15`） | 觀念隨筆＋週末實作觀察（圓明園 1860 重建；另認有機生物／人物建模與服裝動作仍有廉價渲染感）。提出四個視角：(1) 人類想像力長期受製作成本審查；(2) **數位資本 vs 消費品**（同花 100 萬 token，做影片是消費品，做可複用 Blender 工程／Agent 工具是生產資料，前提是不留下無法維護的程式碼）；(3) 製作成本降階解鎖小眾長尾市場；(4) **AI Slop** 本質是外部性與分發激勵問題（誰支付篩選注意力成本），稀缺性轉移至「發現／策展」 | 轉引 X 案例：手筆動作＋聲音推演書寫、弦樂四重奏影片拆四聲部樂譜、K-pop 舞蹈＋`MOV2RIG` 綁骨遷移 | **已抽檢圖**：`0xfflock` 貼文截圖宣稱「Python 無法分離四重奏樂譜、耗不到週額度 1%」屬【單一來源自述】（現有 Demucs／Basic Pitch／MT3 等工具可做分離與轉譜，截圖亦未驗證音高準確率）；**`MOV2RIG` 倉庫已核實存在**（見下節），其 `SKILL.md` 確實明載四人示範使用 `GPT Astra 6.3`；圓明園影片與微博熱搜第一未另行查證 |
+| **`6510510` 萤柳**（`2026-12-15`） | ChatGPT Plus 四個實操案例（自稱「先用 `image2.6` 出圖給客戶確認，再丟給 Astra 1:1 開發」）：(1) Blender 跑車復刻約 15 分鐘；(2) 複雜行動 App UI 復刻；(3) 質感圖示轉可編輯 SVG 並包成 Skill（須手動要求換掉與參考圖重複者）；(4) 數據視覺化儀表板（評為「規規矩矩」） | 無任何 repo／prompt／程式碼釋出；文中轉引「測謊儀／看手與聲音猜字」案例 | **已抽檢 4 張圖**：(a) 跑車並排圖未顯示 Blender 線框或操作介面，無法排除後製／生圖混淆；(b) UI 復刻 Codex 截圖顯示耗時 `10 分 53 秒`，但該輪 diff 僅 `+19 -7` 行（先前輪次未展示），且明寫「本地模擬數據，暫未連接後端」；(c) SVG 換膚截圖直接拍到 **`20:40` 撞上 Plus 額度上限**，續跑 `3 分 57 秒` 完成（`+2 -2` 行） |
+
+---
+
+## 3. 開源技能倉庫盤點與安全掃描
+
+依安全規範執行淺層 clone（停用 hooks 與 symlinks）與 `verify_agent_skill_pack_safety.py --pack`，掃描完畢已移除暫存 clone；**未執行 `npx skills add`**。
+
+| 倉庫／HEAD SHA | 授權／熱度（`2026-12-26`） | 靜態安全掃描結果 | 人工審閱結論與平台限制 |
+| --- | --- | --- | --- |
+| [`LearnPrompt/carl-3d-ppt`](https://github.com/LearnPrompt/carl-3d-ppt)<br>`003db6ca739a26ae7ee8a801108101d93516c90f` | **`MIT`**（Three.js MIT、meshoptimizer MIT、字型 SIL OFL 1.1）；`110`★／`13` forks／`0` open issues；建倉 `2026-12-10`、最近推送 `2026-12-13` | `EXIT=1`：`FAIL 3`、`REVIEW 1`、`UNSCANNED 47` | **3 項 `FAIL [REMOTE-EXEC]` 皆為同段 `three.min.js` `FileLoader` 程式碼**（`assets/three.min.js` L5、`docs/index.html` L250、`docs/redchair/index.html` L1284 的 `fetch`＋`TextDecoder`），非遠端執行；`REVIEW` 為 `.git/hooks/pre-receive.sample`；47 項未掃描為 `.woff2`／圖片／`.gif`／`.glb`／`.gz` 與逾 `5 MiB` HTML demo。`record.mjs` 中 `exec(` 屬正則式 `.exec()`，並呼叫本機 `ffmpeg`。**Windows 11 限制**：`shoot.mjs`／`record.mjs` 的 Playwright 回退寫死 `$HOME/.claude/skills/gstack/`，且 GPU 硬加速僅在 `darwin` 開 `--use-angle=metal`（非 macOS 回退 `swiftshader`，程式註解稱慢約 `100` 倍）；README Blender 指令路徑為 macOS |
+| [`dextune/mov2rig`](https://github.com/dextune/mov2rig)<br>`281a6af68d2d57ccc6634e59f1d495ce6e43113b` | **`MIT`** 核心＋**`GPL-3.0-or-later`** Blender adapter（見 `LICENSES/`）；`221`★／`26` forks／`1` open issue；建倉 `2026-12-13`、最近推送 `2026-12-21` | `EXIT=2`（`INCOMPLETE`）：`FAIL 0`、`REVIEW 1`、`UNSCANNED 20` | `REVIEW` 為 `.git/hooks/pre-receive.sample`；20 項未掃描為 `.mp4`／`.m4a`／`.npz`／`.glb`／`.jpg`。人工核查 `solve.py:295` `curl = sm(` 為變數名（非 CLI），`pipeline.py:242` `fetch(` 位於註解。**`SKILL.md` 明載四人示範使用 `GPT Astra 6.3`** |
+
+---
+
+## 4. 工程借鏡與可複用方法論
+
+1. **「開放工程上限＋鎖死排印規範」雙層分離（對照 `gemini-frontend-design`）**：
+   - `6510234` 證明：即使模型 3D／空間推理跨過臨界點，純 2D 介面若無規範仍會退回紫藍漸層模板。正確架構是把字級（≥24px）、安全區、禁紫藍漸層寫成機械契約（`style-lock.md`＋`build.mjs`），只釋放 3D 場景與資產建模的自由度。
+2. **用原生音視回饋取代純靜幀檢查**：
+   - 單看靜幀永遠抓不到「旁白尚未念到答案，標題已提前 `8` 秒劇透」或「旁白說水只走主拱大孔，橋肩小孔卻已溢水」這類跨時間軸邏輯錯位。`carl-3d-ppt` 的 `record.mjs`＋`data-reveal`＋`captionFlickers` 設計可借鑑到本機 `code-as-video` 或展示影片的驗收管線；惟對比 `notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md`，也須評估長影片輸入 token 成本（`20` tok/s 音訊＋抽幀圖片＋`>272K` 全請求加價）——**先做靜幀抽檢與文字時間軸斷言，最後一輪才送短片段錄屏音視盲審**。
+3. **解除舊世代的保守假設，但保留獨立驗證**：
+   - 趙州橋初版被歷史對話記憶（「壓低單檔體積」）拖成 `90` 三角面低模；對照「100 倍重構指令」有效打破舊架構假設，但必須如 `carl-3d-ppt` 明確要求「離線烘焙＋壓縮＋瀏覽器 60fps 互動」，否則模型可能轉往耗時 8 小時的純離線算圖死影片。
+4. **「數位資本 vs 消費品」檢驗標準**：
+   - 評估 Agent 高 token 任務是否划算（對照 `notes/2026-12-24-will-fans-token-burn-cognitive-load-eval.md`），可看交付物是「一次性輸出」還是「具可維護性、有驗證機制的資產／腳本／Skill」。留下不可維護的程式反而成為負債。
+5. **跨平台安全與對齊備忘**：
+   - OpenAI 官方已明載 `GPT-6.3 Astra` 在低嚴重度行為上有「越過警告／超出要求範圍執行」的對齊退步；搭配 `Persistent Mode`（最長 24h）跑無監督任務前，必須具備明確停止條件、自動化測試閘門、成本上限與沙盒權限邊界。
+
+---
+
+## 5. 歸檔決議
+
+- **維持 `archived`**：完成三篇文章與 OpenAI 官方一手規格／基準的完整比對，並完成 `LearnPrompt/carl-3d-ppt` 與 `dextune/mov2rig` 的靜態安全掃描與程式審閱。兩座倉庫目前皆屬按需取用參考，不擅自全域安裝（且 `carl-3d-ppt` 尚有 Windows `swiftshader` 渲染與 `gstack` 路徑耦合限制；`mov2rig` 含 GPL-3.0-or-later Blender adapter 需留意授權邊界）。
