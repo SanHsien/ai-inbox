@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 346 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 347 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -175,6 +175,7 @@
 - AI剪輯診斷器：[aicut剪輯診斷器源碼分析](../notes/2026-12-26-aicut-mov-advisor-source-audit-and-cleanroom-eval.md)
 - 口播剪輯工作流：[林鼎淵4款AI創作工作流工具](../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md)
 - 官方Demo技能庫：[Gemini DemoLab四技能評估](../notes/2026-12-26-google-gemini-demolab-4-skills-eval.md)
+- 捲動敘事技能包：[immersive-web-skills評估](../notes/2026-12-26-kevintsai-immersive-web-skills-eval.md)
 - 九宮格分鏡與切圖：[Muse兩段手搓九宮格網站](../notes/2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md)
 - SaaS定價補驗：[AI9app續貼定價與掃描補驗](../notes/2026-12-26-suki-bb22-ai9app-seedance25-pricing-followup.md)
 - Astra音視3D閉環：[GPT-6.3 Astra三文與3D-PPT](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md)
