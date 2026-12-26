@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 343 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 344 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -271,6 +271,7 @@
 - 單檔AI協作站：[Catlendar與JSON鏡像模式](../notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md)
 - 規格問答小工具：[brainstorm本機鬧鐘輪播](../notes/2026-12-25-lifehacker-timyang-class-break-timer-eval.md)
 - LINE長輪詢觸發：[Muse接LINE長輪詢與防線缺口](../notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md)
+- YubiKey與金鑰備份：[YubiKey/Bitwarden與Bot機密](../notes/2026-12-26-dennysora-yubikey-pqc-bitwarden-ai-bot-security-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](../notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](../notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](../notes/2026-10-17-moonlight-bilingual-paper-reader.md)
