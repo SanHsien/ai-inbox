@@ -9,8 +9,8 @@ author: "Liu A-Yue"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
 written_by: "antigravity/claude-opus-4.6@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini@88a0bc60-2711-4499-b5fd-829fab9292d8; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-neon@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d0d-dad4-7192-8417-b7a76261c29a; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-23"
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-27"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
 source_review: partial
 source_reviewed_at: "2026-12-23"
 source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 10 則／平台顯示 20，其餘頁面未顯示或計數含未載入的子回覆。先前紀錄：2026-12-23 以已登入瀏覽器找到原貼文（2026-09-21）：開頭與前 4 個專案已核對，其餘正文與留言區的專案清單沿用使用者提供的全文，未逐一比對。"
@@ -34,7 +34,7 @@ tags:
 - **來源**：[Liu A-Yue 原貼文](https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl)；建檔時由維護者提供全文（統計截止日為 `2026-09-21` 快照）
 - **官方參考源**：[TypeSafe AI 官方更新紀錄 (`Changelog`)](https://docs.typesafe.ai/changelog)、[Choice 原語文件](https://docs.typesafe.ai/primitives/choice)、[圖片輸入文件 (`Images`)](https://docs.typesafe.ai/images)（2026-11-22 查核）
 - **分析日期**：`2026-11-22`
-- **當前狀態**：`🔴 待辦 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-10-17-github-open-source-ai-toolkit-matrix.md`](./2026-10-17-github-open-source-ai-toolkit-matrix.md)（GitHub 開源 AI 工具矩陣：Jev 亞秒路由）
   - [`notes/2026-10-31-claude-code-hierarchical-multi-model-orchestration.md`](./2026-10-31-claude-code-hierarchical-multi-model-orchestration.md)（Claude Code 四級模型分工：Jev 快速決策角色）
@@ -42,7 +42,7 @@ tags:
   - [`notes/2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md`](./2026-11-08-justvugg-colibri-hierarchical-moe-inference-engine.md)（Jev API 相容的零生成 System One 端點）
   - [`notes/2026-11-20-gemini-decision-1-decisions-api-eval.md`](./2026-11-20-gemini-decision-1-decisions-api-eval.md)（Google Decisions API 與 JevBench 基準）
 
-> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl)（Liu A-Yue，2026-09-21，標題「上線六天，大家拿 Jev 做了什麼」）。截至 9 月 21 日 1,528 個專案的統計與前幾個專案（jev-skip、sift、unclutter、typesafe-adblock、jev_antispam_bot）相符。先前把作者記成提供文字的維護者是錯的，已更正。
+> 2026-12-23 補來源：已找到[原貼文](https://www.facebook.com/ayue.liu/posts/pfbid0WvaxqhdYNyUP6oaqp7am2zthZAFoysMAxnYob12uniGxhLGC9i8NmTYf3V6K9cayl)（Liu A-Yue，2026-09-21，標題「上線六天，大家拿 Jev 做了什麼」）。1,528 為貼文的 2026-09-21 快照統計，未獨立重算。頁首 `source_review_note` 記載初次對照開頭與前 4 個專案。文末「補讀紀錄」記載後續讀完主文，未列第 5 個專案的逐項比對結果。先前把作者記成提供文字的維護者是錯的，已更正。
 
 ---
 
@@ -102,7 +102,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
 | **[`leepokai/jev-guard`](https://github.com/leepokai/jev-guard)** | 提示注入與危險動作守門 | 專案 README 自述（[`#why-jev-price-and-speed-with-sources`](https://github.com/leepokai/jev-guard#why-jev-price-and-speed-with-sources)，2026-09 測試）：台灣直連延遲約 **0.75 秒**，經 Gateway 21 次校準呼叫之 p50 約 **580 ms**（作者自測小樣本，未獨立重現） |
 | **`jev-harness`（同名多專案）** | 判斷閘與影子模式；GitHub 上至少存在 [`nickylin/jev-harness`](https://github.com/nickylin/jev-harness)、[`AntonioCoppe/jev-harness`](https://github.com/AntonioCoppe/jev-harness) 與 [`TianyuCodings/JevHarness`](https://github.com/TianyuCodings/JevHarness) | 貼文未指定單一 owner，各倉庫皆無標準化第三方基準數據 |
 | **[`lgy1027/jevshield`](https://github.com/lgy1027/jevshield)** | LangChain 安全閘（另有同名 [`rajatrao/jevshield`](https://github.com/rajatrao/jevshield)） | 無量化數據 |
-| **[`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)** | 偵測 AI 是否原地打轉 | 作者自測 53 例 64.2%、浪費減少 30.4%（2026-12-23 更正） |
+| **[`AshutoshVJTI/progressgate`](https://github.com/AshutoshVJTI/progressgate)** | 偵測 AI 是否原地打轉 | 依 2026-12-23 更正紀錄轉述，作者自測 53 例。紀錄未列 64.2% 的指標定義及「浪費減少 30.4%」的比較基準，暫無法據此判定成效（[專案來源](https://github.com/AshutoshVJTI/progressgate)，未獨立重測）。 |
 | **[`Sraavan/tripwire`](https://github.com/Sraavan/tripwire)**（同名的另一專案，不在貼文清單；貼文列的是 [`noelzappy/tripwire`](https://github.com/noelzappy/tripwire)，檢查 AI 回應而非工具呼叫） | Claude Code 工具執行前（`PreToolUse`）風險審核安全閘，以 7 個是非題評估風險並回傳**允許（allow）、詢問（ask）或拒絕（deny）**三種決策 | 專案自述實驗評測（66 情境×5 次重複，限 macOS、案例與標籤由 Claude Code 產生未經人工覆核、實際僅跑過 shadow mode，未獨立重測）：危險呼叫 0/140 放行、安全呼叫誤擋 8.9%、p50 延遲 215 ms |
 | `jev-git`、`jev-secret-detection` | commit 前擋密鑰與危險指令、程式變更是否洩密 | 貼文僅列名稱，未附量化數據（未查證具體單一 repo，列為貼文二手轉述，【待實測】） |
 | **[`thruwire/foreman`](https://github.com/thruwire/foreman)**、[`devagrawal09/jev-review`](https://github.com/devagrawal09/jev-review)、[`blakestone-x/jev-mcp`](https://github.com/blakestone-x/jev-mcp)、[`awlevin/typesafe-computer-use`](https://github.com/awlevin/typesafe-computer-use)（2026-11-26 自 `@3three_AI` 併入） | Agent 監工（判斷完成／測試足夠／死迴圈）、Git diff 風險排序、Jev MCP 判斷工具、桌面動作決策；另 Vercel `fx`（[`rauchg/2100307962262872105`](https://x.com/rauchg/status/2100307962262872105)）接 Jev 作指令安全閘門 | 本專案建議明訂何時委派給 Jev（`itsmostafa/typesafe-mcp` README 自述其工具不需額外提示）；Vercel `fx` 自述測試條件下 p95 延遲最高約 18× 提升（二手轉述，未獨立重測） |
@@ -198,7 +198,7 @@ TypeSafe AI 於 `2026-09-15` 發布 Jev。以下將貼文所描述的 **2026-09 
     7. （2026-11-26/30 自 `@3three_AI` 增補更正）補齊 `thruwire/foreman`、`devagrawal09/jev-review`、`blakestone-x/jev-mcp`（將「明文規定何時委派給 Jev」列為本專案防禦性使用建議，註明非上游專案共同證實之規律，`itsmostafa/typesafe-mcp` 另自述不需額外提示）與 Dan Willoughby「Sniff Test」AI 味 10 題檢查參考。
     8. （2026-11-26 續補）納入 `qkal/Canny`（「確定性 Hook 裁決、Jev 僅作顧問建議」防假完工）、`GhalebDweikat/winnow`（事前入口過濾 vs `fast-jev-compaction` 事後剪枝）、`itsmostafa/typesafe-mcp`、`jkudish/jev-mcp`、`sharziki/semdecide`、`ellipsis-dev/blink` 與 `jexp/neo4jev` 圖譜導航模式。
     9. （2026-11-29 併入原 `T-20261124-02`）萃取 CubeLV「交件卡三級漸進放手（交給我核准／看條件／直接做）」與存量追認模式，整理為多 Agent 人機協作審批閘門設計參考一併補入。
-    10. （2026-12-06 併入）收錄 n8n 官方於 `2026-09-30` 推出的 [`TypeSafe AI (Jev)` 信心門檻路由節點](https://docs.n8n.io/changelog)（見 [`notes/2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md`](./2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)），作為主流確定性編排平台內建 System One 分流器（AI 版 `If`/`Switch` ＋人工接手門檻）之正式整合案例。
+    10. （2026-12-06 併入）收錄 n8n 更新日誌於 `2026-09-30` 刊載的 `TypeSafe AI (Jev)` 節點。由 TypeSafe AI 建置與維護，經 n8n 驗證，屬須另行安裝的社群夥伴節點。整合頁列出 `Evaluate` 與 `Route`，可用於工作流分流。信心門檻與人工接手屬工作流設計。參見 [n8n 更新日誌](https://docs.n8n.io/changelog)、[n8n 整合頁](https://n8n.io/integrations/typesafe-ai/)與[本庫整合筆記](./2026-12-06-n8n-official-docs-3x-jev-oauth-eval.md)。
     11. （2026-12-06 併入原 `T-20261201-03`，見 `notes/2026-12-01-jev-three-tier-chat-ocr-vercel-gateway-eval.md`）補充「無障礙文字抽出（不可讀時 OCR 兜底）→ Jev 門檻判斷 → 回覆生成」三段式對話輔助建議架構（明註 App 實作與本機 SQLite 行為尚待原始碼核對），並記錄 `https://ai-gateway.vercel.sh/typesafe` Free Tier `HTTP 400` 診斷、不可將外部閘道判斷預設為免費（分開標註 Vercel credits / TypeSafe 直連 / OpenRouter / 本機 `Colibri` 成本），以及本機 OCR 送雲前須過 `screen_privacy.py` 檢查之護欄。
   - **驗收標準（DoD）**：產出 `docs/system-one-decision-model-landscape.md`，含 Jev（區分 9 月快照與 10 月圖片/`Box` 更新、僅對輸入收費／輸出免費且區分 `usage.output_tokens` 非零欄位）/ Decision 1 / Colibri 三方對照表、各專案 `owner/repo` 出處與實驗限制（釣魚信 5 訊號經 A 組訓練邏輯迴歸於保留集達 95.0% 與正則 91.8% 對照、指令審核修正後 156 筆 9.8×/4.2×、`Tripwire` 為 `PreToolUse` 風險閘、`jev-belay` 100 筆自測 AUROC 0.976、搜尋排序模型標註偏差、路由舊政策模擬聲明），並納入 n8n `TypeSafe AI` 官方節點、三段式對話 OCR/Vercel 限制與 `screen_privacy.py` 護欄，既有第 2 節與第 3.1 節亦須按上述延遲單位與證據分級修正、附來源與核對日期，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08

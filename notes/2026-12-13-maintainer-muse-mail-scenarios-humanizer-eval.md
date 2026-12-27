@@ -14,8 +14,8 @@ analyzed_at: "2026-12-13"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; antigravity/gemini-4-carbon@a283695b-a98b-40a8-9e32-99ca67a2fde4"
 source_review: partial
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2026-12-23"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
+revised_at: "2026-12-27"
 source_reviewed_at: "2026-12-23"
 source_images: 0
 source_replies: 61
@@ -43,7 +43,7 @@ tags:
   3. 凱文大叔（`@cai.chengkai`）Threads 雙段串文：[Part 1 `Dg1chkskg36`](https://www.threads.com/@cai.chengkai/post/Dg1chkskg36)（短網址 `https://www.threads.com/share/BAVDgYCW1F`，`2026-12-12 12:28 +08:00`）、[Part 2 `Dg1dit2EkBX`](https://www.threads.com/@cai.chengkai/post/Dg1dit2EkBX)（`2026-12-12 12:37 +08:00`）。
   4. 推薦開源倉庫：[`kevintsai1202/muse-find-a-way`](https://github.com/kevintsai1202/muse-find-a-way)（`v1.5`，HEAD `1cd80f6f1790eb74ad7983b1a5e10422246b69e9`，MIT，fork 自 `sanshao85/muse-find-a-way`）與 [`kevintsai1202/Humanizer-zh-TW`](https://github.com/kevintsai1202/Humanizer-zh-TW)（HEAD `51d4c48f9469ac35d30d9aae35bb82690c9593f9`，MIT，fork 自 `op7418/Humanizer-zh`）。
 - **分析日期**：`2026-12-13`
-- **當前狀態**：`🟡 待評估／待執行`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-12-11-bnext-fc-muse-hands-on-soul-eval.md`](2026-12-11-bnext-fc-muse-hands-on-soul-eval.md)（`Soul` 對話約定 vs `Connectors` 硬邊界、排程與 `Library` Artifacts）
   - [`notes/2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md`](2026-12-11-bnext-muse-beginner-connectors-15-skills-eval.md)（台灣 `11` 家合作夥伴、自訂連接器與記憶殘留提醒）
@@ -87,14 +87,14 @@ tags:
   - 隔離淺層 clone 執行 `python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <目錄>` 結果：`EXIT=0`，掃描 `35` 檔、`FAIL 0`、`REVIEW 2`（`.git/hooks/pre-receive.sample` 及測試樣本 `tests/fixtures/cases.json` 第 `/17/input` 條提及「視為同意」）。
   - 上游 HEAD `51d4c48f` 新增之第 5 條編輯約束（「回覆陌生人時，不要假裝認識對方」）已同步收錄於維護者整理版提示詞；上游另附 `text-watermark-cleaner-zh-tw/` 子目錄與 Python/PowerShell 腳本，本庫依維護者明確指示**完全排除、不納入亦不安裝**。
 - **本庫收錄與硬邊界**：
-  - 全文收錄於 [`templates/muse-humanizer-zh-tw-prompt.md`](../templates/muse-humanizer-zh-tw-prompt.md)，但目前只有 MIT 字樣，尚未附上游著作權與完整許可聲明，不能視為已具備整份轉用條件。上游 [LICENSE](https://github.com/kevintsai1202/Humanizer-zh-TW/blob/51d4c48f9469ac35d30d9aae35bb82690c9593f9/LICENSE) 完整內容本次未查證（外部讀取受限）；須先取得原文，隨範本補齊完整聲明、來源及修改說明，再轉用。本次僅修筆記，未修改範本或補授權檔，此退修項仍待完成。
+  - [本庫旁白範本](../templates/muse-humanizer-zh-tw-prompt.md) 於 2026-12-27 補上來源、修改說明及[固定版本的完整 MIT 著作權與許可聲明](https://github.com/kevintsai1202/Humanizer-zh-TW/blob/51d4c48f9469ac35d30d9aae35bb82690c9593f9/LICENSE)。第 9 節是本庫為台灣華語旁白加入的規範。
   - **硬邊界（第 0 節）**：僅做文字潤飾；**明確禁止安裝或執行 `text-watermark-cleaner-zh-tw`、禁止檢查不可見 Unicode／zero-width 字元或 AI 浮水印，完成後亦不主動詢問浮水印**，且不將「去 AI 味」混同為「通過 AI 偵測」。
   - **核心規則（第 1–8 節）**：5 項優先序編輯約束（保留事實與確定程度、不擅自擴寫、貼合作者聲音等）、台灣繁體中文全形標點與「」／『』規範、5 步工作流、A–F 共 `31` 條模式線索、檔案／程式碼區塊保護、交付前 7 項核對與選配 `50` 分制品質評分。
-  - **台灣華語旁白新增規範（第 9 節）**：針對影片旁白、Podcast 與 AI 語音生成補齊腔調（輕化捲舌、少兒化音、台灣讀音）、台灣用語對照（`影片／軟體／行動電話／機車／公車／捷運／超商／訂閱／貼文` vs 大陸慣用詞）、語調氣口、格式符號不唸出與數字口語唸法，補上 `2026-12-10-magic-ai-art` 實測所見的 Muse 中文口播／用詞缺陷。**比較前提更正**：「手機」與「行動電話」均可使用；依審查引用的[教育部辭典](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45231&la=0&powerMode=0)，「手機」不是應避免的大陸用語。範本第 9.2 節的排除分類有誤，比對時不得將「手機」列入自動替換候選（範本本次未改）。
+  - **台灣華語旁白新增規範（第 9 節）**：針對影片旁白、Podcast 與 AI 語音生成補齊腔調（輕化捲舌、少兒化音、台灣讀音）、台灣用語對照（`影片／軟體／行動電話／機車／公車／捷運／超商／訂閱／貼文` vs 大陸慣用詞）、語調氣口、格式符號不唸出與數字口語唸法，補上 `2026-12-10-magic-ai-art` 實測所見的 Muse 中文口播／用詞缺陷。**比較前提更正**：「手機」與「行動電話」均可使用；依審查引用的[教育部辭典](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45231&la=0&powerMode=0)，「手機」不是應避免的大陸用語。2026-12-27 已修正範本第 9.2 節，兩者都保留，不自動替換。
 
 ### 0.3 凱文大叔（`@cai.chengkai`）Threads 串文與 `kevintsai1202/muse-find-a-way` 唯讀稽核
 
-- **Threads 串文與可見留言（`partial`，受登入牆阻擋其餘 `58` 則回覆）**：
+- **Threads 串文與可見留言（`partial`）**：頁首 `source_review_note` 記載 2026-12-13 未登入時讀到 11／69 則，當時有 58 則未讀。文末「補讀紀錄（2026-12-23）」記載登入後累計讀到 61 則，平台顯示 91 則。下列為首讀紀錄。
   - **Part 1（`Dg1chkskg36`）**：分享給 Muse 使用的台灣化防放棄技能 [`kevintsai1202/muse-find-a-way`](https://github.com/kevintsai1202/muse-find-a-way)，貼文中反白安裝指令要求只把 `skills/find-a-way` 放進自訂技能目錄，並把 `AGENTS-addon.md` 加到 `AGENTS.md` 末尾且強調「加之前先給我看」。
   - **Part 2（`Dg1dit2EkBX`）**：補充去 AI 味技能 `kevintsai1202/Humanizer-zh-TW`。
   - **頂部 3 串（`11` 則）可見留言實況**：
@@ -128,12 +128,12 @@ tags:
 - [x] **`T-20261213-01`**｜**[優先級：低]** 比對 `templates/muse-humanizer-zh-tw-prompt.md`（對應 `kevintsai1202/Humanizer-zh-TW` `51d4c48f`）第 9.2 節台灣用語與 31 條模式，和 `docs/speak-human-tw-assessment.md` 的 47 組詞表差距，產出 `docs/muse-humanizer-zhtw-vocab-diff.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\muse-humanizer-zhtw-vocab-diff.md`（收錄於集群 1；只做唯讀比對與誤殺風險評估，不自動修改 `SanHsien/zhtw-vocab-guard` 或全域技能；若摘錄實質內容須保留上游完整 MIT 授權聲明，且依維護者要求嚴禁納入 `text-watermark-cleaner-zh-tw` 相關條目）
   - **具體做法**：
-    1. 先修正輸入範本第 9.2 節：允許「手機」與「行動電話」，不得將「手機」列入自動替換候選；並先取得上游原文，於範本或明確隨附的授權檔補齊完整 MIT 著作權與許可聲明、來源及修改說明（目前缺件未完成）。完成後才抽出第 9.2 節詞彙對照與第 5 節（31 條模式）中具台灣用語／標點特徵的規則（對照 `kevintsai1202/Humanizer-zh-TW` commit `51d4c48f`）。
+    1. 先修正輸入範本第 9.2 節：允許「手機」與「行動電話」，不得將「手機」列入自動替換候選；並先取得上游原文，於範本或明確隨附的授權檔補齊完整 MIT 著作權與許可聲明、來源及修改說明（2026-12-27 已補齊）。完成後才抽出第 9.2 節詞彙對照與第 5 節（31 條模式）中具台灣用語／標點特徵的規則（對照 `kevintsai1202/Humanizer-zh-TW` commit `51d4c48f`）。
     2. 對照 `docs/speak-human-tw-assessment.md` 第 4 節 47 組詞表，標註「已覆蓋」「新增候選」「需語境人工審查（防誤殺專名／技術詞）」。
     3. 依結果寫入 `docs/muse-humanizer-zhtw-vocab-diff.md`，附 MIT 授權聲明供後續決定是否轉入 `SanHsien/zhtw-vocab-guard`。
   - **驗收標準（DoD）**：完成 `docs/muse-humanizer-zhtw-vocab-diff.md`，含完整對照表、反例邊界說明與 MIT 授權聲明，未更動外部倉庫設定或納入浮水印模組，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-18
-  - **實作紀錄 / 證據**：Codex 產出 `docs/muse-humanizer-zhtw-vocab-diff.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
+  - **實作紀錄 / 證據**：首版比對文件 `docs/muse-humanizer-zhtw-vocab-diff.md` 由 84b42f1 合併。2026-12-27 將「手機」與「行動電話」並列於 `templates/muse-humanizer-zh-tw-prompt.md` 第 9.2 節，補上來源、修改說明與固定版本的完整 MIT 授權。未改外部詞表或全域設定。
 
 - [x] **`T-20261213-02`**｜**[優先級：低]** 唯讀評估 `kevintsai1202/muse-find-a-way`（`1cd80f6f`）之「換路 vs 繞過」規則、台灣公開來源路由與防編造對帳清單，對照 `templates/agent-reach/SKILL.md` 與 `docs/source-review-sop.md` 產出 `docs/muse-find-a-way-fallback-eval.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\muse-find-a-way-fallback-eval.md`（收錄於集群 1；若摘錄實質內容須保留 `sanshao85` 與 `kevintsai1202` 之完整 MIT 授權聲明；嚴禁納入繞過付費牆、反爬驗證碼、讀取瀏覽器 Cookie 或放開 `AGENTS.md` 自動改寫權限之做法）
@@ -143,7 +143,7 @@ tags:
     3. 明確列出與本庫硬閘門衝突或需限縮處（第三方唯讀 viewer 零信任與外傳網址隱私風險、`r.jina.ai` 外傳限制、禁止自改 `AGENTS.md`）。
   - **驗收標準（DoD）**：完成 `docs/muse-find-a-way-fallback-eval.md`，含台灣公開路由對照表、防編造對帳檢核項、安全紅線分析與完整 MIT 授權聲明，未更動全域 `AGENTS.md` 或外部倉庫，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-18
-  - **實作紀錄 / 證據**：Codex 產出 `docs/muse-find-a-way-fallback-eval.md`（relay 合併 84b42f1）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
+  - **實作紀錄 / 證據**：84b42f1 合併 `docs/muse-find-a-way-fallback-eval.md`，已比對固定版本、換路條件、防編造與權限限制。第三方程式僅唯讀檢閱，未實測 Muse。
 
 ## 補讀紀錄（2026-12-23）
 

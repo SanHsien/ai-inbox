@@ -119,8 +119,8 @@
   | `POTENTIALLY VULNERABLE` | 1 | 標頭解析出的版本低於門檻；URL 模式**不辨識**發行版 backport 修補 | 改用 `phpcheck-server`／套件版本與廠商公告確認，未修補就升級 |
   | `UNKNOWN` | 3 | 標頭被隱藏或解析不出版本 | **不等於安全**；改查本機服務實際使用的 PHP |
 
-  `expose_php = Off` 與 `ServerTokens Prod` 會讓結果變成 `UNKNOWN`，這是預期的：隱藏標頭降低被掃描辨識的機會，但不能取代修補。
-- [ ] **以服務端為準**：本機 CLI 的 `php -v` 可能與 Apache／PHP-FPM 實際載入的 PHP 不同。要查「網站實際跑哪一版」，用 Web 伺服器端的資訊（如 `httpd -M`、本機限定的臨時 `phpinfo()`、套件管理員中的 Web 模組套件），驗證完刪除臨時頁面。[`phpcheck-server` 說明](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)同樣要求檢查實際服務網站的 PHP，並確認升級後工作程序已重啟。
+  `expose_php = Off` 與 `ServerTokens Prod` 可減少版本資訊外露。只有工具讀到的回應標頭都無法解析出 PHP 版本時，才按 `UNKNOWN` 處理。隱藏標頭不能取代修補。
+- [ ] **主機模式以網站工作程序為準**。確認流量實際交由哪個 Apache 模組或 PHP-FPM 集區處理，再核對重啟後的服務版本、套件與廠商修補紀錄。CLI 的 `php -v` 或 `httpd -M` 無法單獨證實網站版本。臨時診斷須符合 [XAMPP 第 2.3 節](xampp-php2shell-hardening-checklist.md) 的隔離與移除條件。參見 [phpcheck-server 說明](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)。
 
 ---
 
@@ -162,10 +162,10 @@
   ssh -Q kex
   ```
 
-  `ssh -Q kex` 列的是**支援清單**，不是實際協商結果；`ssh -G <host>` 看設定首選。Windows 上內建 `ssh.exe` 與 Git for Windows 內附版本可能並存，用 `where.exe ssh` 確認命中的是哪一支。Nginx、PHP、Python 等通常追隨系統函式庫，函式庫不支援時會靜默退回傳統演算法。
+  `ssh -Q kex` 列的是**支援清單**，不是實際協商結果；`ssh -G <host>` 看設定首選。Windows 上內建 `ssh.exe` 與 Git for Windows 內附版本可能並存，用 `where.exe ssh` 確認命中的是哪一支。Nginx、PHP、Python 等可能分別使用不同函式庫，須核對實際載入版本及應用程式政策。
 - [ ] **第 3 層：對外 API 握手**。對自家程式實際會連的 API 端點查看協商結果（例如以支援的 `openssl s_client` 或用戶端除錯輸出看協商群組，是否為 `X25519MLKEM768`）。只讀連線資訊，不要把金鑰或會話內容貼出。
 - [ ] **第 4 層：憑證盤點**。列出網站與內部服務使用的憑證金鑰類型（RSA／ECDSA）、到期日與簽發者；僅記錄中繼資料，**不匯出、不顯示私鑰**。混合式 KEX 不會改變這些金鑰的類型。
-- [ ] **防靜默降級**：畫面或設定顯示「已啟用」不算數，必須**從外部實測協商結果**，確認實際用到的是混合式演算法，而不是退回 `curve25519-sha256`、`X25519` 等傳統演算法。對端若不支援，連線仍會成功，只是沒有 PQC 保護。
+- [ ] **防靜默降級**：畫面或設定顯示「已啟用」不算數，必須**從外部實測協商結果**，確認實際用到的是混合式演算法，而不是退回 `curve25519-sha256`、`X25519` 等傳統演算法。若雙方政策允許其他共同演算法，可能用傳統演算法連線。若無共同選項或政策要求混合式協商，握手可能失敗。分開記錄實際群組、握手失敗或尚未驗證，不能從連線成功推定保護等級。
 - [ ] **風險分級**：
 
   | 等級 | 條件 | 行動 |

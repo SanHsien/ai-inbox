@@ -28,8 +28,8 @@ tags:
   - codex
   - agent-skill
   - threads
-revised_at: "2026-12-23"
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-27"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
 ---
 
 # VibeFoundry（@foundry.vibe）《MarketingAgent 本地免費動畫影片 Skill》評估：HyperFrames 渲染、確定性 video.json 與英文限定邊界
@@ -37,7 +37,7 @@ revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 - **來源串文**：[VibeFoundry Threads 主文（`DhAusA6CNZl`）](https://www.threads.com/@foundry.vibe/post/DhAusA6CNZl)（短網址 `https://www.threads.com/share/EKOZddsJF`，`2026-12-16 21:39 +08:00` 發表；`709` 瀏覽、`10` 讚、`2` 回覆未顯示、`14` 分享）
 - **官方開源倉庫**：[`avivgerz-hue/MarketingAgent`](https://github.com/avivgerz-hue/MarketingAgent)（`MIT`、`3` stars、`0` forks、`main@2786691`，相依 `Node 22+`、`FFmpeg`、`Chrome/Chromium`、`uv` 選用音訊環境）
 - **分析日期**：`2026-12-19`
-- **當前狀態**：`🟡 待評估 (Pending)`（衍生任務 `T-20261219-01`，低優先級）
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md`](2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md)（底層渲染引擎 `heygen-com/hyperframes` 與十大影片技能總覽）
   - [`notes/2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md`](2026-12-18-cheer-cheung-gpt63-astra-motion-studio-eval.md)（先看靜幀再過片之視覺驗收原則對照）

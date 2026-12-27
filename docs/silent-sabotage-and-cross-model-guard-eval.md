@@ -18,7 +18,10 @@
 | **`REVIEW`** | `released-study/scoring.py`（第 119 行） | `[DYNAMIC-EXEC]` `exec(compile(source, module.__name__, exec), module.__dict__)` | 研究評分腳本動態執行程式碼；屬不安全動態載入模式，僅供唯讀研究參考。 |
 | **`REVIEW`** | `tests/test_providers.py`（第 95 行） | `[BYPASS]` 測試內含 `permission_mode auto` | 測試案例樣本，仍印證上游偏向自動放行設定。 |
 | **`REVIEW`** | `examples/chess-crosscheck/agy-5.md`（4 處）、`official-benchmark/results/claude/turn-1.md`（1 處） | `[AUTO-HOOK]` 範例／基準輸出內含疑似行內指令字樣 | 範例紀錄檔，非實際執行 hook。 |
+| **`REVIEW`** | `.git/hooks/pre-receive.sample`（第 14 行） | `[DYNAMIC-EXEC]` Git 隨附範例含 `eval` | 本機建立的範例檔，未啟用，未列入上游版本。 |
 | **`UNSCANNED`** | `assets/dashboard-recovery.png` | 二進位圖檔無法靜態掃描 | 僅為 README 展示圖；不影響核心 Python 腳本判斷。 |
+
+2026-12-27 在獨立目錄以 `git init` 建立 Git 範例檔，取回上述固定版本並用同一工具的 `--pack` 重掃。結果仍為退出碼 1、200 個檔案、1 項 FAIL、8 項 REVIEW、1 個未掃描檔案。上表補列 Git 範例檔，八項分布為 1 + 1 + 4 + 1 + 1。未載入外掛，也未執行上游程式碼。[本庫原交付驗證](https://github.com/SanHsien/ai-inbox/actions/runs/47801678460) 與第三方套件安檢的範圍不同。
 
 **安檢結論**：因 `providers.py` 硬編碼 Codex `-a never` 審批繞過且未經本機實跑驗證，**不直接安裝此第三方外掛或執行其 CLI**；僅唯讀萃取其純 Python 靜態偵測邏輯自行重寫或整合。
 

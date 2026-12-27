@@ -60,7 +60,7 @@
 
 ## 跨平台派工與本機互聊防線補充（2026-12-21～12-24）
 
-- **`agy -p` 無頭子代理 6 個靜默坑**（[評估筆記](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)）：
+- **`agy -p` 無頭子代理的六項檢查**。下列情境來自[來源作者的 Windows 11、agy 1.5.22 紀錄](../notes/2026-12-21-frankchen-agy-headless-subagent-pitfalls-eval.md)。本庫未重測，其他版本須另核對，適用範圍見[派工規格第 2.1 節](multi-agent-parallel-dispatch-spec.md)。
   1. 自動拒絕權限仍回 `status: "SUCCESS"` 與 `exit 0`（須同時驗 `.status == "SUCCESS"`、`(.denied_actions // []) | length == 0` 與 `.response | length > 0`）。
   2. 未帶 `--mode` 預設為 `auto`（會直接跑 shell），唯讀審查必加 `--mode plan`。
   3. `--disable-slash-commands` 會靜默失效 `--mode plan`（解除唯讀保護且無警告）。

@@ -29,7 +29,7 @@
 
 ### 1.1 確認 Apache 實際載入的 PHP 版本
 
-- [ ] **CLI 版本**：
+- [ ] **先記錄 CLI 版本，僅供比對**。網站版本須照第 2.3 節核對 Apache 重啟後的實際工作程序。
 
   ```powershell
   C:\xampp\php\php.exe -v
@@ -42,7 +42,7 @@
   C:\xampp\php\php.exe --ini
   ```
 
-- [ ] **對照修補門檻**（來源筆記，依 PHP 2026-10-21 安全公告）：
+- [ ] **對照修補門檻**。以網站實際使用的 PHP 分支對照 [PHP 官方變更紀錄](https://www.php.net/ChangeLog-8.php) 2026-10-22 所列的兩項修補。
 
   | 分支 | 已修補版本 | 低於此版本 |
   | --- | --- | --- |
@@ -140,21 +140,10 @@
 
   `-M` 應列出 `php_module`（或 `php7_module`／`php8_module`，依 PHP 版本而異）；`-S` 列出虛擬主機與設定檔來源。
 
-- [ ] **確認網站工作程序的有效設定**：CLI 的 `php.exe` 與 Apache 模組可能讀不同的 `php.ini`，所以 `php.exe -c ... -r` 的輸出**不能**當作 Apache 生效的證據（`php2shell-checker` 的 [`phpcheck-server` 技能說明](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)也要求檢查實際服務網站的 PHP，而非預設 CLI PHP）。改用 Apache 端的 `phpinfo()`，並遵守下列限制：
-
-  ```php
-  <?php // C:\xampp\htdocs\_phpinfo_tmp.php，驗證完立刻刪除
-  if ($_SERVER['REMOTE_ADDR'] !== '127.0.0.1' && $_SERVER['REMOTE_ADDR'] !== '::1') { http_response_code(404); exit; }
-  phpinfo();
-  ```
-
-  ```powershell
-  curl.exe -s http://localhost/_phpinfo_tmp.php | Select-String 'Loaded Configuration File|Server API|PHP Version|session.upload_progress.enabled|memory_limit|post_max_size'
-  Remove-Item C:\xampp\htdocs\_phpinfo_tmp.php
-  ```
-
-  預期 `Server API` 為 `Apache 2.0 Handler`，`Loaded Configuration File` 是你改的那一份，`session.upload_progress.enabled` 的 Local Value 為 `Off`／`0`。`phpinfo()` 會洩漏路徑與設定，只能從本機請求、驗證後立即刪檔，輸出不要貼到公開議題。
-- [ ] 這一步只證明「設定檔已被 Apache 載入」，不證明已修補；已修補與否以第 3 節的版本確認，且須確認 Apache 已重啟。
+- [ ] **以網站工作程序核對生效版本與設定**。優先用既有的本機管理介面查實際服務網站的 PHP 版本、SAPI、載入的設定檔與下列設定。CLI 的 `php.exe -v`、`--ini` 和 Apache 設定檔路徑只供比對。參見 [phpcheck-server 的核對範圍](https://raw.githubusercontent.com/openai/php2shell-checker/main/skills/phpcheck-server/SKILL.md)。
+- [ ] 若需要臨時診斷頁，先停用對外入口或在所有反向代理、通道和虛擬主機封鎖該路徑，並用不含資料的測試頁確認外部無法存取。代理轉送的外部請求也可能顯示本機位址，不可只檢查 `REMOTE_ADDR`。無法確認隔離時不要建立診斷頁。
+- [ ] 限本機管理者查詢同一網站處理程序的 `PHP_VERSION`、`PHP_SAPI`、`php_ini_loaded_file()` 和 `ini_get()` 的 `session.upload_progress.enabled`、`memory_limit`、`post_max_size`。不要輸出完整 `phpinfo()` 或環境變數。XAMPP 使用 Apache 模組時應確認 `apache2handler`、預期的設定檔，以及啟用第 2.1 節緩解時的 `Off`／`0`。核對完即移除臨時頁，確認它已無法存取，再恢復入口。
+- [ ] 設定是否生效與版本是否已修補須分別記錄。無法取得網站端版本時標記「待確認」。
 
 ---
 
@@ -166,7 +155,7 @@
   2. 停止 Apache，把 `C:\xampp\php` 改名備份（例如 `php.old`），解壓新版到 `C:\xampp\php`。
   3. 由新版的 `php.ini-production` 複製成 `php.ini`，再把舊 `php.ini` 中網站需要的 extension 與路徑設定逐項搬過來（不要整份覆蓋舊檔）。
   4. 確認 `httpd-xampp.conf` 的 `LoadModule php_module` 檔名與新版 DLL 一致。
-  5. `httpd.exe -t` → 啟動 Apache → 重跑第 1 節的版本與標頭檢查。
+  5. `httpd.exe -t` 通過後啟動 Apache，按第 2.3 節核對新工作程序實際使用的版本與設定，回到第 1 節對照同分支修補門檻並檢查標頭。兩種升級方案都要做此項驗收。
 - [ ] 修補完成後：把第 2.2 節的 `memory_limit` 恢復有限值；`session.upload_progress.enabled` 可視需要恢復，但沒用到就維持 `0`。
 
 ---
@@ -304,11 +293,11 @@
 
 | 檢查 | 指令 | 通過條件 |
 | --- | --- | --- |
-| PHP 版本 | `C:\xampp\php\php.exe -v` | 達第 1.1 節門檻 |
+| PHP 版本 | 依第 2.3 節確認重啟後網站工作程序的 `PHP_VERSION`、SAPI 與載入的設定檔 | 實際版本達第 1.1 節同分支門檻，無法確認時保留待查 |
 | Apache 設定語法 | `C:\xampp\apache\bin\httpd.exe -t` | `Syntax OK` |
 | 標頭暴露 | `curl.exe -sI http://localhost/` | 無 `X-Powered-By`，`Server: Apache` |
 | DB 監聽 | `netstat -ano \| findstr :3306` | 只有 `127.0.0.1:3306` |
-| 臨時止血是否已撤 | 依 2.3 節的本機限定 `phpinfo()` 查 `memory_limit`（CLI 輸出不算） | Local Value 不是 `-1` |
+| 臨時止血是否已撤 | 依第 2.3 節查網站工作程序的 `memory_limit` | 已恢復預期上限，未保留 `-1` |
 | 多餘服務 | `Get-Service` 篩 FileZilla／Mercury | `Stopped` 且 `Disabled` |
 | 網站功能 | 人工走過登入、上傳、表單 | 功能正常 |
 

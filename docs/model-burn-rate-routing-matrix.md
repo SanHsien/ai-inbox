@@ -146,13 +146,13 @@ ChatGPT 方案下 Codex 的本機訊息數（Plus，每 5 小時，官方稱「�
 
 ### 6.2 單一 Agent、`/swarm` 與 `/teamwork` 官方用途與高耗額分級提醒（2026-12-09 增補，`T-20261201-02`）
 
-依 [Antigravity 官方模式選擇指南](https://antigravity.google/docs/swarm/#choose-between-swarm-teamwork-boost-and-subagents) 與 [方案限制說明](https://antigravity.google/docs/plans/)【官方】，搭配社群實務回饋【社群宣稱】，分級觸發門檻如下：
+依 [Antigravity 官方模式選擇指南](https://antigravity.google/docs/swarm/#choose-between-swarm-teamwork-boost-and-subagents) 與 [方案限制說明](https://antigravity.google/docs/plans/)【官方】，搭配社群實務回饋【社群宣稱】，整理下列選用建議。本庫未用相同工作量實測三種模式，無法按耗額排序。
 
 | 模式 | 官方定位【官方】 | 耗額特性與提醒 |
 | :--- | :--- | :--- |
-| **單一 Agent（預設）** | 日常一般開發、除錯與線性任務首選 | 最低額度消耗；未確認可獨立並行拆分前不升階 |
+| **單一 Agent（預設）** | 日常一般開發、除錯與線性任務首選 | 可先用單一代理估算任務成本，有獨立子任務再考慮並行 |
 | **`/swarm`** | 任務可明確拆為多個獨立並行子工作時選用 | 官方明載會加速額度消耗；社群經驗多作為取代 `/teamwork` 的折衷方案【社群宣稱】 |
-| **`/teamwork`** | 長時間、多里程碑的大型專案 | **最高耗額模式**：社群（含 Ultra 方案使用者與貼文作者自述）回報存在**單日耗盡可用額度**風險（註：留言未註明耗盡的是 5 小時視窗額度或每週額度，官方同時設有 5 小時與每週限制）【社群宣稱】 |
+| **`/teamwork`** | 長時間、多里程碑的大型專案 | 社群（含 Ultra 方案使用者與貼文作者自述）回報存在**單日耗盡可用額度**風險（註：留言未註明耗盡的是 5 小時視窗額度或每週額度，官方同時設有 5 小時與每週限制）【社群宣稱】 |
 
 - **控管守則**：啟動 `/swarm` 或 `/teamwork` 前先界定明確邊界與停損條件；不可把高耗額模式當成預設日常入口，亦不可因多代理自行推進而省略人工驗收閘門。
 
@@ -270,7 +270,7 @@ Credits 每 100 萬 tokens（Standard 速度）：
 
 ### 10.1 來源
 
-- 【社群宣稱】`notes/2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green.md`（本 repo）：社群貼文，`source_url` 為 N/A，作者匿名，只有一個月的使用體感，沒有同任務對照、token 紀錄或返工次數。
+- 【社群宣稱】[Andy Liao 在 Codex 中文社群的貼文](https://www.facebook.com/groups/1713764039757273/posts/1844043536729322/)（2026-10-03）。`notes/2026-11-15-multi-ai-20-dollar-role-routing-anti-fake-green.md` 於 2026-12-23 補回作者與連結。貼文描述一個月的使用體感，未提供同一任務的對照、token 紀錄或返工次數。
 - 現行路由政策（一手來源，2026-11-15 讀取本機已安裝版本 1.1.0）：
   - `~/.claude/plugins/cache/agent-advisor/agent-advisor-claude/1.1.0/skills/orchestration/SKILL.md`
   - `~/.claude/plugins/cache/agent-advisor/agent-advisor-claude/1.1.0/skills/orchestration/references/cost-policy.md`

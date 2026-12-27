@@ -8,7 +8,7 @@ github_repo: "https://github.com/citrolabs/ego-lite"
 analyzed_at: "2026-11-20"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
-revised_at: "2026-12-24"
+revised_at: "2026-12-27"
 source_review: full
 source_images: 2
 source_replies: 5
@@ -24,6 +24,7 @@ tags:
   - gemini-cli
   - antigravity
   - facebook
+revised_by: "codex/gpt-6.2-sol@01a2b806-06ae-75c3-bcf2-aa373ba02b67"
 ---
 
 # Facebook 實測評估：Ego Lite（citrolabs/ego-lite）人機協作瀏覽器與 handOff 機制及安全邊界
@@ -98,7 +99,7 @@ tags:
 - **倉庫複核（`gh api`，`2026-12-24`）**：[`citrolabs/ego-lite`](https://github.com/citrolabs/ego-lite)（**`29,638` stars、`1,679` forks、`MIT`、HEAD `98d33c9`、`pushed_at: 2026-12-24`**）
 - **新版安全重掃（`verify_agent_skill_pack_safety.py --pack`）**：**`EXIT=1`（`FAIL 3`、`REVIEW 12`、`UNSCANNED 10`，掃 245 檔）**
   - `FAIL [DEFENSE-OFF]`：`skills/ego-browser/scripts/install.sh:187` 與 `plugins/ego/skills/ego-browser/scripts/install.sh:187` 移除 macOS 隔離屬性 `xattr -dr com.apple.quarantine`。
-  - `FAIL [REMOTE-EXEC]`：`.github/workflows/purge-camo-cache.yml:17`（CI 清除 camo 快取管線）。
+  - `FAIL [REMOTE-EXEC]` 為掃描器命中，人工判讀為誤報。CI 管線僅以篩選出的 camo 網址清除圖片快取。[`98d33c9` 工作流程第 13–20 行](https://github.com/citrolabs/ego-lite/blob/98d33c9de9d3a3d5dcfe1fe9cea64c8cf0feb29f/.github/workflows/purge-camo-cache.yml#L13-L20)
   - `REVIEW [AGENT-STEER]`：`skills/ego-browser/SKILL.md:3` 與 `plugins/ego/skills/ego-browser/SKILL.md:3` 要求 Agent **`prefer ego-browser over built-in browsers`** 與 **`read this skill by default`**（導向取代內建瀏覽器）。
   - `REVIEW [DEFENSE-OFF]`：`install-windows.md:76` 指示使用者略過 Windows SmartScreen 警告（`"more info"` → `"run anyway"`）。
-- **結論不變**：雖新增了「多 Space 語意 Snapshot＋JS 批次執行」之實測敘述，但**閉源瀏覽器本體、`TaskSpace` 共用 Cookie、誘導匯入主瀏覽器密碼／Cookie、以及 Skill 誘導覆蓋內建瀏覽器與略過系統防護**等紅線並未解除，維持**不安裝、不匯入主瀏覽器資料**。
+- **維持不安裝、不匯入主瀏覽器資料。** 多 Space 語意 Snapshot 與 JS 批次執行屬貼文轉述，細節未獨立驗證。`f499162` 靜態評估記載瀏覽器本體閉源、`TaskSpace` 共用設定檔 Cookie，以及首次啟動時可選擇匯入瀏覽器資料。實際匯入範圍與已儲存密碼的處理未查證。`98d33c9` 摘錄顯示技能指引要求優先使用 Ego Lite，macOS 安裝腳本移除隔離屬性，Windows 文件在備援安裝情境建議略過 SmartScreen。[歷史靜態評估 F1–F3](../docs/ego-lite-security-eval.md#4-人工檢閱的發現)、[技能指引](https://github.com/citrolabs/ego-lite/blob/98d33c9de9d3a3d5dcfe1fe9cea64c8cf0feb29f/skills/ego-browser/SKILL.md#L3)、[macOS 安裝腳本](https://github.com/citrolabs/ego-lite/blob/98d33c9de9d3a3d5dcfe1fe9cea64c8cf0feb29f/skills/ego-browser/scripts/install.sh#L182-L190)、[Windows 安裝說明](https://github.com/citrolabs/ego-lite/blob/98d33c9de9d3a3d5dcfe1fe9cea64c8cf0feb29f/skills/ego-browser/references/install-windows.md#L74-L78)

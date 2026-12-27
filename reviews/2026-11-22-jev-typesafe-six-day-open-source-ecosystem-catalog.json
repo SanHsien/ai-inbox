@@ -215,6 +215,40 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog/2026-12-08-13-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b816-69d3-79f0-b710-b387756fee75",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "698857573c2ee3f37c18dcf7e4d04cd6b32e5dc97cc09b61ea09ecd0ddeb853b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog/2026-12-27-14-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-28",
+   "reviewer": "codex/gpt-6.2-sol@01a2b9b2-8f03-7971-90f4-403a0fe0ee3b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "698857573c2ee3f37c18dcf7e4d04cd6b32e5dc97cc09b61ea09ecd0ddeb853b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-22-jev-typesafe-six-day-open-source-ecosystem-catalog/2026-12-28-15-review-codex.md"
   }
  ]
 }

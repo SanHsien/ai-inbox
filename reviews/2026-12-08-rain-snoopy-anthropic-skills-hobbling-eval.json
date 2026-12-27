@@ -17,6 +17,23 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval/2026-12-09-01-review-claude.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b715-aff9-7a83-bb51-e46ced439297",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "64496f1937757226831e49b8dc2aab2dea2cbfbe34d9aa5ac70c5bb2575ffc5b",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "full",
+   "author_claim": "full",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval/2026-12-27-02-review-codex.md"
   }
  ]
 }

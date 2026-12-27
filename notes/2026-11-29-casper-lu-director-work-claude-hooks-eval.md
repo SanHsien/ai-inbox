@@ -7,9 +7,9 @@ author: "Casper Lu"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-23"
+revised_at: "2026-12-27"
 source_review: full
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_by: "codex/gpt-6.2-sol@01a2b715-b1f9-7573-a227-437aa1d819b4"
 source_reviewed_at: "2026-12-23"
 source_images: 1
 source_replies: 15
@@ -100,14 +100,14 @@ short_title: "DIRECTOR-WORK防呆"
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：產出 docs/director-work-hooks-eval.md（含 cld/agy-DIRECTOR-WORKER 固定 SHA 唯讀檢閱、verify_agent_skill_pack_safety.py 掃描與平台限制對照）；verify_inbox.py 通過
 
-- [x] **`T-20261129-02`**｜**[優先級：低]** 評估並導入交接「開卷檢核題（Open-book Quiz）」與狀態檔位元組上限至 `agent-handoff` Skill
+- [x] **`T-20261129-02`**｜**[優先級：低]** 完成交接「開卷檢核題（Open-book Quiz）」與位元組上限的導入規格及模擬（`docs/director-work-hooks-eval.md` 第 4 節，規格尚待寫入 `agent-handoff` Skill）
   - **目標範圍**：`~/.gemini/config/skills/agent-handoff/SKILL.md`
   - **具體做法**：
     1. 唯讀參考 `scottpuppylu/DIRECTOR-WORK` 之 `docs/06_resume_lossless.md` 與 `templates/DIRECTOR_HANDOFF.md`。
     2. 評估在 `agent-handoff/SKILL.md` 兩階段彙整流程加入「交接檔核心區位元組上限」與「3–5 題開卷檢核題（本機擬議調整：明定題數、通過門檻、標準答案與測驗結果分存路徑，接手方須達標才准開工）」的可行性，決定採納設計或調整方式。
   - **驗收標準（DoD）**：產出 `docs/director-work-hooks-eval.md`（無論採納與否皆以此檔為共同驗收產物，記錄採納決定、`~/.gemini/config/skills/agent-handoff/SKILL.md` 變更證據或不採納理由、題數／通過門檻／答案與結果分存位置，以及一次模擬交接問答實測結果），且 `python tools/verify_inbox.py` 通過。
   - **完成日期**：2026-12-07
-  - **實作紀錄 / 證據**：於 docs/director-work-hooks-eval.md 第 4 節完成 Open-book Quiz 與狀態檔 8 KiB 上限評估、題數/門檻/分存規格、未直改目錄外 Skill 之理由及 4/4 模擬實測；verify_inbox.py 通過
+  - **實作紀錄 / 證據**：於 docs/director-work-hooks-eval.md 第 4 節完成 Open-book Quiz 與`HANDOFF.md` 上限評估（核心接手區 8 KiB、含題目全檔 12 KiB，見 `docs/director-work-hooks-eval.md` 第 4.3 節）、題數/門檻/分存規格、未直改目錄外 Skill 之理由及 4/4 模擬實測；verify_inbox.py 通過
 
 ## 補讀紀錄（2026-12-23）
 

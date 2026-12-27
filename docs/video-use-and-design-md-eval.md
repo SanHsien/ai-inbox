@@ -10,7 +10,7 @@
 
 | 倉庫 | 倉庫授權 | 固定 Commit SHA（2026-12-07） | 星數 | 檢閱檔案路徑 |
 | :--- | :--- | :--- | ---: | :--- |
-| [`browser-use/video-use`](https://github.com/browser-use/video-use) | MIT | `43cfc566833548093455c9d4a46bd69913b7e552` | 31,996 | `README.md`、`SKILL.md`、`pyproject.toml`、`helpers/transcribe.py` 及 `helpers/` 目錄清單（`grade.py`、`pack_transcripts.py`、`render.py`、`timeline_view.py`、`transcribe_batch.py`） |
+| [`browser-use/video-use`](https://github.com/browser-use/video-use) | MIT | `43cfc566833548093455c9d4a46bd69913b7e552` | 31,996 | `README.md`、`SKILL.md`、`pyproject.toml`、[`install.md`](https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/install.md)、[`transcribe.py`](https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/helpers/transcribe.py)、[`transcribe_batch.py`](https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/helpers/transcribe_batch.py) 與 `helpers/` 目錄清單 |
 | [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) | MIT | `7bbe41f49bf73c902d5825b4374976c3be3f3f62` | 136,319 | `README.md`、`design-md/` 目錄（134 份品牌規格）與樣本 `design-md/1win/DESIGN.md` 章節結構 |
 | [`alchaincyf/huashu-design`](https://github.com/alchaincyf/huashu-design) | MIT | `40db3790f842e0cba5898127e7f5b18c558b31aa` | 31,815 | `README.md`、`SKILL.md`（`v3.5.0`，10,956 chars）、`scripts/` 清單與全倉靜態安檢 |
 
@@ -24,8 +24,8 @@
 
 ### 2.2 外部轉寫依賴、資料流與成本邊界
 - **預設依賴 ElevenLabs Scribe API（`helpers/transcribe.py`）**：
-  - 腳本先以 `ffmpeg` 抽取出單聲道 16 kHz 音訊，再透過 HTTPS 上傳至 `https://api.elevenlabs.io/v1/speech-to-text`（需設定 `ELEVENLABS_API_KEY`，支援逐字稿、語者分離 `diarize`、音效事件 `audio events` 與詞級時間戳），結果快取於 `<edit_dir>/transcripts/<video_stem>.json`。
-  - **資料流與成本風險**：所有原始影片音軌皆會**外傳至 ElevenLabs 雲端並產生 API 計費**；含客戶機密、未公開產品或個資之影音素材不得直接走預設管線。
+  - 2026-12-27 複核固定版本。批次工具會跳過已有逐字稿的項目。單檔工具依影片與音軌檢查快取，預設選第 0 軌。需要轉寫時才用 `ffmpeg` 將選定音軌轉成單聲道 16 kHz 音訊，透過 HTTPS 送到 `https://api.elevenlabs.io/v1/speech-to-text`。第 0 軌快取檔名為 `<video_stem>.json`，其他軌為 `<video_stem>.trackN.json`。
+  - **資料流與成本風險**。送出轉寫請求會將該段音訊交給第三方，可能耗用額度或產生費用，實際計費未測。含客戶機密、未公開產品或個資的影音素材不得直接走預設管線。
 - **本機轉寫替代可行性**：
   - 因下游 `pack_transcripts.py` 僅讀取本地快取的 JSON 逐字稿，理論上可改寫 `transcribe.py` 改接本機 `faster-whisper` 或 `whisper.cpp` 輸出相容的詞級時間戳 JSON（零音訊外傳、無 API 費）；但本機替代方案會缺少 ElevenLabs 原生語者分離與音效事件標註，且尚未實測整合。
   - 注意：`VoxCPM2` 為語音生成（TTS）模型，僅可用於配音生成，不能替代輸入音訊轉寫（ASR）。

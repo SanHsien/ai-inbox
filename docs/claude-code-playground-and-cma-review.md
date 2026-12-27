@@ -15,6 +15,11 @@
 
 ---
 
+### 1.1 固定版本的實際檔案（2026-12-27 補查）
+
+- Playground 的 [`claude-code/hooks/README.md`](https://github.com/anthropics/claude-code-playground/blob/569c5283d9a0a7ee7938df85bb32e4f48cbb8c86/claude-code/hooks/README.md) 說明預計收錄的 Hook 和註冊方式，[`claude-code/settings/README.md`](https://github.com/anthropics/claude-code-playground/blob/569c5283d9a0a7ee7938df85bb32e4f48cbb8c86/claude-code/settings/README.md) 描述設定片段的組織方式。固定版本在這兩個目錄各只有 README，沒有可執行的 Hook 或 `settings.json` 範例。第 2.2 節的權限範例與收斂步驟是本庫建議。
+- Launch Your Agent 的 [`.claude/skills/launch-your-agent/SKILL.md`](https://github.com/anthropics/launch-your-agent/blob/d5d0ffbca3abe857478165a7c48f4cfc39a50920/.claude/skills/launch-your-agent/SKILL.md) 說明需求訪談、評分標準與迭代流程。[`.claude/skills/wrap-up/SKILL.md`](https://github.com/anthropics/launch-your-agent/blob/d5d0ffbca3abe857478165a7c48f4cfc39a50920/.claude/skills/wrap-up/SKILL.md) 說明成果回顧及後續選項。這次只讀取原文，沒有啟用技能或建立雲端資源。
+
 ## 2. `anthropics/claude-code-playground`：可借鏡模式與權限風險邊界
 
 ### 2.1 可借鏡設計模式
@@ -32,7 +37,7 @@
   1. 新環境或導入新工作流時，具副作用工具預設一律置於 `ask`（或僅放行明確唯讀指令）。
   2. 觀察至少一週真實操作紀錄，僅將「高頻、無破壞性、具明確參數邊界」的指令逐步移入 `allow`。
   3. 憑證路徑（`.env*`、`.ssh/**`、`*.key`、`.aws/credentials`）永久留置於 `deny`。
-- **不直接安裝其 `hooks/` 與 `mods/`**：該倉庫屬非官方支援實驗場，任何外部 Hook 採納前須另行通過本機 `verify_agent_skill_pack_safety.py --pack` 與人工審計。
+- **不自動啟用上游的擴充功能**。該倉庫屬非官方支援實驗場，任何外部 Hook 採納前須另行通過本機 `verify_agent_skill_pack_safety.py --pack` 與人工審計。
 
 ---
 

@@ -7,9 +7,9 @@ author: "Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık"
 analyzed_at: "2026-11-25"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-23"
+revised_at: "2026-12-27"
 source_review: partial
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
 source_images: 0
 source_replies: 0
 source_reviewed_at: "2026-12-23"
@@ -32,7 +32,7 @@ tags:
 - **原論文**：[`arXiv:2609.09153`](https://arxiv.org/abs/2609.09153)（*Procedural Graphs: Self-Evolving Execution Structures for LLM Agents*，2026 年 9 月，作者 Yuxing Lu, Yicheng Chen, Shanchan Wu, Sercan Ö. Arık — Google、Georgia Tech、北京大學）
 - **開源狀況**：截至 2026-11-28 查核 [`arXiv:2609.09153`](https://arxiv.org/abs/2609.09153) 頁面未見作者官方程式碼連結；社群另有獨立 Python 重實作 [`vikm2o/proceduralgraph`](https://github.com/vikm2o/proceduralgraph)（其 README 稱尚無官方程式碼釋出，屬第三方陳述；僅作參考記錄，未執行）。
 - **分析日期**：`2026-11-25`
-- **當前狀態**：`🔴 待辦 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關交叉參照**：
   - [`notes/2026-11-08-google-research-harness2-recursive-agent-harnessing.md`](./2026-11-08-google-research-harness2-recursive-agent-harnessing.md)（Google Research `Harness²`：無標準答案雙層遞迴 Harness 優化）
   - [`docs/harness2-recursive-agent-harnessing-spec.md`](../docs/harness2-recursive-agent-harnessing-spec.md)（本庫自我演化 Harness 規格目標文件）
@@ -51,7 +51,8 @@ tags:
   2. **驗證集守門（Validation Gating）**：先套用候選修改並做結構檢查，通過才在保留的驗證集上實測，**分數持平或提升才接受**。結構不合格的候選直接拒絕。[論文 §3.3](https://arxiv.org/html/2609.09153v1#S3.SS3)、[附錄 B.6](https://arxiv.org/html/2609.09153v1#A2.SS6)
   3. **拒絕記憶（Rejection Memory）**：記錄未通過結構檢查或被驗證集退回的候選修訂，避免未來演化迴圈重複提出相同的錯誤改法。附錄 E.2 的第五輪因結構檢查未通過而跳過驗證。[論文附錄 E.2](https://arxiv.org/html/2609.09153v1#A5.SS2)
 - **EnterpriseArena 實測數據（132 個月新創企業 CFO 長程模擬，2026-11-28 依審查拆開測試集與驗證集指標）**：
-  - 依 [論文附錄 C.1](https://arxiv.org/html/2609.09153v1#A3.SS1) 與 [附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均環境資訊工具呼叫次數（`Tools/Mo`）**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**——依附錄 C.1 定義，`Tools/Mo` 僅計環境資訊查詢工具呼叫，排除記憶操作與改變狀態的動作，不可解讀為整個代理的總工具呼叫降幅）。
+  - **存活率須依實驗分開看**。Gemini 3.5 Flash 在 [§5.2 主比較](https://arxiv.org/html/2609.09153v1#S5.SS2) 的 50 回合測試中，基線和加入圖譜後的完整存活率均為 0%。[§5.4 自演化實驗](https://arxiv.org/html/2609.09153v1#S5.SS4) 的訓練、驗證、測試各 20 回合，經十輪搜尋後，回傳的第 9 輪圖譜在測試集的完整存活率為 **85%（17/20）**，同配置的基線為 0%。
+  - **每月查詢量**。[附錄 C.1](https://arxiv.org/html/2609.09153v1#A3.SS1) 將 `Tools/Mo` 限於環境資訊查詢，排除記憶操作與改變狀態的動作。[表 11 與附錄 E.1](https://arxiv.org/html/2609.09153v1#A5) 顯示，小配置驗證集的基線為 17.23，第 2 輪為 3.08（該輪驗證存活率 80%），按表值換算約降 **82.1%**。作者另報 **81.8%**，相當於由 17.23 降至第 8 輪的 3.13。第 9 輪的驗證集為 3.08，測試集為 3.06。
 - **已知代價**：執行期每次決策須額外查詢圖譜並呼叫導引模型，會增加單步 Token 與延遲開銷（須靠長程任務減少空轉來攤平）。
 
 ---
@@ -80,9 +81,9 @@ tags:
 ## 補讀紀錄（2026-12-23）
 
 - 範圍：補讀後共看過 0 張畫面或圖片、0 則留言。
-- 影響：補強原結論，未推翻。
-- arXiv 全文：主比較（50 回合測試）中 Gemini 3.5 Flash 加 PG 的完整存活率仍是 0%；85%（17/20）只來自第 5.4 節 20/20/20 小配置的十輪自演化，筆記宜並列
-- arXiv §5.2：Flash 主比較的每月總工具呼叫 18.94→12.53（約降 34%），與 81.8%（17.23→3.08，僅環境資訊查詢）是不同量測；最終回傳的第 9 輪 Tools/Mo 同為 3.08
+- 影響：補列兩種實驗的基線、回合數與查詢量口徑。
+- arXiv 全文：主比較（50 回合測試）中 Gemini 3.5 Flash 加 PG 的完整存活率仍是 0%；85%（17/20）只來自第 5.4 節 20/20/20 小配置的十輪自演化。
+- [主比較表與指標定義](https://arxiv.org/html/2609.09153v1#A3.SS1) 中，Flash 每月環境資訊查詢從 18.94 降至 12.53（約降 34%）。小配置驗證集的減幅另見正文，兩者採用相同指標，測試條件不同。
 - arXiv：局部導引總 token 比無圖基線多 33.4%（GDPval）與 55.4%（ALFWorld）；作者自承每分割僅 20 回合、跨模型與工具介面遷移未測
 - arXiv：主比較 24 組模型×基準中 21 組第一或並列；Claude Sonnet 4.6／Gemini 3.1 Pro 的工具呼叫反而增加（0.13→0.36、0.89→3.18）
 - arXiv v1 全文未見官方程式碼聲明，與筆記一致

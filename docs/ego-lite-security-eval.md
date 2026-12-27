@@ -165,7 +165,7 @@ Windows 上要注意的坑（都來自上游指引）：PowerShell 5.1 會吃掉
 - **倉庫狀態（`gh api`，`2026-12-24`）**：`citrolabs/ego-lite`（`29,638` stars、`1,679` forks、`MIT`、HEAD `98d33c9`、`pushed_at: 2026-12-24`）。
 - **新版安全重掃（`verify_agent_skill_pack_safety.py --pack`，掃 245 檔）**：**`EXIT=1`（`FAIL 3`、`REVIEW 12`、`UNSCANNED 10`）**，第 8.1 節建議之兩類規則已實際命中共存風險：
   - `FAIL [DEFENSE-OFF]`：`skills/ego-browser/scripts/install.sh:187` 與 `plugins/ego/skills/ego-browser/scripts/install.sh:187` 執行 `xattr -dr com.apple.quarantine`。
-  - `FAIL [REMOTE-EXEC]`：`.github/workflows/purge-camo-cache.yml:17`（同第 3 節 CI 快取清除管線）。
+  - `FAIL [REMOTE-EXEC]` 經人工核對為誤報。[固定版工作流程第 13–20 行](https://github.com/citrolabs/ego-lite/blob/98d33c9de9d3a3d5dcfe1fe9cea64c8cf0feb29f/.github/workflows/purge-camo-cache.yml#L13-L20) 從 README 頁面篩出 Camo 圖片網址，去重後逐一清除快取。掃描命中的是管線語法，網頁內容未當成指令碼執行。
   - `REVIEW [AGENT-STEER]`：`skills/ego-browser/SKILL.md:3` 與 `plugins/ego/skills/ego-browser/SKILL.md:3` 要求 Agent `prefer ego-browser over built-in browsers` 與 `read this skill by default`。
   - `REVIEW [DEFENSE-OFF]`：`install-windows.md:76` 指示使用者略過 Windows SmartScreen 警告。
-- **結論維持不變**：閉源瀏覽器本體、`TaskSpace` 共用 Cookie、誘導匯入主瀏覽器資料，以及 Skill 誘導覆蓋內建瀏覽器與略過系統防護等紅線並未解除，維持**不安裝、不匯入主瀏覽器資料**。
+- **維持不安裝、不匯入主瀏覽器資料的建議**。前次檢閱記錄了共用設定檔 Cookie 與可選的資料匯入。閉源本體的實際匯入範圍與密碼處理方式未查證。新版技能仍要求優先使用 Ego Lite，安裝指引仍有略過作業系統防護的步驟。

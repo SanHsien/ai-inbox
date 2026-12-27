@@ -7,9 +7,9 @@ author: "愛集所｜用 AI 讓世界看見你 (@ai_chill_ltd)"
 analyzed_at: "2026-11-28"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9"
-revised_at: "2026-12-23"
+revised_at: "2026-12-27"
 source_review: partial
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
 source_reviewed_at: "2026-12-23"
 source_images: 3
 source_replies: 13
@@ -31,7 +31,7 @@ short_title: "Anthropic五大開源倉庫"
 
 - **來源連結**：[愛集所 (@ai_chill_ltd) Threads 貼文](https://www.threads.com/@ai_chill_ltd/post/DgJu6ligUWf)（原分享網址 `https://www.threads.com/share/_pFDYkkTC`，`2026-11-25` 下午 1:02 發布；28 萬次瀏覽、2,460 讚、207 則回覆、427 轉發、4,144 分享）
 - **分析日期**：`2026-11-28`
-- **當前狀態**：`🔴 待辦 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 
 ---
 
@@ -41,11 +41,11 @@ short_title: "Anthropic五大開源倉庫"
 
 | 貼文宣稱 | 實際 GitHub 倉庫 | 實查定位與 README 免責／邊界（`2026-11-28` `gh api`） | 本庫既有覆蓋 |
 | --- | --- | --- | --- |
-| 1. 複製官方真實工作流（hooks、`CLAUDE.md`、`settings.json`） | [`anthropics/claude-code-playground`](https://github.com/anthropics/claude-code-playground)（`961` stars） | **DevRel 團隊實驗場**（無官方支援、不收外部 PR）。README 明言：**「Nothing here is best-practice canon. Treat it as 'here is what we did', not 'here is what you should do'.」** | 尚未專篇檢閱 |
+| 1. 複製官方真實工作流（hooks、`CLAUDE.md`、`settings.json`） | [`anthropics/claude-code-playground`](https://github.com/anthropics/claude-code-playground)（`961` stars） | **DevRel 團隊實驗場**（無官方支援、不收外部 PR）。README 明言：**「Nothing here is best-practice canon. Treat it as 'here is what we did', not 'here is what you should do'.」** | [2026-12-07 唯讀檢閱報告](../docs/claude-code-playground-and-cma-review.md)（§1、§2） |
 | 2. 官方日常技能包（Word／PDF／簡報／試算表） | [`anthropics/skills`](https://github.com/anthropics/skills)（`201,568` stars） | Agent Skills 公開範例與 `skill-creator` 元技能倉庫（支援 `agentskills.io`）。 | [`docs/agent-skills-curation-and-context-budget-spec.md`](../docs/agent-skills-curation-and-context-budget-spec.md)、[`notes/2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer.md`](./2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer.md) |
 | 3. 專業角色外掛（銷售／行銷／財務／法務） | [`anthropics/knowledge-work-plugins`](https://github.com/anthropics/knowledge-work-plugins)（`37,197` stars） | 面向 **Claude Cowork**（亦相容 Claude Code）的 11 個職能外掛（含 `productivity`、`sales` 等，整合 Slack/Notion/Jira 等連接器）。 | [`docs/claude-code-domain-skill-packs-and-mcp-audit.md`](../docs/claude-code-domain-skill-packs-and-mcp-audit.md)（同系列領域技能／外掛審查） |
 | 4. 可部署範例專案（客服、財務數據） | [`anthropics/claude-quickstarts`](https://github.com/anthropics/claude-quickstarts)（`21,385` stars） | Claude API 應用範例集（Customer Support Agent、Financial Data Analyst 等），需自備 API key 與基礎設施改造。 | 僅作 API 開發起手式 |
-| 5. 從想法到上線一個排程 Agent | [`anthropics/launch-your-agent`](https://github.com/anthropics/launch-your-agent)（`1,413` stars，Apache-2.0） | 面向 **Claude Managed Agents (CMA)** 的教學型 Claude Code Skill（訪談 → 定 v0 範圍 → 部署 → 依 DoD 評分 → 迭代 → 排程）。README 明言：**不積極維護、不收 PR，且因逐步教學而比專用 Agent 更耗 Token**。 | 尚未專篇檢閱 |
+| 5. 從想法到上線一個排程 Agent | [`anthropics/launch-your-agent`](https://github.com/anthropics/launch-your-agent)（`1,413` stars，Apache-2.0） | 面向 **Claude Managed Agents (CMA)** 的教學型 Claude Code Skill（訪談 → 定 v0 範圍 → 部署 → 依 DoD 評分 → 迭代 → 排程）。README 明言：**不積極維護、不收 PR，且因逐步教學而比專用 Agent 更耗 Token**。 | [2026-12-07 唯讀檢閱報告](../docs/claude-code-playground-and-cma-review.md)（§1、§3） |
 
 - **留言區高價值補充**：
   - **`@kyh_0604`**（7 讚）：提醒搬運他人 `settings.json` 前**必先檢查 `allow`、`ask`、`deny` 權限清單**——直接套用他人的 `allow` 等於把對方的信任邊界搬進自己專案；實務應先全放 `ask`，觀察一週後才將高頻安全指令移入 `allow`。

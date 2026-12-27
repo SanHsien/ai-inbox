@@ -99,6 +99,45 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-04-06-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b713-170e-77b0-b08d-8b601373fd20",
+   "role": "review",
+   "scope": [
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "97d3001cb7930820453767a0d35bca652a0452e03dcc1a6cd1fe265e1c4ff110",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 1,
+   "report": "reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-27-07-review-codex.md",
+   "revision": {
+    "before_sha256": "1634ce62a34ed04d1ac07434105d279527d190ef08b839c8f4c16d5a83c1b2c3",
+    "after_sha256": "97d3001cb7930820453767a0d35bca652a0452e03dcc1a6cd1fe265e1c4ff110",
+    "revised_by": "codex/gpt-6.2-sol@01a2b713-170e-77b0-b08d-8b601373fd20",
+    "diff": "--- notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md\n+++ notes/2026-11-25-google-procedural-graphs-self-evolving-agents.md\n@@ -7,9 +7,9 @@\n analyzed_at: \"2026-11-25\"\n analyzed_by: \"antigravity\"\n written_by: \"antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d20-c4c8-7d13-b053-b31eb3a691ed; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8\"\n-revised_at: \"2026-12-23\"\n+revised_at: \"2026-12-27\"\n source_review: partial\n-revised_by: \"claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b\"\n+revised_by: \"codex/gpt-6.2-sol@01a2b713-170e-77b0-b08d-8b601373fd20\"\n source_images: 0\n source_replies: 0\n source_reviewed_at: \"2026-12-23\"\n@@ -51,7 +51,8 @@\n   2. **驗證集守門（Validation Gating）**：先套用候選修改並做結構檢查，通過才在保留的驗證集上實測，**分數持平或提升才接受**。結構不合格的候選直接拒絕。[論文 §3.3](https://arxiv.org/html/2609.09153v1#S3.SS3)、[附錄 B.6](https://arxiv.org/html/2609.09153v1#A2.SS6)\n   3. **拒絕記憶（Rejection Memory）**：記錄未通過結構檢查或被驗證集退回的候選修訂，避免未來演化迴圈重複提出相同的錯誤改法。附錄 E.2 的第五輪因結構檢查未通過而跳過驗證。[論文附錄 E.2](https://arxiv.org/html/2609.09153v1#A5.SS2)\n - **EnterpriseArena 實測數據（132 個月新創企業 CFO 長程模擬，2026-11-28 依審查拆開測試集與驗證集指標）**：\n-  - 依 [論文附錄 C.1](https://arxiv.org/html/2609.09153v1#A3.SS1) 與 [附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資，**最終回傳圖譜在測試集上的模擬公司存活率由 0% 提升至 85%（17/20 次）**；而在**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均環境資訊工具呼叫次數（`Tools/Mo`）**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**——依附錄 C.1 定義，`Tools/Mo` 僅計環境資訊查詢工具呼叫，排除記憶操作與改變狀態的動作，不可解讀為整個代理的總工具呼叫降幅）。\n+  - 依 [論文附錄 C.1](https://arxiv.org/html/2609.09153v1#A3.SS1) 與 [附錄 E／E.1](https://arxiv.org/html/2609.09153v1#A5)：Gemini 3.5 Flash 透過自我修正工作指南學會提前預測現金流耗盡時間並及早融資。依 2026-12-23 補讀紀錄，§5.4 的 20／20／20 配置歷經十輪自演化後，回傳圖譜在該配置測試集的存活率為 **85%（17/20 次）**。§5.2 的 50 回合主比較中，Gemini 3.5 Flash 加 PG 的完整存活率為 **0%**。[論文 §5.4](https://arxiv.org/html/2609.09153v1#S5.SS4)、[論文 §5.2](https://arxiv.org/html/2609.09153v1#S5.SS2)\n+  - 在 §5.4 小配置的**第 2 輪演化之驗證集**（該輪驗證存活率為 **80%**）上，每月**平均環境資訊工具呼叫次數（`Tools/Mo`）**由 `17.23` 次降至 `3.08` 次（降幅 **81.8%**——依附錄 C.1 定義，`Tools/Mo` 僅計環境資訊查詢工具呼叫，排除記憶操作與改變狀態的動作，不可解讀為整個代理的總工具呼叫降幅）。\n - **已知代價**：執行期每次決策須額外查詢圖譜並呼叫導引模型，會增加單步 Token 與延遲開銷（須靠長程任務減少空轉來攤平）。\n \n ---"
+   }
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b80a-fd9a-7d72-be0f-f3f9a1b30da5",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "3602f7fd6a5a560757ac92e40f818e31d5d74cb11ff7ece6fe6d7cf7c4b27a4e",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-25-google-procedural-graphs-self-evolving-agents/2026-12-27-08-review-codex.md"
   }
  ]
 }

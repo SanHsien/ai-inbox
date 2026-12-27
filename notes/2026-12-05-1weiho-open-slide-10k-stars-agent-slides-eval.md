@@ -12,8 +12,8 @@ cluster: 2
 cluster_role: "Agent原生簡報框架"
 short_title: "open-slide簡報框架"
 source_review: partial
-revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2026-12-23"
+revised_by: "codex/gpt-6@01a24595-db69-7382-b4ee-ea8e4308054a"
+revised_at: "2026-12-27"
 source_reviewed_at: "2026-12-23"
 source_images: 1
 source_replies: 61
@@ -89,10 +89,10 @@ tags:
 | :--- | :--- | :--- |
 | **Claude Artifact Slides** | Canva 式介面、網頁設計感強 | **必須上傳 `claude.ai` 雲端託管**（機密資料風險）；PDF 為點陣圖；PPTX 圖表變靜態圖片 |
 | **`pptx` skill (`pptxgenjs`)** | 本機離線、原生效能與原生圖表 | **不忠實還原設計**、中文版型需人工反覆校對 |
-| **`open-slide`（本案）** | **本機離線 + Git 版控 + React 自由度 + AST 雙向編輯 + 支援 Claude/Codex** | **尚未在本機 Windows 11 實測**：中文 Google Fonts 渲染與匯出 PDF/PPTX 是否可編輯仍待實證 |
+| **`open-slide`（本案）** | 本機製作與版控。2026-12-27 實測 HTML 可離線閱讀，PDF 可抽取中文 | 五頁測試的 PPTX 有 38 個非空文字方塊，沒有原生表格或資料圖表。PowerPoint 桌面版換行、動畫與跨機字型未測 |
 
 - **落差與採納判斷**：
-  - **值得採納（補齊本機離線第三路線）**：對於不適合上傳雲端的內部簡報、技術架構說明或需長期版控的簡報，`open-slide` 在定位上明顯補齊了 Artifact 與 `pptx` skill 之間的缺口；應在隔離測試目錄實跑一次 `init → build → export (HTML/PDF/PPTX)`，用同一組中文／表格／圖表內容與 `docs/claude-artifact-slides-export-test.md` 橫向對照。
+  - **適合離線閱讀和原始碼版控**。已在隔離目錄補做五頁中文簡報的初始化、即時更新、建置和三種格式匯出。詳見[Windows 11 實測報告](../docs/open-slide-windows-export-eval.md)。需要可編輯圖表數據的 PowerPoint 專案，仍優先考慮 `pptxgenjs`。
   - **不採納／注意邊界**：
     1. **不要將 `open-slide` 內建 skills 全域安裝進 `~/.claude/skills/`**：其 `/create-slide` 等通用名稱可能與本機既有 `huashu-design`／`pptx` 技能產生觸發詞衝突，應維持「僅在該簡報專案目錄內按需使用」。
     2. **Agent Panel 的執行期行為**：README 指出首次開啟瀏覽器 Agent Panel 會在工作區安裝對應 SDK，若只做純簡報或追求極簡依賴，維持終端機 CLI + Vite dev server 即可。
@@ -109,7 +109,7 @@ tags:
     3. 記錄與「Claude Artifact Slides」及「`pptx` skill」的三方橫向選型建議，寫入 `docs/open-slide-windows-export-eval.md`。
   - **驗收標準（DoD）**：`docs/open-slide-windows-export-eval.md` 建立完成，內含 Windows 11 實測指令結果、HTML/PDF/PPTX 結構檢查表與三條簡報路線對照建議，無本機私密帳號路徑洩漏，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
-  - **實作紀錄 / 證據**：產出 docs/open-slide-windows-export-eval.md（唯讀檢閱 open-slide/open-slide 匯出實作 export-html.ts/export-pdf.ts/export-pptx.ts 與 CHANGELOG Windows 修復紀錄，對照 claude-artifact-slides-export-test.md 提供三方選型表）；未實測，僅唯讀檢閱（依安全指示未安裝或執行 @open-slide/cli）；待 batch verify_inbox 與 unittest 驗證
+  - **實作紀錄 / 證據**：完成日期沿用原結案紀錄，僅對應 2026-12-08 首版 f5d3959 的唯讀檢閱。完整匯出驗收補於 2026-12-28。2026-12-27 補做 Windows 11 五頁中文實測，CLI 2.0.1、Core 2.6.0，熱更新及建置成功，HTML 離線逐頁核對，PDF 與 PPTX 分別用 PyMuPDF、python-pptx 和 OOXML 檢查。結果及限制見 docs/open-slide-windows-export-eval.md 第 2、3 節。
 
 ## 補讀紀錄（2026-12-23）
 

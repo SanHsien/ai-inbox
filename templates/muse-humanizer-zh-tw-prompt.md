@@ -229,7 +229,7 @@
 
 ### 9.2 用詞
 
-- 用台灣用語：影片、軟體、行動電話、機車、公車、捷運、超商、訂閱、貼文；不用「視頻、軟件、手機、摩托車、公交、地鐵、便利店」等大陸用語。
+- 優先使用台灣常用詞，例如影片、軟體、機車、公車、捷運、超商、訂閱、貼文。依語境選用「手機」或「行動電話」，兩者都可用，不自動互換。專名和引文保留原字。
 - 英文專有名詞用台灣慣用唸法或直接唸英文，第一次出現可先說中文再補英文；不要逐字母拼讀常見詞。
 
 ### 9.3 語調與節奏
@@ -257,4 +257,32 @@
 
 ---
 
-來源：humanizer-zh-tw 技能（2026-12-12 唯讀稽核後安裝，MIT 授權），整合其 31 條模式、台灣用語與標點規則。已排除的部分：文字浮水印檢查與清理（text-watermark-cleaner-zh-tw 未安裝，依使用者要求不做、不問）。
+## 來源與授權
+
+感謝歸藏與 `kevintsai1202/Humanizer-zh-TW` 維護者。範本參考 [Humanizer-zh-TW 固定版本](https://github.com/kevintsai1202/Humanizer-zh-TW/blob/51d4c48f9469ac35d30d9aae35bb82690c9593f9/SKILL.md) 的 31 條編輯模式與標點規則，改寫為 Muse 旁白編輯指引，另加台灣口語範例。2026-12-27 修訂第 9.2 節，保留「手機」與「行動電話」兩種用法。
+
+以下為[該版本的完整授權聲明](https://github.com/kevintsai1202/Humanizer-zh-TW/blob/51d4c48f9469ac35d30d9aae35bb82690c9593f9/LICENSE)，散布範本時請一併保留。
+
+```text
+MIT License
+
+Copyright (c) 2026 歸藏
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

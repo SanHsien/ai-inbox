@@ -65,6 +65,57 @@
    "author_claim": "partial",
    "corrections": 0,
    "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-12-03-04-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b713-17b5-7c13-95f5-143c4387955c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "41ec653e2252046a409220a1bab7fe4259696646fae7eae6af7ad6cb193446d3",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-12-27-05-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b80a-febd-7cc3-8293-7c2cd802f98b",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6eee72cdf986742884fb2944a693bf4603498cf372f760c9cfc40ddd28f495bf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-12-27-06-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-28",
+   "reviewer": "codex/gpt-6.2-sol@01a2b9b2-8f6b-7f61-8258-54b7ca73317a",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "6eee72cdf986742884fb2944a693bf4603498cf372f760c9cfc40ddd28f495bf",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-11-28-openai-devs-rethinking-skills-prompts-gpt-6-astra/2026-12-28-07-review-codex.md"
   }
  ]
 }

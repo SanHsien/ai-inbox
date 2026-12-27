@@ -9,6 +9,8 @@
 
 ## 1. 靜態安全掃描摘要
 
+[上游 Git 檔案樹](https://api.github.com/repos/Hao0321/claude-skill-code-cleanup/git/trees/3e0494689f94bea0e6b84eb39ec560405902cd1b?recursive=1) 共 210 個檔案項目（2026-12-27 核對，`type=blob`、`truncated=false`）。以下 225 件是當時的掃描範圍，包含本機 Git 範例檔。
+
 - **執行工具**：`python C:\GitHub\agent-safety-checks\tools\verify_agent_skill_pack_safety.py --pack <隔離唯讀目錄>`（`2026-12-09` 複測，固定 commit `3e0494689f94bea0e6b84eb39ec560405902cd1b`）
 - **結果**：**退出碼 `0`（`[PASS]`）**——已掃描 `225` 個檔案、`FAIL 0` 項、`REVIEW 2` 項、`未掃描 0` 個：
   1. `.git/hooks/pre-receive.sample:14`（Git 內建範例檔 `eval`）。
@@ -37,4 +39,4 @@
 
 **與本庫既有規範之整合結論**：
 - 上述第 2、3、4 條與本庫「不准靠註解測試／吞例外過關」、「工具靜默失效最危險」、「寫攔截器時繞過方式就是規格」完全同向。
-- **不整包導入理由**：上游含 225 檔（含遊戲／3D／媒體／逆向等專題參考卡）與獨立 `.rd/` 目錄結構，整包安裝會與本機既有 `agent-assets`、`quality-loop`、`verification-protocol` 產生雙重規則衝突；後續僅於需要強化本機 Linter、Skill 同步或 Hook 驗證時，按上表逐項萃取設計模式自行實作。
+- **不整包導入理由**：上游追蹤 210 個檔案（含遊戲／3D／媒體／逆向等專題參考卡）與獨立 `.rd/` 目錄結構，整包安裝會與本機既有 `agent-assets`、`quality-loop`、`verification-protocol` 產生雙重規則衝突；後續僅於需要強化本機 Linter、Skill 同步或 Hook 驗證時，按上表逐項萃取設計模式自行實作。

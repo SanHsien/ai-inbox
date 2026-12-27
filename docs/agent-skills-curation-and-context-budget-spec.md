@@ -373,7 +373,8 @@ Skill 是完整能力目錄（`SKILL.md` + `references/` + `scripts/` + `assets/
 ### 13.5 定期消融測試與防殘害效應（Anti-Hobbling，2026-12-09 增補，`T-20261208-02`）
 
 - **來源脈絡**：`notes/2026-12-08-rain-snoopy-anthropic-skills-hobbling-eval.md`。
-  - **一手概念**：Anthropic 工程師 Barry Zhang & Mahesh Murag（*Don't Build Agents, Build Skills Instead*）提出「模型＝晶片、Agent＝作業系統、Skill＝軟體應用」之軟硬體類比與 `agentskills.io` 開放標準；Claude Code 負責人 Boris Cherny 於 YC Startup School 訪談提出 **Hobbling / Unhobbling（殘害效應）** 與 **Prompt Ablation（提示詞消融）**——隨著新世代模型能力躍升，為舊模型缺陷撰寫的冗長鷹架與微管理規則反而會限制模型原力（Claude Code 團隊曾在新模型上線時大砍約 80% 舊系統提示詞，改採先刪減、僅在反覆失敗時條件性補回）。
+  - [AI Engineer 演講頁](https://ai.engineer/talks/agent-skills) 列出 Barry Zhang 和 Mahesh Murag 兩位講者。頁面摘要將模型、代理執行環境和技能分別比作處理器、作業系統與應用程式。此處採用主辦方摘要，未逐字核對影片。技能格式另見 [Agent Skills 規格](https://agentskills.io/specification)。
+  - [SozAI 的訪談轉錄](https://sozai.app/transcript/boris-cherny-cut-80-percent-claude-code-prompt/index.md) 在 04:28 記載刪去約 80% 系統提示詞的個案。這是第三方轉錄，未確認活動場次。下列消融流程是本庫的測試建議，刪減比例由各自的回歸結果決定。
   - **二手轉述區隔**：來源串文提及的「Skills 6 個層級」與「桌面螢幕錄影自動生成點擊 Skill」出自二手轉述影片，未經官方桌面端實測核對，不納入本規範正式依據。
 - **本庫分級消融準則（每半年或主力模型跨代升級時執行）**：
 

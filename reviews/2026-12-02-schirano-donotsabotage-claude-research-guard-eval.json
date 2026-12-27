@@ -34,6 +34,40 @@
    "author_claim": "unavailable",
    "corrections": 0,
    "report": "reviews/reports/2026-12-02-schirano-donotsabotage-claude-research-guard-eval/2026-12-04-02-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-27",
+   "reviewer": "codex/gpt-6.2-sol@01a2b816-69a8-7ea2-975c-dcddfcc5050c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "20e6cc27d224e1f51bd9b6fdc28cb157f903b3874d8fe249a32dfe378f957006",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-02-schirano-donotsabotage-claude-research-guard-eval/2026-12-27-03-review-codex.md"
+  },
+  {
+   "reviewed_at": "2026-12-28",
+   "reviewer": "codex/gpt-6.2-sol@01a2b9b2-8f03-7aa2-a387-6b2784af806a",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "20e6cc27d224e1f51bd9b6fdc28cb157f903b3874d8fe249a32dfe378f957006",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-02-schirano-donotsabotage-claude-research-guard-eval/2026-12-28-04-review-codex.md"
   }
  ]
 }
