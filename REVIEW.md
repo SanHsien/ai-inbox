@@ -1,5 +1,7 @@
 # REVIEW — 全庫覆核紀錄
 
+- 2026-12-28（`194be67`）維護者指定的 23 篇差異複審已由 Sol Max 逐篇核對事實、證據與任務影響，保留原作者的社群閱讀範圍。修正 8 篇狀態顯示、研究數據口徑、權限裁決、PHP 服務版本驗收、Muse 用詞與授權等問題，並補做 [Open Slide 五頁中文匯出實測](docs/open-slide-windows-export-eval.md)。350 篇筆記與 356 項任務通過契約及索引驗證，待審與未結任務皆為 0。單元測試 1,033 項，跳過 9 項，無失敗。
+
 - 2026-12-25（第四批）：經維護者授權關閉 GitHub `main` 分支保護 `allow_force_pushes`（`true → false`，其餘保護欄位讀回比對皆不變）；並以 `dd62671` 將 `notes/2026-11-15-audio-first-greenscreen-ai-commercial-pipeline.md:58` 之失效連結 `minimax-official/MiniMax` 修正為 `https://github.com/MiniMax-AI`（`CI Contract Verification` 與 `CodeQL` 皆 success）。隨後執行 `python tools/review_pipeline.py review 2026-11-15-audio-first-greenscreen-ai-commercial-pipeline --commit`，因 Codex 額度上限中止（提示 `Dec 27th, 2026 6:01 AM` 恢復），未擅自改派他道；重審要求已保留於本機佇列並同步更新 `ROADMAP.md`。
 
 - 2026-12-25（第三批）：同步 3 份核心彙整文件以涵蓋 2026-12 中下旬筆記：`docs/code-as-video-creative-patterns.md` 補 §5（`hyperframes` vs `Remotion` 實測與 `MarketingAgent` 確定性 `video.json`／英文限定邊界）、`docs/agent-skills-curation-and-context-budget-spec.md` 補 §14（`awesome-hub-gh` Schema v3 與 `haruka-ai-skills` Scope Audit）、`docs/agent-memory-and-prompting-best-practices.md` 補 §5（目標導向防 Reward Hacking 護欄與 Harness 三分桶瘦身，含 2026-12-23 補讀對照表勘誤）。另確認遠端 15 條 `origin/relay/*` 與本地 41 條 `relay/*` 均已刪除（遠端僅留 `main`），外部 worktree `codeql-4397` 屬進行中跨 repo 升版批次、`whiteboardy-memo` 建於今日 `17:51` 且非本對話建立、`codex-work/ai-inbox-review/{repo,repo-chrome}` 為審查管線專用工作樹，皆保留未動。
