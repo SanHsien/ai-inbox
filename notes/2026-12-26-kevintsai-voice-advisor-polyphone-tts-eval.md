@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 5
 source_review_note: "2026-12-26 透過已登入瀏覽器完整讀取主貼文（122235006248471257，2026-12-23 11:47，16 互動／3 留言／7 分享）、1/1 張資訊圖卡全文與全部留言（3 則頂層留言含展開之隱藏留言，加 2 則巢狀回覆，共 5 則）。另透過 GitHub API 與淺層 clone 對 kevintsai1202/voice-advisor@b1e4438 執行 verify_agent_skill_pack_safety.py 靜態掃描（PASS，39/39 檔），並檢閱 README.md、SKILL.md、method.md、va.py、va_audio.py、calibration.json 與資料表筆數（未於本機重跑 TTS 音檔評測）。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "中文破音字把關"
 short_title: "voice-advisor破音字驗證"
@@ -89,10 +89,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：個人 fork [`SanHsien/voice-advisor`](https://github.com/SanHsien/voice-advisor)（`MIT`）已存在且其 `ROADMAP.md` 近期為空，而 `va_audio.py` 仍寫死 CPU INT8（每句 `15–20` 秒），尚未善用本機 NVIDIA GPU CUDA 加速，亦未與既有中文旁白影片管線（`video-autopilot-kit`／`code-as-video-studio`）定義低耦合驗證掛勾。重啟並開立高優先級任務直接補齊。
 
-- [ ] **`T-20261227-01`**｜**[優先級：高]** 為 `SanHsien/voice-advisor` 補上可選 CUDA 推論（含安全 CPU 回退）並整理中文旁白影片管線接入規格
+- [x] **`T-20261227-01`**｜**[優先級：高]** 為 `SanHsien/voice-advisor` 補上可選 CUDA 推論（含安全 CPU 回退）並整理中文旁白影片管線接入規格
   - **目標範圍**：`SanHsien/voice-advisor`（`skills/voice-advisor/scripts/va_audio.py`、`va.py` 與測試檔）＋對接 `SanHsien/video-autopilot-kit`／`SanHsien/code-as-video-studio` 之旁白 QA 整合說明
   - **具體做法**：
     1. 參考 [影片轉寫腳本的 DLL 註冊與裝置偵測](https://github.com/SanHsien/ai-inbox/blob/5532dbf1f063a25ddaa44b8161047b5b111a8803/tools/video_transcript.py#L40-L87)，為 `va_audio.py`／`va.py` 新增 `--device auto|cuda|cpu`，預設 `auto`。[既有轉寫流程](https://github.com/SanHsien/ai-inbox/blob/5532dbf1f063a25ddaa44b8161047b5b111a8803/tools/video_transcript.py#L234-L253) 在選定裝置後直接載入模型與執行推論。另為 `auto` 實作 CUDA 不可用或載入、推論遇到 CUDA 環境錯誤時，印出提示並回退至 `cpu`＋`int8`。
     2. 在本機 Windows 11 環境以合成測試音檔與 `tools/holdout.json` 樣本實跑 CPU vs CUDA 對照，驗證 `margin` 分數偏差與 `pass/review/fail` 裁決一致性，記錄單句平均耗時提升幅度。
     3. 補寫獨立 venv 呼叫與 `VOICE_ADVISOR_HOME` 持久化路徑範本。`video-autopilot-kit`／`code-as-video-studio` 合成後以 `va.py check` 讀取既有音檔並產出報告，預設不自動重抽付費 TTS。[`check` 在通過且有符合條件的修正時會寫入錯誤庫](https://github.com/kevintsai1202/voice-advisor/blob/b1e4438ffcf4f73710634f87571f46e221472910/skills/voice-advisor/scripts/va.py#L98-L112)，以 `--home` 指向每次 QA 專用的目錄，需要既有規則時使用錯誤庫副本，避免寫回共享錯誤庫，並附錄對照 [`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](2026-12-21-whybuythis01-muse-human-presence-skill-eval.md)（`Voice Identity` vs `Voice State` 分離與 `BreezyVoice`/`BlueMagpie-TTS` 參考）、[`2026-12-23-fabwaseem-firevoice-offline-tts-eval.md`](2026-12-23-fabwaseem-firevoice-offline-tts-eval.md) 與 [`2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md`](2026-12-05-goldfishbrainmarketing-indextts-zero-shot-tts-eval.md) 的離線 TTS 授權邊界，於 `SanHsien/voice-advisor` 標註上游出處與修改點。
   - **驗收標準（DoD）**：`SanHsien/voice-advisor` 新增 `--device` 參數與單元／冒煙測試通過，實測紀錄明載 CPU vs CUDA 耗時與裁決一致率，且不觸發全域安裝或未授權付費 TTS 呼叫。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：SanHsien/voice-advisor@38f1115（新增 --device auto|cuda|cpu 安全回退、doctor CUDA 欄位、tests/test_cuda_device.py 與 docs/VIDEO_PIPELINE_QA.md；RTX 3060 實測 16 句加速 17.72x 且裁決 16/16 一致）＋260d832（釐清 check 會寫入錯誤庫與隔離 QA 說明）；兩筆遠端 CI/CodeQL 皆 success。

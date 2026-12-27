@@ -24,7 +24,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 2
 source_replies: 3
 source_review_note: "2026-12-26 透過已登入瀏覽器逐則讀取全部 8 則 Reels 展開文案、畫面標題與留言區（共讀 3 則作者留言：Reel 1、6、7；Reel 8 徽章顯示 1 但抽屜顯示尚無留言；其餘為 0）；以 yt-dlp 擷取 8 則中繼資料（發布日、片長、觀看數）與伴隨 YouTube 片 dySF-Yj1Gpo 完整說明欄（12m20s，未觀看該片正片與置頂留言）。以 tools/video_transcript.py（CUDA small）轉寫 Reel 3–8 音訊核對無額外隱藏技巧（Reel 1–2 為純配樂無人聲，另以 ffmpeg 抽格產出 2 張接觸表逐項檢視畫面）。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "AI剪輯12片頭庫"
 short_title: "凱文大叔8則剪輯Reels技巧"
@@ -111,7 +111,7 @@ Reel 2（`28.0s`）宣稱整理了 `25` 種常用特效（「以前半天做 `1`
 
 ## 5. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261226-02`**｜**[優先級：低]** 將轉場紀律（`1` 主＋`1` 強調、`0.3–0.8s` 推移／甩鏡）、`12` 種程式化片頭原理表與 `30/90/170` 幀抽檢規則整合入 `docs/code-as-video-creative-patterns.md`
+- [x] **`T-20261226-02`**｜**[優先級：低]** 將轉場紀律（`1` 主＋`1` 強調、`0.3–0.8s` 推移／甩鏡）、`12` 種程式化片頭原理表與 `30/90/170` 幀抽檢規則整合入 `docs/code-as-video-creative-patterns.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（可於 `T-20261226-01` 之後或獨立執行）
   - **具體做法**：
     1. 新增「轉場收斂紀律與常用參數」小節（`1` 主轉場＋最多 `1` 強調轉場、方向一致、`0.3–0.8s`、甩鏡必配方向模糊），並致謝凱文大叔，按技法引用 [Day 09 轉場紀律](https://www.facebook.com/reel/1737484931337517)、[Day 06 同方向推移](https://www.facebook.com/reel/2659732854523324) 與 [Day 07 甩鏡](https://www.facebook.com/reel/1638920984151188)。
@@ -119,3 +119,5 @@ Reel 2（`28.0s`）宣稱整理了 `25` 種常用特效（「以前半天做 `1`
     3. 視需要補記 1–2 項可直接對照 `r2_sheet.jpg` 查證之 VFX 類別（平面追蹤螢幕置換、`Depth Anything V2` 視差、OCR 文件高亮），避免把未核對的 25 項寫滿。
     4. 順手將本庫既有相關創作／動效／分鏡／配樂封存筆記收斂成一節「延伸詞彙與工作流速查索引」（含 [`2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md`](2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md)、[`2026-11-15-keyframe-grid-sheet-dance-video-prompt.md`](2026-11-15-keyframe-grid-sheet-dance-video-prompt.md)、[`2026-11-15-runway-mcp-collage-motion-graphics-prompt.md`](2026-11-15-runway-mcp-collage-motion-graphics-prompt.md)、[`2026-11-19-eason13419-codex-ace-step-1-5-local-music.md`](2026-11-19-eason13419-codex-ace-step-1-5-local-music.md)、[`2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md`](2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)、[`2026-12-05-cz88422-368-motion-prompt-wall-eval.md`](2026-12-05-cz88422-368-motion-prompt-wall-eval.md)、[`2026-12-19-kopp-7-ai-hero-section-patterns-eval.md`](2026-12-19-kopp-7-ai-hero-section-patterns-eval.md)、[`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) 之 Minimal Delta 因果表演鏈與 [`2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md`](2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) 九宮格分鏡母模板），並標註可對應至 `SanHsien/code-as-video-studio`、`SanHsien/video-spec-builder` 與 `SanHsien/AI-drama-pound` 之延伸落點。
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補、引用路徑與授權說明正確，且 `python tools/verify_inbox.py` 與 `python tools/build_index.py --check` 皆 `[PASS]`。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：docs/code-as-video-creative-patterns.md §6（3a7864b 新增，87046c4 補齊凱文大叔 Reels／YouTube 一手出處與 Remotion 員工數授權條款），涵蓋轉場紀律、12 種片頭原理、30/90/170 幀抽檢、已查證 VFX 樣本與 9 篇延伸封存筆記索引。

@@ -24,7 +24,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-26 透過未登入瀏覽器完整讀取父貼文（@outerspaceleo/DhXO9tRx9Op）、本則回覆貼文（@deanlin5288/DhXgM9FGrui，9,021 瀏覽／85 讚／12 轉發／198 分享）與 YouTube 連結預覽縮圖；數秒後出現無關閉按鈕登入彈窗，無法捲動確認是否有隱藏回覆（DOM 無留言數或展開字樣）。另已查驗 4 個 GitHub 倉庫 API、2 個網頁工具 HTTP／外連特徵、YouTube 6XuU0K1WHOk 說明欄與中繼資料（該片無官方或自動字幕軌，未下載轉寫），並對 multicam-recorder@72f6db3 與 auto-edit-workspace@605b9f5 執行 verify_agent_skill_pack_safety.py --pack 靜態掃描。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "口播剪輯工作流"
 short_title: "林鼎淵4款AI創作工作流工具"
@@ -92,10 +92,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：跨 repo 盤點顯示本機已維護多條台灣在地文件／畫面去識別化防線（`SanHsien/health-bank-toolkit`、`SanHsien/agent-safety-checks` 的 `screen_privacy.py`）與口播剪輯管線（`SanHsien/video-autopilot-kit`），而原評估僅對 `multicam-recorder` 與 `auto-edit-workspace` 跑了全庫安全掃描，尚未對 `dean9703111/data-deidentification`（`MIT`）補掃，也未將其 9 類台灣個資規則／PDF 文字重建／Excel [未引用共用字串清理](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/src/formats/xlsx.ts#L178-L225)與 `auto-edit-workspace` 七停點契約拿來和既有專案逐項比對缺口。重啟並開立唯讀對照與缺口盤點任務。
 
-- [ ] **`T-20261227-05`**｜**[優先級：中]** 補跑 `data-deidentification` 全庫安全掃描，並產出台灣個資脫敏缺口矩陣與 `auto-edit-workspace` 七停點對照報告
+- [x] **`T-20261227-05`**｜**[優先級：中]** 補跑 `data-deidentification` 全庫安全掃描，並產出台灣個資脫敏缺口矩陣與 `auto-edit-workspace` 七停點對照報告
   - **目標範圍**：本庫 `docs/` 新增安全掃描與對照報告（例如 `docs/tw-pii-redaction-and-video-checkpoints-gap-audit.md`）；唯讀檢閱 `dean9703111/data-deidentification`、`SanHsien/health-bank-toolkit`、`SanHsien/agent-safety-checks` 與 `SanHsien/video-autopilot-kit`
   - **具體做法**：
     1. 淺層 clone `dean9703111/data-deidentification`（停用 hooks 與 symlinks），執行 `verify_agent_skill_pack_safety.py --pack` 全庫掃描與人工複核 `REVIEW`／`UNSCANNED` 項目（完成即刪除暫存 clone）。
     2. 僅使用**合成假資料**（嚴禁使用真實個資），比對 `data-deidentification` 的 [9 類台灣個資分類（含自訂識別碼）](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/README.md#L65-L68)、PDF 文字重建與 Excel [未引用共用字串清理](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/src/formats/xlsx.ts#L178-L225)，與 `health-bank-toolkit`、`agent-safety-checks/screen_privacy.py` 的現行覆蓋率與繞過邊界（含跳脫字串、PDF 隱藏層與試算表共用字串表）。
     3. 依[七類停點規約](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/AGENTS.md#L63-L73)比對 `auto-edit-workspace` 與 `SanHsien/video-autopilot-kit` 的現行流程。剪輯清單、構圖、分鏡表、完成影片預覽屬主流程，剪輯台、背景預覽／配樂試聽與補錄台按需觸發。列出可複用的回覆格式及相關 JSON／Markdown 契約，依[畫面檢查實作](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/shared/template/tools/lib/screen-read.mjs#L23-L52)評估 Windows 串接外部 OCR 與輸出前隱私檢查的補齊方案。引用時依[授權清單](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/NOTICE.md#L7-L15)標明原作者與適用授權。
   - **驗收標準（DoD）**：報告包含 `data-deidentification` 精確 SHA 與掃描統計、合成假資料對照表（零真實個資）、明確的「採納／補丁／不搬運」決策表，且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：docs/tw-pii-redaction-and-video-checkpoints-gap-audit.md（3a7864b 新增，87046c4 依一手來源修訂車牌／銀行帳號／Excel 共用字串與 auto-edit-workspace 四主三條件停點；已註記 +886 規則於 SanHsien/agent-safety-checks@0333402 補丁完成）。

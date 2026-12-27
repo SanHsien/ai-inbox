@@ -27,7 +27,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 5
 source_replies: 0
 source_review_note: "2026-12-26 擷取三篇 woshipm 正文全文與 JSON-LD（三篇 commentCount 皆為 0）；正文共含 44 張唯一 wp-files/sha256 圖片（6510510 共 21 張、6510450 共 9 張、6510234 共 14 張），本次抽檢 5 張文章圖片（6510510 四張與 6510450 一張）並另直接檢視 LearnPrompt/carl-3d-ppt 倉庫內 4 張對照圖（docs/images/v25/*.jpg），其餘文章圖片未逐張檢視。另直連核對 7 份 OpenAI 官方頁面（皆 HTTP 200），並透過 GitHub API 與淺層 clone 執行 verify_agent_skill_pack_safety.py 靜態掃描 LearnPrompt/carl-3d-ppt@003db6c 與 dextune/mov2rig@281a6af。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "Astra音視3D閉環"
 short_title: "GPT-6.3 Astra三文與3D-PPT"
@@ -149,17 +149,21 @@ API 輸入逾 `272K` 時，整筆請求套用長上下文費率，輸入與快�
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：核對本庫主路由手冊 `docs/model-burn-rate-routing-matrix.md`（現行止於 §13），尚缺 **GPT-6.3 Astra**（`$8/$40`、逾 `272K` 全請求 `$16/$60`、`20` tok/s 音訊、`24h` Persistent Mode、Preparedness Critical/High 與官方明載之對齊退步警示）與 **Nano Banana 3** 的 Gemini API 圖片輸出費率（Standard 每張 `$0.0336–$0.3402`，Batch 每張 `$0.0168–$0.1701`，兩種模式均無免費 API 層）。[Google Gemini API 定價](https://ai.google.dev/gemini-api/docs/pricing?hl=en#gemini-nano-banana-3)；同時個人 fork [`SanHsien/carl-3d-ppt`](https://github.com/SanHsien/carl-3d-ppt)（`MIT`）之 `ROADMAP.md` 仍有 Windows 11 瀏覽器冒煙實測未落地，且非 macOS 預設回退 `swiftshader`。重啟並開立高優先級任務一次收斂兩項缺口。
 
-- [ ] **`T-20261227-02`**｜**[優先級：高]** 補齊 `docs/model-burn-rate-routing-matrix.md` 之 GPT-6.3 Astra／Nano Banana 3 一手基準，並實測 `SanHsien/carl-3d-ppt` Windows 11 瀏覽器與 ANGLE D3D11 渲染
+- [x] **`T-20261227-02`**｜**[優先級：高]** 補齊 `docs/model-burn-rate-routing-matrix.md` 之 GPT-6.3 Astra／Nano Banana 3 一手基準，並實測 `SanHsien/carl-3d-ppt` Windows 11 瀏覽器與 ANGLE D3D11 渲染
   - **目標範圍**：`docs/model-burn-rate-routing-matrix.md`（新增 §14）＋`SanHsien/carl-3d-ppt`（`shoot.mjs`／`record.mjs` 與 `ROADMAP.md`）
   - **具體做法**：
     1. 在 `docs/model-burn-rate-routing-matrix.md` 增補 §14：整理 GPT-6.3 Astra 官方定價（含 `>272K` 全請求跳價與 Fast `2×`）、ChatGPT／Codex `3×` 額度區間（`18–150`）、原生音訊 `20` tok/s 與影片工具上限、`24h` Persistent Mode 停止條件，以及官方揭露之對齊退步警示（搭配既有防線）；同節補錄 Nano Banana 3 的 Gemini API 圖片輸出單價，依 1K、2K、4K、8K 分列。Standard 依序為 `$0.0336`、`$0.0504`、`$0.113`、`$0.3402`，Batch 依序為 `$0.0168`、`$0.0252`、`$0.0567`、`$0.1701`。輸入與文字輸出另按 token 計費。[Google Gemini API 定價](https://ai.google.dev/gemini-api/docs/pricing?hl=en#gemini-nano-banana-3)
     2. 於本機 Windows 11 針對 `SanHsien/carl-3d-ppt` 實跑 `shoot.mjs`／`record.mjs` 冒煙測試：以兩支腳本既有的工作目錄 Playwright 解析路徑實跑。對照 `--use-angle=d3d11` 與預設 `swiftshader` 的截圖可用性、WebGL 穩定度與渲染耗時，並記錄實際 WebGL renderer。[shoot.mjs](https://github.com/SanHsien/carl-3d-ppt/blob/226e842505b9cb877594c42ca684686df7f6d7b0/scripts/shoot.mjs#L16-L29)／[record.mjs](https://github.com/SanHsien/carl-3d-ppt/blob/226e842505b9cb877594c42ca684686df7f6d7b0/scripts/record.mjs#L37-L49)
     3. 將實測結果與必要補丁提交至 `SanHsien/carl-3d-ppt`（明載上游出處與修改點），並更新該 repo `ROADMAP.md` 對應項目。
   - **驗收標準（DoD）**：`docs/model-burn-rate-routing-matrix.md` 完成 §14 且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`；`SanHsien/carl-3d-ppt` 完成 Windows 11 冒煙實測並留存 D3D11 vs SwiftShader 實測證據。
-- [ ] **`T-20261227-07`**｜**[優先級：中]** 拆解 `dextune/mov2rig` 純 `MIT` 核心解算器與 `GPL-3.0-or-later` Blender adapter 授權邊界，並評估與 Live2D 圖層拆分設計併入 `SanHsien/voxavatar` 之可行性
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：docs/model-burn-rate-routing-matrix.md 新增 §14 並經 87046c4 一手複核更正（GPT-6.3 Astra、20 tok/s 音訊、64 MiB 解碼上限、Nano Banana 3 Standard/Batch 定價與對齊警示）；SanHsien/carl-3d-ppt@a53fcc9 完成 Windows 11 實機煙霧測試與 ANGLE D3D11 預設（RTX 3060 截圖 7.06x、錄影 6.45x，遠端 CI/CodeQL success）。
+- [x] **`T-20261227-07`**｜**[優先級：中]** 拆解 `dextune/mov2rig` 純 `MIT` 核心解算器與 `GPL-3.0-or-later` Blender adapter 授權邊界，並評估與 Live2D 圖層拆分設計併入 `SanHsien/voxavatar` 之可行性
   - **目標範圍**：`SanHsien/voxavatar`（新增設計／授權評估筆記，如 `docs/motion-and-expression-bridge-eval.md`）或本庫 `docs/`；跨參照 `notes/2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval.md`
   - **具體做法**：
     1. 檢視 `dextune/mov2rig` 的授權與相依邊界。以 MIT 的 `scripts/solve.py` 解算器及 `scripts/motion.py` 動作封存介面為起點，評估使用自有或已獲授權的 `.npz` 資料接入 `SanHsien/voxavatar` 的可行性。分別盤點 MIT 通知、實際相依套件與素材授權，並將 `scripts/retarget.py` 列為 GPL-3.0-or-later 隔離項目。[授權範圍](https://github.com/dextune/mov2rig/blob/281a6af68d2d57ccc6634e59f1d495ce6e43113b/docs/licensing.md)／[動作交換格式](https://github.com/dextune/mov2rig/blob/281a6af68d2d57ccc6634e59f1d495ce6e43113b/references/interchange.md)
     2. 評估 `mov2rig` 純 `MIT` 輸出之骨骼關節資料對應至 VRM 人形骨架（Humanoid Bone Mapping）的轉換規格，並整合 `2026-12-18-cfw2214-muse-nano-banana-live2d-chatroom-eval` 的分層表情／口型驅動設計，產出 `voxavatar` 動作與表情擴充可行性筆記（若需動手實作再拆子任務）。
     3. 明確列出授權隔離紅線（不混入 GPL adapter 原始碼、不複製未授權示範素材）與上游出處致謝。
   - **驗收標準（DoD）**：完成純 `MIT` 核心邊界查證與 VRM 對應設計筆記，明確給出「可採納介面／嚴禁碰觸之 GPL 檔清單／下一步是否立項」結論，無授權污染。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：SanHsien/voxavatar@c402d06 新增 docs/MOTION_AND_EXPRESSION_BRIDGE_EVAL.md：依 dextune/mov2rig@281a6af 一手 tests/test_licensing.py 區隔 MIT 核心與 GPL-3.0-or-later scripts/retarget.py，提出純 MIT .bvh -> .vrma 與分層表情／口型設計，零 GPL 混入；遠端 CI/CodeQL success。

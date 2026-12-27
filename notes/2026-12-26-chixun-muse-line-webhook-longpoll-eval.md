@@ -20,7 +20,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 17
 source_review_note: "2026-12-26 透過未登入瀏覽器讀取主貼文（DhW7MJtH-GK，2026-12-25 12:31 UTC+8，2.9 萬瀏覽／166 讚／18 回覆／22 轉發／435 分享）、DOM 內完整文字附件卡片（2,848 字元至「驗收測試」末條）與 17/18 則回覆；其後出現無關閉按鈕之登入彈窗，致無法點入 /media 複核、無法捲動查看其餘 4 張回覆附圖（含作者 DhXv6Y0H47e、@bobopow13_ DhXxVZsmHef、@pyjerry0616 兩張輪播），僅於彈窗後方局部讀取作者第 1 張回覆截圖（DhXJJ9ZH_TG）文字。另缺 1 則未載入回覆。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "LINE長輪詢觸發"
 short_title: "Muse接LINE長輪詢與防線缺口"
@@ -110,9 +110,11 @@ AI 端（NAT 後主動外連 SSH，單次上限 520s）──▶ 主機端等待
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：個人已維護多座 LINE 相關專案（`SanHsien/line-desktop-mcp`、`SanHsien/line-vault`、`SanHsien/gpt-ai-assistant`、`SanHsien/jev-chat-jarvis`），而本庫 `docs/line-summary-mcp-readonly-eval.md` 尚未吸收 2026-12 新增之 4 篇 LINE 整合評估（四種串接法、桌面 OCR 閒置排程、Webhook 驗簽與 `webhookEventId` 去重、零元隱私與不亂猜防呆）。重啟並收斂成單一對照與防線整理任務。
 
-- [ ] **`T-20261227-09`**｜**[優先級：低]** 彙整 4 篇 LINE 整合封存筆記之四路線選型矩陣與 Webhook 防線檢查清單至 `docs/line-summary-mcp-readonly-eval.md` 並對照 `line-desktop-mcp`／`gpt-ai-assistant`
+- [x] **`T-20261227-09`**｜**[優先級：低]** 彙整 4 篇 LINE 整合封存筆記之四路線選型矩陣與 Webhook 防線檢查清單至 `docs/line-summary-mcp-readonly-eval.md` 並對照 `line-desktop-mcp`／`gpt-ai-assistant`
   - **目標範圍**：`docs/line-summary-mcp-readonly-eval.md`（增補 LINE 串接路線與防線對照節）＋於 `SanHsien/line-desktop-mcp`／`SanHsien/gpt-ai-assistant` 文件層對照補註安全檢核點
   - **具體做法**：
     1. 合併本篇（`X-Line-Signature` 常數時間驗簽、`webhookEventId` 重送去重、SSH `restrict,command=` 最小權限、異質斷線告警）與 [`2026-12-21-chiachengh-linebridge-4-ways-eval.md`](2026-12-21-chiachengh-linebridge-4-ways-eval.md)（4 種串接路線比較）、[`2026-12-13-sung-tsan-line-desktop-mcp-eval.md`](2026-12-13-sung-tsan-line-desktop-mcp-eval.md)（桌面 OCR 與閒置排程權衡）、[`2026-12-25-lifehacker-julia-line-bp-bot-eval.md`](2026-12-25-lifehacker-julia-line-bp-bot-eval.md)（零元隱私與數值不亂猜防呆），在 `docs/line-summary-mcp-readonly-eval.md` 補成完整選型與防呆矩陣。
     2. 檢查 `SanHsien/gpt-ai-assistant`（Webhook 驗簽與重送去重）與 `SanHsien/line-desktop-mcp`（文件與唯讀邊界說明）是否已有對應防線，將缺漏項以備忘或待辦列於各 repo 文件（不動外部服務或登入設定）。
   - **驗收標準（DoD）**：`docs/line-summary-mcp-readonly-eval.md` 完成四路線與防線增補，引用路徑正確且 `python tools/verify_inbox.py`、`python tools/build_index.py --check` 皆 `[PASS]`。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：docs/line-summary-mcp-readonly-eval.md 增補四路線選型矩陣與 6 項 Webhook 防線（87046c4 修正 webhookEventId 去重與 isRedelivery 說明）；核實 gpt-ai-assistant 已具備驗簽與去重；SanHsien/line-desktop-mcp@936e84b 新增 docs/LINE_INTEGRATION_SECURITY_NOTES.md（遠端 CI/CodeQL success）。

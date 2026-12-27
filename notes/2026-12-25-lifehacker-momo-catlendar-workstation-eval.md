@@ -18,7 +18,7 @@ source_reviewed_at: "2026-12-25"
 source_images: 9
 source_replies: 0
 source_review_note: "2026-12-25 已完整讀取正文（發布日 2026-11-21）、9/9 張文章配圖，並以 GitHub API 實查 barefooty/catlendar-app（HEAD a7b4341，2026-12-09）、README.md、functions/ 檔案與 GitHub Pages（3,524,996 bytes，HTTP 200）；頁尾 GitHub 帳號留言區未登入讀取。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "單檔AI協作站"
 short_title: "Catlendar與JSON鏡像模式"
@@ -96,10 +96,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：核對個人既有 repo，`SanHsien/html-anything`（`412` 份技能檔）尚未涵蓋「單檔離線工具防呆、零外連本機 File API、AI 產 JSON 單向匯入與匯入前自動快照」，`SanHsien/agent-skill-lecture-builder` 尚未收錄互動教材去冗餘操控原則，`SanHsien/sticker-forge` 已有九宮格切圖但尚未補記 gutter 縫隙內縮與銳化／超解析邊界。重啟並合併同批 5 篇概念案例為單一跨 repo 規格吸收任務（**嚴禁複製無 `LICENSE` 程式碼或素材，僅提煉通用設計原則**）。
 
-- [ ] **`T-20261227-08`**｜**[優先級：低]** 提煉離線單檔 HTML 防呆／JSON 單向匯入、互動教材與九宮格切圖邊界原則，分別合併至 `html-anything`、`agent-skill-lecture-builder` 與 `sticker-forge` 規格文件
+- [x] **`T-20261227-08`**｜**[優先級：低]** 提煉離線單檔 HTML 防呆／JSON 單向匯入、互動教材與九宮格切圖邊界原則，分別合併至 `html-anything`、`agent-skill-lecture-builder` 與 `sticker-forge` 規格文件
   - **目標範圍**：`SanHsien/html-anything`、`SanHsien/agent-skill-lecture-builder` 與 `SanHsien/sticker-forge`（文件／規範範本層，不複製任何無授權外部程式碼）
   - **具體做法**：
     1. 彙整本篇（AI 產 `.json` 單向匯入與人工確認、匯入前確認還原點已寫入、區分本機快照與外部備份、先量摩擦再砍功能，見[快照實作](https://github.com/barefooty/catlendar-app/blob/a7b4341c774c4e3f9b75d74f647090113939a49c/index.html#L10704-L10722)）、[`2026-12-25-lifehacker-timyang-class-break-timer-eval.md`](2026-12-25-lifehacker-timyang-class-break-timer-eval.md)（brainstorm 規格問答＋零外連本機 File API）與 [`2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md`](2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md)（資料／規則／入口分離＋不預選防呆），以通用設計守則形式併入 `SanHsien/html-anything` 文件或範本指引。
     2. 彙整 [`2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md`](2026-12-25-zhong-chenghua-turtle-island-safety-game-eval.md)（心智圖先看骨架、指畫面改隱喻、砍掉無助教學的操控介面）與 [`2026-12-21-janestreet-socratic-tutor-skill-eval.md`](2026-12-21-janestreet-socratic-tutor-skill-eval.md) 提問節奏原則，補充至 `SanHsien/agent-skill-lecture-builder` 互動教材設計指引（標明參考出處與授權邊界）。
     3. 對照 [`2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md`](2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md)，在 `SanHsien/sticker-forge` 既有九宮格切圖說明中補記「行列縫隙 gutter 內縮裁切」與「Canvas 插值銳化 vs AI 超解析」實作邊界。
   - **驗收標準（DoD）**：三座目標 repo 對應設計文件或規範完成增補、各自既有測試維持綠燈，且全程僅收錄通用架構原則並標明出處，零無授權程式碼或素材搬運。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：三座目標 repo 通用原則合併並通過各自驗證閘門與遠端 CI/CodeQL：SanHsien/html-anything@0c7be7f2a、SanHsien/agent-skill-lecture-builder@80dea9b、SanHsien/sticker-forge@e26fa8d（零未授權程式碼搬運）。

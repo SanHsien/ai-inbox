@@ -20,7 +20,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 5
 source_review_note: "2026-12-26 透過未登入瀏覽器讀取主貼文（DhW9_oyEkAy，2.6 萬瀏覽／190 讚／6 回覆／19 轉發／381 分享）、YouTube 連結預覽縮圖與 5/6 則回覆（捲動查看第 6 則時遇無關閉鈕登入彈窗而停止）；並透過 yt-dlp 擷取 YouTube SMQQuLLRCVw（6:31，官方中文字幕 538 行，畫面未逐幀觀看）、直連 GitHub API 查驗 google-gemini/demolab@19edd06、執行 verify_agent_skill_pack_safety.py --pack 靜態掃描（PASS）與腳本審閱，以及核對 aistudio.google.com/docs/pricing 官方價格。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "官方Demo技能庫"
 short_title: "Gemini DemoLab四技能評估"
@@ -101,10 +101,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：本庫現有 `tools/verify_no_slop.py` 僅做靜態正則檢查（`SLOP-01..05`），對實際瀏覽器渲染後的對比度、手機版爆版與捲動錯位零防線；個人已 fork [`SanHsien/demolab`](https://github.com/SanHsien/demolab)（`Apache-2.0`）與 [`SanHsien/immersive-web-skills`](https://github.com/SanHsien/immersive-web-skills)（`MIT`，參見 [`notes/2026-12-26-kevintsai-immersive-web-skills-eval.md`](2026-12-26-kevintsai-immersive-web-skills-eval.md)）。維持「不全域混裝多套設計 Skill、不動用付費生圖 API」原則，僅抽取兩庫最硬核的**零 API 金鑰實渲染視覺 QA 閘門**落地成可選工具。
 
-- [ ] **`T-20261227-03`**｜**[優先級：中]** 抽取零 API 金鑰「實渲染前端視覺 QA 閘門」（整合 `demolab` 像素對比度與 `immersive-web-skills` 版面穩態斷言）
+- [x] **`T-20261227-03`**｜**[優先級：中]** 抽取零 API 金鑰「實渲染前端視覺 QA 閘門」（整合 `demolab` 像素對比度與 `immersive-web-skills` 版面穩態斷言）
   - **目標範圍**：`ai-inbox/tools/`（新增可選 Playwright 視覺 QA 腳本與單元測試）或 `SanHsien/code-as-video-studio` 通用檢核模組
   - **具體做法**：
     1. 借鏡 `google-gemini/demolab`（`Apache-2.0`）`qa_capture.mjs`＋`layer_pipeline.mjs check-contrast` 與 `kevintsai1202/immersive-web-skills`（`MIT`）版面不變式，實作免付費 API 金鑰的輕量視覺 QA 腳本，擷取 `1440×900`、`1366×768`、`390×844` 與 `prefers-reduced-motion: reduce` 畫面。像素抽樣用於文字對比回歸，採 WCAG 2.1 SC 1.4.3 的一般文字 `≥4.5:1`／大字 `≥3.0:1` 門檻。檢查水平溢位（`scrollWidth <= innerWidth`），並量測指定元件在互動切換前後的尺寸與位置差異是否為 `0px`。[DemoLab QA](https://github.com/google-gemini/demolab/blob/19edd061dae1c4d792928177b7b8a16f0de8e7b6/skills/nano-banana-parallax/scripts/qa_capture.mjs#L263-L334)、[W3C SC 1.4.3](https://www.w3.org/TR/WCAG21/#contrast-minimum)、[Immersive Web 互動驗收](https://github.com/kevintsai1202/immersive-web-skills/blob/d519fc274eeeea184e237dad7f85b6978e82f84e/skills/immersive-web-storytelling/references/qa-and-layout-guards.md#L17-L22)
     2. 設計為 CI 安全的可選旗標（例如透過 `AI_INBOX_BROWSER_TESTS=1` 或獨立 CLI 觸發），不破壞既有無瀏覽器預設測試流程；於程式碼與說明檔完整標註 `google-gemini/demolab`（`Apache-2.0`）與 `kevintsai1202/immersive-web-skills`（`MIT`）出處、授權與改寫範圍。
     3. 以本庫既有前端示範（如 `assets/shader-hero-demo/` 等靜態頁面）實跑一次端到端截圖與對比度檢核，並補上至少一組「刻意低對比／橫向溢位必攔」的負向測試。
   - **驗收標準（DoD）**：腳本於 Windows 11 本機實跑通過（含正向通過與負向必攔案例），授權致謝齊全，且既有 `python -m unittest discover -s tests` 與 `python tools/verify_inbox.py` 維持全綠。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：tools/verify_visual_qa.py 與 tests/test_visual_qa.py：552dcfd 改純標準庫 PNG 解碼（CI 綠燈）、58810b5/40ad5d6 修正內距按鈕對比取樣／HTTP 400+ 錯誤頁判定／互動穩定幾何檢查；AI_INBOX_BROWSER_TESTS=1 實測 10 tests OK（含 video advisor 與視覺 QA）。

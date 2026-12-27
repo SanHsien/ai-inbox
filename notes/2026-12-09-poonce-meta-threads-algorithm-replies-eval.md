@@ -17,7 +17,7 @@ source_reviewed_at: "2026-12-23"
 source_images: 6
 source_replies: 219
 source_review_note: "2026-12-23 以登入狀態補讀留言，累計讀到 219 則／平台顯示 622，其餘未繼續讀。先前紀錄：2026-12-09 透過瀏覽器完整讀取主貼文（DgsAfaokb5O，34 萬瀏覽、5,911 讚、507 回覆）、2 則作者續串（DgsAgqukdtq、DgsAiETm-up）與全部 6/6 張資訊圖卡；留言區受未登入牆限制僅讀到前 5 則一級留言。已透過 search_web 核對 Meta 官方 about.fb.com 說明（Replies as Standalone Posts、價值導向分發與 Dear Algo 用戶控制）核心口徑相符；圖卡中「50/50 時間分配」與「60-120 字」屬作者操作建議。"
-status: pending
+status: done
 cluster: 4
 cluster_role: "Threads演算法規則"
 short_title: "Meta Threads演算法拆解"
@@ -75,10 +75,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：核對個人社群工具倉庫 [`SanHsien/claude-skill-social-post`](https://github.com/SanHsien/claude-skill-social-post) 與 [`SanHsien/social-ai-scraper-analysis`](https://github.com/SanHsien/social-ai-scraper-analysis)，兩者雖已有 Threads 主題與演算法文檔，但尚未納入 Meta 2026-12-07 說明的回覆推薦機制（[推薦說明](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/)）、2026-02-11 公告開始推出的 `Dear Algo`（[功能公告](https://about.fb.com/news/2026/02/threads-dear-algo/)），以及 [`2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) 之防封號半自動草稿紅線。重啟並開立合併任務。
 
-- [ ] **`T-20261227-10`**｜**[優先級：低]** 將 Meta 2026-12 Threads 官方推薦規則與防封號半自動草稿紅線合併至 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis`
+- [x] **`T-20261227-10`**｜**[優先級：低]** 將 Meta 2026-12 Threads 官方推薦規則與防封號半自動草稿紅線合併至 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis`
   - **目標範圍**：`SanHsien/claude-skill-social-post`（Threads 規範與回覆草稿護欄）＋`SanHsien/social-ai-scraper-analysis`（互動指標權重／分析維度說明）
   - **具體做法**：
     1. 在 `SanHsien/claude-skill-social-post` 補入 Meta 2026-12 官方指引（回覆可獨立獲得推薦，Meta 建議以實質內容推進討論），並把「單一垂直領域／50-50 時間分配」標為待驗證假設，排除商業海巡工具偏見。[Meta 推薦說明](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/)
     2. 併入 [`2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md`](2026-12-01-claude-taiwan-threads-patrol-auto-reply-eval-restored.md) 的防封號紅線：禁止自動關鍵字海巡發送回覆，僅允許整理「具實戰細節的半自動討論草稿」交由人工審閱與發送。
     3. 檢視 `SanHsien/social-ai-scraper-analysis` 是否可在報表註解補充「回覆推進度／非罐頭互動」觀察維度（不更動既有資料格式契約）。
   - **驗收標準（DoD）**：兩座 repo 對應文件與規則更新完成，區分官方事實與社群假設，並通過各 repo 既有測試／驗證腳本。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：Meta 2026-12 Threads 官方推薦指引與防封號半自動草稿紅線已合併至 SanHsien/claude-skill-social-post@3db12e4 與 SanHsien/social-ai-scraper-analysis@1f1c605，兩座遠端 CI/CodeQL 皆 success。

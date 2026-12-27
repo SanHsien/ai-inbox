@@ -21,7 +21,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 1
 source_replies: 0
 source_review_note: "2026-12-26 透過已登入瀏覽器讀取完整展開之主貼文（1158316117056858，顯示發布時間為 12月24日下午9:24，依文內提及 2026-11 事件判定為 2026-12-24；15 互動／0 留言／2 分享）、全部 1/1 張 AI 生成配圖與 0/0 則留言（尚無留言）；無外連網址或 GitHub 倉庫。另直連核對 AGWA/git-crypt README、Bitwarden PQC 部落格、gnupg.org 與 Cloudflare Email Service 官方頁（皆 HTTP 200），並以搜尋查證 Yubico 文件、1Password 2026-11 事件與 Authy 2024 事件。"
-status: pending
+status: done
 cluster: 3
 cluster_role: "YubiKey與金鑰備份"
 short_title: "YubiKey/Bitwarden與Bot機密"
@@ -92,10 +92,12 @@ tags:
 
 - **2026-12-27 跨 repo 重評決議（由 `archived` 重啟為 `pending`）**：不採納外部高風險工具本身，不代表其**威脅模型與反模式檢核規則**無須落地。核對 `docs/windows-ssh-pqc-assessment.md`（止於 `2026-12-09` OpenSSH 實測）與 `SanHsien/agent-safety-checks` 現行文件，皆尚未吸收本篇之 2026-12 PQC 延伸查證與 `git-crypt`／Bitwarden AI Bot 憑證反模式，亦未與本庫另外 4 篇安全封存筆記（審批疲勞、同意疲勞、純文字假防線、ToxicSkills 裝前審查）彙整對照。重啟並開立收斂任務。
 
-- [ ] **`T-20261227-06`**｜**[優先級：中]** 將 2026-12 PQC 延伸生態、`git-crypt` 風險與 AI Bot 憑證／審批疲勞反模式合併至 `docs/windows-ssh-pqc-assessment.md` 與 `agent-safety-checks`／`harness-guard`／`SkillSpector` 檢核清單
+- [x] **`T-20261227-06`**｜**[優先級：中]** 將 2026-12 PQC 延伸生態、`git-crypt` 風險與 AI Bot 憑證／審批疲勞反模式合併至 `docs/windows-ssh-pqc-assessment.md` 與 `agent-safety-checks`／`harness-guard`／`SkillSpector` 檢核清單
   - **目標範圍**：`docs/windows-ssh-pqc-assessment.md`（新增 §5）＋`SanHsien/agent-safety-checks`／`SanHsien/harness-guard`／`SanHsien/SkillSpector` 之威脅模型與反模式對照筆記
   - **具體做法**：
     1. 於 `docs/windows-ssh-pqc-assessment.md` 新增 §5：依 [GnuPG 發行紀錄](https://github.com/gpg/gnupg/blob/gnupg-2.5.24/NEWS#L1-L27)標註 `GnuPG 2.5.24` 的發布日期及 LibrePGP／RFC 9980 相容邊界。依 [Bitwarden 2026-12-07 公告](https://bitwarden.com/blog/delivering-post-quantum-cryptography/)記載保險庫加密與金鑰分享的部署狀態及升級時程。註明 `2026.11.0` 起新帳號已有 `ML-DSA` 簽章金鑰，`XAES-256-GCM` 為下一步，混合 `ML-KEM` 金鑰分享規劃於 `2027` 年推出。依 [YubiKey Manager 發行紀錄](https://github.com/Yubico/yubikey-manager/blob/2ff558fd5d78c61653c5e05137a1c581d6d9225e/NEWS#L31-L45)標註 PQC 支援所屬的 PIV 應用，硬體公測時程與相容性以硬體公告為準。補錄 `git-crypt` 決定性加密與中繼資料（檔名／路徑／commit 訊息）未加密邊界。
     2. 整合本篇「禁止 AI Bot 直連密碼庫繞過護欄」與另外 4 篇安全封存筆記——[`2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md`](2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)（ToxicSkills 13.4% 裝前審查）、[`2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md`](2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md)（審批疲勞自動核可）、[`2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md`](2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md)（同意疲勞與技術隔離）、[`2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md`](2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md)（純文字規範無法執法）——比對 `SanHsien/agent-safety-checks`、`SanHsien/harness-guard` 與 `SanHsien/SkillSpector` 現行規則覆蓋率，補齊缺漏之檢核條目或規則文件。
     3. 全程不修改維護者既有本機安全設定、不放寬任何既定閘門，僅強化文件與機械防線對照。
   - **驗收標準（DoD）**：`docs/windows-ssh-pqc-assessment.md` 完成 §5 且 `verify_inbox.py`、`build_index.py --check` `[PASS]`；產出 `agent-safety-checks`／`harness-guard`／`SkillSpector` 規則對照表與具體缺口修補項（若改動規則腳本須附對應單元測試通過證據）。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：docs/windows-ssh-pqc-assessment.md §5（87046c4 更正 GnuPG 2.5.24 發布日、YubiKey 公測連結與 Bitwarden PQC 時程）；SanHsien/agent-safety-checks@0333402 新增 docs/ai-bot-credential-and-fatigue-antipatterns.md 並補齊 +886 手機規則（Py 3.14/3.11.15 各 375 tests OK，遠端 CI/CodeQL success）。

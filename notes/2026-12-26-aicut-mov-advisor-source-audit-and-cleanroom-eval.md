@@ -17,7 +17,7 @@ source_reviewed_at: "2026-12-26"
 source_images: 0
 source_replies: 0
 source_review_note: "2026-12-26 完整直連檢視 https://aicut.mov/advisor/（954 行、52,940 B HTML/CSS/內聯 JS）、https://aicut.mov/assets/site-config.js、robots.txt、sitemap.xml、/LICENSE（回傳首頁 SPA fallback 96,278 B），並透過 GitHub API 查驗 kevintsai1202/ai-video-advisor@d8d99a5（README 全文、檔案清單與 index.html 結構摘要，未複製專有程式碼）與 heygen-com/hyperframes 授權；惟維護者附帶之宣傳短文未提供原始社群貼文連結，無法查閱原貼文配圖與留言。"
-status: pending
+status: done
 cluster: 2
 cluster_role: "AI剪輯診斷器"
 short_title: "aicut剪輯診斷器源碼分析"
@@ -100,7 +100,7 @@ https://aicut.mov/advisor/ (2026-12-26 作者擷取, 52,940 B, 授權狀態見�
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20261226-01`**｜**[優先級：低]** 以 Clean-Room 方式（不複製 `aicut.mov`／`kevintsai1202/ai-video-advisor` 專有程式碼與權重）設計並實作本機離線《AI 剪輯工作流選型診斷器》
+- [x] **`T-20261226-01`**｜**[優先級：低]** 以 Clean-Room 方式（不複製 `aicut.mov`／`kevintsai1202/ai-video-advisor` 專有程式碼與權重）設計並實作本機離線《AI 剪輯工作流選型診斷器》
   - **目標範圍**：`C:\GitHub\ai-inbox\assets\ai-video-workflow-advisor\`（或維護者指定之獨立 repo），附 `README.md` 註明靈感來源、授權區隔與引用基準；**動工前須由維護者確認存放位置與是否需要**。
   - **具體做法**：
     1. 獨立撰寫單檔 HTML／CSS／JS（深色系、無外部相依與遙測），以 `textContent` 更新文字。還原 URL 狀態時只接受明列值。 [MDN 屬性檢查說明](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn)
@@ -110,3 +110,5 @@ https://aicut.mov/advisor/ (2026-12-26 作者擷取, 52,940 B, 授權狀態見�
     1. 以 Playwright／無頭瀏覽器驗證 `file://` 開啟零 console error、零外部網路請求、所有情境與異常 `?t=&f=&n=&p=` XSS 測試向量皆安全退回預設或過濾。
     2. 獨立規則單元測試驗證所有路線可達且無死碼欄位，並通過 `python tools/verify_inbox.py`。
     3. `README.md` 載明「Clean-Room 獨立實作、未複製 `aicut.mov`／`kevintsai1202/ai-video-advisor`（`NO_LICENSE`）程式碼」。
+  - **完成日期**：2026-12-27
+  - **實作紀錄 / 證據**：assets/ai-video-workflow-advisor/{index.html,README.md}（58810b5 Clean-Room 獨立實作、40ad5d6 序列化剪貼簿複製與穩定幾何檢查）；node --test tests/video_advisor.test.cjs（2/2 pass）與 AI_INBOX_BROWSER_TESTS=1 test_video_advisor.py（96 組條件、異常 XSS 向量、零外部請求、六路線皆可達）OK。
