@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import io
 import json
 import os
 import re
@@ -762,6 +763,31 @@ def _under_removed(rel: str, removed: set[str]) -> bool:
 REMOVE_HINT = f"（筆記要移出 repo 請在 {REVIEWS_DIRNAME}/{REMOVED_NAME} 登記）"
 
 
+def _batch_ledgers(root: Path, base: str, paths: list[str]) -> dict[str, str]:
+    """Read a fixed commit in one Git process. Fall back to git show on any framing error."""
+    if not paths or any("\n" in path or "\r" in path for path in paths):
+        return {}
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "cat-file", "--batch"],
+            input="".join(f"{base}:{path}\n" for path in paths).encode("utf-8"),
+            capture_output=True, timeout=60, creationflags=NO_WINDOW, check=True,
+        )
+        stream = io.BytesIO(proc.stdout)
+        result = {}
+        for path in paths:
+            _, kind, size = stream.readline().split()
+            if kind != b"blob" or not size.isdigit():
+                return {}
+            payload = stream.read(int(size))
+            if stream.read(1) != b"\n":
+                return {}
+            result[path] = payload.decode("utf-8", errors="replace")
+        return result if not stream.read(1) else {}
+    except (OSError, subprocess.SubprocessError, ValueError, OverflowError):
+        return {}
+
+
 def committed_history_errors(root: Path, removed: set[str] = frozenset()) -> list[str]:
     """git 可用且 root 就是 repo 根目錄時，對每個比對基準（history_bases）要求：
     基準上的 reviews/<slug>.json 的 reviews 陣列必須是現行陣列的前綴（不可改、刪、重排），
@@ -782,19 +808,22 @@ def committed_history_errors(root: Path, removed: set[str] = frozenset()) -> lis
         tree = _git(root, "ls-tree", "-r", "--name-only", "-z", base, "--", REVIEWS_DIRNAME)
         if tree is None or tree.returncode != 0:
             continue
-        for rel in (p for p in tree.stdout.split("\0") if p):
-            parts = rel.split("/")
-            if len(parts) != 2 or not rel.endswith(".json") or parts[1] == LEGACY_BASELINE_NAME:
-                continue
-            is_removed_list = parts[1] == REMOVED_NAME
-            if not is_removed_list and _under_removed(rel, removed):
-                continue
+        paths = [p for p in tree.stdout.split("\0") if p.count("/") == 1 and p.endswith(".json")
+                 and p != f"{REVIEWS_DIRNAME}/{LEGACY_BASELINE_NAME}"
+                 and (p == f"{REVIEWS_DIRNAME}/{REMOVED_NAME}" or not _under_removed(p, removed))]
+        blobs = _batch_ledgers(root, base, paths)
+        for rel in paths:
+            is_removed_list = rel == f"{REVIEWS_DIRNAME}/{REMOVED_NAME}"
             key = "removed" if is_removed_list else "reviews"
-            old_raw = _git(root, "show", f"{base}:{rel}")
-            if old_raw is None or old_raw.returncode != 0:
-                continue
+            raw = blobs.get(rel)
+            if raw is None:
+                old_raw = _git(root, "show", f"{base}:{rel}")
+                if old_raw is None or old_raw.returncode != 0:
+                    errors.append(f"{rel}: 無法讀取已提交的紀錄（對照 {label}）")
+                    continue
+                raw = old_raw.stdout
             try:
-                old = json.loads(old_raw.stdout)[key]
+                old = json.loads(raw)[key]
             except (ValueError, KeyError, TypeError):
                 continue
             path = root / rel

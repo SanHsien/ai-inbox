@@ -1105,6 +1105,25 @@ class CommittedHistoryTest(Base):
         self.add_review(reviewer=AUDITOR, role="audit")
         self.assertEqual([], self.errors())
 
+    def test_batch_reads_utf8_and_falls_back_on_truncation(self):
+        paths = ["reviews/測試 1.json", "reviews/second.json"]
+        first = self.root / paths[0]
+        first.write_bytes('{"reviews":["繁體中文"]}'.encode())
+        (self.root / paths[1]).write_bytes(b'{"reviews":[]}')
+        run_git(self.root, "add", "reviews")
+        run_git(self.root, "commit", "-q", "-m", "two blobs")
+        blobs = rl._batch_ledgers(self.root, "HEAD", paths)
+        self.assertEqual(blobs, {p: (self.root / p).read_text(encoding="utf-8") for p in paths})
+        with unittest.mock.patch.object(rl.subprocess, "run") as run:
+            run.return_value.stdout = b"abc blob 100\n{}"
+            self.assertEqual(rl._batch_ledgers(self.root, "HEAD", paths), {})
+        first.unlink()
+        with unittest.mock.patch.object(rl, "_batch_ledgers", wraps=rl._batch_ledgers) as batch:
+            self.assertEqual([], rl.committed_history_errors(self.root, {"測試 1"}))
+            self.assertNotIn(paths[0], batch.call_args.args[2])
+        with unittest.mock.patch.object(rl, "_batch_ledgers", return_value={}):
+            self.assertTrue(any(paths[0] in e for e in rl.committed_history_errors(self.root)))
+
     def test_editing_committed_entry_is_rejected(self):
         data = json.loads(self.ledger().read_text(encoding="utf-8"))
         data["reviews"][0].update(verdict="pass", corrections=0)
