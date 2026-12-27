@@ -209,7 +209,8 @@ def cmd_next(args: argparse.Namespace) -> int:
     active = [t for t in active if t.note.slug not in pending]  # 筆記待審的任務不能認領，不列入佇列
     active.sort(key=lambda t: (0 if t.in_progress else 1, bi.PRIORITY_RANK.get(t.priority, 9), t.id))
     if skipped and not args.json:
-        print(f"[*] 另有 {skipped} 項任務所在的筆記待獨立審查，暫不列入（python tools/review_pipeline.py queue）")
+        print(f"[*] 另有 {skipped} 項任務待獨立審查。用 python tools/task_cli.py claim <任務編號> 登記審查需求，"
+              "再用 python tools/review_pipeline.py queue 查看已登記項目。")
     selected = active[: args.limit] if args.limit else active
 
     if args.json:

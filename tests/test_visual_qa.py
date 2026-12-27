@@ -69,6 +69,12 @@ class TestVisualQAMathAndPixelAudit(unittest.TestCase):
         self.assertAlmostEqual(vqa.contrast_ratio((0, 0, 0), (255, 255, 255)), 21.0, places=2)
         self.assertAlmostEqual(vqa.contrast_ratio((128, 128, 128), (128, 128, 128)), 1.0, places=2)
 
+    def test_required_ratio_large_text_threshold(self) -> None:
+        self.assertEqual(vqa.required_contrast_ratio(16), 4.5)
+        self.assertEqual(vqa.required_contrast_ratio(24), 3.0)
+        self.assertEqual(vqa.required_contrast_ratio(19, 700), 3.0)
+        self.assertEqual(vqa.required_contrast_ratio(18, 700), 4.5)
+
     def test_parse_css_color_supports_rgb_rgba_and_hex(self) -> None:
         self.assertEqual(vqa.parse_css_color("#fff"), ((255.0, 255.0, 255.0), 1.0))
         self.assertEqual(vqa.parse_css_color("#0f172a"), ((15.0, 23.0, 42.0), 1.0))
@@ -107,6 +113,23 @@ class TestVisualQAMathAndPixelAudit(unittest.TestCase):
     "Set AI_INBOX_BROWSER_TESTS=1 to run live Playwright visual QA checks",
 )
 class TestVisualQABrowserE2E(unittest.TestCase):
+    def test_background_sample_ring_stays_inside_padded_button(self) -> None:
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch()
+            try:
+                page = browser.new_page()
+                page.set_content('<button style="padding:16px;background:white;color:black">Copy</button>')
+                bounds = page.locator("button").bounding_box()
+                box, = page.evaluate(vqa._DOM_DIAGNOSTICS_JS, "button")["boxes"]
+                self.assertGreaterEqual(box["x0"] - bounds["x"], 4)
+                self.assertGreaterEqual(box["y0"] - bounds["y"], 4)
+                self.assertLessEqual(box["x1"] + 4, bounds["x"] + bounds["width"])
+                self.assertLessEqual(box["y1"] + 4, bounds["y"] + bounds["height"])
+            finally:
+                browser.close()
+
     def test_positive_and_negative_html_pages(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)

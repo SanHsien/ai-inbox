@@ -289,29 +289,32 @@ _DOM_DIAGNOSTICS_JS = """(selector) => {
   for (const el of document.querySelectorAll(selector)) {
     const op = effectiveOpacity(el);
     if (op <= 0.05) continue;
-    const hasDirectText = Array.from(el.childNodes).some(
-      (n) => n.nodeType === 3 && n.textContent && n.textContent.trim().length > 0
-    );
-    if (!hasDirectText) continue;
-    const rect = el.getBoundingClientRect();
-    if (rect.width < 4 || rect.height < 4) continue;
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
-    if (rect.right <= 0 || rect.left >= window.innerWidth) continue;
     const cs = getComputedStyle(el);
-    const key = `${Math.round(rect.left)},${Math.round(rect.top)},${Math.round(rect.width)},${Math.round(rect.height)}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const wNum = parseFloat(cs.fontWeight);
-    boxes.push({
-      label: (el.textContent || '').trim().slice(0, 48),
-      color: resolveRgba(cs.color, op),
-      x0: Math.max(0, rect.left),
-      y0: Math.max(0, rect.top),
-      x1: Math.min(window.innerWidth, rect.right),
-      y1: Math.min(window.innerHeight, rect.bottom),
-      fontSize: parseFloat(cs.fontSize) || 16,
-      fontWeight: Number.isFinite(wNum) ? wNum : (cs.fontWeight === 'bold' ? 700 : 400),
-    });
+    // Measure the glyph line, so padding and borders stay outside the sample ring.
+    for (const node of el.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) {
+        if (rect.width < 4 || rect.height < 4) continue;
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+        if (rect.right <= 0 || rect.left >= window.innerWidth) continue;
+        const key = `${Math.round(rect.left)},${Math.round(rect.top)},${Math.round(rect.width)},${Math.round(rect.height)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const wNum = parseFloat(cs.fontWeight);
+        boxes.push({
+          label: node.textContent.trim().slice(0, 48),
+          color: resolveRgba(cs.color, op),
+          x0: Math.max(0, rect.left),
+          y0: Math.max(0, rect.top),
+          x1: Math.min(window.innerWidth, rect.right),
+          y1: Math.min(window.innerHeight, rect.bottom),
+          fontSize: parseFloat(cs.fontSize) || 16,
+          fontWeight: Number.isFinite(wNum) ? wNum : (cs.fontWeight === 'bold' ? 700 : 400),
+        });
+      }
+    }
   }
   return {
     brokenImages,
@@ -358,7 +361,9 @@ def run_browser_visual_qa(
                 page.on("pageerror", lambda err: errors.append(str(err)))
                 page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
 
-                page.goto(url, wait_until="load", timeout=timeout_ms)
+                response = page.goto(url, wait_until="load", timeout=timeout_ms)
+                if response is not None and response.status >= 400:
+                    errors.append(f"HTTP {response.status}")
                 page.wait_for_timeout(350)
 
                 # 首輪快照位置以檢核 0px 版面穩態（無非預期延遲位移）

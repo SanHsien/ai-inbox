@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>剪輯工作流選型診斷器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101317;color:#f3f5f4;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(20px,5vw,70px) 5%}
+header,footer,.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #40484e;padding-bottom:22px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:.025em}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:10px 0 18px}
+p,footer,small{color:#bcc6cc}small{font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;margin:36px 0}
+fieldset{padding:0;border:0;margin:0 0 28px;min-width:0}
+legend{font-weight:650;margin-bottom:10px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+label,button{cursor:pointer}
+input{position:absolute;opacity:0;width:1px}
+span,button{display:inline-block;border:1px solid #4c5862;border-radius:8px;padding:9px 13px;background:#1b2128;color:#e6ebef;font:inherit}
+input:checked+span,button.primary{background:#baf47d;border-color:#baf47d;color:#152209;font-weight:650}
+input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid #84cfff;outline-offset:3px}
+button:hover,label:hover span{border-color:#baf47d}
+article{background:#1b2128;border:1px solid #35414b;padding:clamp(18px,3vw,32px);border-radius:16px;min-width:0}
+strong,a{color:#baf47d}article p{margin-bottom:12px}
+ol{padding-left:24px}li{margin:7px 0}
+details{border-top:1px solid #40484e;margin-top:20px;padding:14px 0}
+summary{cursor:pointer}ul{padding-left:20px;color:#c6d0d8;font-size:14px}
+textarea{width:100%;min-height:150px;background:#101317;color:white;font:inherit}
+footer{border-top:1px solid #40484e;padding-top:20px;font-size:14px}
+#status{display:block;margin-top:8px;font-size:14px}
+@media(max-width:800px){.grid{display:block;margin:24px 0}fieldset{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>剪輯工作流選型診斷器</h1><p>選出這次的交付條件，查看建議工具與第一步。</p></div><button id="reset">重設</button></header>
+<div class="grid">
+<form id="settings" aria-label="剪輯條件"></form>
+<article>
+<div aria-live="polite"><strong>建議路線</strong><h2 id="route"></h2><p id="reason"></p><p id="limit"></p></div>
+<h3>開工前檢查</h3><ol id="steps"></ol>
+<details><summary>其他路線為何排在後面？</summary><ul id="others"></ul></details>
+<div class="actions"><button class="primary" id="copy">複製檢查清單</button><button id="share">複製設定</button></div>
+<output id="status" role="status"></output><textarea hidden readonly aria-label="手動複製"></textarea>
+</article>
+</div>
+<footer>離線運作，素材留在本機。<a href="../../notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md">動態影片實測筆記</a><a href="../../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md">剪輯工作區與授權筆記</a></footer>
+</main>
+<script id="rules">
+const questions = [
+  ['t','要交付什麼？',{talk:'訪談／口播',motion:'動態圖卡',batch:'批次轉檔',mix:'實拍加動效'}],
+  ['f','最熟悉哪個環境？',{editor:'剪輯軟體',html:'HTML',react:'React',cli:'命令列'}],
+  ['n','要做幾個版本？',{one:'單支',many:'同版多支'}],
+  ['p','交付時必須保留什麼？',{video:'成片即可',timeline:'可編輯時間軸',review:'逐段人工核可'}]
+];
+const routes = {
+  nle:['剪輯軟體 + MCP 粗剪','先確認軟體支援的控制介面。MCP 讓工具接收指令，預設只開放讀取。','複製專案，先匯出含時間碼的剪輯清單，核准後才套用到副本。','適合保留剪輯時間軸或手調單支影片。'],
+  auto:['auto-edit-workspace','適合有逐字稿的素材。範本、圖庫與教學素材各有使用限制。','挑一段口播對照逐字稿，確認停頓、專有名詞和刪除區間。','主要處理需逐段確認的工作或重複口播。'],
+  html:['HyperFrames','需要相容的 Node.js 與 FFmpeg。瀏覽器預覽和輸出可能有字型差異。','先做一張 HTML 圖卡，輸出橫直兩版檢查字幕安全區。','適合用 HTML 編排動態圖卡。'],
+  react:['Remotion','依使用情境核對授權。多版本需管理字型、素材及資料格式。','用兩筆長短不同的資料試算同一 React 模板，確認溢位與片長。','適合 React 團隊或多版本圖卡。'],
+  ffmpeg:['FFmpeg / Code-as-Video','適合規格固定的轉檔與裁切，輸出格式取決於本機編碼器。','用一份副本試轉，核對音軌、幀率、色彩與片長。','適合以固定規格重複處理影片。'],
+  hybrid:['混搭剪輯與動效','跨工具交換前先統一幀率、色彩及透明通道。','先鎖定實拍剪點，再輸出一段透明動效疊回時間軸。','實拍與動效都有時才值得負擔交換成本。']
+};
+function readSettings(search) {
+  const params = new URLSearchParams(search);
+  return Object.fromEntries(questions.map(([key, , options]) => {
+    const values = params.getAll(key);
+    const value = values.length === 1 && Object.hasOwn(options, values[0]) ? values[0] : Object.keys(options)[0];
+    return [key, value];
+  }));
+}
+function choose({t,f,n,p}) {
+  if (p === 'timeline') return ['nle','你需要交付可再剪的時間軸，先在原剪輯軟體保留剪點。'];
+  if (t === 'mix') return ['hybrid','實拍和動效可以分開修改，再合成驗收。'];
+  if (t === 'batch') return ['ffmpeg','轉檔規格可重複使用，先固定輸出參數。'];
+  if (t === 'motion') {
+    if (f === 'react' || (n === 'many' && f !== 'html')) return ['react','圖卡可拆成元件，再用資料替換文字和素材。'];
+    return ['html','用網頁版面安排圖卡，先確認構圖再做動畫。'];
+  }
+  if (p === 'review' || n === 'many') return ['auto','口播可先按逐字稿分段，逐段核准後再合成。'];
+  return ['nle','單支口播可直接在時間軸調整語氣和停頓。'];
+}
+</script>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('settings');
+const fallback = document.querySelector('textarea');
+function add(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+for (const [key, title, options] of questions) {
+  const group = add(form,'fieldset','');
+  add(group,'legend',title);
+  const choices = add(group,'div','');
+  choices.className = 'choices';
+  for (const [value, label] of Object.entries(options)) {
+    const item = add(choices,'label','');
+    const radio = add(item,'input','');
+    radio.type = 'radio';
+    radio.name = key;
+    radio.value = value;
+    add(item,'span',label);
+  }
+}
+function render(settings) {
+  for (const [key] of questions) form.elements.namedItem(key).value = settings[key];
+  const [key, reason] = choose(settings);
+  const [title, limit, first] = routes[key];
+  byId('route').textContent = title;
+  byId('reason').textContent = reason;
+  byId('limit').textContent = limit;
+  const steps = ['確認素材與音樂授權，另存工作副本。',first];
+  if (settings.p === 'review') steps.push('每段先送預覽，記錄核准版本才進下一段。');
+  if (settings.n === 'many') steps.push('先試最短與最長兩版，確認檔名不會覆蓋。');
+  steps.push('抽看開頭、中段、片尾，確認音畫同步與字幕無裁切。');
+  byId('steps').replaceChildren();
+  for (const step of steps) add(byId('steps'),'li',step);
+  byId('others').replaceChildren();
+  for (const [id, [name, , , fit]] of Object.entries(routes)) {
+    if (id !== key) add(byId('others'),'li',name + '。' + fit + '本次優先考量：' + reason);
+  }
+  byId('status').textContent = '';
+  fallback.hidden = true;
+}
+function update(settings) {
+  location.hash = new URLSearchParams(settings).toString();
+  render(settings);
+}
+function restore() {
+  render(readSettings(location.hash.slice(1) || location.search));
+}
+form.onchange = () => update(Object.fromEntries(new FormData(form)));
+byId('reset').onclick = () => update(readSettings(''));
+window.onhashchange = restore;
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    byId('status').textContent = '已複製';
+    fallback.hidden = true;
+  } catch {
+    fallback.value = text;
+    fallback.hidden = false;
+    fallback.select();
+    byId('status').textContent = '瀏覽器限制剪貼簿，請手動複製下方內容。';
+  }
+}
+byId('copy').onclick = () => copy([byId('route').textContent,...Array.from(byId('steps').children,item => '□ ' + item.textContent)].join('\n'));
+byId('share').onclick = () => copy('#' + new URLSearchParams(new FormData(form)).toString());
+restore();
+</script>
+</body>
+</html>
