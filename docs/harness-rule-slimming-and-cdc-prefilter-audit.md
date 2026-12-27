@@ -45,16 +45,23 @@
 
 ## 3. 本機水位線（CDC 思路）零 LLM 前置過濾提案
 
-針對「定時喚醒模型全量重掃」類巡檢工作，導入 `seed-radar` 之本機水位線差分模式：**先由純 Python 腳本比對雜湊／時間戳／遠端 HEAD SHA，無變動即以 `exit 0` 零 Token 結束，僅在有差異時輸出精簡 delta JSON 喚醒模型**。
+參考 `seed-radar` 的做法，先由本機腳本核對雜湊、時間戳、遠端提交及已排定的到期工作。**只有查驗完整、沒有差異且沒有到期項目，才能直接結束。** 這是巡檢提案，尚未變更排程或 Hook。
+
+```text
+逐項查驗
+  +-- 讀取失敗或缺頁 -> 保留該項上次成功紀錄，回報失敗並安排重試
+  +-- 有差異或已到期 -> 列出待處理項目，處理成功後才更新該項紀錄
+  +-- 查驗成功且未到期、無差異 -> 略過該項
+```
 
 ### 3 處具體候選與落地草圖
 
 1. **候選 A：跨 repo 上游更新與依賴新鮮度巡檢**
    - **現況痛點**：定期喚醒 Agent 逐座檢查數十座 fork 的 upstream commit／PR／issue 與 manifest，大多數 repo 當週零異動卻消耗大量工具呼叫與上下文。
-   - **前置濾網**：本機腳本比對 `upstream_baseline.json` 的 SHA、PR、issue 水位與 GitHub API ETag。只有全部目標與分頁都成功讀取或收到有效的 `304`，且 `changed_repos.json` 為空，才跳過審查。首次執行或基準遺失需完整盤點。若限流、逾時、權限不足或回應解析失敗，保留原水位並列出未查完的目標，依 [GitHub REST API 官方建議](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)安排重試。已確認的變更仍交給 Agent，待處理完成再更新對應水位。
+   - **前置濾網**　比對 `upstream_baseline.json` 的 SHA、PR、issue 水位與 GitHub API ETag。首次執行或基準遺失時完整盤點。有效的 `304` 只表示該次請求的內容沒有改變，仍要查其他分頁及到期的依賴檢查。若限流、逾時、權限不足或解析失敗，依 [GitHub REST API 官方建議](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)處理，另列未查完的項目。即使 `changed_repos.json` 為空，也不能把查驗失敗當成無異動。
 2. **候選 B：`ai-inbox` 外部連結與 `partial` 筆記補讀巡檢**
    - **現況痛點**：`notes/` 已達 `350` 篇，若由 Agent 逐篇讀取判斷哪些需要補查或重審，成本隨筆記數線性膨脹。
-   - **前置濾網**：建立輕量水位線檔（記錄各筆記 `sha256`、`source_review` 與最後檢查日期），純 Python 腳本先過濾出「上次檢查後有改動」或「狀態仍為 `pending` 且超過 N 天未更新」之子集再交給 Agent。
+   - **前置濾網**　分開記錄筆記 `sha256`、來源讀取程度 `source_review`、最後成功檢查日與已排定的連結複查日。檔案異動或連結檢查到期時，先由腳本查連結。依[來源審查 SOP](source-review-sop.md)，`partial` 只在有新證據時補讀，例如原先失效的來源恢復可讀。任務狀態 `pending` 不代表來源未讀完，不能據此或僅因時間經過批次派審。
 3. **候選 C：前 5 大高字數共用 `SKILL.md` 體積守門（機械檢查）**
    - **現況痛點**：技能持續疊加補丁容易無感膨脹至 `>10K` 字元。
    - **前置濾網**：在既有共用資產檢查腳本中加入字數警戒門檻（例如 `SKILL.md > 6,000` 字元印出 `WARN`，提示拆出 `references/`），不阻斷緊急修補但阻止無聲膨脹。

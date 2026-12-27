@@ -83,4 +83,4 @@ tags:
     3. 檢視 `SanHsien/social-ai-scraper-analysis` 是否可在報表註解補充「回覆推進度／非罐頭互動」觀察維度（不更動既有資料格式契約）。
   - **驗收標準（DoD）**：兩座 repo 對應文件與規則更新完成，區分官方事實與社群假設，並通過各 repo 既有測試／驗證腳本。
   - **完成日期**：2026-12-27
-  - **實作紀錄 / 證據**：Meta 2026-12 Threads 官方推薦指引與防封號半自動草稿紅線已合併至 SanHsien/claude-skill-social-post@3db12e4 與 SanHsien/social-ai-scraper-analysis@1f1c605，兩座遠端 CI/CodeQL 皆 success。
+  - **實作紀錄 / 證據**：[SanHsien/claude-skill-social-post@3db12e4](https://github.com/SanHsien/claude-skill-social-post/blob/3db12e4/docs/THREADS_2026_12_GUARDRAILS.md) 區分 Meta 官方指引與社群假設，僅產生草稿，由維護者審閱及發布。[SanHsien/social-ai-scraper-analysis@1f1c605](https://github.com/SanHsien/social-ai-scraper-analysis/blob/1f1c605/docs/THREADS_INTERACTION_METRICS_NOTES.md) 補充離線報表的回覆品質判讀，不改評分公式，不提供自動回文。兩庫 CI 與 CodeQL 均通過。

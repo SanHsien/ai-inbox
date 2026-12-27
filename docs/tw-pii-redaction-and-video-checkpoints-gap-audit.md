@@ -24,13 +24,15 @@
 
 ## 2. 合成假資料實測：台灣個資脫敏覆蓋率與缺口矩陣
 
-使用 11 組**純合成假資料**（虛構字號、假門號、假地址、`example.invalid`），直接執行 `SanHsien/health-bank-toolkit/tools/health_bank_parser.py`（`anonymize_text(..., addresses=True)`）與 `SanHsien/agent-safety-checks/tools/screen_privacy.py`（`redact_text`／`inspect_ocr_text`），並對照 `data-deidentification@a2b4b82` 實作能力：
+2026-12-27 修補後以 14 組純合成文字重測 [health-bank-toolkit@41a982f](https://github.com/SanHsien/health-bank-toolkit/blob/41a982fe59c5d484c517153ca414afecd9f185ab/tools/health_bank_parser.py) 的 `anonymize_text(..., addresses=True)`，以及 [agent-safety-checks@0333402](https://github.com/SanHsien/agent-safety-checks/blob/0333402431bb739a27da3e09c6aa731bc96c3e44/tools/screen_privacy.py) 的 `redact_text` 與 `inspect_ocr_text`。樣本包含 3 種身分證寫法、4 種手機格式，另有市話、地址、生日、Email、統編、車牌和銀行帳號各 1 組。文件格式與 `data-deidentification` 欄只對照實作，未用真實文件測試。
+
+文字遮蔽與整張截圖的處置是兩項不同檢查。手機樣本的 OCR 文字會遮蔽，單憑手機號碼不會觸發 `drop_image`，原圖仍可能看得到號碼。身分證的 3 組樣本均會觸發 `drop_image`。
 
 | 合成測試項目 | `health-bank-toolkit` 實測結果 | `agent-safety-checks/screen_privacy.py` 實測結果 | `data-deidentification` 架構能力 | 缺口與處理判斷 |
 | --- | --- | --- | --- | --- |
 | 台灣身分證（帶標籤／裸字串／JSON 內） | **全遮**（`[ID_REDACTED]`） | **全遮**（`[身分證]`＋`drop_image`） | 支援＋檢查碼驗證（`twid.ts`） | 三者皆已覆蓋 |
 | 台灣手機 `09xx-xxx-xxx` | **遮蔽**（`[PHONE_REDACTED]`） | **遮蔽**（`[手機]`） | 支援（`libphonenumber-js`） | 三者皆已覆蓋 |
-| **國際格式台灣手機 `+886-9xx`** | **遮蔽**（`[PHONE_REDACTED]`） | **漏遮**（原樣輸出 `+886-912-345-678`） | 支援 | **實質缺口**：建議於 `screen_privacy.py` 補上 `+886-?0?9\d{2}` 規則 |
+| **國際格式台灣手機 `+886-9xx`** | **遮蔽**（`[PHONE_REDACTED]`） | **修補後遮蔽**（`[手機]`） | 支援 | [0333402](https://github.com/SanHsien/agent-safety-checks/commit/0333402431bb739a27da3e09c6aa731bc96c3e44) 修正原先漏遮。連字號、空格含前導 0、無分隔符號三種寫法均通過 |
 | 台灣市話 `(02)2345-6789` | **遮蔽**（`[PHONE_REDACTED]`） | 不遮（設計刻意控誤報） | 支援 | `screen_privacy.py` 維持低誤報定位即可 |
 | 台灣地址（縣市區路號） | **遮蔽**（`[ADDRESS_REDACTED]`） | 不遮（註：僅 NFKC 轉半形冒號） | 支援 | 文件類走 `data-deidentification`／`health-bank-toolkit` |
 | 民國生日（`民國80年05月12日`） | **遮蔽**（`[BIRTHDATE_REDACTED]`） | 不遮 | 支援 | 維持領域分工 |

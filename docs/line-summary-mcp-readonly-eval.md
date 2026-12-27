@@ -84,7 +84,7 @@ LINE 記憶體 -> 本機金鑰 -> 唯讀解密資料庫
 
 | 路線 | 代表方案／對應 repo | 優點 | 核心風險與限制 |
 | --- | --- | --- | --- |
-| **A. 官方 Messaging API Webhook（無伺服器／自架）** | `SanHsien/gpt-ai-assistant`、Cloudflare Worker 方案 | 完全符合 LINE ToS、免費 `replyToken` 回覆不扣推播額度 | 須實作驗簽、`webhookEventId` 去重、逾時改 `push` 計帳與獨立告警通道 |
+| **A. 官方 Messaging API Webhook（無伺服器／自架）** | `SanHsien/gpt-ai-assistant`、Cloudflare Worker 方案 | [LINE 訊息計數規則](https://developers.line.biz/en/docs/messaging-api/pricing/)將回覆排除於訊息額度外，推播則計入 | 須驗簽、依 `webhookEventId` 去重並設獨立告警。使用官方介面仍須依實際用途檢查平台條款 |
 | **B. 本機 Webhook＋零 LLM 主機長輪詢等待層** | `chixun` SSH `520s` 等待迴圈思路 | NAT 後免公開 Agent 端點、無事件時 LLM 空轉為 `0` | 非 OS 推播（仍有 5s 掃描間隔）；若缺 SSH `restrict,command=` 即交出整機 shell |
 | **C. 桌面無障礙／截圖 OCR 唯讀橋接** | `SanHsien/line-desktop-mcp`、`sung-tsan` 分支 | 可讀取個人既有聊天室（免 OA），支援只讀脈絡整理 | 依賴本機視窗焦點與 UI 改版；截圖前後必過 `screen_privacy.py` 隱私閘門 |
 | **D. 本機加密媒體／資料庫唯讀保存** | `SanHsien/line-vault`、`line-summary` 設計參考 | 離線保存防過期媒體與 FTS5 搜尋，減少重複送雲端 | 本機唯讀不等於不出境；送入雲端模型前必做白名單範圍限制與去識別化 |
@@ -93,7 +93,7 @@ LINE 記憶體 -> 本機金鑰 -> 唯讀解密資料庫
 
 1. **常數時間簽章驗證**：對 **raw request body** 以 `channel secret` 計算 `HMAC-SHA256`＋`Base64`，並用 `hmac.compare_digest`／`timingSafeEqual` 比對 `X-Line-Signature`（於 JSON 解析前完成）。
 2. **以 `webhookEventId` 去重**　[Webhook redelivery](https://developers.line.biz/en/docs/messaging-api/receiving-messages/#webhook-redelivery) 預設關閉，需另行啟用，仍不保證送達。`isRedelivery` 只用來標示重送，不能當唯一鍵。不可僅靠 append-only 行數推進；須記錄已處理 `webhookEventId`（含 TTL），防止 LINE 逾時重送觸發重複扣款或重複寫入。
-3. **白名單鎖 `userId`＋`replyToken` 優先／`push` 記帳**：拒絕非授權 `userId`；僅在 `replyToken` 過期時降級計費 `push` 並設每月配額上限。
+3. **限制收件人與推播額度**　只接受已授權的 `userId`，優先使用 `replyToken`。回覆逾時且結果不明時先查紀錄，避免重複發送。若已確認無法回覆，須先確認推播授權、收件資格和剩餘配額，才可改用 `push`。
 4. **SSH 最小權限強制命令**：若採遠端等待腳本，主機 `authorized_keys` 必設 `restrict,command="..."` 與專用唯讀帳號；暫存媒體檔不可置於可猜測之公開靜態目錄。
 5. **異質通道死人開關**：斷線告警不可只走同一條 LINE 通道（通道斷裂即失明），須配置外部健康檢查或第二通知路徑。
 6. **數值與欄位「不亂猜防呆」**（取自 `julia-line-bp-bot`）：AI 解析圖片／訊息抽取數值（如醫療／帳務數字）遇模糊或欄位不齊時，一律回報「無法確認請重傳」，嚴禁靜默腦補填值；且需控制 reasoning／thinking token 上限避免吃光回覆額度。
