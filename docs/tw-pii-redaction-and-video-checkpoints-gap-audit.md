@@ -35,22 +35,22 @@
 | 台灣地址（縣市區路號） | **遮蔽**（`[ADDRESS_REDACTED]`） | 不遮（註：僅 NFKC 轉半形冒號） | 支援 | 文件類走 `data-deidentification`／`health-bank-toolkit` |
 | 民國生日（`民國80年05月12日`） | **遮蔽**（`[BIRTHDATE_REDACTED]`） | 不遮 | 支援 | 維持領域分工 |
 | Email（`demo.user@example.invalid`） | 不遮（健保表單少見） | **遮蔽**（`[email]`） | 支援 | 依用途互補 |
-| 統一編號／車牌號碼 | 不遮 | 不遮 | 支援（9 類台灣個資） | 合約／報價單場景由 `data-deidentification` 補位 |
-| **銀行帳號 `012-1234-5678-9012`** | **部分誤中市話正則**（變成 `[PHONE_REDACTED]-9012`，殘留末 4 碼） | 不遮 | 支援 | 記為 `health-bank-toolkit` 邊界案例（醫事文件少見但須留意正則順序） |
-| **PDF／DOCX／XLSX 結構層脫敏** | 僅支援健保 HTML／ZIP | 僅純文字 OCR 檢核 | **PDF 文字重建（`pdf.ts`＋`ttf-subset.ts`）＋清 Excel `sharedStrings.xml`（`xlsx.ts`）＋DOCX XML（`docx.ts`）＋離線 OCR** | **最大互補價值**：非 HTML 辦公文件脫敏目前為本機空白 |
+| 統一編號／車牌號碼 | 不遮 | 不遮 | 統編和車牌須分開核對 | 車牌未確認有內建規則，另設自訂規則並人工覆核 |
+| **銀行帳號 `012-1234-5678-9012`** | **部分誤中市話正則**（變成 `[PHONE_REDACTED]-9012`，殘留末 4 碼） | 不遮 | 內建 IBAN，不能推定可覆蓋台灣一般帳號，需自訂規則或人工覆核 | 記為 `health-bank-toolkit` 邊界案例（醫事文件少見但須留意正則順序） |
+| **PDF／DOCX／XLSX 結構層脫敏** | 僅支援健保 HTML／ZIP | 僅純文字 OCR 檢核 | **PDF 文字重建（`pdf.ts`＋`ttf-subset.ts`）＋Excel 處理文字儲存格，僅清空[已無引用的共用字串](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/src/formats/xlsx.ts#L178-L225)＋DOCX XML（`docx.ts`）＋離線 OCR** | **最大互補價值**：非 HTML 辦公文件脫敏目前為本機空白 |
 
 ---
 
 ## 3. `auto-edit-workspace` 七停點契約 vs `SanHsien/video-autopilot-kit`
 
-| `auto-edit-workspace` 七道人工停點（MIT / CC BY 4.0） | `SanHsien/video-autopilot-kit` 現行模組對照 | 差異與可借鏡處 |
+| `auto-edit-workspace` [四個主流程停點與三個條件停點](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/AGENTS.md#L63-L73)（MIT / CC BY 4.0） | `SanHsien/video-autopilot-kit` 現行模組對照 | 差異與可借鏡處 |
 | --- | --- | --- |
 | ① 剪輯清單（粗剪刪段確認） | `src/longform_maker/plan_gate.py`、`script_gate.py` | 已有程式閘門；可補「人類一眼核對之精簡 Markdown 清單＋單向覆寫鎖」 |
 | ② 構圖／比例 | `src/silent_vlog_maker/shorts_vertical.py` | 已覆蓋直式裁切 |
 | ③ 分鏡表 | `src/capcut_helpers/caption_broll_matcher.py`、`broll_audit.py` | 已覆蓋 B-roll 配對與稽核 |
-| ④ 預覽／⑤ 剪輯台（修改單迴圈） | `src/longform_maker/gate_core.py`、`path1_core.py` | `auto-edit-workspace` 將中間檔留於 `work/` 並以結構化「修改單」驅動局部重跑，值得納入 `video-autopilot-kit` 迭代文件 |
-| ⑥ 背景／配樂／⑦ 補錄台 | `src/audio_first_compositor.py`、`src/capcut_helpers/mute.py` | 補錄與破音字把關可直接銜接 `SanHsien/voice-advisor`（見 `T-20261227-01`） |
-| **輸出前逐格 OCR 螢幕錄影個資檢查** | `src/silent_vlog_maker/frame_audit.py`、`src/longform_maker/screen_clean.py` | `auto-edit-workspace` 該功能**僅限 macOS（Windows 缺失）**；`video-autopilot-kit` 在 Windows 11 可直接串接本機 `agent-safety-checks/tools/screen_privacy.py` 補上跨平台螢幕錄影隱私檢核 |
+| ④ 預覽／⑤ 收到修改要求才開啟剪輯台 | `src/longform_maker/gate_core.py`、`path1_core.py` | `auto-edit-workspace` 將中間檔留於 `work/` 並以結構化「修改單」驅動局部重跑，值得納入 `video-autopilot-kit` 迭代文件 |
+| ⑥ 需要選背景或配樂時預覽／⑦ 需要補錄時開啟補錄台 | `src/audio_first_compositor.py`、`src/capcut_helpers/mute.py` | 補錄與破音字把關可直接銜接 `SanHsien/voice-advisor`（見 `T-20261227-01`） |
+| **輸出前先去除相近畫格，再對保留畫格執行 OCR** | `src/silent_vlog_maker/frame_audit.py`、`src/longform_maker/screen_clean.py` | [內建辨識](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/shared/template/tools/lib/screen-read.mjs#L23-L52)用 macOS Vision，另有外部 OCR 介面。Windows 預設略過，[仍可輸出影片](https://github.com/dean9703111/auto-edit-workspace/blob/605b9f5/shared/template/tools/lib/deliver.mjs#L613-L620)，須另驗證隱私檢查有執行。`video-autopilot-kit` 在 Windows 11 可直接串接本機 `agent-safety-checks/tools/screen_privacy.py` 補上跨平台螢幕錄影隱私檢核 |
 
 ---
 
@@ -58,6 +58,6 @@
 
 | 項目 | 決策 | 具體理由與下一步 |
 | --- | :---: | --- |
-| `dean9703111/data-deidentification` 作為辦公文件（PDF／DOCX／XLSX）脫敏候選 | **按需使用（不搬運改寫）** | `MIT`、`src/**` 靜態安檢零警報，且 PDF 文字重建與 `sharedStrings.xml` 清除難以短期重寫；有合約／報價單脫敏需求時優先於隔離環境本機啟用 |
+| `dean9703111/data-deidentification` 作為辦公文件（PDF／DOCX／XLSX）脫敏候選 | **按需使用（不搬運改寫）** | 全庫掃描未完整。先隔離試用合成資料，依[格式限制](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/README.md#L263-L272)覆核混合 PDF 的影像層、Excel 非文字欄及仍被引用的共用字串 |
 | `agent-safety-checks/tools/screen_privacy.py` 補 `+886-9xx` 台灣國際手機規則 | **建議補丁** | 合成實測已證明 `+886-912-345-678` 漏遮，補上正則成本低、誤報率極低 |
 | `video-autopilot-kit` 吸收「`work/` 中間檔＋修改單」與 Windows 螢幕錄影隱私檢核 | **文件／設計借鏡（不整包搬運 `auto-edit-workspace`）** | `auto-edit-workspace` 綁定 `hyperframes@0.9.28` 且內含多份二進位模型與 macOS 腳本；只提取停點契約與結合本機 `screen_privacy.py`，並標註原作者林鼎淵（`MIT`／`CC BY 4.0`）出處 |

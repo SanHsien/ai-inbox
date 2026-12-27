@@ -92,7 +92,7 @@ LINE 記憶體 -> 本機金鑰 -> 唯讀解密資料庫
 ### 2. LINE Webhook 與 AI Bot 上線前必查 6 項防線
 
 1. **常數時間簽章驗證**：對 **raw request body** 以 `channel secret` 計算 `HMAC-SHA256`＋`Base64`，並用 `hmac.compare_digest`／`timingSafeEqual` 比對 `X-Line-Signature`（於 JSON 解析前完成）。
-2. **`webhookEventId` 與 `isRedelivery` 去重**：不可僅靠 append-only 行數推進；須記錄已處理 `webhookEventId`（含 TTL），防止 LINE 逾時重送觸發重複扣款或重複寫入。
+2. **以 `webhookEventId` 去重**　[Webhook redelivery](https://developers.line.biz/en/docs/messaging-api/receiving-messages/#webhook-redelivery) 預設關閉，需另行啟用，仍不保證送達。`isRedelivery` 只用來標示重送，不能當唯一鍵。不可僅靠 append-only 行數推進；須記錄已處理 `webhookEventId`（含 TTL），防止 LINE 逾時重送觸發重複扣款或重複寫入。
 3. **白名單鎖 `userId`＋`replyToken` 優先／`push` 記帳**：拒絕非授權 `userId`；僅在 `replyToken` 過期時降級計費 `push` 並設每月配額上限。
 4. **SSH 最小權限強制命令**：若採遠端等待腳本，主機 `authorized_keys` 必設 `restrict,command="..."` 與專用唯讀帳號；暫存媒體檔不可置於可猜測之公開靜態目錄。
 5. **異質通道死人開關**：斷線告警不可只走同一條 LINE 通道（通道斷裂即失明），須配置外部健康檢查或第二通知路徑。

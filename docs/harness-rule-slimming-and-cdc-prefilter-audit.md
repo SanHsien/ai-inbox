@@ -51,7 +51,7 @@
 
 1. **候選 A：跨 repo 上游更新與依賴新鮮度巡檢**
    - **現況痛點**：定期喚醒 Agent 逐座檢查數十座 fork 的 upstream commit／PR／issue 與 manifest，大多數 repo 當週零異動卻消耗大量工具呼叫與上下文。
-   - **前置濾網**：用本地排程先跑純腳本（比對 `upstream_baseline.json` SHA／PR／issue 水位與 GitHub API ETag），只把 `changed_repos.json`（非空集合）交給 Agent 審查；空集合直接結束。
+   - **前置濾網**：本機腳本比對 `upstream_baseline.json` 的 SHA、PR、issue 水位與 GitHub API ETag。只有全部目標與分頁都成功讀取或收到有效的 `304`，且 `changed_repos.json` 為空，才跳過審查。首次執行或基準遺失需完整盤點。若限流、逾時、權限不足或回應解析失敗，保留原水位並列出未查完的目標，依 [GitHub REST API 官方建議](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)安排重試。已確認的變更仍交給 Agent，待處理完成再更新對應水位。
 2. **候選 B：`ai-inbox` 外部連結與 `partial` 筆記補讀巡檢**
    - **現況痛點**：`notes/` 已達 `350` 篇，若由 Agent 逐篇讀取判斷哪些需要補查或重審，成本隨筆記數線性膨脹。
    - **前置濾網**：建立輕量水位線檔（記錄各筆記 `sha256`、`source_review` 與最後檢查日期），純 Python 腳本先過濾出「上次檢查後有改動」或「狀態仍為 `pending` 且超過 N 天未更新」之子集再交給 Agent。

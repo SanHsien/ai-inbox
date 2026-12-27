@@ -191,7 +191,7 @@ Step 5: 渲染引擎與驗收約束標記 (Rendering Engine & DoD Constraints)
 
 ## 6. 轉場收斂紀律、`12` 種程式化片頭原理與延伸創作索引（2026-12-27 增補）
 
-> 對應任務 `T-20261226-02`。主要來源：[`notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md`](../notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md)（靈感出處與致謝：凱文大叔教你寫程式／YouTube `dySF-Yj1Gpo`，本節僅提煉通用動態設計原理，不複製課程版型或講義）。
+> 對應任務 `T-20261226-02`。感謝凱文大叔教你寫程式分享 [Day 09 轉場紀律](https://www.facebook.com/reel/1737484931337517)、[Day 06 同向推移](https://www.facebook.com/reel/2659732854523324)、[Day 07 甩鏡](https://www.facebook.com/reel/1638920984151188) 及 [12 種片頭教學](https://www.youtube.com/watch?v=dySF-Yj1Gpo)。本節依[查證筆記](../notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md)整理通用原理與本庫驗收建議，不複製課程版型或講義。
 
 ### 6.1 轉場收斂紀律與常用參數
 
@@ -199,7 +199,7 @@ Step 5: 渲染引擎與驗收約束標記 (Rendering Engine & DoD Constraints)
 2. **清單式教學推移轉場**：下一點從同一方向推入、上一點順勢推出；**全程方向一致**，長度控制在 **`0.3–0.8` 秒**。
 3. **快節奏換場甩鏡（Whip Pan）**：鏡頭沿同方向高速甩出與甩入，**必須疊加方向模糊**（否則視覺上只像跳剪），長度同樣壓在 **`0.3–0.8` 秒**。
 4. **交付前靜幀抽檢規則**：輸出完整 MP4 之前，先以 `npx remotion still`（或等效截幀指令）抽第 **`30`、`90`、`170` 幀**（以 `1920×1080`、`30fps`、`180` 幀 `6` 秒片頭為例）目視確認排版、字型與對比無誤再渲染全片；所有動畫禁用等速線性，一律採 `interpolate`／`spring` 緩動。
-5. **授權選型提醒**：`Remotion` 免費授權涵蓋個人、非營利與 **≤ `3` 人營利團隊**；**`4` 人以上**商業團隊須另購 Company License，無商業人數限制之開源替代路線為 `heygen-com/hyperframes`（`Apache-2.0`，見第 5.1 節）或原生 HTML5 Canvas＋FFmpeg。
+5. **授權選型提醒**　依 [Remotion 授權條款](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)，個人、非營利組織及最多 3 名員工的營利組織可免費使用。門檻依組織員工數計算。營利組織有 4 名以上員工且投入商業使用時，須取得 Company License。尚未商用的評估另有例外。可評估 [HyperFrames](https://github.com/heygen-com/hyperframes/blob/main/LICENSE)（Apache-2.0，見第 5.1 節）或原生 Canvas 搭配 FFmpeg。
 
 ### 6.2 `12` 種程式化電影感片頭原理速查表
 

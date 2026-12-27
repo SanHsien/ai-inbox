@@ -54,13 +54,13 @@
 
 | 工具／元件 | 2026-12 查證現況 | 安全邊界與注意點 |
 | --- | --- | --- |
-| **`GnuPG 2.5.24`**（`2026-11-20`） | 支援 `ky1024_bp512`（ML-KEM-1024＋Brainpool P-512）混合 KEM | 若採本機臨時解密資料夾，宿主機遭入侵時仍會暴露私鑰 |
-| **YubiKey PQC Beta**（`2026-11-03`） | 支援 ML-DSA（FIPS 204）＋ML-KEM（FIPS 203）之新安全元件公開測試版 | 舊款 YubiKey 5 系列無法靠韌體升級；beta 硬體不供生產使用；FIDO2 PIN 錯 `8` 次重置清空 Passkey，OpenPGP User PIN 錯 `3` 次可藉 Admin PIN 解鎖 |
-| **`Bitwarden`** | 已導入 `XAES-256-GCM`、`Argon2id` 與 `ML-KEM` 混合金鑰分享 | 2FA 與密碼庫應維持分離，選型須確認離線匯出能力（避免過往外洩紀錄之綁定門號服務） |
+| [GnuPG 2.5.24](https://github.com/gpg/gnupg/blob/gnupg-2.5.24/NEWS#L1-L27)（2026-09-23） | LibrePGP 的 `ky1024_bp512` 與 RFC 9980 模式的 `mlk1024_bp512` 需分開驗證格式相容性 | 若採本機臨時解密資料夾，宿主機遭入侵時仍會暴露私鑰 |
+| [YubiKey 硬體公測](https://www.yubico.com/pqc-beta-program/)（2026-11-03），另見 [Manager 測試版紀錄](https://github.com/Yubico/yubikey-manager/blob/2ff558fd5d78c61653c5e05137a1c581d6d9225e/NEWS#L31-L45) | 支援 ML-DSA（FIPS 204）＋ML-KEM（FIPS 203）之新安全元件公開測試版 | 舊款 YubiKey 5 系列無法靠韌體升級；beta 硬體不供生產使用；FIDO2 PIN 錯 `8` 次重置清空 Passkey，OpenPGP User PIN 錯 `3` 次可藉 Admin PIN 解鎖 |
+| **`Bitwarden`** | [官方時程](https://bitwarden.com/blog/delivering-post-quantum-cryptography/)列新帳號預設 Argon2id，2026.11.0 起新帳號有 ML-DSA 簽章金鑰。保險庫仍採 AES-256-CBC 搭配 HMAC-SHA256，XAES-256-GCM 為下一步，混合 ML-KEM 分享規劃於 2027 年推出 | 2FA 與密碼庫應維持分離，選型須確認離線匯出能力（避免過往外洩紀錄之綁定門號服務） |
 | **`git-crypt`**（`AGWA/git-crypt`） | 採 AES-256-CTR＋SHA-1 HMAC 合成 IV（**決定性加密**） | **相同明文產生相同密文，且不加密檔名、路徑、commit 訊息、symlink 與 gitlink，亦不支援撤銷權限**；敏感檔案不可置於 public repo |
 
 ### 5.2 禁止之 AI Bot 憑證反模式（與 `agent-safety-checks`／`harness-guard` 治理對齊）
 
-1. **禁止將密碼庫（Bitwarden／1Password 等）授權給自主 AI Bot，亦嚴禁以「調用密碼庫繞過 LLM 明文密碼限制」**：此舉會把單一 Prompt Injection 的爆炸半徑擴大成整個密碼庫外洩；金鑰只能經受控環境變數注入器（不進對話上下文與指令列），高風險登入由人類於隔離瀏覽器完成後僅交出最小權限短效 token。
+1. **禁止將密碼庫（Bitwarden／1Password 等）授權給自主 AI Bot，亦嚴禁以「調用密碼庫繞過 LLM 明文密碼限制」**：提示注入可能讓工具讀出或傳送獲准存取的項目，影響範圍取決於工具實際能讀、能匯出及能傳送的資料；金鑰只能經受控環境變數注入器（不進對話上下文與指令列），高風險登入由人類於隔離瀏覽器完成後僅交出最小權限短效 token。
 2. **「登入完移除 Passkey」不等於撤銷活躍 Session**：既有 session cookie 與 refresh token 仍有效，無法替代短期憑證與會話撤銷。
 3. **跨筆記資安反模式收斂（詳見 `T-20261227-06` 檢核表）**：同步併入「審批疲勞自動核可」（[`2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md`](../notes/2026-12-08-will-claude-in-chrome-muse-ai-in-the-loop-eval.md)）、「同意疲勞與自鎖」（[`2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md`](../notes/2026-12-17-mingkult-muse-ask-before-act-safety-rules-eval.md)）、「純文字規範無法取代硬隔離」（[`2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md`](../notes/2026-12-21-mannyyhl-muse-glottis-safety-design-eval.md)）與「第三方 Skill 裝前唯讀審查」（[`2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md`](../notes/2026-12-01-kangtinyou-skill-preinstall-security-audit-prompt-eval.md)）。
