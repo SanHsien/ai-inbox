@@ -14,7 +14,7 @@ header{border-bottom:1px solid #40484e;padding-bottom:22px}
 h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:.025em}
 h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:10px 0 18px}
 p,footer,small{color:#bcc6cc}small{font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;margin:36px 0}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;align-items:start;gap:5%;margin:36px 0}
 fieldset{padding:0;border:0;margin:0 0 28px;min-width:0}
 legend{font-weight:650;margin-bottom:10px}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
@@ -48,7 +48,7 @@ footer{border-top:1px solid #40484e;padding-top:20px;font-size:14px}
 <output id="status" role="status"></output><textarea hidden readonly aria-label="手動複製"></textarea>
 </article>
 </div>
-<footer>離線運作，素材留在本機。<a href="../../notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md">動態影片實測筆記</a><a href="../../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md">剪輯工作區與授權筆記</a></footer>
+<footer>診斷可離線使用，素材留在本機。延伸閱讀需連網。<a href="https://github.com/SanHsien/ai-inbox/blob/main/notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md">動態影片實測筆記</a><a href="https://github.com/SanHsien/ai-inbox/blob/main/notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md">剪輯工作區與授權筆記</a></footer>
 </main>
 <script id="rules">
 const questions = [
@@ -109,7 +109,9 @@ for (const [key, title, options] of questions) {
     add(item,'span',label);
   }
 }
+let copyVersion = 0;
 function render(settings) {
+  copyVersion++;
   for (const [key] of questions) form.elements.namedItem(key).value = settings[key];
   const [key, reason] = choose(settings);
   const [title, limit, first] = routes[key];
@@ -139,12 +141,22 @@ function restore() {
 form.onchange = () => update(Object.fromEntries(new FormData(form)));
 byId('reset').onclick = () => update(readSettings(''));
 window.onhashchange = restore;
+let writing = Promise.resolve();
 async function copy(text) {
+  const version = ++copyVersion;
+  byId('status').textContent = '';
+  fallback.hidden = true;
   try {
-    await navigator.clipboard.writeText(text);
+    const request = writing.then(() => {
+      if (version === copyVersion) return navigator.clipboard.writeText(text);
+    });
+    writing = request.catch(() => {});
+    await request;
+    if (version !== copyVersion) return;
     byId('status').textContent = '已複製';
     fallback.hidden = true;
   } catch {
+    if (version !== copyVersion) return;
     fallback.value = text;
     fallback.hidden = false;
     fallback.select();

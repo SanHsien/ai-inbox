@@ -106,6 +106,15 @@ class TestVisualQAMathAndPixelAudit(unittest.TestCase):
             )
             self.assertFalse(bad["passed"], bad)
             self.assertEqual(bad["failedCount"], 1)
+            narrow = vqa.audit_pixel_contrast_on_image(img_path, [
+                {"label": "i", "color": "rgb(170, 170, 170)", "x0": 30, "y0": 110, "x1": 32, "y1": 125},
+            ])
+            self.assertEqual(narrow["failedCount"], 1)
+            outside = vqa.audit_pixel_contrast_on_image(img_path, [
+                {"label": "offscreen", "color": "rgb(15,23,42)", "x0": x, "y0": 20, "x1": x + 2, "y1": 35}
+                for x in (-10, 410)
+            ])
+            self.assertEqual(outside["checkedCount"], 0)
 
 
 @unittest.skipUnless(
@@ -127,8 +136,39 @@ class TestVisualQABrowserE2E(unittest.TestCase):
                 self.assertGreaterEqual(box["y0"] - bounds["y"], 4)
                 self.assertLessEqual(box["x1"] + 4, bounds["x"] + bounds["width"])
                 self.assertLessEqual(box["y1"] + 4, bounds["y"] + bounds["height"])
+                page.set_content('<button style="padding:16px;background:white;color:#aaa;font:12px Arial">i</button>')
+                narrow, = page.evaluate(vqa._DOM_DIAGNOSTICS_JS, "button")["boxes"]
+                self.assertLess(narrow["x1"] - narrow["x0"], 4)
             finally:
                 browser.close()
+
+    def test_interaction_detects_resize_but_ignores_auto_scroll(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            toggle = td_path / "toggle.html"
+            toggle.write_text(
+                '<button onclick="this.style.width=\'101px\'" style="width:100px">Toggle</button>',
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                vqa.run_browser_visual_qa(str(toggle), td_path, click_selector="button")
+            changed = vqa.run_browser_visual_qa(
+                str(toggle), td_path / "changed", click_selector="button", stable_selector="button"
+            )
+            for viewport in changed["viewports"]:
+                self.assertEqual(viewport["maxLayoutShiftPx"], 1)
+                self.assertFalse(viewport["passed"])
+            toggle.write_text(
+                '<div id="stable" style="height:20px">Stable</div>'
+                '<div style="height:1800px"></div><button>Toggle without shifting</button>',
+                encoding="utf-8",
+            )
+            scrolled = vqa.run_browser_visual_qa(
+                str(toggle), td_path / "scroll", click_selector="button", stable_selector="#stable"
+            )
+            for viewport in scrolled["viewports"]:
+                self.assertEqual(viewport["maxLayoutShiftPx"], 0)
+                self.assertTrue(viewport["passed"], viewport)
 
     def test_positive_and_negative_html_pages(self) -> None:
         with tempfile.TemporaryDirectory() as td:

@@ -12,7 +12,7 @@
 
 用法：
     python tools/verify_visual_qa.py <html_path_or_url> [--out-dir <dir>] [--json]
-    [--min-body-ratio 4.5] [--min-large-ratio 3.0] [--max-shift-px 1.0]
+    [--min-body-ratio 4.5] [--min-large-ratio 3.0] [--max-shift-px 0] [--click <locator> --stable <css>]
 """
 
 from __future__ import annotations
@@ -201,12 +201,11 @@ def audit_pixel_contrast_on_image(
         if parsed is None:
             continue
         fg_rgb, fg_alpha = parsed
-        x0 = max(0, min(w - 1, int(math.floor(float(box.get("x0", 0))))))
-        y0 = max(0, min(h - 1, int(math.floor(float(box.get("y0", 0))))))
-        x1 = max(x0 + 1, min(w, int(math.ceil(float(box.get("x1", 0))))))
-        y1 = max(y0 + 1, min(h, int(math.ceil(float(box.get("y1", 0))))))
-        if (x1 - x0) < 4 or (y1 - y0) < 4:
+        left, top, right, bottom = (float(box.get(k, 0)) for k in ("x0", "y0", "x1", "y1"))
+        if min(w, right) <= max(0, left) or min(h, bottom) - max(0, top) < 4:
             continue
+        x0, y0 = max(0, math.floor(left)), max(0, math.floor(top))
+        x1, y1 = min(w, math.ceil(right)), min(h, math.ceil(bottom))
 
         bg_pixels = _sample_ring_background(rows, w, h, bpp, x0, y0, x1, y1)
         if not bg_pixels:
@@ -296,7 +295,7 @@ _DOM_DIAGNOSTICS_JS = """(selector) => {
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const rect of range.getClientRects()) {
-        if (rect.width < 4 || rect.height < 4) continue;
+        if (rect.width <= 0 || rect.height < 4) continue;
         if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
         if (rect.right <= 0 || rect.left >= window.innerWidth) continue;
         const key = `${Math.round(rect.left)},${Math.round(rect.top)},${Math.round(rect.width)},${Math.round(rect.height)}`;
@@ -332,7 +331,9 @@ def run_browser_visual_qa(
     *,
     min_body: float = 4.5,
     min_large: float = 3.0,
-    max_shift_px: float = 1.0,
+    max_shift_px: float = 0.0,
+    click_selector: str | None = None,
+    stable_selector: str | None = None,
     timeout_ms: int = 20000,
 ) -> dict[str, Any]:
     """啟動無頭 Chromium 執行四視口截圖、溢位、0px 穩態與像素對比度檢核。"""
@@ -343,6 +344,8 @@ def run_browser_visual_qa(
             "找不到 Python playwright；請先安裝 playwright 或在無瀏覽器環境僅跑單元測試"
         ) from exc
 
+    if bool(click_selector) != bool(stable_selector):
+        raise ValueError("--click 和 --stable 必須一起指定")
     url = _to_target_url(target)
     out_dir.mkdir(parents=True, exist_ok=True)
     vp_reports: list[dict[str, Any]] = []
@@ -366,19 +369,33 @@ def run_browser_visual_qa(
                     errors.append(f"HTTP {response.status}")
                 page.wait_for_timeout(350)
 
-                # 首輪快照位置以檢核 0px 版面穩態（無非預期延遲位移）
-                pos_before = page.evaluate(
-                    "() => Array.from(document.querySelectorAll('h1,h2,main,section')).slice(0, 6)"
-                    ".map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top]; })"
-                )
+                # 明確指定互動時，檢查所有指定元件的位置與尺寸；靜態預覽只取前六個地標。
+                def geometry():
+                    return page.evaluate("""selector => {
+                        let nodes = Array.from(document.querySelectorAll(selector || 'h1,h2,main,section'));
+                        if (!selector) nodes = nodes.slice(0, 6);
+                        return nodes.map(e => {
+                            const r = e.getBoundingClientRect();
+                            return [r.left, r.top, r.width, r.height];
+                        });
+                    }""", stable_selector)
+
+                control = page.locator(click_selector) if click_selector else None
+                if control is not None:
+                    # Playwright 會在點擊前捲動至元素，先完成捲動，讓兩次量測共用視窗基準。
+                    control.scroll_into_view_if_needed(timeout=timeout_ms)
+                pos_before = geometry()
+                if control is not None:
+                    control.click(timeout=timeout_ms)
                 page.wait_for_timeout(250)
-                pos_after = page.evaluate(
-                    "() => Array.from(document.querySelectorAll('h1,h2,main,section')).slice(0, 6)"
-                    ".map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top]; })"
-                )
+                pos_after = geometry()
+                if len(pos_after) != len(pos_before) or (stable_selector and not pos_before):
+                    errors.append("穩定元件缺失或數量改變")
+                if stable_selector and any(min(r[2:]) <= 0 for r in pos_before + pos_after):
+                    errors.append("穩定元件沒有可見尺寸")
                 max_shift = 0.0
                 for a, b in zip(pos_before, pos_after):
-                    max_shift = max(max_shift, abs(a[0] - b[0]), abs(a[1] - b[1]))
+                    max_shift = max(max_shift, *(abs(x - y) for x, y in zip(a, b)))
 
                 diag = page.evaluate(_DOM_DIAGNOSTICS_JS, TEXT_BOX_SELECTOR)
                 shot_path = out_dir / f"{vp['name']}.png"
@@ -393,7 +410,7 @@ def run_browser_visual_qa(
                 vp_ok = (
                     len(errors) == 0
                     and len(diag["brokenImages"]) == 0
-                    and diag["overflowPx"] <= 1
+                    and diag["overflowPx"] == 0
                     and max_shift <= max_shift_px
                     and (contrast is None or contrast["passed"])
                 )
@@ -438,7 +455,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--out-dir", default="qa-visual-out", help="截圖與報告輸出資料夾")
     ap.add_argument("--min-body-ratio", type=float, default=4.5, help="正文 WCAG 對比門檻（預設 4.5）")
     ap.add_argument("--min-large-ratio", type=float, default=3.0, help="大字 WCAG 對比門檻（預設 3.0）")
-    ap.add_argument("--max-shift-px", type=float, default=1.0, help="允許之最大穩態版面位移像素（預設 1.0）")
+    ap.add_argument("--max-shift-px", type=float, default=0.0, help="位置與尺寸差異上限（預設 0px）")
+    ap.add_argument("--click", help="只在可信測試頁點擊一次此控制項")
+    ap.add_argument("--stable", help="切換前後需維持位置與尺寸的 CSS 選擇器，搭配 --click")
     ap.add_argument("--json", action="store_true", dest="as_json", help="以 JSON 輸出完整報告")
     args = ap.parse_args(argv)
 
@@ -448,6 +467,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         min_body=args.min_body_ratio,
         min_large=args.min_large_ratio,
         max_shift_px=args.max_shift_px,
+        click_selector=args.click,
+        stable_selector=args.stable,
     )
     if args.as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))

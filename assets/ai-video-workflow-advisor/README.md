@@ -13,3 +13,9 @@
 感謝 AI 極簡析的[實測整理](../../notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)與 Dean Lin 的[剪輯工作區案例](../../notes/2026-12-26-deanlin-4-ai-workflow-tools-eval.md)。工具各自適用原授權，包含 [HyperFrames](https://github.com/heygen-com/hyperframes)（Apache-2.0）、[Remotion](https://www.remotion.dev/license)（依使用情境）、[auto-edit-workspace](https://github.com/dean9703111/auto-edit-workspace)（程式 MIT、模板與圖庫 CC BY 4.0，示範素材另有限制）及 [FFmpeg](https://ffmpeg.org/legal.html)（依建置選項）。本頁沒有打包這些工具。
 
 在倉庫根目錄執行 `node --test tests/video_advisor.test.cjs` 檢查規則。安裝 Python Playwright 與 Chromium 後，在 PowerShell 設定 `$env:AI_INBOX_BROWSER_TESTS = "1"`，再執行 `python -m unittest discover -s tests -p test_video_advisor.py` 檢查離線頁面。
+
+以下指令在四種視窗點選動態圖卡，檢查表單的位置和尺寸。兩次量測相隔至少 250 毫秒，預設容許差異為 0px。這項檢查只比較切換前後，無法偵測期間發生又復原的位移。僅在可信測試頁指定 `--click`，避免誤觸送出或刪除。
+
+```powershell
+python tools/verify_visual_qa.py assets/ai-video-workflow-advisor/index.html --click 'label:has(input[value=motion])' --stable '#settings' --out-dir (Join-Path $env:TEMP 'video-advisor-qa')
+```
