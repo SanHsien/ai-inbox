@@ -7,7 +7,7 @@
 
 本庫是個人 AI 情報筆記與跨 Agent 任務總管。請從 [待辦與近期筆記](README.md)、[歷史索引](docs/ARCHIVE_INDEX.md)、[主題集群](docs/CLUSTERS.md) 與 [工具和資產](docs/CATALOG.md) 查目前清單。修改筆記後執行 `python tools/build_index.py` 和 `python tools/verify_inbox.py`。
 
-2026-12-27 核對 `552dcfd` 時，GitHub 的 CI Contract Verification 和 CodeQL 均成功，開放中的 issue 和 PR 都是 0。2026-12-25 記錄的 Dependabot 和 Code scanning 告警均為 0，main 已關閉強制推送。依賴檔豁免見 `.github/dependabot.yml`。
+2026-12-27 核對 `1d4c02f` 時，[CI Contract Verification](https://github.com/SanHsien/ai-inbox/actions/runs/52063491154) 和 [CodeQL](https://github.com/SanHsien/ai-inbox/actions/runs/52063491144) 均成功，開放中的 issue 和 PR 都是 0。第五代交接的 12 項任務已結案，詳見[覆核紀錄](REVIEW.md)。2026-12-25 記錄的 Dependabot 和 Code scanning 告警均為 0，main 已關閉強制推送。依賴檔豁免見 `.github/dependabot.yml`。
 
 ### 開工前審查
 
