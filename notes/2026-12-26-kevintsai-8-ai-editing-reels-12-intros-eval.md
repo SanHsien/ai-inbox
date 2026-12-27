@@ -17,7 +17,7 @@ author: "凱文大叔教你寫程式 (@kevintsai1202)"
 analyzed_at: "2026-12-26"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-helium-xhigh@a46734fa-e0da-46a0-9cb3-30feaafd211b"
-revised_by: "antigravity/gemini-neon-high@a46734fa-e0da-46a0-9cb3-30feaafd211b"
+revised_by: "codex/gpt-6.2-sol@01a2b5d1-396a-7cc2-a833-2c2b7e50770c"
 revised_at: "2026-12-27"
 source_review: partial
 source_reviewed_at: "2026-12-26"
@@ -104,7 +104,7 @@ Reel 2（`28.0s`）宣稱整理了 `25` 種常用特效（「以前半天做 `1`
 
 ## 4. 授權與技術查證備忘
 
-- **Remotion 授權（`remotion.dev/license` 查核）**：個人、非營利組織及 **≤ `3` 名成員之營利團隊**免費（含商業用途）；**`4` 名以上成員**公司須購買付費 Company License。若搭配開源無商業人數限制需求，可對應改寫至 [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes)（`Apache-2.0`）或原生 HTML5 Canvas＋FFmpeg（參考 [`notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md`](2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)）。
+- **Remotion 授權（`remotion.dev/license` 查核）**：個人、非營利組織及員工數最多 **`3` 人**的營利組織，可免費用 Remotion 製作影片與圖片，含商業用途。仍在評估且尚未商用者也符合免費資格。其餘須取得付費 Company License。見 [Remotion 授權原文](https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md)。若搭配開源無商業人數限制需求，可對應改寫至 [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes)（`Apache-2.0`）或原生 HTML5 Canvas＋FFmpeg（參考 [`notes/2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md`](2026-12-21-aipruner1991-hyperframes-vs-remotion-benchmark-eval.md)）。
 - **行銷與授權界線**：8 則 Reels 屬課程導流素材，不複製其課程版型或付費講義；此處提煉之轉場節奏、方向模糊、粒子倒推軌跡與 `30/90/170` 幀靜幀抽檢皆屬通用動態設計原理，可在手冊內自行整理並明確標註靈感出處。
 
 ---
@@ -114,8 +114,8 @@ Reel 2（`28.0s`）宣稱整理了 `25` 種常用特效（「以前半天做 `1`
 - [ ] **`T-20261226-02`**｜**[優先級：低]** 將轉場紀律（`1` 主＋`1` 強調、`0.3–0.8s` 推移／甩鏡）、`12` 種程式化片頭原理表與 `30/90/170` 幀抽檢規則整合入 `docs/code-as-video-creative-patterns.md`
   - **目標範圍**：`C:\GitHub\ai-inbox\docs\code-as-video-creative-patterns.md`（可於 `T-20261226-01` 之後或獨立執行）
   - **具體做法**：
-    1. 新增「轉場收斂紀律與常用參數」小節（`1` 主轉場＋最多 `1` 強調轉場、方向一致、`0.3–0.8s`、甩鏡必配方向模糊），並標明靈感出處與致謝（`凱文大叔 / dySF-Yj1Gpo`）。
-    2. 收錄 `12` 種程式化片頭原理速查表（`E01`–`E12`：素材需求、非物理倒推／位移貼圖／遮罩等通用技法）與 `30/90/170` 關鍵幀抽檢前置規定；標註「Remotion 免費授權上限 ≤ 3 人公司／替代路線 `HyperFrames`（`Apache-2.0`）」。
+    1. 新增「轉場收斂紀律與常用參數」小節（`1` 主轉場＋最多 `1` 強調轉場、方向一致、`0.3–0.8s`、甩鏡必配方向模糊），並致謝凱文大叔，按技法引用 [Day 09 轉場紀律](https://www.facebook.com/reel/1737484931337517)、[Day 06 同方向推移](https://www.facebook.com/reel/2659732854523324) 與 [Day 07 甩鏡](https://www.facebook.com/reel/1638920984151188)。
+    2. 收錄 `12` 種程式化片頭原理速查表（`E01`–`E12`：素材需求、非物理倒推／位移貼圖／遮罩等通用技法）與 `30/90/170` 關鍵幀抽檢前置規定；引用第 4 節的 Remotion 免費商用資格，註明適用於營利組織的門檻為最多 `3` 名員工，並列 `HyperFrames`（`Apache-2.0`）為替代方案。見 [Remotion 授權原文](https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md)。
     3. 視需要補記 1–2 項可直接對照 `r2_sheet.jpg` 查證之 VFX 類別（平面追蹤螢幕置換、`Depth Anything V2` 視差、OCR 文件高亮），避免把未核對的 25 項寫滿。
     4. 順手將本庫既有相關創作／動效／分鏡／配樂封存筆記收斂成一節「延伸詞彙與工作流速查索引」（含 [`2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md`](2026-11-08-darkthread-kittenjam-motion-library-frontend-animation-prompts.md)、[`2026-11-15-keyframe-grid-sheet-dance-video-prompt.md`](2026-11-15-keyframe-grid-sheet-dance-video-prompt.md)、[`2026-11-15-runway-mcp-collage-motion-graphics-prompt.md`](2026-11-15-runway-mcp-collage-motion-graphics-prompt.md)、[`2026-11-19-eason13419-codex-ace-step-1-5-local-music.md`](2026-11-19-eason13419-codex-ace-step-1-5-local-music.md)、[`2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md`](2026-11-28-aiposthub-claude-four-animation-frameworks-eval.md)、[`2026-12-05-cz88422-368-motion-prompt-wall-eval.md`](2026-12-05-cz88422-368-motion-prompt-wall-eval.md)、[`2026-12-19-kopp-7-ai-hero-section-patterns-eval.md`](2026-12-19-kopp-7-ai-hero-section-patterns-eval.md)、[`2026-12-21-whybuythis01-muse-human-presence-skill-eval.md`](2026-12-21-whybuythis01-muse-human-presence-skill-eval.md) 之 Minimal Delta 因果表演鏈與 [`2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md`](2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) 九宮格分鏡母模板），並標註可對應至 `SanHsien/code-as-video-studio`、`SanHsien/video-spec-builder` 與 `SanHsien/AI-drama-pound` 之延伸落點。
   - **驗收標準（DoD）**：`docs/code-as-video-creative-patterns.md` 完成增補、引用路徑與授權說明正確，且 `python tools/verify_inbox.py` 與 `python tools/build_index.py --check` 皆 `[PASS]`。
