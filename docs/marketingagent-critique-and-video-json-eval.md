@@ -104,3 +104,7 @@
 - 真的有英文短片需求，而且能在隔離環境固定到 commit 安裝。
 
 在那之前，中文影片沿用既有流程，只採用上面的驗收組合。
+
+## 2026-12-29 落實
+
+影片技術檢查在 `SanHsien/video-autopilot-kit` 原本就有，不另外實作。理由與驗證見[落實結果](evidence/written-evals-implemented-20261229.md)。

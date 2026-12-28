@@ -308,3 +308,7 @@ Codync 的設計規格是公開的（`docs/reference/remote-relay.md`），並�
 - Grok Bot／Dots／Muse 的廠商與商業條款；
 - Codync 自身的安全審計狀態（`SECURITY.md` 未讀）；
 - 筆記所稱「Sol 6.1 額度耗盡實測」為筆記引述，本文未驗證。
+
+## 2026-12-29 落實
+
+重試或換執行者時附上前次失敗說明，已實作於 `SanHsien/agent-relay@8e9f952`；其餘項目不做。理由與驗證見[落實結果](evidence/written-evals-implemented-20261229.md)。

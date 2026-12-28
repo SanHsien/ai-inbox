@@ -117,6 +117,15 @@ class TestVisualQAMathAndPixelAudit(unittest.TestCase):
             self.assertEqual(outside["checkedCount"], 0)
 
 
+class TestExternalHost(unittest.TestCase):
+    def test_only_requests_that_leave_the_file_count(self) -> None:
+        for url in ("file:///C:/a.html", "data:text/css,a", "blob:null/1", "about:blank"):
+            self.assertIsNone(vqa.external_host(url), url)
+        for url, host in (("https://fonts.example/x.css", "fonts.example"), ("wss://s.example/", "s.example"),
+                          ("http://127.0.0.1:1/x", "127.0.0.1")):
+            self.assertEqual(vqa.external_host(url), host)
+
+
 @unittest.skipUnless(
     os.environ.get("AI_INBOX_BROWSER_TESTS") == "1",
     "Set AI_INBOX_BROWSER_TESTS=1 to run live Playwright visual QA checks",
@@ -169,6 +178,21 @@ class TestVisualQABrowserE2E(unittest.TestCase):
             for viewport in scrolled["viewports"]:
                 self.assertEqual(viewport["maxLayoutShiftPx"], 0)
                 self.assertTrue(viewport["passed"], viewport)
+
+    def test_offline_fails_on_any_external_request(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            page = Path(td) / "page.html"
+            head = "<!doctype html><meta charset='utf-8'><title>t</title><h1>標題</h1>"
+            page.write_text(head + "<img src='data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA='>", encoding="utf-8")
+            report = vqa.run_browser_visual_qa(str(page), Path(td) / "a", offline=True)
+            self.assertFalse([e for v in report["viewports"] for e in v["consoleErrors"]], report)
+            # .invalid 不會解析到任何主機，測試不會真的連出去
+            page.write_text(head + "<link rel='stylesheet' href='https://cdn.invalid/a.css'>", encoding="utf-8")
+            report = vqa.run_browser_visual_qa(str(page), Path(td) / "b", offline=True)
+            self.assertFalse(report["passed"])
+            self.assertIn("對外請求：cdn.invalid", report["viewports"][0]["consoleErrors"])
+            with self.assertRaises(ValueError):
+                vqa.run_browser_visual_qa("https://example.invalid/", Path(td) / "c", offline=True)
 
     def test_positive_and_negative_html_pages(self) -> None:
         with tempfile.TemporaryDirectory() as td:

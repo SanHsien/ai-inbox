@@ -63,3 +63,7 @@
 | `dean9703111/data-deidentification` 作為辦公文件（PDF／DOCX／XLSX）脫敏候選 | **按需使用（不搬運改寫）** | 全庫掃描未完整。先隔離試用合成資料，依[格式限制](https://github.com/dean9703111/data-deidentification/blob/a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13/README.md#L263-L272)覆核混合 PDF 的影像層、Excel 非文字欄及仍被引用的共用字串 |
 | `agent-safety-checks/tools/screen_privacy.py` 補 `+886-9xx` 台灣國際手機規則 | **已補丁（`0333402`）** | 合成實測已證明原規則漏遮 `+886-912-345-678`，已於 `SanHsien/agent-safety-checks@0333402` 補齊正則與單元測試並通過雙版本 Python 測試 |
 | `video-autopilot-kit` 吸收「`work/` 中間檔＋修改單」與 Windows 螢幕錄影隱私檢核 | **文件／設計借鏡（不整包搬運 `auto-edit-workspace`）** | `auto-edit-workspace` 綁定 `hyperframes@0.9.28` 且內含多份二進位模型與 macOS 腳本；只提取停點契約與結合本機 `screen_privacy.py`，並標註原作者林鼎淵（`MIT`／`CC BY 4.0`）出處 |
+
+## 2026-12-29 落實
+
+螢幕錄影隱私檢核已實作於 `SanHsien/video-autopilot-kit@0ceaf58`，銀行帳號遮蔽已補於 `SanHsien/health-bank-toolkit@639d913`。理由與驗證見[落實結果](evidence/written-evals-implemented-20261229.md)。

@@ -59,3 +59,7 @@
   - **已對齊**：本庫 `review_pipeline.py` 已落實「Antigravity 撰寫 → 獨立 `Codex` 審查」跨家族二審，並以內容雜湊追蹤審查狀態。
   - **可補強**：借鏡 `guard.py` 明確要求審查提示詞區分「觀察事實 vs 推論」並附「可證偽的最小本地測試命令」。
   - **不採納項**：不採納 `providers.py` 自動呼叫 `-a never` 免審批轉派、不採納未經授權即自動切換外部付費／跨 provider lane（違反全域派工規則「429 或額度問題不擅自跨 provider 換 lane」）。
+
+## 2026-12-29 落實
+
+輸出亂碼檢查已自行撰寫於 `SanHsien/agent-relay@8e9f952`；訓練程式稽核與授權關鍵字掃描不採用。理由與驗證見[落實結果](evidence/written-evals-implemented-20261229.md)。

@@ -385,6 +385,24 @@ tags:
         bad = {self.tmp / "r.md": "[a](missing.md)"}
         self.assertEqual(len(vi.check_links(bad)), 1)
 
+    def test_links_with_wrong_letter_case_are_reported(self):
+        # Windows 開得到、GitHub 上是死連結；Linux 上則直接判為不存在
+        page = bi.REPO_ROOT / "docs" / "x.md"
+        self.assertEqual(vi.check_links({page: "[a](../tools/build_index.py) [b](../docs/../README.md)"}), [])
+        for target in ("../tools/Build_Index.py", "../Tools/build_index.py", "../readme.md"):
+            with self.subTest(target=target):
+                self.assertEqual(len(vi.check_links({page: f"[a]({target})"})), 1)
+
+    def test_files_that_are_not_utf8_fail_the_scan(self):
+        with tempfile.TemporaryDirectory(dir=bi.REPO_ROOT) as tmp:
+            good, bad = Path(tmp) / "good.md", Path(tmp) / "bad.md"
+            good.write_text("中文", encoding="utf-8")
+            bad.write_bytes("中文".encode("cp950"))
+            self.assertEqual(vi.check_encoding({good: ""}), [])
+            errors = vi.check_encoding({bad: ""})
+            self.assertEqual(len(errors), 1)
+            self.assertIn("不是 UTF-8", errors[0])
+
     def test_cluster_role_max_length_and_catalog_coverage(self):
         n = make_note(self.tmp)
         n.meta["cluster_role"] = "這是一個超過十二個字元的過長角色名稱"

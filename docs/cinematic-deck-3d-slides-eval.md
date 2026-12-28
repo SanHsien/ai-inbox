@@ -74,3 +74,7 @@
 重新檢出上述固定版，只執行本機掃描器。verify_agent_skill_pack_safety.py --pack 分別掃描 plugins/cinematic-deck（13 檔）及 engine/tools（4 檔），均退出 0，無 FAIL、REVIEW 或未掃描檔。
 
 整個暫存工作樹退出 1，已掃 203、FAIL 1、REVIEW 4、未掃描 95。docs/v1.html:130 命中下載執行規則，片段中的 .exec 是正規表示式方法，僅憑同一行不能證明執行下載內容。三筆 REVIEW 為 art-src/ref/alishan 下 cypress、handcar、station 的 Markdown 標題，第四筆來自本機 git init 產生的 .git/hooks/pre-receive.sample，並非上游追蹤檔。這解釋本次計數，無法追溯舊掃描環境。SkillSpector scan --no-llm 整包退出 1（HIGH 51，DO_NOT_INSTALL）。維持不安裝、不執行，局部結果不適用於整包。
+
+## 2026-12-29 落實
+
+單檔離線檢查已自行撰寫為 `tools/verify_visual_qa.py --offline`。理由與驗證見[落實結果](evidence/written-evals-implemented-20261229.md)。

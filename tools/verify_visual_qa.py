@@ -7,12 +7,14 @@
   layer_pipeline.mjs check-contrast）。
 - 水平溢位（scrollWidth <= innerWidth）與 0px 版面位移穩態斷言借鏡
   kevintsai1202/immersive-web-skills（MIT）。
+- 單檔離線檢查（--offline）的觀念借鏡 romanticamaj/cinematic-deck（MIT）的 verify.py；
+  該套件整包沒通過安全掃描，沒有安裝或執行，這裡自行撰寫。
 - 本工具以 Python 標準函式庫 + 可選 Playwright 重新實作，零付費 API 依賴，
   CI 預設不強制要求瀏覽器（測試端以 AI_INBOX_BROWSER_TESTS=1 控制）。
 
 用法：
     python tools/verify_visual_qa.py <html_path_or_url> [--out-dir <dir>] [--json]
-    [--min-body-ratio 4.5] [--min-large-ratio 3.0] [--max-shift-px 0] [--click <locator> --stable <css>]
+    [--min-body-ratio 4.5] [--min-large-ratio 3.0] [--max-shift-px 0] [--offline] [--click <locator> --stable <css>]
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ import statistics
 import struct
 import sys
 import zlib
+from urllib.parse import urlsplit
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -325,6 +328,12 @@ _DOM_DIAGNOSTICS_JS = """(selector) => {
 }"""
 
 
+def external_host(url: str) -> str | None:
+    """請求會離開這個檔案時回傳目標主機；本機檔案與內嵌資源回傳 None。"""
+    parts = urlsplit(url)
+    return None if parts.scheme in ("file", "data", "blob", "about") else (parts.hostname or parts.scheme)
+
+
 def run_browser_visual_qa(
     target: str,
     out_dir: Path,
@@ -334,6 +343,7 @@ def run_browser_visual_qa(
     max_shift_px: float = 0.0,
     click_selector: str | None = None,
     stable_selector: str | None = None,
+    offline: bool = False,
     timeout_ms: int = 20000,
 ) -> dict[str, Any]:
     """啟動無頭 Chromium 執行四視口截圖、溢位、0px 穩態與像素對比度檢核。"""
@@ -347,6 +357,8 @@ def run_browser_visual_qa(
     if bool(click_selector) != bool(stable_selector):
         raise ValueError("--click 和 --stable 必須一起指定")
     url = _to_target_url(target)
+    if offline and external_host(url):
+        raise ValueError("--offline 只接受本機檔案")
     out_dir.mkdir(parents=True, exist_ok=True)
     vp_reports: list[dict[str, Any]] = []
     all_passed = True
@@ -363,6 +375,11 @@ def run_browser_visual_qa(
                 errors: list[str] = []
                 page.on("pageerror", lambda err: errors.append(str(err)))
                 page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+
+                if offline:
+                    page.on("request", lambda req: errors.append(f"對外請求：{external_host(req.url)}")
+                            if external_host(req.url) else None)
+                    page.on("websocket", lambda ws: errors.append(f"對外請求：{external_host(ws.url)}"))
 
                 response = page.goto(url, wait_until="load", timeout=timeout_ms)
                 if response is not None and response.status >= 400:
@@ -458,6 +475,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--max-shift-px", type=float, default=0.0, help="位置與尺寸差異上限（預設 0px）")
     ap.add_argument("--click", help="只在可信測試頁點擊一次此控制項")
     ap.add_argument("--stable", help="切換前後需維持位置與尺寸的 CSS 選擇器，搭配 --click")
+    ap.add_argument("--offline", action="store_true", help="單檔交付用：頁面發出任何對外請求就失敗（只接受本機檔案）")
     ap.add_argument("--json", action="store_true", dest="as_json", help="以 JSON 輸出完整報告")
     args = ap.parse_args(argv)
 
@@ -469,6 +487,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_shift_px=args.max_shift_px,
         click_selector=args.click,
         stable_selector=args.stable,
+        offline=args.offline,
     )
     if args.as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))

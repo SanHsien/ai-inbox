@@ -6,7 +6,7 @@ tools/verify_inbox.py
 2. 任務 ID 在全庫只定義一次、格式符合範本；被引用的 ID 都有定義。
 3. 筆記 status 與底下任務完成度一致。
 4. README.md 自動產生區塊與 notes/ 同步（等同 build_index.py --check）。
-5. README / notes / templates 內的相對連結都指向存在的檔案。
+5. README / notes / templates 內的相對連結都指向存在的檔案，大小寫也要一致。
 6. 沒有機密字串或無法公開解析的內部 Session 連結。
 7. 會提交的檔案不得出現私人稱謂（公開 repo 用面向公眾的措辭）。
 8. 會提交的檔案不得出現帶真實帳號的本機家目錄路徑（C:\\Users\\<帳號>、/Users/<帳號>、/home/<帳號>），
@@ -171,8 +171,24 @@ def check_idless_checkboxes(notes: list[bi.Note], texts: dict[Path, str]) -> lis
     return errors
 
 
+def wrong_case(base: Path, target: str, listing: dict[Path, set[str]]) -> str | None:
+    """連結的大小寫與實際檔名不同時回傳實際寫法。Windows 不分大小寫會放行，GitHub 上卻是死連結。"""
+    here = base
+    for part in Path(target).parts:
+        if part == "..":
+            here = here.parent
+            continue
+        if here not in listing:
+            listing[here] = {p.name for p in here.iterdir()} if here.is_dir() else set()
+        if part not in listing[here]:
+            return next((n for n in sorted(listing[here]) if n.lower() == part.lower()), None)
+        here = here / part
+    return None
+
+
 def check_links(texts: dict[Path, str]) -> list[str]:
     errors = []
+    listing: dict[Path, set[str]] = {}
     for path, text in texts.items():
         for _, line in bi.iter_outside_fences(text.split("\n")):
             stripped = re.sub(r"`[^`\n]+`", "", line)
@@ -180,6 +196,8 @@ def check_links(texts: dict[Path, str]) -> list[str]:
                 target = unquote(target.split("#", 1)[0].split("?", 1)[0])
                 if target and not (path.parent / target).exists():
                     errors.append(f"{rel(path)}: 連結目標不存在 {target}")
+                elif target and (actual := wrong_case(path.parent, target, listing)):
+                    errors.append(f"{rel(path)}: 連結大小寫與實際檔名不同 {target}（實際是 {actual}）")
     return errors
 
 
@@ -320,6 +338,17 @@ def check_catalog_doc(notes: list[bi.Note]) -> list[str]:
 CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
+def check_encoding(scan: dict[Path, str]) -> list[str]:
+    """tracked_texts 讀檔時略過解不開的位元組；被略過的內容等於沒做機密掃描，不能算通過。"""
+    errors = []
+    for path in scan:
+        try:
+            path.read_bytes().decode("utf-8")
+        except UnicodeDecodeError as exc:
+            errors.append(f"{rel(path)}: 不是 UTF-8（第 {exc.start} 個位元組解不開），機密掃描看不到完整內容")
+    return errors
+
+
 def check_control_chars(scan: dict[Path, str]) -> list[str]:
     errors = []
     for path, text in scan.items():
@@ -393,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
         *check_links(texts),
         *check_secrets(session_texts),  # 文件（含 Session 連結檢查）
         *check_secrets(scan, skip_labels=(SESSION_LINK_LABEL,)),  # 全部會提交的文字檔（docs/、assets/、tools/ 等）
+        *check_encoding(scan),
         *check_control_chars(scan),
         *check_self_references(scan),
         # tests/ 用假帳號當測試資料，不納入
