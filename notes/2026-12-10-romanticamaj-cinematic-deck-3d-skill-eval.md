@@ -83,7 +83,7 @@ tags:
     3. 彙整可獨立遷移至本機 HTML 簡報流程的 3 項檢查（Recap Slide 形狀 lint、Contact Sheet 五大差異審圖、離線單檔效能預算）至 `docs/cinematic-deck-3d-slides-eval.md`。
   - **驗收標準（DoD）**：完成 `docs/cinematic-deck-3d-slides-eval.md`，含固定 commit SHA、安檢摘要、分工對照表與可借鏡工程檢查，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-12
-  - **實作紀錄 / 證據**：docs/cinematic-deck-3d-slides-eval.md；固定 5d65edc07b3a1e2ea449d02d4630d390892fc738 唯讀檢閱 README、三份 references 與 verify/perf/e2e/lint/perf-budget 原始碼；build_index.py、verify_inbox.py 退出碼 0，tests.test_inbox 53 tests OK；未實測，僅唯讀檢閱：未安裝、未跑第三方腳本或安檢、未驗建置／離線請求／導覽／視覺／音訊／跨設備效能；既有掃描數字與第四筆 REVIEW 未獨立查證
+  - **實作紀錄 / 證據**：docs/cinematic-deck-3d-slides-eval.md；固定 5d65edc07b3a1e2ea449d02d4630d390892fc738 唯讀檢閱 README、三份 references 與 verify/perf/e2e/lint/perf-budget 原始碼；build_index.py、verify_inbox.py 退出碼 0，tests.test_inbox 53 tests OK；2026-12-28 重掃兩個子目錄與整包，第四筆 REVIEW 為本機 Git 範例 hook。整包未通過，不安裝，未做建置或跨設備實測。
 
 ## 補讀紀錄（2026-12-23）
 

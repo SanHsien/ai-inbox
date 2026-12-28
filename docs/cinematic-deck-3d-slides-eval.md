@@ -68,3 +68,9 @@
 - **靜態掃描通過或未命中不代表安全，不能排除惡意行為或憑證竊取。** 本次沒有完成整包安全審計或採納審批。
 - [README](https://github.com/romanticamaj/cinematic-deck/blob/5d65edc07b3a1e2ea449d02d4630d390892fc738/README.md)標示 MIT；後續搬運程式碼或素材須另查 LICENSE／NOTICE 與素材權利。本次只摘要模式。
 - 未驗證建置、離線請求、導覽、畫面、音訊、效能、Windows 相容性、手機或投影機；不能視為已安裝、已驗收或跨設備效能保證。
+
+## 2026-12-28 補驗
+
+重新檢出上述固定版，只執行本機掃描器。verify_agent_skill_pack_safety.py --pack 分別掃描 plugins/cinematic-deck（13 檔）及 engine/tools（4 檔），均退出 0，無 FAIL、REVIEW 或未掃描檔。
+
+整個暫存工作樹退出 1，已掃 203、FAIL 1、REVIEW 4、未掃描 95。docs/v1.html:130 命中下載執行規則，片段中的 .exec 是正規表示式方法，僅憑同一行不能證明執行下載內容。三筆 REVIEW 為 art-src/ref/alishan 下 cypress、handcar、station 的 Markdown 標題，第四筆來自本機 git init 產生的 .git/hooks/pre-receive.sample，並非上游追蹤檔。這解釋本次計數，無法追溯舊掃描環境。SkillSpector scan --no-llm 整包退出 1（HIGH 51，DO_NOT_INSTALL）。維持不安裝、不執行，局部結果不適用於整包。

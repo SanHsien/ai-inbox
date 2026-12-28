@@ -40,7 +40,7 @@
 | [`tools/verify_visual_qa.py`](../tools/verify_visual_qa.py) | 零 API 金鑰「實渲染前端視覺 QA 閘門」（Rendered Frontend Visual QA Gate） | [`tests/test_inbox.py`](../tests/test_inbox.py) |
 | [`tools/video_transcript.py`](../tools/video_transcript.py) | 影片逐字稿工具：yt-dlp 抓音訊 + faster-whisper 本機轉寫（支援 NVIDIA GPU 加速） | [`tests/test_video_transcript.py`](../tests/test_video_transcript.py) |
 
-## 2. 技術規範與實測報告（`docs/`，共 149 份）
+## 2. 技術規範與實測報告（`docs/`，共 150 份）
 
 | 文件路徑 | 主題 |
 | :--- | :--- |
@@ -112,6 +112,7 @@
 | [`docs/evidence/external-refs-check-2026-11.md`](./evidence/external-refs-check-2026-11.md) | T-20261108-06：2026-11 外部連結巡檢證據 |
 | [`docs/evidence/external-refs-check-2026-12.md`](./evidence/external-refs-check-2026-12.md) | 2026-12 外部連結巡檢證據 |
 | [`docs/evidence/relay-20261211-readonly-tasks.md`](./evidence/relay-20261211-readonly-tasks.md) | Relay 九項待辦唯讀交付證據 |
+| [`docs/evidence/task-audit-23-20261228.md`](./evidence/task-audit-23-20261228.md) | 23 篇筆記的任務覆核（2026-12-28） |
 | [`docs/evidence/windows-agent-ops-readonly-check.md`](./evidence/windows-agent-ops-readonly-check.md) | Windows Agent 維運唯讀檢查證據 |
 | [`docs/external-judge-audit.md`](./external-judge-audit.md) | AI Inbox 任務 DoD 外部裁判（External Judge）稽核報告 |
 | [`docs/fastmcp-scaffolding-eval.md`](./fastmcp-scaffolding-eval.md) | PrefectHQ/fastmcp 本機 Python MCP Server 腳手架評估與安全邊界規範 |

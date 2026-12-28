@@ -31,3 +31,13 @@
 `live_browser_actuation_enabled` 預設 false 為來源筆記記載，本次固定版設定檔未查證，維持不啟用。P2 發布與 P5 留言操作的授權／能力獨立；單則 Threads 歷史實證不能推成三平台批次已可用。貼文收益截圖是單帳號歷史快照，不保證收益。
 
 採納前仍需固定版全包雙重靜態安檢、外連與路徑人工覆核，另獲授權後才做假資料隔離實測。本次不安裝、不登入、不發布。
+
+## 2026-12-28 補驗
+
+以下取代 12 月 11 日表內的未查證狀態。對上述固定版完整暫存工作樹執行 SkillSpector scan --no-llm（退出 0，CAUTION）與 verify_agent_skill_pack_safety.py --pack（退出 0，274 檔、FAIL 0、REVIEW 4、未掃描 0）。README:163、references/comment-operations.md:110、workbench/app.js:56 都在禁止匯出或貼入憑證。另一筆是本機 Git 的 pre-receive.sample。這些結果不保證可安全安裝。
+
+核對 [固定版 scripts](https://github.com/Hao0321/claude-skill-social-post/tree/a4832ae06ed82e59d40e8859a086c21ec23512f9/social-post/scripts)：
+
+- social_intake_analysis.py:36–50、68、193–195 比對來源 caption_sha256，另重算證據檔 SHA-256 並檢查讀取前後檔案身分。只有 write 且沒有既有事件時才追加，另回傳 dry_run 或 already_recorded。這是分析事件的防重，不能推論遠端發文也防重。
+- comment_browser_cli.py:277–284 在 commit_or_preview 回傳非空 revision 後輸出 SUBMIT_CLAIM。comment_chrome_claim_bridge.mjs:935–938 要求恰好一筆收據。CLI 的 recovery-action 不寫入，但 recover-reconcile 支援寫入本機帳本，不能統稱為唯讀。
+- comment-capabilities.json:67、79 的實際欄名是 live_browser_actuation_enabled_by_default，值為 false。未啟用瀏覽器、未讀取登入資料、未送出留言。並行鎖、斷電耐久性與平台端結果未做動態驗證。

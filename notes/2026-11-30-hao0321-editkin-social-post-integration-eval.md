@@ -99,7 +99,7 @@ Editkin + Social Post                       1. Editkin (v0.32.0): 閉源安裝�
     4. 產出 `docs/social-post-skill-and-actuator-patterns.md`（引用非 legacy 筆記時須使用反引號路徑）。
   - **驗收標準（DoD）**：產出 `docs/social-post-skill-and-actuator-patterns.md`，附固定 commit SHA、安檢工具結果、三項確定性架構模式與證據邊界聲明，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-11
-  - **實作紀錄 / 證據**：docs/social-post-skill-and-actuator-patterns.md；依任務信改為唯讀檢閱；未跑雙重安檢；intake／actuator 指定原始碼不可讀，實作未查證；不安裝／發布；整批驗證見 docs/evidence/relay-20261211-readonly-tasks.md
+  - **實作紀錄 / 證據**：docs/social-post-skill-and-actuator-patterns.md；2026-12-28 補跑雙重靜態安檢並核對 intake、claim、recovery 與預設開關。未安裝或發布。
 
 ## 補讀紀錄（2026-12-23）
 
