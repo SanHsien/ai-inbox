@@ -130,8 +130,11 @@
 | [`SanHsien/claude-context-audit`](https://github.com/SanHsien/claude-context-audit)（2026-11-02 新建） | Claude Code 本機 context／token 稽核：工具裁剪建議、記憶壓縮遺失率、長對話 token 哨兵 hook、記憶索引健檢 | `tools/audit_agent_tool_pruning.py`、`audit_session_memory_compression.py`、`verify_session_token_sentinel.py`、`check_memory_index.py` 與對應 docs／templates、3 篇筆記 |
 | [`SanHsien/agent-safety-checks`](https://github.com/SanHsien/agent-safety-checks)（2026-11-14 新建） | agent 本機安全檢查關卡：第三方 Skill／MCP 採納前靜態審計、工具呼叫防火牆與單次審批收據、雲端持久化與憑證外洩稽核、OAuth 憑證檔安全審查、截圖／OCR 隱私檢查與規範 | `tools/verify_agent_skill_pack_safety.py`、`verify_tool_call_firewall.py`、`verify_cloud_persistence_audit.py`、`audit_oauth_credentials.py`、`screen_privacy.py` 與對應測試、`docs/multimodal-screen-privacy-spec.md` |
 | [`SanHsien/zhtw-vocab-guard`](https://github.com/SanHsien/zhtw-vocab-guard)（2026-11-19 新建） | 台灣繁體中文技術詞彙檢查器：大陸慣用技術詞與 OpenCC 二次退化詞的檢查／冪等修補，以及繁中 Fork 同步規範 | `tools/verify_zhtw_vocab.py`、`tests/test_verify_zhtw_vocab.py`、`docs/zhtw-fork-idempotent-sync-spec.md` |
+| [`SanHsien/frontend-visual-qa`](https://github.com/SanHsien/frontend-visual-qa)（2026-12-29 新建） | 零 API 金鑰實渲染前端視覺 QA 閘門（純 stdlib PNG 解碼、四視口、WCAG 對比度、`0px` 位移、`--offline` 檢查）與 Anti-AI-Slop 靜態檢測器 | `tools/verify_visual_qa.py`、`tools/verify_no_slop.py`、`assets/anti-slop-demo/`、`docs/anti-ai-slop-frontend.md`（本庫保留副本以相容歷史筆記連結） |
+| [`SanHsien/ai-video-workflow-advisor`](https://github.com/SanHsien/ai-video-workflow-advisor)（2026-12-29 新建） | 單檔離線 Clean-Room《AI 剪輯工作流選型診斷器》（96 種組合、6 條可達路線、嚴格 CSP、零外部請求） | `assets/ai-video-workflow-advisor/`、`tests/video_advisor.test.cjs`、`tests/test_video_advisor.py`（本庫保留副本以相容歷史筆記連結） |
+| [`SanHsien/video-transcript-cli`](https://github.com/SanHsien/video-transcript-cli)（2026-12-29 新建） | 本機影片下載（`yt-dlp`）與 CUDA/CPU `faster-whisper` 逐字稿轉寫 CLI，含依賴宣告檔與每月 `dependency-freshness` 檢查 | `tools/video_transcript.py`、`docs/video-transcript-howto.md`、`tests/test_video_transcript.py`（本庫保留副本供既有流程與歷史連結相容） |
 
-這些 repo 都保留了搬移檔案原本的 git 歷史；搬走的筆記與任務不再列入本 repo 的任務總表。
+上述前 6 個 repo 保留了搬移檔案原本的 git 歷史，搬走的筆記與任務不再列入本 repo 的任務總表；2026-12-29 獨立的 3 個工具 repo 則於本庫保留既有副本以相容歷史筆記連結與內部驗證，後續獨立開發於新 repo 進行。
 
 <!-- BEGIN GENERATED: catalog -->
 > 完整工具、技術規範、範本與互動資產清冊已拆分至 [`docs/CATALOG.md`](./docs/CATALOG.md)（歷史筆記與已結案任務見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
