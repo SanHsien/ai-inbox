@@ -133,8 +133,9 @@
 | [`SanHsien/frontend-visual-qa`](https://github.com/SanHsien/frontend-visual-qa)（2026-12-29 新建） | 零 API 金鑰實渲染前端視覺 QA 閘門（純 stdlib PNG 解碼、四視口、WCAG 對比度、`0px` 位移、`--offline` 檢查）與 Anti-AI-Slop 靜態檢測器 | `tools/verify_visual_qa.py`、`tools/verify_no_slop.py`、`assets/anti-slop-demo/`、`docs/anti-ai-slop-frontend.md`（本庫保留副本以相容歷史筆記連結） |
 | [`SanHsien/ai-video-workflow-advisor`](https://github.com/SanHsien/ai-video-workflow-advisor)（2026-12-29 新建） | 單檔離線 Clean-Room《AI 剪輯工作流選型診斷器》（96 種組合、6 條可達路線、嚴格 CSP、零外部請求） | `assets/ai-video-workflow-advisor/`、`tests/video_advisor.test.cjs`、`tests/test_video_advisor.py`（本庫保留副本以相容歷史筆記連結） |
 | [`SanHsien/video-transcript-cli`](https://github.com/SanHsien/video-transcript-cli)（2026-12-29 新建） | 本機影片下載（`yt-dlp`）與 CUDA/CPU `faster-whisper` 逐字稿轉寫 CLI，含依賴宣告檔與每月 `dependency-freshness` 檢查 | `tools/video_transcript.py`、`docs/video-transcript-howto.md`、`tests/test_video_transcript.py`（本庫保留副本供既有流程與歷史連結相容） |
+| [`SanHsien/fullstack-security-audit`](https://github.com/SanHsien/fullstack-security-audit)（2026-12-30 新建） | 零依賴純 Python 標準函式庫全端上線前資安與架構自檢 CLI（`.gitignore`、`.env.example`、Client Components、SQL RLS、Wrangler／`.dev.vars`）與 41 項雙向測試 | `tools/audit_fullstack_security.py`、`tests/test_audit_fullstack_security.py`、`docs/production-smoke-security-checklist.md`、`docs/blackbox-defense-verification-spec.md`、`templates/fullstack-website-builder-skill.md`（本庫保留副本以相容歷史筆記連結） |
 
-上述前 6 個 repo 保留了搬移檔案原本的 git 歷史，搬走的筆記與任務不再列入本 repo 的任務總表；2026-12-29 獨立的 3 個工具 repo 則於本庫保留既有副本以相容歷史筆記連結與內部驗證，後續獨立開發於新 repo 進行。
+上述前 6 個 repo 保留了搬移檔案原本的 git 歷史，搬走的筆記與任務不再列入本 repo 的任務總表；2026-12-29～12-30 獨立的 4 個工具 repo 則於本庫保留既有副本以相容歷史筆記連結與內部驗證，後續獨立開發於新 repo 進行。
 
 <!-- BEGIN GENERATED: catalog -->
 > 完整工具、技術規範、範本與互動資產清冊已拆分至 [`docs/CATALOG.md`](./docs/CATALOG.md)（歷史筆記與已結案任務見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
