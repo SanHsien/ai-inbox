@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 358 篇，最新在前）
+## 1. 全庫分析筆記索引（共 359 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](../notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](../notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | 🔴 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
 | 2026-12-31 | ⚪ | [15 個常見 UI/UX 名詞：給 AI 下設計指令的詞彙表、使用時機與無障礙補充](../notes/2026-12-31-yrrah9-15-uiux-terms-eval.md) | `ui-ux`, `design-vocabulary`, `accessibility` | 0 / 0 |
