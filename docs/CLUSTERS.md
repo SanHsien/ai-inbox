@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 351 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 352 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -105,6 +105,7 @@
 - CC12點新流程：[Boris 2026底ClaudeCode12點](../notes/2026-12-24-boris-cherny-claude-code-12-tips-eval.md)
 - 本機MCP辦公室：[本機MCP虛擬辦公室與輪詢坑](../notes/2026-12-24-kai-lee-local-mcp-ai-office-eval.md)
 - 標案平行評估案例：[AI分身小柳4案投標評估](../notes/2026-12-25-tonnylotus-bidding-eval-ai-employee-eval.md)
+- 語音桌面操控：[Opensky開源版Skydive](../notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md)
 
 **集群 2：Code-as-Video、視覺動效與 Generative UI**
 - 審美防線與字型排版：[Shipper 反 AI 罐頭設計](../notes/2026-10-17-shipper-epstein-md-anti-ai-slop.md)、[TasteSkill v2](../notes/2026-10-17-tasteskill-v2-anti-slop-frontend.md)

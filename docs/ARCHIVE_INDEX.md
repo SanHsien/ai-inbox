@@ -2,10 +2,11 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 351 篇，最新在前）
+## 1. 全庫分析筆記索引（共 352 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-31 | 🔴 | [凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](../notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
 | 2026-12-30 | ⚪ | [Will 保哥《Gemini 網頁版遠端電腦沙盒分析（gemini-sandbox-report）》評估：Debian 12 軟硬體規格、ASN 396178 代理出口與 VPN／VPS 替代邊界](../notes/2026-12-30-will-fans-gemini-web-sandbox-spec-eval.md) | `gemini-web`, `google-ai-pro`, `linux-sandbox` | 0 / 0 |
 | 2026-12-27 | ⚪ | [MeMo（Memory as a Model）論文查證：「RAG 危險了」的說法與實測成本](../notes/2026-12-27-whiteboardyy-memo-memory-as-a-model-vs-rag-eval.md) | `agent-memory`, `rag`, `paper-review` | 0 / 0 |
 | 2026-12-26 | 🟢 | [Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估：官方規格基準核對、原生音視閉環、carl-3d-ppt 與 MOV2RIG 安全掃描](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md) | `openai`, `gpt-6-3-astra`, `persistent-mode` | 2 / 2 |
