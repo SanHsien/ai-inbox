@@ -7,8 +7,8 @@ source_platform: "電腦王阿達 (達小編) ＋ GitHub 一手倉庫實查"
 author: "達小編（電腦王阿達）；Tom Huang (@tuturetom) / nexu-io"
 analyzed_at: "2026-12-06"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-06"
+written_by: "antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2027-01-01"
 source_review: full
 source_reviewed_at: "2026-12-06"
 source_images: 3
@@ -86,3 +86,33 @@ tags:
   - **驗收標準（DoD）**：完成 `docs/open-design-readonly-eval.md`（含檢閱 commit、安全掃描結果與架構取捨結論），並通過 `python tools/verify_inbox.py`。
   - **完成日期**：2026-12-09
   - **實作紀錄 / 證據**：docs/open-design-readonly-eval.md；SHA 7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5；安檢 exit 1 (13539 檔/155 FAIL/104 REVIEW/794 UNSCANNED)；待 build_index 與 verify_inbox 驗證
+
+---
+
+## 4. 補充：Fil 創作畫布（2027-01-01 併入）
+
+- **來源**：[Threads `@mengto`](https://www.threads.com/@mengto/post/Dhh0rrajM7y)（66 秒影片抽看 12 格；標示 41 則回覆，讀到 33 則，其餘平台沒有顯示）、[`MengTo/fil`](https://github.com/MengTo/fil)
+- **為何併入**：與 Open Design 一樣，都是能連接 Claude Code、Codex 的開源設計工作區，適合放在一起比較。
+
+**Fil 是什麼**：把提示詞、圖片、影片、3D 與網頁放在同一張畫布上，再交給不同 AI 模型製作。2027-01-01 查為 386 星、AGPL-3.0，建立於 2026-12-25，還很新。
+
+| 項目 | Open Design | Fil |
+| --- | --- | --- |
+| 強項 | 網頁、簡報與設計系統 | 圖片、影片、3D 與素材流程 |
+| 授權 | Apache-2.0 | AGPL-3.0；修改後提供他人使用，要依同一授權公開原始碼 |
+| 費用 | 依使用的 AI 工具而定 | 軟體免費，但要自備 API 金鑰並付費給各家模型商 |
+
+**貼文容易讓人誤會的地方**：
+
+- 「完全開源」不包含線上版的全部功能。官方說明寫明，本機版**沒有**團隊協作、留言、社群發文、自動化與網站代管。
+- 「API 按成本計價」不是免費。每次產生圖片、影片仍要付費。
+
+**安全設計**：
+
+- 只在自己的電腦上開啟，不應放到公開網路，因為它沒有登入功能。
+- 金鑰會加密保存，但能讀取同一使用者檔案的程式仍可能取得。
+- agent 連線前要先同意，預設每日花費上限為 5 美元。執行前會顯示預估費用，實際費用以模型商帳單為準。
+
+**留言補充**：多人追問怎麼記錄素材是由哪個 agent、哪段提示詞產生，以及哪個版本已核准，作者沒有回答。這也是同類工具最需要確認的地方。
+
+**處置**：不安裝，不新增任務。目前沒有需要付費製作的 3D 或影片素材；以上只讀官方文件，沒有執行或做完整安全掃描。

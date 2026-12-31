@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "李厂长来了 (@lichangzhanglaile)"
 analyzed_at: "2026-11-24"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374e-97de-7760-9cc4-e87eb827dc79"
-revised_at: "2026-12-23"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a2374e-97de-7760-9cc4-e87eb827dc79; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2027-01-01"
 source_review: full
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_images: 16
@@ -115,3 +115,43 @@ tags:
 - 畫面：示範用 Claude Cowork、模型選單為 Opus 5 Max、權限模式 Manual
 - 畫面：多數示範只拍到輸入提示詞與素材附件，抽看的畫面未見四個流程的完整產出成果，成效無畫面佐證
 - 畫面：「幫我讀」提示詞確為逐條讀完、不要摘要、輸出五列表格；片尾行動清單為 Gmail 先跑第一條、滿一週再加日曆、久未完成事項交給製作人助手
+
+---
+
+## 補充：一人公司的 5 部門圖解（2027-01-01 併入）
+
+- **來源**：[Threads `@0xscottchen`](https://www.threads.com/@0xscottchen/post/DhmO7BwH60f) 轉介 Greg Isenberg 的圖解（6 張圖全部看完；標示 59 則回覆，讀到 41 則，其餘平台沒有顯示）
+- **為何併入**：同樣把 AI 比喻成員工，並逐步放手。這組圖補上「哪些事一定要由人批准」。
+
+```text
+                         你：給回饋、決定做或不做
+                                   |
+      +-----------+-----------+----+------+-----------+
+      |           |           |           |           |
+    客服        內容        業務        研究        財務
+  (4 項工作)  (4 項工作)  (4 項工作)  (4 項工作)  (4 項工作)
+      |           |           |           |           |
+   批准退款   批准發布    批准方案     唯讀，     批准所有
+                         與價格      不必批准    動到錢的事
+```
+
+**值得採用的兩點**：
+
+1. **依後果決定誰批准，不是依部門。** 只讀資料可以放手；發布、報價、退款與付款要由人確認。
+2. **先全部檢查，做得穩定再少看。** 出錯代價越高，就檢查越久。圖中的滑桿位置是示意，作者也註明不是數據。
+
+**圖解沒有說清楚的地方**：
+
+- 業務代理會「追到對方回覆為止」，批准項目卻只有方案與價格。陌生信與後續追蹤也會影響信譽，應先核准內容、次數與停止條件。
+- 客服會自動回覆，批准項目卻只有退款。牽涉承諾、個資或客訴時，也應交給人。
+- 20 個方塊是 20 項工作，不代表一定要開 20 個 agent。每多一個就多一次交接。
+
+**留言中有用的提醒**：
+
+- 最難的是驗收；沒有寫下標準，自動化只會更快做錯。
+- 先讓一個 agent 跑順一條流程，再考慮增加。
+- 人會成為瓶頸，越做可能越忙；AI 也不能代替尋找真正的客戶需求。
+
+這組圖沒有收入、省下多少時間或錯誤率的資料，不能證明「一人加 20 個 agent」真的可行。
+
+**處置**：維持歸檔，不新增任務。依後果放行、付款與發布須經人同意，既有工作規則都已涵蓋。

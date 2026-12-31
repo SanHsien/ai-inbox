@@ -47,6 +47,7 @@ Anthropic 在〈The components of agent memory〉中揭露了三個不同模型�
 
 - **多專案記憶隔離（Projects Memory Isolation）**：在管理多個不同客戶或獨立儲存庫時，應在 Project 的 Memory 設定中關閉 `Use account memory`（或保持專案級規則獨立），防止全域個人偏好污染特定專案的嚴格規格。
 - **記憶定期重構（【二手轉述，待測】）**：Ruben Hassid 建議定期以「保留、修正、刪除」三分法清理長期記憶（文中舉例將 105 條記憶收斂至 26 條）；此數字與做法屬作者個人經驗之二手轉述，在本機環境列為待測參考，實務上以本機 `neat-freak` 事實對帳流程為準。
+- **Claude Code 記憶索引的讀取上限**：每次開場只讀 `MEMORY.md` 的前 200 行或 25KB，先到者為準（[官方文件](https://code.claude.com/docs/en/memory)，2027-01-01 查證）。索引每項一行、重要的放前面，細節移到主題檔；每次都必須遵守的規則放 `CLAUDE.md` 或 `AGENTS.md`。檢查指令與測試來源見[來源筆記](../notes/2026-11-22-bnext-claude-17-advanced-tips-memory-projects-prompts.md)。
 
 ---
 

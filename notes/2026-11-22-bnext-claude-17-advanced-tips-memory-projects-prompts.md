@@ -6,8 +6,8 @@ source_platform: "bnext.com.tw (數位時代)"
 author: "蘇柔瑋 (整理 Ruben Hassid 與 Anthropic 官方研究)"
 analyzed_at: "2026-11-22"
 analyzed_by: "antigravity"
-written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; codex/gpt-6.1-sol@01a21248-1b6a-7223-8678-a9a474c169fa"
-revised_at: "2026-11-30"
+written_by: "legacy/unknown@pre-review; claude/opus-5.5@e7344aab-d6b6-4fcb-961e-1304a5af6031; antigravity/gemini-4-argon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; codex/gpt-6.1-sol@01a20b8d-8bc2-7191-a7cc-7a104940ed47; codex/gpt-6.1-sol@01a21248-1b6a-7223-8678-a9a474c169fa; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2027-01-01"
 source_review: full
 source_images: 1
 source_replies: 0
@@ -84,3 +84,37 @@ tags:
     2. 寫成可選策略並附介面條件與官方網址：反覆受錯誤前提影響時，僅在支援編輯／分支的介面修改原提問；Chat／Cowork 新整合介面目前不支援較早節點分支，改整理已確認資訊另開對話。同步修正既有產出第 2 節流程與第 2.1 節策略表，不宣稱效果優於後續糾正；單一事實錯誤直接糾正；「10 行跨 Session 接手摘要」與「105→26 條記憶收斂」標為二手轉述、待測。
     3. 產出 `docs/agent-memory-and-prompting-best-practices.md`。
   - **驗收標準（DoD）**：產出 `docs/agent-memory-and-prompting-best-practices.md`，定義記憶收斂與對話修正規範；文件內記憶檔數只寫成案例觀察（不寫成因果規律）、編輯原提問寫成附適用條件的可選策略、二手建議標為待測，且 `python tools/verify_inbox.py` 驗證通過。
+
+---
+
+## 補充：`MEMORY.md` 超過 200 行會被切掉（2027-01-01 併入）
+
+- **來源**：[Facebook Claude Taiwan 社團貼文](https://www.facebook.com/groups/1224997379198346/permalink/1492998989064849/)（作者圖 1 張、留言附圖 1 張、17 則留言全部看完）
+- **為何併入**：本篇已談過精簡記憶，這則補上明確的讀取上限與檢查方法。
+
+**結論：說法正確。** [官方文件](https://code.claude.com/docs/en/memory)寫明，每次開場只讀 `MEMORY.md` 的前 200 行或 25KB，先到哪個就停在哪裡。後面的內容仍在檔案中，但開場時看不到。
+
+| 說法 | 查證結果 |
+| --- | --- |
+| 第 201 行以後沒有送出 | 與官方文件一致。作者在不同位置放暗號，再檢查實際送出的內容 |
+| 字數上限算「字」而不是 bytes | 作者以 2.1.83 版測得；官方只寫 25KB，本篇未重測。**保守作法是以 25KB 為準** |
+| `CLAUDE.md` 沒有 200 行上限 | 正確，但官方仍建議少於 200 行；超過 4 MiB 會整份略過 |
+
+貼文測試的是舊版。[新版說明](https://code.claude.com/docs/en/errors#memory-index-is-over-its-read-limit)指出，2.1.210 起寫入後若超過上限會顯示錯誤；較舊的版本會直接切掉，沒有提醒。
+
+**建議做法**：
+
+1. `MEMORY.md` 只當目錄，每項一行，寫清楚「什麼情況要讀哪個檔案」。
+2. 最重要的內容放在最前面。
+3. 詳細內容移到同資料夾的主題檔。
+4. 必須每次遵守的規則放 `CLAUDE.md` 或 `AGENTS.md`，不要只寫在記憶裡。
+
+**檢查指令（PowerShell，只讀取，不修改）**：
+
+```powershell
+Get-ChildItem "$HOME\.claude\projects\*\memory\MEMORY.md" | ForEach-Object { "$([IO.File]::ReadAllLines($_.FullName).Count) 行，$([math]::Round($_.Length / 1KB, 1)) KB，$($_.Directory.Parent.Name)" }
+```
+
+**本機檢查結果（2027-01-01）**：最大的一份是 140 行、約 22KB，沒有超過上限，但大小已接近 25KB。
+
+**處置**：不新增任務；操作規則已補進 [Agent 記憶最佳實踐](../docs/agent-memory-and-prompting-best-practices.md)。
