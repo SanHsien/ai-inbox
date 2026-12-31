@@ -135,8 +135,10 @@
 | [`SanHsien/video-transcript-cli`](https://github.com/SanHsien/video-transcript-cli)（2026-12-29 新建） | 本機影片下載（`yt-dlp`）與 CUDA/CPU `faster-whisper` 逐字稿轉寫 CLI，含依賴宣告檔與每月 `dependency-freshness` 檢查 | `tools/video_transcript.py`、`docs/video-transcript-howto.md`、`tests/test_video_transcript.py`（本庫保留副本供既有流程與歷史連結相容） |
 | [`SanHsien/fullstack-security-audit`](https://github.com/SanHsien/fullstack-security-audit)（2026-12-30 新建） | 零依賴純 Python 標準函式庫全端上線前資安與架構自檢 CLI（`.gitignore`、`.env.example`、Client Components、SQL RLS、Wrangler／`.dev.vars`）與 41 項雙向測試 | `tools/audit_fullstack_security.py`、`tests/test_audit_fullstack_security.py`、`docs/production-smoke-security-checklist.md`、`docs/blackbox-defense-verification-spec.md`、`templates/fullstack-website-builder-skill.md`（本庫保留副本以相容歷史筆記連結） |
 | [`SanHsien/surgical-diff-audit`](https://github.com/SanHsien/surgical-diff-audit)（2026-12-31 新建） | 零依賴純 Python 標準函式庫外科手術式 diff 與 Karpathy 規範機械硬化稽核 CLI（偵測未授權檔案變更、註解刪除與過度抽象）及 60 項雙向測試 | `tools/audit_surgical_diff.py`、`tests/test_audit_surgical_diff.py`、`docs/karpathy-rules-mechanical-hardening-spec.md`、`templates/karpathy-hardened-agents-md.md`（本庫保留副本以相容歷史筆記連結與既有測試） |
+| [`SanHsien/skills-context-budget`](https://github.com/SanHsien/skills-context-budget)（2026-12-31 新建） | 零依賴純 Python 標準函式庫 Agent Skills 上下文預算稽核 CLI、三層治理規範與輕量 Skill 範本（27 項單元與 CLI 測試） | `tools/audit_skills_context_budget.py`、`tests/test_audit_skills_context_budget.py`、`docs/agent-skills-curation-and-context-budget-spec.md`、`docs/codex-skills-agents-bootstrap-guide.md`、`templates/lightweight-skill-template.md`（本庫保留副本以相容歷史筆記連結與既有測試） |
+| [`SanHsien/artifact-html-renderer`](https://github.com/SanHsien/artifact-html-renderer)（2026-12-31 新建） | 零依賴純 Python 標準函式庫單檔自包含 HTML 工件確定性渲染器（嚴格 CSP、零外部資源）與 22 項編譯／安全測試 | `tools/render_artifact_html.py`、`tests/test_render_artifact_html.py`、`docs/visual-agent-artifacts-engineering-spec.md`（本庫保留副本以相容歷史筆記連結與既有測試） |
 
-上述前 6 個 repo 保留了搬移檔案原本的 git 歷史，搬走的筆記與任務不再列入本 repo 的任務總表；2026-12-29～12-31 獨立的 5 個工具 repo 則於本庫保留既有副本以相容歷史筆記連結與內部驗證，後續獨立開發於新 repo 進行。
+上述前 6 個 repo 保留了搬移檔案原本的 git 歷史，搬走的筆記與任務不再列入本 repo 的任務總表；2026-12-29～12-31 獨立的 7 個工具 repo 則於本庫保留既有副本以相容歷史筆記連結與內部驗證，後續獨立開發於新 repo 進行。
 
 <!-- BEGIN GENERATED: catalog -->
 > 完整工具、技術規範、範本與互動資產清冊已拆分至 [`docs/CATALOG.md`](./docs/CATALOG.md)（歷史筆記與已結案任務見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
