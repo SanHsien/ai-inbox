@@ -21,10 +21,10 @@ source_platform: "Threads (@leadgenman)"
 author: "Manthan Patel | Lead Gen Man (@leadgenman)"
 analyzed_at: "2026-12-18"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: partial
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2026-12-23"
+revised_at: "2026-12-31"
 source_reviewed_at: "2026-12-23"
 source_images: 1
 source_replies: 50
@@ -87,3 +87,38 @@ tags:
 - @eggqing0717 踩坑：用 ffmpeg + libass 燒直式字幕時，預設底部置中位置會壓到臉，需自行設定對齊與邊距；並要代理完成前先 ffprobe 檢查輸出
 - @amorover1119 指出高星 Skill 仍會因底層工具改 CLI 而失效，應看提交活躍度與失敗模式
 - 以上留言內容為個人說法，未另行查證。
+
+---
+
+## 補充：20 個 AI 影片工具清單（2026-12-31 併入）
+
+- **來源**：[Threads `@joyus22`](https://www.threads.com/@joyus22/post/DhksuOykSU4)（30 秒影片抽看 12 格；讀到作者續文 5 則與網友回覆 24 則）
+- **為何併入**：同樣是免費影片工具清單，`HyperFrames` 與 `Rea Video` 也重複。
+
+**清單不完整**：標題與影片都說有 20 個，影片還寫「20 個連結都在貼文裡」，但續文只有 **14 個連結**。其餘 6 個只出現在影片中：Three.js、Blender MCP、Papercraft、C++ 3D Styles、Manim、Animation Skills。
+
+### 本篇原本沒有的工具
+
+2026-12-31 以 GitHub API 查證；只核對公開資料，沒有安裝或試用。
+
+| 工具 | 用途 | 星數 | 授權與注意事項 |
+| --- | --- | --- | --- |
+| [Popost](https://github.com/PopostAI/popost) | 把熱門影片或圖文改成可編輯專案 | 13,968 | Apache-2.0 加自訂條款；對外提供服務需要商業授權。仿作也要留意原作版權 |
+| [Cinecode](https://github.com/sarpstar/cinecode) | 用程式製作短片 | 3,745 | MIT |
+| [Explainer Video](https://github.com/doorlessai/explainer-video) | 用 Three.js 製作解說動畫 | 8,189 | MIT；主打仿知名頻道風格，不應直接照抄 |
+| [Shorts Studio](https://github.com/fahniazz/shorts-studio-skills) | 3D 直式短片與逐字字幕 | 1,363 | MIT；使用 Remotion，另受其授權限制 |
+| [Line Art](https://github.com/JDhruv14/line-art-animation) | 會動的線條插畫 | 1,854 | MIT |
+| [Voicebox](https://github.com/jamiepine/voicebox) | 本機語音工作室，可複製聲音 | 64,196 | MIT；複製他人聲音前要取得同意 |
+| [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | 本機產生歌曲 | 8,923 | repo 為 Apache-2.0；模型權重與產出授權未另外查證 |
+| [Scarlet](https://github.com/Forward-Future/scarlet) | 用文字指令剪輯，可比較修改前後 | 2,274 | MIT；官方支援 macOS、Windows、Ubuntu |
+| [NeonClipping](https://github.com/iamajmeena/neonclipping) | 長片剪成有字幕的短片 | 3,936 | AGPL-3.0；提供 Windows 安裝檔，官方稱支援 52 種字幕語言 |
+
+ComfyUI、Remotion 與 FFmpeg 是既有的常用工具，不重複介紹。Remotion 對員工超過 3 人的營利組織[需要公司授權](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)，不能只寫「免費」。
+
+### 留言補充
+
+- 收藏 20 個工具不難，難的是讓腳本、配音、剪輯與縮圖每週都能穩定完成。
+- 有人用過 Remotion，仍覺得 AI 不太懂動態影片；沒有附案例。
+- 建議先輸出 30 秒測試，檢查字幕偏移與聲音不同步。
+
+**處置**：維持歸檔，不新增任務，也不整套安裝。日後真的需要剪口白影片時，優先評估 Scarlet；要把長片剪成短片時，再評估 NeonClipping 的繁中字幕品質與 AGPL 限制。

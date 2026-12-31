@@ -188,7 +188,7 @@ tags:
 
 | 來源 | 內容 | 讀取範圍 |
 | --- | --- | --- |
-| [Threads `@aadarshhx8`](https://www.threads.com/@aadarshhx8/post/DhmQ9mACkQK) | 自述花 30 天讓網站不像 AI 製作，推薦 Outclass、React Bits、Outclass Studio | 3 段影片各抽看 6 格；標示 12 則回覆，只顯示 5 則 |
+| [Threads `@aadarshhx8`](https://www.threads.com/@aadarshhx8/post/DhmQ9mACkQK) | 自述花 30 天讓網站不像 AI 製作，推薦 Outclass、React Bits、Outclass Studio | 3 段影片各抽看 12 格；標示 12 則回覆，展開後仍只顯示 5 則，其餘平台標示無法顯示 |
 | [Threads `@detailsdotso`](https://www.threads.com/@detailsdotso/post/DhmkJSjDLSl) | 5 種捲動效果，並推薦自家 Details MCP | 5 段影片各抽看 6 格；留言 4 則，含作者 1 則 |
 
 ### 6.1 可以直接用的觀念

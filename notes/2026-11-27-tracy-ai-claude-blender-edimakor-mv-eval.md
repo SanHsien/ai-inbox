@@ -119,7 +119,7 @@ short_title: "Claude+Blender控片教學"
 
 ## 5. 補充案例：先向 45 支教學學流程，再指揮 agent（2026-12-31 併入）
 
-- **來源**：[Threads `@kartersworld`](https://www.threads.com/@kartersworld/post/DhlLqwFpUXo)（1 段 5 秒影片；讀到 26 則回覆，含作者 7 則，貼文標示 28 則）
+- **來源**：[Threads `@kartersworld`](https://www.threads.com/@kartersworld/post/DhlLqwFpUXo)（1 段 5 秒影片；讀到 28 則回覆，含作者 7 則，貼文標示 31 則；已逐一打開回覆頁）
 - **為何併入**：與本篇是同一套做法，也就是先用 Blender 灰模決定動作與鏡頭，再交給影片模型重繪。它補上了本篇缺少的實際取捨。
 
 **作者怎麼做**：把 [45 支教學的播放清單](https://youtube.com/playlist?list=PLaBRvKn0cNko)交給 agent，整理成可重複使用的技能，並教自己流程與術語。作者說仍不會 Blender，但已能說清楚要改什麼。
@@ -138,6 +138,7 @@ short_title: "Claude+Blender控片教學"
 1. 灰模能引導動作與鏡頭，**不能保證**外形與場景一致。這支影片是另一個模型的單次展示，支持第 3 節「仍待驗證」的判斷。
 2. 不熟 3D 時，先學會流程與術語再下指令，比直接要求成品有用。這是作者與多位留言者的經驗，沒有對照測試。
 3. 教學要先篩選。播放清單標題顯示，其中有 Three.js、Unreal Engine、室內設計等不同主題，也有重複題材；留言也提醒 Blender 選單常變，舊教學可能過時。
-4. 作者沒有公開技能檔、提示詞、花費金額或 Blender 檔案，因此無法重現。
+4. 留言補充一個可行方向：讓 AI 直接寫 Blender 外掛，補上自己需要的操作按鈕；也能搭配 MediaPipe 之類的本機動作捕捉，用手機拍下自己的動作來帶動角色。這是留言者的建議，本篇沒有實測。
+5. 作者沒有公開技能檔、提示詞、花費金額或 Blender 檔案，因此無法重現。
 
 **處置**：維持歸檔，不新增任務。

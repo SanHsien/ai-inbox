@@ -6,6 +6,7 @@ source_platform: "Threads / YouTube / GitHub"
 author: "Lauren Tan (@poteto) / 轉載分享：MengShyue Tsai (@mengshyue.tsai)"
 analyzed_at: 2026-10-18
 analyzed_by: "Antigravity"
+written_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 status: done # pending | in-progress | done | archived
 cluster: "1"
 cluster_role: "工程紀律與設計審查"
@@ -21,7 +22,7 @@ tags:
   - engineering-guardrails
   - tdd-verification
   - agent-skills
-revised_at: "2026-12-19"
+revised_at: "2026-12-31"
 revised_by: "codex/gpt-6.1-sol@01a28cd4-3703-7003-b692-7b7a92ae08ba"
 ---
 
@@ -229,3 +230,27 @@ revised_by: "codex/gpt-6.1-sol@01a28cd4-3703-7003-b692-7b7a92ae08ba"
 - **模型路由與工程驗證**：
   - [雙軌模型分工：/model opusplan 與 /advisor](./2026-10-17-model-routing-opusplan-advisor.md) ｜ 關聯任務：`T-20261017-11`、`T-20261017-12`
 
+---
+
+## 補充：同作者較早的 Noodle（2026-12-31 併入）
+
+- **來源**：[Threads `@weihungtseng`](https://www.threads.com/@weihungtseng/post/DhnHuogE4Qx)（標示 36 則回覆，讀到 24 則，其餘平台沒有顯示）、[`poteto/noodle`](https://github.com/poteto/noodle)
+- **為何併入**：同一位作者，主題同樣是用技能管理 AI 開發流程。
+
+**Noodle 不是新作品。** 貼文說「工作流 SKILLS 出世了」，但 repo 建立於 2026-02-22，最後更新是 2026-03-19，已超過 9 個月沒有新提交。2026-12-31 查為 3,870 星、MIT、36 個未關閉的 issue／PR。留言也有人指出它很舊，貼文作者回覆不確定為何突然被討論。
+
+| 項目 | Noodle | pstack |
+| --- | --- | --- |
+| 形式 | Go 寫的排程與協作程式，搭配技能 | 外掛，內容以技能與原則為主 |
+| 狀態 | 3 月後沒有更新 | 較新，本篇前面已完成評估 |
+| 重疊內容 | `unslop`、`reflect`、對抗式審查等 | `unslop`、`reflect`、`interrogate` 等 |
+
+**留言中的新線索**：一張 2026-12-29 的 X 截圖顯示，poteto 說近期常用三個技能：
+
+- `/design-principles`：保存做決定時的長期原則。
+- `/project-goals`：定義整個專案與各部分怎樣才算成功。
+- `/empirical-research`：依原則研究新需求，再用實測驗證。
+
+截至 2026-12-31，在 Noodle 與 pstack 的技能目錄都找不到這三個名稱，因此只記錄觀念，不假定已公開。
+
+**處置**：不安裝 Noodle，不新增任務。需要這類流程時，以本篇已評估的 pstack 與既有的 [pstack 操作指南](../docs/pstack-agent-playbooks.md)為準。

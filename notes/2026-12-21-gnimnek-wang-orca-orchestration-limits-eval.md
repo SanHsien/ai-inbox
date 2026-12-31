@@ -9,7 +9,7 @@ source_platform: "Facebook (Claude Taiwan)"
 author: "Gnimnek Wang"
 analyzed_at: "2026-12-21"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: full
 source_reviewed_at: "2026-12-21"
 source_images: 1
@@ -27,6 +27,7 @@ tags:
   - strata
   - token-cost
   - facebook
+revised_at: "2026-12-31"
 ---
 
 # Gnimnek Wang《Orca 多 Agent 協作調度》評估
@@ -63,3 +64,44 @@ tags:
 ## 2. 歸檔決議
 
 - **維持 `archived`**：與本機既有 `agent-relay`／派工規範之核心結論一致——**多 Agent 協作的瓶頸在於交接契約、協調者成本與狀態對帳**，而非單純多開幾個介面。
+
+---
+
+## 3. 補充案例：時間花在哪裡（2026-12-31 併入）
+
+- **來源**：[Facebook Claude Taiwan 社團貼文](https://www.facebook.com/groups/1224997379198346/permalink/1493696172328464/)（1 張手機版 Orca 截圖，21 則留言全部讀完）
+- **為何併入**：同一個工具，也同樣在談 token 與協調成本。這篇補上具體的時間紀錄。
+
+貼文作者用 Orca 指揮多個模型，任務常要跑兩三個小時。請「總管」檢查原因後，得到以下紀錄：
+
+| 項目 | 作者貼出的紀錄 |
+| --- | --- |
+| 整套測試 | 跑一次 23 分鐘，原本還要連跑 3 次 |
+| 修改測試 | 約 1 小時；故意放回 25 種錯誤，確認仍抓得到 |
+| 獨立審查 | 約 40 分鐘 |
+| 不必要的叫醒 | 130 次中有 72 次來自派工產生的系統通知 |
+
+這些數字由作者的 agent 自行回報，沒有附原始紀錄。
+
+```text
+每次小改動
+   |
+   +-- 每次都跑整套測試 --> 改一次等 23 分鐘
+   |
+   +-- 先跑相關測試 --> 最後才跑整套 --> 等待時間較短，仍保留完整檢查
+```
+
+**可借鏡處**：
+
+1. 先記錄時間花在哪裡，再決定換模型或減少 agent。這個案例的瓶頸主要是測試與等待。
+2. 開發時先跑相關測試，合併前再跑整套。只有懷疑測試時好時壞時，才需要連跑多次。
+3. 通知要合併，沒有新工作就不要叫醒總管。
+4. 能獨立分開的工作才平行處理；互相等待的工作由一個主 agent 完成即可。
+5. 雜事改用較省的模型。作者已照此調整，但貼文沒有提供改善後的數據。
+
+**未採用的說法**：
+
+- 有人說 Orca 比原本多耗 15–20% token，沒有附量測方法。
+- 有人建議以 ChatGPT Dot 透過 MCP 接力，並附上[實驗 repo](https://github.com/xdxd-lab/Intelligent_Agent_Tusita)。該 repo 沒有標示授權，README 也寫明雲端部署尚未驗證；「不吃用量」則未查證，因此不採用。
+
+**處置**：維持歸檔，不新增任務。分級測試、合併通知與依風險派工，既有工作規則都已涵蓋。

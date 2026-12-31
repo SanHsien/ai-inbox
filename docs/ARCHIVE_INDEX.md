@@ -2,10 +2,12 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 354 篇，最新在前）
+## 1. 全庫分析筆記索引（共 356 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-31 | ⚪ | [15 個常見 UI/UX 名詞：給 AI 下設計指令的詞彙表、使用時機與無障礙補充](../notes/2026-12-31-yrrah9-15-uiux-terms-eval.md) | `ui-ux`, `design-vocabulary`, `accessibility` | 0 / 0 |
+| 2026-12-31 | 🔴 | [marketing-council 模擬行銷顧問會：固定安排反對者的決策技能、原文查證與可借鏡規則](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md) | `marketing-council`, `marketingskills`, `agent-skills` | 0 / 1 |
 | 2026-12-31 | ⚪ | [NVIDIA NOCA 電腦操控 Agent 研究框架：五項安全控制、Windows 限制與可借鏡處](../notes/2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md) | `nvidia`, `noca`, `openshell` | 0 / 0 |
 | 2026-12-31 | 🔴 | [凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](../notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
 | 2026-12-31 | 🔴 | [Andrei Saioc 的 Search Console＋Claude 關鍵字缺口檢查：可用步驟、修正版提示詞與外鏈違規風險](../notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | `seo`, `google-search-console`, `keyword-gap` | 0 / 1 |
