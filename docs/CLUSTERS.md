@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 359 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 360 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -282,6 +282,7 @@
 - Gemini雲端沙盒規格：[保哥Gemini網頁沙盒規格實測](../notes/2026-12-30-will-fans-gemini-web-sandbox-spec-eval.md)
 - 決策反方檢查：[模擬行銷顧問會](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md)
 - Playbook與寫入閘：[lihi軍師與spider-web](../notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md)
+- CPU生圖與安裝風險：[anima-cpu低記憶體生圖](../notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md)
 
 **集群 4：文獻研究、論文閱讀與全端工程實踐**
 - 學術論文閱讀與視覺分割：[5W1H / CQR / KSU](../notes/2026-10-17-academic-reading-framework.md)、[Meta SAM 3.1 視訊分割](../notes/2026-10-17-meta-sam-3-1-video-segmentation.md)、[PaperRead 論文雙語對照](../notes/2026-10-17-moonlight-bilingual-paper-reader.md)

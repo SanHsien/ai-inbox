@@ -60,10 +60,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 359 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 360 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](./notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](./notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](./notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | 🔴 | ⏳ 待獨立審查｜[SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
@@ -73,7 +74,6 @@
 | 2026-12-31 | 🔴 | ⏳ 待獨立審查｜[凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
 | 2026-12-31 | 🔴 | ⏳ 待獨立審查｜[Andrei Saioc 的 Search Console＋Claude 關鍵字缺口檢查：可用步驟、修正版提示詞與外鏈違規風險](./notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | `seo`, `google-search-console`, `keyword-gap` | 0 / 1 |
 | 2026-12-30 | ⚪ | [Will 保哥《Gemini 網頁版遠端電腦沙盒分析（gemini-sandbox-report）》評估：Debian 12 軟硬體規格、ASN 396178 代理出口與 VPN／VPS 替代邊界](./notes/2026-12-30-will-fans-gemini-web-sandbox-spec-eval.md) | `gemini-web`, `google-ai-pro`, `linux-sandbox` | 0 / 0 |
-| 2026-12-27 | ⚪ | [MeMo（Memory as a Model）論文查證：「RAG 危險了」的說法與實測成本](./notes/2026-12-27-whiteboardyy-memo-memory-as-a-model-vs-rag-eval.md) | `agent-memory`, `rag`, `paper-review` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -81,13 +81,13 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 359 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 360 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 128 |
 | 集群 2 | Code-as-Video、視覺動效與 Generative UI | 81 |
-| 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 119 |
+| 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 120 |
 | 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 31 |
 <!-- END GENERATED: clusters -->
 
