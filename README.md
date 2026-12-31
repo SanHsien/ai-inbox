@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 361 項任務：🔴 未做 4／🟡 進行中 0／🟢 已做 257／⚪ 不做 100
+> 共 361 項任務：🔴 未做 3／🟡 進行中 0／🟢 已做 258／⚪ 不做 100
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -48,10 +48,9 @@
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 | `T-20261231-01` | 🔴 未做 | 中 | 為 agent-desktop 加上危險按鈕的點擊前確認 | `SanHsien/agent-desktop`（既有 fork） | [2026-12-31-kevintsai-opensky-open-source-skydive-eval](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | 2026-12-31 |
 | `T-20270101-01` | 🔴 未做 | 中 | 在程式化影片規範加入音效對點與音量規則 | `C:\GitHub\code-as-video-studio` 的 `docs/cinetic-motion-dictionary.md` 與 `templates/video-studio-harness.md`；不新增 repo | [2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | 2027-01-01 |
-| `T-20270101-02` | 🔴 未做 | 中 | 測試並加入「文件與程式碼寫法衝突時怎麼辦」共用規則 | `C:\GitHub\agent-assets` 的 `rules/CORE.md` 與 `rules/GLOBAL_RULES.md`；不新增 repo | [2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval](./notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | 2027-01-01 |
 | `T-20261231-02` | 🔴 未做 | 低 | 用自有網站的搜尋資料試做一次關鍵字缺口檢查 | 維護者的網站（私有 repo）；匯出資料與結果都不放進本公開 repo | [2026-12-31-andreisaioc-search-console-keyword-gap-eval](./notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | 2026-12-31 |
 
-### 🟢 已做（257 項）與 ⚪ 不做（100 項）歷史紀錄
+### 🟢 已做（258 項）與 ⚪ 不做（100 項）歷史紀錄
 
 > 為避免 `README.md` 過度膨脹（耗費 Agent 讀取 token），已完成與已關閉任務明細已拆分至 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)。
 <!-- END GENERATED: tasks -->
@@ -67,7 +66,7 @@
 | :---: | :---: | :--- | :--- | :---: |
 | 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](./notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](./notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
-| 2027-01-01 | 🔴 | ⏳ 待獨立審查｜[過時的 CLAUDE.md／AGENTS.md 會壓過現有程式碼：320 次實驗、一句話修正與本機適用範圍](./notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | `agents-md`, `claude-md`, `coding-agents` | 0 / 1 |
+| 2027-01-01 | 🟢 | [過時的 CLAUDE.md／AGENTS.md 會壓過現有程式碼：320 次實驗、一句話修正與本機適用範圍](./notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | `agents-md`, `claude-md`, `coding-agents` | 1 / 1 |
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](./notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | ⚪ | [用 Muse 遙控 Google TV：Tailscale＋ADB 的做法、限制與安全風險](./notes/2027-01-01-muse-google-tv-remote-tailscale-adb-eval.md) | `muse`, `google-tv`, `android-tv` | 0 / 0 |
 | 2027-01-01 | 🔴 | ⏳ 待獨立審查｜[SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
