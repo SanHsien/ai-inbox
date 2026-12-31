@@ -59,3 +59,10 @@
   1. 嚴禁跑 `install.ps1`，改用釘選 commit 的隔離虛擬環境安裝。
   2. 先以 `--log-only` 試跑並確認 `NO_PROXY=127.0.0.1,localhost`，觀察延遲與誤報率。
   3. 正式啟用阻擋時須搭配自訂 Windows PowerShell `--plugin` 與 `--judge-fail-closed`（或降低 `--block-severity medium`）。
+
+## 2026-12-31 落實
+
+- **實作位置**：`SanHsien/agent-safety-checks@e556bf5`（`tools/verify_tool_call_firewall.py`、`tests/test_verify_tool_call_firewall.py`、`scripts/mutations.json`、`README.md`）。
+- **吸收內容**：借鏡本文第 4 節「未知外連 Host 檢查」原則（來源 `huggingface/safeagents`，Apache-2.0，純獨立實作、未安裝或複製上游程式碼），新增選配 `allowed_hosts`（未設時維持相容不啟用；支援 `ToolCallFirewall(..., allowed_hosts=...)` 與 `--verify-calls` JSON `"allowed_hosts"`），於消費審批收據前檢查 `run_command` 內 URL 與 `curl`／`wget`／`iwr`／`irm` 裸目標，阻擋未列白名單主機、userinfo 偽裝、反斜線、混淆整數／十六進位／八進位 IPv4 與變數插值（回 `UNKNOWN_OUTBOUND_HOST`，不回顯原始網址）；`*.domain` 採嚴格點邊界比對，`[::ffff:127.0.0.1]` 還原為 IPv4 比對。
+- **驗證結果**：Python 3.11.15 與 3.14.11 各 `391 tests OK (skipped=4)`（未設 `PYTHONUTF8`）；`scripts/mutation_check.py` 共 22 筆 `22/22 KILLED`、`0` 漏抓。
+- **不採用與能力限制**：未導入整套本機 proxy 或 `install.ps1`；靜態指令檢查無法攔截執行期組裝的網址、直譯器腳本內 HTTP 呼叫（如 `python -c "urllib..."`）或 DNS rebinding。「隔離被審 Agent reasoning」原則已由本庫 `review_pipeline.py` 的獨立 Codex 跨模型二審部分涵蓋，未另建 Judge proxy。

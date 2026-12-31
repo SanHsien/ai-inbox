@@ -65,3 +65,10 @@
 ### 4.1 職責邊界定案
 - **Ratchet 類指令字串 Hook**：僅定位為「**低延遲開發防呆提醒＋靜態規則 Linter**」，不可充當高安全等級隔離邊界。
 - **真正安全邊界**：仍須仰賴 **OS 層級沙盒（檔案系統與網路隔離）**、**平台原生 `permissions.deny`（於工具層而非字串層封鎖檔案存取）**，以及**確定性事後驗證（`verify_inbox.py` / 單元測試）**。
+
+## 2026-12-31 落實
+
+- **實作位置**：`SanHsien/agent-assets@b4ebb64`（`scripts/verify_repo.py`、`tests/test_verify_repo.py`、`ROADMAP.md`）。
+- **吸收內容**：借鏡本文第 3 節 `W103`（過時參照）概念（來源 `itsthecsguy/ratchet`，MIT，純獨立實作、未編譯或複製上游程式碼），於 `verify_repo.py` 新增 `check_stale_script_refs(root)`，檢查根目錄 `*.md`、`rules/*.md`、`docs/*.md`、`brain/*.md`、`handoffs/*.md` 中明確指向自身 repo 的 `python scripts/*.py` 與 `pwsh/powershell -File scripts/*.ps1` 呼叫目標是否存在；同時修正 `ROADMAP.md` 內已失效的 `scripts/openclaw` 參照（改指向 `.github/dependabot.yml`）。
+- **驗證結果**：`python -m unittest discover -s tests -v`（`Ran 328 tests in 257.022s`, `OK (skipped=2)`）、`python scripts/verify_repo.py`（`SSOT REPO VERIFY PASSED`）、`check_deployments.py` 與 `check_agent_scripts.py` 全數 `in-sync`、`git diff --check` exit `0`。
+- **不採用與能力限制**：未導入 Rust/POSIX Hook；跨 repo 提及行（`harness-guard`、`ai-inbox`、`agent-relay`、`repo-fleet-ops`、`C:\GitHub\`、其他 `SanHsien/<repo>`）刻意略過以降低誤報；`W102` 與 `W108` 未實作。
