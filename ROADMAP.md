@@ -20,12 +20,10 @@
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 剩餘 `partial` 筆記 | 找到原始貼文的新線索（作者帳號、轉貼、搜尋引擎收錄）、K-harness 重新公開、文首題圖恢復截取，或補齊影片畫面截圖與需登入之社群回覆 | 2026-12-23 已完成 8 篇來源找回與登入態留言／影格補讀（`6c6f5d5`、`d8b86bd`、`eb268bd`）；當時 `source_review: partial` 共 81 篇，涵蓋來源查無／404、跨域 iframe 阻擋、需登入留言區／隱藏回覆與未觀看介紹影片等情形。補讀完整來源或取得新線索後依 SOP 第 3 節改為 `full`（若要開工再按需送審），`verify_inbox.py` 通過（現行清單以 `rg -n "source_review: partial" notes/` 為準） | Claude Opus | [重審 SOP](docs/source-review-sop.md) 第 5 節、[本輪修正](REVIEW.md#18-三篇筆記-fix-道修正2026-11-25)、`6c6f5d5`、`d8b86bd`、`eb268bd` |
+| 剩餘 `partial` 筆記 | 找到原始貼文的新線索（作者帳號、轉貼、搜尋引擎收錄）、K-harness 重新公開、文首題圖恢復截取，或補齊影片畫面截圖與需登入之社群回覆 | 2026-12-23 已完成 8 篇來源找回與登入態留言／影格補讀（`6c6f5d5`、`d8b86bd`、`eb268bd`）；當時 `source_review: partial` 共 81 篇，涵蓋來源查無／404、跨域 iframe 阻擋、需登入留言區／隱藏回覆與未觀看介紹影片等情形。不整批補讀，只在某篇要開工或取得新線索時處理；補讀完整來源或取得新線索後依 SOP 第 3 節改為 `full`（若要開工再按需送審），`verify_inbox.py` 通過（現行清單以 `rg -n "source_review: partial" notes/` 為準） | Claude Opus | [重審 SOP](docs/source-review-sop.md) 第 5 節、[本輪修正](REVIEW.md#18-三篇筆記-fix-道修正2026-11-25)、`6c6f5d5`、`d8b86bd`、`eb268bd` |
 | Windows 常駐 Agent 人工設定與恢復驗收 | 維護者確定要部署，已確認既有排程 owner、登入前提與本機回復管道 | 基準階段的唯讀摘要、睡眠原值與 unknown 項釐清已於 2026-11-19 做完（工具原本讀不到睡眠值的錯已修）。剩下都要維護者在場：基準的 owner 核對、保存工作、本機回復方式；外網、鎖屏、登出、重啟、有界限觀察另需第二台裝置。分別記結果與限制，不以一次成功稱 24×7 穩定 | 維護者 | [維運規格](docs/windows-24x7-agent-ops-spec.md)的人工驗收表、[唯讀證據](docs/evidence/windows-agent-ops-readonly-check.md) 2026-11-19 一節 |
-| pii-guard 隔離動態驗證（採納條件） | 固定版本雙重靜態審計完成、SkillSpector 入口恢復，且另獲隔離實測授權 | 依評估第 8 節，只用一組假資料驗證 Windows ACL、離線／超時、Edit 與載入／既有 hook 相容性；遇停止條件即停，不改全域設定 | 維護者 | [唯讀評估](docs/pii-guard-readonly-assessment.md)（`T-20261115-17` 已於 2026-11-15 完成唯讀評估結案，裁決暫不採納） |
 | 重新確認 `av>=14,<17` 固定版本是否還需要 | `faster-whisper` 發布高於 1.2.1 的版本（2026-12-25 `pip index versions faster-whisper` 最新仍為 1.2.1） | 2026-11-27 已在乾淨 venv 以 `av` 19.0.2 實跑 `tools/video_transcript.py`：exit 0，執行期 patch 有效；未 patch 的 `decode_audio()` 仍報 `metadata_errors` 錯，故 pin 保留給直接使用 `faster-whisper` 的情境，說明已更新於 `docs/video-transcript-howto.md`。新版 `faster-whisper` 發布後，在乾淨 venv 不經 patch 直接呼叫 `decode_audio()`，通過就刪 pin 與 patch | Claude Sonnet | `2ce397d`、`docs/video-transcript-howto.md` 陷阱表；freshness 深掃報告（2026-10-28）「未處理／留意」 |
 | 新增依賴宣告檔時改用 dependency-freshness workflow | repo 新增 requirements／pyproject，或 `assets/inbox-band-mod` 補上 package.json | 加上含 `check_dependency_freshness` 的 workflow，並在同一 commit 刪掉 `.github/dependabot.yml:3` 的 `fleet-waiver`；`python -m fleet_ops audit`（repo-fleet-ops）該 repo freshness 欄不再是 `w` | Claude Sonnet | `.github/dependabot.yml:3`；freshness 深掃報告（2026-10-28） |
-| 編輯器匯出 JSON 轉驗證器輸入的轉換工具 | 維護者決定要讓 target-story 編輯器與驗證器串成一條流程 | 新工具把 `assets/target-story-editor` 的匯出餵進 `tools/verify_story_structure.py` 且 exit 0（至少一份編輯器匯出檔）、並有一個測試以固定匯出檔釘住輸出；`docs/target-story-generative-ui-spec.md` 第 3 節改寫並有測試對照 | 維護者 | 深掃報告（2026-10-26）缺陷 9 與「刻意不修」 |
 
 ## 刻意不做
 | 不做什麼 | 理由 | 什麼情況下重新考慮 |
@@ -35,6 +33,10 @@
 | 改工具的 emoji 輸出以相容 cp950 | 只影響本機非 UTF-8 終端，CI 為 UTF-8；本機以 `PYTHONUTF8=1` 即可 | 維護者要在非 UTF-8 終端日常執行這些工具 |
 | 為了讓稽核欄位變綠而加沒有保護作用的 workflow | 沒有依賴宣告檔，freshness 以 waiver 登記才是誠實表達 | 出現依賴宣告檔（見中期） |
 | 為 `verify_story_structure.py` 的非預期輸入型別加完整錯誤訊息 | 退出碼本來就是 1，只影響訊息 | 有人在自動化流程中依賴其錯誤訊息文字 |
+| pii-guard 隔離動態驗證 | [唯讀評估](docs/pii-guard-readonly-assessment.md)的裁決是暫不採納，不採納就不需要驗證（2026-12-31 決定） | 決定要採用 pii-guard；屆時依評估第 8 節只用假資料驗證 |
+| target-story 編輯器匯出檔轉成驗證器輸入 | 沒有人在用這條流程（2026-12-31 決定） | 實際要用編輯器產出、再交給 `tools/verify_story_structure.py` 檢查時 |
+| 把剩下的工具各自獨立成 repo，包括 `generate_dod_verifier.py` | 目前只有本 repo 的文件與測試引用；它依賴 `build_index`、`task_cli`，拆開後兩邊都要維護（2026-12-31 決定） | 有另一個 repo 真的要用它 |
+| 為單一技巧新建或 fork repo | 艦隊已有 123 個 repo，每個都要維護；新做法優先補進既有 repo（2026-12-31 決定） | 維護者指定，或有明確、會持續使用的需求 |
 
 ## 維護方式
 
