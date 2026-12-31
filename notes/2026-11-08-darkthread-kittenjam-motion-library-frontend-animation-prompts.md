@@ -6,6 +6,8 @@ source_platform: "Facebook (黑暗執行緒 @darkthread.net) / GitHub"
 author: "黑暗執行緒 (@darkthread.net) 轉介 / 原站策展 Hannah (@hannahchao)；#001–075 效果參考自 @ai_yunon_ai 與 @ai_tjb"
 analyzed_at: 2026-11-08
 analyzed_by: "Antigravity"
+written_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-31"
 status: archived
 cluster: "2"
 cluster_role: "前端動態與提示詞工程"
@@ -177,3 +179,45 @@ tags:
 2. **任務處置**：
    - 經評估，社群已具備完整靜態站點、中英雙語 JSON 萃取庫（`hevangel/motion-library-prompts`）與零依賴查詢工具（`yazelin`）。
    - 本機目前無需維護額外專用伺服器或鏡像，在需要前端動效設計時直接查閱本筆記與對應衍生倉庫即可（授權風險：內容源自原站，yazelin 倉庫無 LICENSE、hevangel 的 MIT 不代表原站內容可任意再利用，商用或轉載前先確認原作者授權；且原站前 75 種效果的名稱與描述另參考自 @ai_yunon_ai 與 @ai_tjb，出處不只一人），**歸檔備查（`status: archived`），不衍生獨立代碼任務**。
+
+---
+
+## 6. 補充：兩則「讓網站不像 AI 做的」貼文與付費素材庫（2026-12-31 併入）
+
+**為何併入**：兩則談的都是同一件事，也就是給 AI 具體的版面與動效參考，避免做出千篇一律的網站。它們與 Motion Library 屬於同類資源，適合放在一起比較。
+
+| 來源 | 內容 | 讀取範圍 |
+| --- | --- | --- |
+| [Threads `@aadarshhx8`](https://www.threads.com/@aadarshhx8/post/DhmQ9mACkQK) | 自述花 30 天讓網站不像 AI 製作，推薦 Outclass、React Bits、Outclass Studio | 3 段影片各抽看 6 格；標示 12 則回覆，只顯示 5 則 |
+| [Threads `@detailsdotso`](https://www.threads.com/@detailsdotso/post/DhmkJSjDLSl) | 5 種捲動效果，並推薦自家 Details MCP | 5 段影片各抽看 6 格；留言 4 則，含作者 1 則 |
+
+### 6.1 可以直接用的觀念
+
+1. **版面結構加一個記得住的互動**，不要每一區都放特效。
+2. 用具體名稱描述捲動效果，AI 較容易理解：
+
+| 效果 | 影片中的樣子 | 適合用途 |
+| --- | --- | --- |
+| 弧形卡片軌道 | 卡片沿弧線移動並微微旋轉 | 步驟、時程 |
+| 隨捲動顯示 | 卡片依序變亮，數字跟著增加 | 重點數據 |
+| 媒體放大 | 小圖隨捲動放大 | 作品展示 |
+| 固定捲動 | 標題停住，圖片從上方滑過 | 案例集 |
+| 視差捲動 | 背景與文字以不同速度移動 | 品牌故事 |
+
+3. **固定捲動要先測手機。** 兩則留言都關心手機表現，其中一則指出它最容易在手機上壞掉；作者沒有回答。另外要支援 `prefers-reduced-motion`，讓不想看動畫的人可以關閉。
+
+### 6.2 素材庫比較（2026-12-31 查官網）
+
+| 工具 | 內容 | 費用與限制 |
+| --- | --- | --- |
+| [React Bits](https://reactbits.dev/) | 240 個免費 React 動態元件 | [MIT 加 Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md)：可用在商業網站，但不能轉賣或重新散布元件 |
+| [Outclass Studio](https://studio.outclass.design/) | 444 個元件，其中 223 個免費 | 免費帳號每天複製一個，另有付費 Pro |
+| [Outclass](https://outclass.design/) | 由 AI 產生設計稿並貼進 Figma | 免費 1 個設計，之後每月 29 美元 |
+| [Details](https://www.details.so/mcp) | 3,800 多個網站互動參考 | MCP 只包含在付費方案 |
+
+### 6.3 說法查證與處置
+
+- `@detailsdotso` 是在推銷自家產品。`@aadarshhx8` 推薦的三項中有兩項屬於 Outclass，而 `outclass_design` 帳號也在留言宣傳特價；是否為合作貼文未查證。
+- 「AI 無法自行產生這些效果」沒有證據。這 5 種都是常見網頁效果，問題多半在需求沒有說清楚。
+- 「客戶說看起來很高級」與「12 分鐘完成主視覺」都是作者自述，沒有附網站或過程。
+- **不購買、不接 MCP、不新增任務。** 先用本篇的動效詞彙與既有的[反罐頭設計規範](../docs/anti-ai-slop-frontend.md)。需要 React 元件時再看 React Bits，並遵守授權。

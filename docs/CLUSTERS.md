@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 352 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 354 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -12,7 +12,7 @@
 - 桌面操控與代理身分：[GitHub Apps S2S代理人身分認證](../notes/2026-10-31-github-apps-server-to-server-copilot-agent-workload-identity.md)、[Vercel Labs agent-desktop無障礙樹操作](../notes/2026-11-01-vercel-labs-agent-desktop-accessibility-tree-computer-use.md)
 - 工程紀律與設計審查：[pstack 方法論與 TDD 驗證](../notes/2026-10-18-pstack-spacex-engineer-ai-coding-workflow.md)、[AI 接案確定性與價值報價工程](../notes/2026-10-26-ai-freelance-certainty-pricing-and-dod-spec.md)、[Karpathy 四大原則工程加固](../notes/2026-10-28-karpathy-claude-md-four-rules-engineering-hardening.md)、[Thorsten Ball 15 條 Agent 實戰哲學](../notes/2026-10-28-thorsten-ball-how-i-work-with-agents-2026.md)、[Google大象金魚模型EGM軟體設計審查](../notes/2026-11-02-google-elephant-goldfish-model-software-design-review.md)、[麥克風給Agent的8條防過度設計規約](../notes/2026-11-02-microphone-anti-overengineering-eight-agent-rules.md)、[Google Harness²雙層遞迴優化](../notes/2026-11-08-google-research-harness2-recursive-agent-harnessing.md)
 - 會話模式與節奏控制：[Claude-Work-Mode三態架構深挖](../notes/2026-11-08-dustin-gmat-danyuchn-claude-work-mode-session-modes.md)
-- Agent安全與沙盒隔離：[OpenMausBot沙盒與架構深挖](../notes/2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet.md)
+- Agent安全與沙盒隔離：[OpenMausBot沙盒與架構深挖](../notes/2026-11-08-otto-scope-openmausbot-local-vm-agent-fleet.md)、[NVIDIA NOCA安全控制](../notes/2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md)
 - Agent排程與額度管理：[ClaudeCode五小時額度自喚醒](../notes/2026-11-10-darkschen-claude-code-5-hour-limit-self-wakeup-loop.md)
 - Claude配額管理：[Duet申請送Resets](../notes/2026-11-12-austinlo49-claude-duet-resets-fable52.md)
 - 簡報工作流：[Claude Artifacts簡報](../notes/2026-11-13-hujiaxi-claude-code-artifacts-slides-canva-killer.md)
@@ -302,6 +302,7 @@
 - Threads演算法規則：[Meta Threads演算法拆解](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md)
 - 離線單檔工具：[ICD-10外傷快查離線案例](../notes/2026-12-25-lifehacker-weigang-icd10-trauma-atlas-eval.md)
 - 參數化記憶論文：[MeMo記憶模型與RAG](../notes/2026-12-27-whiteboardyy-memo-memory-as-a-model-vs-rag-eval.md)
+- 網站搜尋成效：[搜尋關鍵字缺口檢查](../notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md)
 
 ---
 

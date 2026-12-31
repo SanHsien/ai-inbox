@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 357 項任務：🔴 未做 1／🟡 進行中 0／🟢 已做 257／⚪ 不做 99
+> 共 358 項任務：🔴 未做 2／🟡 進行中 0／🟢 已做 257／⚪ 不做 99
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -47,6 +47,7 @@
 | 任務 ID | 狀態 | 優先級 | 待辦事項摘要 | 目標專案 / 範圍 | 來源分析文章 | 建立日期 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 | `T-20261231-01` | 🔴 未做 | 中 | 為 agent-desktop 加上危險按鈕的點擊前確認 | `SanHsien/agent-desktop`（既有 fork） | [2026-12-31-kevintsai-opensky-open-source-skydive-eval](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | 2026-12-31 |
+| `T-20261231-02` | 🔴 未做 | 低 | 用自有網站的搜尋資料試做一次關鍵字缺口檢查 | 維護者的網站（私有 repo）；匯出資料與結果都不放進本公開 repo | [2026-12-31-andreisaioc-search-console-keyword-gap-eval](./notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | 2026-12-31 |
 
 ### 🟢 已做（257 項）與 ⚪ 不做（99 項）歷史紀錄
 
@@ -58,11 +59,13 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 352 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 354 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2026-12-31 | ⚪ | [NVIDIA NOCA 電腦操控 Agent 研究框架：五項安全控制、Windows 限制與可借鏡處](./notes/2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md) | `nvidia`, `noca`, `openshell` | 0 / 0 |
 | 2026-12-31 | 🔴 | ⏳ 待獨立審查｜[凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
+| 2026-12-31 | 🔴 | ⏳ 待獨立審查｜[Andrei Saioc 的 Search Console＋Claude 關鍵字缺口檢查：可用步驟、修正版提示詞與外鏈違規風險](./notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | `seo`, `google-search-console`, `keyword-gap` | 0 / 1 |
 | 2026-12-30 | ⚪ | [Will 保哥《Gemini 網頁版遠端電腦沙盒分析（gemini-sandbox-report）》評估：Debian 12 軟硬體規格、ASN 396178 代理出口與 VPN／VPS 替代邊界](./notes/2026-12-30-will-fans-gemini-web-sandbox-spec-eval.md) | `gemini-web`, `google-ai-pro`, `linux-sandbox` | 0 / 0 |
 | 2026-12-27 | ⚪ | [MeMo（Memory as a Model）論文查證：「RAG 危險了」的說法與實測成本](./notes/2026-12-27-whiteboardyy-memo-memory-as-a-model-vs-rag-eval.md) | `agent-memory`, `rag`, `paper-review` | 0 / 0 |
 | 2026-12-26 | 🟢 | [Woshipm 三篇 GPT-6.3 Astra 實測與思辨評估：官方規格基準核對、原生音視閉環、carl-3d-ppt 與 MOV2RIG 安全掃描](./notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md) | `openai`, `gpt-6-3-astra`, `persistent-mode` | 2 / 2 |
@@ -70,8 +73,6 @@
 | 2026-12-26 | ⚪ | [維護者實測紀錄：Muse 兩段式提示詞手搓「九宮格分鏡提示詞＋拼圖切割批次 ZIP／高清工具站」評估](./notes/2026-12-26-maintainer-muse-9grid-prompt-splitter-eval.md) | `muse-bot`, `meta-muse`, `nine-grid` | 0 / 0 |
 | 2026-12-26 | 🟢 | [凱文大叔《voice-advisor》中文破音字配音把關技能評估：Whisper 強制對齊聲學評分、安全掃描與實測邊界](./notes/2026-12-26-kevintsai-voice-advisor-polyphone-tts-eval.md) | `tts`, `polyphone`, `zh-tw` | 1 / 1 |
 | 2026-12-26 | ⚪ | [凱文大叔《immersive-web-skills》沉浸式網頁技能包評估：純文件安全掃描、捲動防禦閘門與視覺風格落差](./notes/2026-12-26-kevintsai-immersive-web-skills-eval.md) | `immersive-web`, `gsap`, `scrolltrigger` | 0 / 0 |
-| 2026-12-26 | 🟢 | [凱文大叔 8 則 AI 剪輯 Reels 彙整：轉場紀律、12 種程式化片頭原理與 25 種 VFX 預覽（含待辦 T-20261226-02）](./notes/2026-12-26-kevintsai-8-ai-editing-reels-12-intros-eval.md) | `video-editing`, `remotion`, `code-as-video` | 1 / 1 |
-| 2026-12-26 | 🟢 | [Google Gemini DemoLab（google-gemini/demolab）評估：4 大官方 Demo 技能拆解、安全掃描、Nano Banana 3 官方定價與混裝衝突警示](./notes/2026-12-26-google-gemini-demolab-4-skills-eval.md) | `google-gemini`, `demolab`, `agent-skills` | 1 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -79,14 +80,14 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 352 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 354 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
-| 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 127 |
+| 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 128 |
 | 集群 2 | Code-as-Video、視覺動效與 Generative UI | 80 |
 | 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 117 |
-| 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 28 |
+| 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 29 |
 <!-- END GENERATED: clusters -->
 
 - **多 Agent 派工與驗收閉環（Phase 1–4 已完成）**：實作集中於 **[SanHsien/agent-relay](https://github.com/SanHsien/agent-relay)**（[SPEC.md](https://github.com/SanHsien/agent-relay/blob/main/SPEC.md)），完整四階段路線圖與歷史回顧見 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md) 及 [Phase 4 計畫](./notes/2026-10-21-agent-relay-pipeline-phase4.md)。

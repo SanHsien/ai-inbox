@@ -6,8 +6,8 @@ source_platform: "YouTube (@Tracy_AI-Channel)"
 author: "Tracy AI小妹"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8"
-revised_at: "2026-12-04"
+written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2026-12-31"
 source_review: full
 source_reviewed_at: "2026-11-27"
 source_images: 11
@@ -114,3 +114,30 @@ short_title: "Claude+Blender控片教學"
   - **驗收標準（DoD）**：`docs/3d-gui-agent-control-bridge.md` 完成增補，且執行 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：
   - **實作紀錄 / 證據**：
+
+---
+
+## 5. 補充案例：先向 45 支教學學流程，再指揮 agent（2026-12-31 併入）
+
+- **來源**：[Threads `@kartersworld`](https://www.threads.com/@kartersworld/post/DhlLqwFpUXo)（1 段 5 秒影片；讀到 26 則回覆，含作者 7 則，貼文標示 28 則）
+- **為何併入**：與本篇是同一套做法，也就是先用 Blender 灰模決定動作與鏡頭，再交給影片模型重繪。它補上了本篇缺少的實際取捨。
+
+**作者怎麼做**：把 [45 支教學的播放清單](https://youtube.com/playlist?list=PLaBRvKn0cNko)交給 agent，整理成可重複使用的技能，並教自己流程與術語。作者說仍不會 Blender，但已能說清楚要改什麼。
+
+**影片畫面**：上半是 Blender 灰模（老鷹飛越森林與城市），下半是 Seedance 重繪的夜景。抽看的 6 格中，飛行方向與翅膀姿勢大致跟著灰模，但前兩格的老鷹輪廓模糊，城市位置與大小也和灰模不同。
+
+**後來的轉折**：貼文標題寫了 Magnific，但作者在留言表示不滿意 AI 生成結果，也覺得 Seedance 花費太高，已改為全部在 Blender 完成。
+
+```text
+灰模 --> 影片模型重繪：畫面華麗，但細節會跑掉，重試要花錢
+灰模 --> 直接在 Blender 完成：可控制，但模型、材質、燈光都要做完
+```
+
+**對本篇的影響**：
+
+1. 灰模能引導動作與鏡頭，**不能保證**外形與場景一致。這支影片是另一個模型的單次展示，支持第 3 節「仍待驗證」的判斷。
+2. 不熟 3D 時，先學會流程與術語再下指令，比直接要求成品有用。這是作者與多位留言者的經驗，沒有對照測試。
+3. 教學要先篩選。播放清單標題顯示，其中有 Three.js、Unreal Engine、室內設計等不同主題，也有重複題材；留言也提醒 Blender 選單常變，舊教學可能過時。
+4. 作者沒有公開技能檔、提示詞、花費金額或 Blender 檔案，因此無法重現。
+
+**處置**：維持歸檔，不新增任務。
