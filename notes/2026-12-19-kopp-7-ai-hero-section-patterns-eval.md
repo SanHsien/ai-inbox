@@ -9,10 +9,10 @@ source_platform: "Threads (@kopp)"
 author: "Kopp | Webdesigner (@kopp)"
 analyzed_at: "2026-12-19"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
 source_review: full
 revised_by: "claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2026-12-23"
+revised_at: "2027-01-01"
 source_reviewed_at: "2026-12-23"
 source_images: 7
 source_replies: 9
@@ -66,3 +66,24 @@ tags:
 - 範圍：以登入狀態補讀留言，累計讀到 9 則／平台顯示 9。
 - 影響：不影響原結論。
 - 沒有新的實質資訊。
+
+---
+
+## 補充：7 個可參考的產品首頁（2027-01-01 併入）
+
+- **來源**：[Threads `@ksparth12`](https://www.threads.com/@ksparth12/post/DhnZGVYpeyv)（24 秒影片，抽看 12 格；標示 2 則回覆，只看到作者的補充）
+- **為何併入**：同樣是首頁設計參考。原篇談動態手法，這則補上**怎麼集中視覺重點**。
+
+| 網站 | 可學的重點 |
+| --- | --- |
+| [Ranky](https://ranky.dev) | 深色背景只用一種亮色光線 |
+| [Linear](https://linear.app) | 文字安靜，直接展示產品畫面 |
+| [Stripe](https://stripe.com) | 一條彩色線條搭配大量留白 |
+| [Raycast](https://raycast.com) | 一個強烈圖像，加一句清楚承諾 |
+| [Vercel](https://vercel.com) | 幾乎只用黑白 |
+| [Family](https://family.co) | 活潑角色配上整齊版面 |
+| [Resend](https://resend.com) | 襯線標題搭配一個 3D 物件 |
+
+共同點是**每頁只有一個視覺主角**。影片中 7 個有 5 個以深色為主，都是科技產品，不應直接套到所有行業。
+
+**處置**：維持歸檔，不新增任務。

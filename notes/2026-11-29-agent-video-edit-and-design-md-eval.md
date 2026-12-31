@@ -7,8 +7,8 @@ source_platform: "LINE 歷史筆記 / GitHub"
 author: "社群分享（browser-use / VoltAgent / OpenBMB）"
 analyzed_at: "2026-11-29"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1"
-revised_at: "2026-12-23"
+written_by: "antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; antigravity/gemini-4-carbon@a0879aa5-b724-462f-85af-927f1df4b5f1; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2027-01-01"
 source_review: partial
 source_reviewed_at: "2026-11-29"
 source_images: 0
@@ -83,3 +83,27 @@ short_title: "video-use與DESIGN.md"
   - **驗收標準（DoD）**：產出 `docs/video-use-and-design-md-eval.md`，完整包含檢閱版本與檔案清單、`video-use` 外部轉寫依賴／資料流／成本與 Windows 11 評估、`huashu-design` 必做安全掃描結果（含工具、範圍、未掃描項目與人工檢閱限制）、倉庫授權 vs 第三方品牌素材權利邊界及自製合規 `DESIGN.md` 範本結構，且 `python tools/verify_inbox.py` 通過。
   - **完成日期**：2026-12-07
   - **實作紀錄 / 證據**：產出 docs/video-use-and-design-md-eval.md（含 video-use/awesome-design-md/huashu-design 固定 SHA 檢閱、ElevenLabs 轉寫與成本分析、huashu-design verify_agent_skill_pack_safety.py EXIT=2 安檢結果、MIT vs 第三方品牌素材權利邊界與自製合規 DESIGN.md 範本）；verify_inbox.py 通過
+
+---
+
+## 4. 補充：DESIGN.md 來源與設計工具更新（2027-01-01 併入）
+
+- **來源**：[Threads `@shushant_lakhyani`](https://www.threads.com/@shushant_lakhyani/post/DhnSFmxBC8m)（12 秒影片，抽看 12 格）、[Threads `@dannystuart`](https://www.threads.com/@dannystuart/post/DhngX3ajCtF)（12 秒影片，抽看 12 格）；兩則的可見回覆都已讀完，沒有實測
+- **為何併入**：第一則介紹的就是本篇評估過的 `awesome-design-md`，第二則列出同類資源。
+
+| 資源 | 用途 | 2027-01-01 查證 |
+| --- | --- | --- |
+| [getdesign.md](https://getdesign.md)（[`awesome-design-md`](https://github.com/VoltAgent/awesome-design-md)） | 知名網站風格的 DESIGN.md | MIT、149,796 星；免費檔案之外，另賣 Pro 方案 |
+| [Refero Styles](https://styles.refero.design) | 可搜尋的 DESIGN.md 風格庫 | 網站標示超過 2,000 種，仍是測試版 |
+| [DialKit](https://dialkit.dev) | 在網頁上用滑桿調整動畫、間距與顏色 | [MIT](https://github.com/joshpuckett/dialkit)、1,574 星 |
+| [UI Skills](https://www.ui-skills.com) | 給 agent 用的介面設計技能目錄 | [MIT](https://github.com/ibelick/ui-skills)、12,814 星；收錄的技能來自不同作者，要逐一檢查 |
+| [Bencho](https://bencho.dev) | React 互動元件 | 部分免費，其餘付費 |
+| [Vanta Supply](https://vanta.supply) | 動態背景與視覺素材 | 需加入會員，另有付費方案 |
+
+**怎麼用**：
+
+1. 先看 2～3 個風格，再寫自己的 DESIGN.md。**不要直接套用某個品牌**，商標、字型與圖片的權利不在 MIT 授權內。
+2. DESIGN.md 能改善一致性，但不會自動做出好設計。內容、排版與手機版仍要人檢查。
+3. DialKit 最值得日後試用：AI 做出初版後，人可以直接拉滑桿，不必反覆用文字說「再慢一點」。
+
+**處置**：維持已完成，不安裝，不新增任務。有前端專案需要調整動畫時再試 DialKit。

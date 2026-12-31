@@ -7,8 +7,8 @@ author: "偉騰 (@wayturn_)"
 github_repo: "https://github.com/morluto/rea"
 analyzed_at: 2026-10-19
 analyzed_by: "Antigravity"
-written_by: "codex/gpt-6.2-sol@01a28394-0746-7e12-bcb1-52e55f324f03"
-revised_at: 2026-12-17
+written_by: "codex/gpt-6.2-sol@01a28394-0746-7e12-bcb1-52e55f324f03; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
+revised_at: "2027-01-01"
 status: done # pending | in-progress | done | archived
 cluster: "3"
 cluster_role: "逆向工程與軟體封裝"
@@ -234,3 +234,29 @@ tags:
 - **多 Agent 協同與派工**：
   - [AI 共同大腦全景規劃](./2026-10-19-ai-shared-brain-multi-agent-architecture.md) ｜ 關聯任務：`T-20261019-07`、`T-20261019-08`
   - [Crossroad A2A 跨機器寄信協議](./2026-10-19-crossroad-a2a-agent-mail-relay.md) ｜ 關聯任務：`T-20261019-01`、`T-20261019-02`
+
+---
+
+## 補充：不拆程式也能研究產品（2027-01-01 併入）
+
+- **來源**：[Threads `@caokun260`](https://www.threads.com/@caokun260/post/DhbhbxwGBpb) 整理 Greg Isenberg 的教材（10 張圖全部看完；讀到 15 則回覆，沒有實測內容。Greg Isenberg 的原文未查證）
+- **為何併入**：教材以 REA 為例，但主張多數問題**不需要用到 REA**，正好補上本篇的使用時機。
+
+| 深度 | 看什麼 | 何時用 |
+| --- | --- | --- |
+| 1. 看 | 網站、定價、廣告、評價、說明文件 | 每次都從這裡開始 |
+| 2. 用 | 以真實付費顧客身分操作 | 想知道功能怎麼一步步運作 |
+| 3. 拆 | 用 REA 打開程式檔案 | 前兩層答不出來才考慮；教材沒有教這層 |
+
+**值得採用的做法**：
+
+1. 一次只研究一個功能，不要求「複製整個 App」。
+2. 每項發現標成**看到的、推斷的或未知的**，並附來源。
+3. 研究與製作分成兩個對話。第一個只寫功能規格，第二個只看規格製作，不接觸原產品。
+4. 不複製程式碼、文字、圖示或設計；不用假帳號，也不繞過付費牆。
+
+第 3 點與本 repo 的 [Clean-Room 流程](../docs/reverse-engineering-pipeline-spec.md)一致。它能降低抄到原始碼的風險，但**不保證沒有法律問題**，專利、商標與服務條款仍要另外確認。
+
+教材引用的「不用 REA 也能重建」只是單次測試。REA 在 2027-01-01 查為 518,111 星；星數只代表受到關注，不代表效果。
+
+**處置**：不新增任務，既有流程已包含證據分級與兩段式製作。

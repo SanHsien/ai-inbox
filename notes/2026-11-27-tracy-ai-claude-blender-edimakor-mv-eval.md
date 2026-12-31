@@ -7,7 +7,7 @@ author: "Tracy AI小妹"
 analyzed_at: "2026-11-27"
 analyzed_by: "antigravity"
 written_by: "antigravity/gemini-4-hydrogen@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-carbon@ac6a8875-15e0-4f9f-ad0a-058d7b01bba9; antigravity/gemini-4-hydrogen@a0879aa5-b724-462f-85af-927f1df4b5f1; codex/gpt-6.2-sol@01a23d51-21b1-7552-95e1-b7158d98d2bb; antigravity/gemini-4-hydrogen@bf2136b4-170a-45d0-ae7b-bfc15ce8cad8; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2026-12-31"
+revised_at: "2027-01-01"
 source_review: full
 source_reviewed_at: "2026-11-27"
 source_images: 11
@@ -142,3 +142,35 @@ short_title: "Claude+Blender控片教學"
 5. 作者沒有公開技能檔、提示詞、花費金額或 Blender 檔案，因此無法重現。
 
 **處置**：維持歸檔，不新增任務。
+
+---
+
+## 6. 補充案例：完全用程式做出 10 秒曼哈頓（2027-01-01 併入）
+
+- **來源**：[Threads `@prithvivinay2010`](https://www.threads.com/@prithvivinay2010/post/DhmXSvkHSIX)（10 秒影片抽看 12 格、圖片 2 張；標示 32 則回覆，讀到 30 則，其餘平台沒有顯示）、[`cinematic-city-blender`](https://github.com/Prithvi-Web/cinematic-city-blender)（MIT，2027-01-01 查為 800 星）
+- **為何併入**：前面兩個案例用灰模引導影片模型，這個案例則全程留在 Blender，並公開程式、技能與 15 章教學。
+
+**實際成本**（官方數字，未重現）：
+
+| 項目 | 數字 |
+| --- | --- |
+| 影片 | 10 秒、240 格、8K |
+| AI | 21 個 Claude agent，約 670 萬 tokens |
+| 算圖 | MacBook Air M5，17.5 小時 |
+| 較小的示範 | 單張雪村 31 分鐘、港口 23 分鐘，各用 1 個 agent |
+
+**這不是原創構圖。** 官方文件寫明，城市配置與鏡頭是重現 [Abrar Ahmed 的《CINEMATIC CITY》](https://www.youtube.com/watch?v=4nPSwmwsa7g)，部分招牌文字也相同。留言有人批評抄襲。MIT 只涵蓋這個 repo 的程式碼，不代表取得原作品的權利。
+
+**值得採用的做法**：
+
+```text
+灰色方塊 --> 鏡頭與光線正確 --> 加細節 --> 原尺寸檢查 --> 先看第一格 --> 整夜算圖
+```
+
+1. **鏡頭與光線先對，再加細節。** 順序反了，細節會白做。
+2. **整夜算圖前，先打開第一張成品。** 他們因此在 11 分鐘後發現材質遺失，沒有浪費一整晚。
+3. **用原尺寸分區檢查，不只看縮圖。** 4 個審查 agent 在一張 8K 畫面中找到 50 個問題。
+
+**限制**：官方只在 macOS 測試，Windows 使用者要另讀說明。專案需要 Blender 5.3 以上，完整場景下載為 1.2 GB。
+
+**處置**：維持歸檔，不安裝，不新增任務。要試也應先從單張畫面開始，並先通過技能安全檢查。
