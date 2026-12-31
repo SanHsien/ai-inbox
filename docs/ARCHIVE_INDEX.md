@@ -10,7 +10,7 @@
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](../notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | 🔴 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
 | 2026-12-31 | ⚪ | [15 個常見 UI/UX 名詞：給 AI 下設計指令的詞彙表、使用時機與無障礙補充](../notes/2026-12-31-yrrah9-15-uiux-terms-eval.md) | `ui-ux`, `design-vocabulary`, `accessibility` | 0 / 0 |
-| 2026-12-31 | 🔴 | [marketing-council 模擬行銷顧問會：固定安排反對者的決策技能、原文查證與可借鏡規則](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md) | `marketing-council`, `marketingskills`, `agent-skills` | 0 / 1 |
+| 2026-12-31 | 🟢 | [marketing-council 模擬行銷顧問會：固定安排反對者的決策技能、原文查證與可借鏡規則](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md) | `marketing-council`, `marketingskills`, `agent-skills` | 1 / 1 |
 | 2026-12-31 | ⚪ | [NVIDIA NOCA 電腦操控 Agent 研究框架：五項安全控制、Windows 限制與可借鏡處](../notes/2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md) | `nvidia`, `noca`, `openshell` | 0 / 0 |
 | 2026-12-31 | 🔴 | [凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](../notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
 | 2026-12-31 | 🔴 | [Andrei Saioc 的 Search Console＋Claude 關鍵字缺口檢查：可用步驟、修正版提示詞與外鏈違規風險](../notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | `seo`, `google-search-console`, `keyword-gap` | 0 / 1 |
@@ -366,7 +366,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 257 項）
+## 2. 已做任務明細（Done，共 258 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -627,6 +627,7 @@
 | `T-20261227-08` | 2026-12-27 | 提煉離線單檔 HTML 防呆／JSON 單向匯入、互動教材與九宮格切圖邊界原則，分別合併至 `html-anything`、`agent-skill-lecture-builder` 與 `sticker-forge` 規格文件 | 三座目標 repo 通用原則合併並通過各自驗證閘門與遠端 CI/CodeQL：SanHsien/html-anything@0c7be7f2a、SanHsien/agent-skill-lecture-builder@80dea9b、SanHsien/sticker-forge@e26fa8d（零未授權程式碼搬運）。 | [2026-12-25-lifehacker-momo-catlendar-workstation-eval](../notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) |
 | `T-20261227-09` | 2026-12-27 | 彙整 4 篇 LINE 整合封存筆記之四路線選型矩陣與 Webhook 防線檢查清單至 `docs/line-summary-mcp-readonly-eval.md` 並對照 `line-desktop-mcp`／`gpt-ai-assistant` | docs/line-summary-mcp-readonly-eval.md 增補四路線選型矩陣與 6 項 Webhook 防線（87046c4 修正 webhookEventId 去重與 isRedelivery 說明）；核實 gpt-ai-assistant 已具備驗簽與去重；SanHsien/line-desktop-mcp@936e84b 新增 docs/LINE_INTEGRATION_SECURITY_NOTES.md（遠端 CI/CodeQL success）。 | [2026-12-26-chixun-muse-line-webhook-longpoll-eval](../notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) |
 | `T-20261227-10` | 2026-12-27 | 將 Meta 2026-12 Threads 官方推薦規則與防封號半自動草稿紅線合併至 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis` | [SanHsien/claude-skill-social-post@3db12e4](https://github.com/SanHsien/claude-skill-social-post/blob/3db12e4/docs/THREADS_2026_12_GUARDRAILS.md) 區分 Meta 官方指引與社群假設，僅產生草稿，由維護者審閱及發布。[SanHsien/social-ai-scraper-analysis@1f1c605](https://github.com/SanHsien/social-ai-scraper-analysis/blob/1f1c605/docs/THREADS_INTERACTION_METRICS_NOTES.md) 補充離線報表的回覆品質判讀，不改評分公式，不提供自動回文。兩庫 CI 與 CodeQL 均通過。 | [2026-12-09-poonce-meta-threads-algorithm-replies-eval](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) |
+| `T-20261231-03` | 2027-01-01 | 為 business-diagnosis 加上反對者與可驗證的結論 | 技能已更新並推送到私有 repo（commit b881eb3e，CI 通過），共用技能庫已同步，靜態安全檢查 0 項失敗。同一個虛構的早餐店記帳 App 案例，新舊版各跑一次：新版標出「沒有客戶證據」、指定反方、列出最危險的前提與能分出對錯的證據，並附 7 天實驗的成敗門檻；舊版沒有這些標示與判斷依據。兩版都指出「討厭記帳不代表會買」，改善在證據與驗證方式。只比較一個案例、每版一次。本篇由未參與撰寫的 Claude 新對話審查通過。 | [2026-12-31-vincentyeh-marketing-council-skill-eval](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md) |
 
 ## 3. 不做 / 已關閉任務明細（Archived，共 99 項）
 

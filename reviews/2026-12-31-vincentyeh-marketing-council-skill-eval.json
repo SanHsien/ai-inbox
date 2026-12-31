@@ -1,0 +1,22 @@
+{
+ "note": "2026-12-31-vincentyeh-marketing-council-skill-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2027-01-01",
+   "reviewer": "claude/opus-5.6@d5f86529-4d56-412c-8d77-f2cc647cc0ee",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "438b3790628f8ddf9b351c150293cae22ac9615027722fe6dca3a491b19b04b8",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 0,
+   "report": "reviews/reports/2026-12-31-vincentyeh-marketing-council-skill-eval/2027-01-01-01-review-claude.md"
+  }
+ ]
+}
