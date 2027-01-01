@@ -6,8 +6,8 @@ source_platform: "youtube"
 author: "NiceKate AI (kate人不错)"
 analyzed_at: "2026-11-20"
 analyzed_by: "antigravity"
-written_by: "legacy/unknown@pre-review; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133; claude/opus-5.6@60104a30-0ffe-4da1-8878-9a1360d7af5b"
-revised_at: "2027-01-02"
+written_by: "legacy/unknown@pre-review; codex/unknown@01a27418-35b5-7e10-a999-ea6151f01133"
+revised_at: "2026-12-14"
 source_review: full
 source_images: 0
 source_replies: 0
@@ -78,35 +78,3 @@ tags:
   - **驗收標準（DoD）**：產出 `docs/code-as-video-creative-patterns.md`，包含具體可執行的分鏡模板，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-11-22
   - **實作紀錄 / 證據**：已產出 docs/code-as-video-creative-patterns.md，完整解構 NiceKate AI 10 款案例之「高反差電影敘事」與「精密科普動態」雙流派結構，制定五步分鏡規格（Timeline FSM、反差/科學公式、確定性物理規則、程式化運鏡與 HUD、渲染引擎約束）及兩套可直接執行的分鏡 Prompt 模板；通過 python tools/verify_inbox.py 驗證。
-
----
-
-## 4. 補充案例：號稱純程式碼的海洋紀錄片（2027-01-02 併入）
-
-- **來源**：[Threads `@thesocialalpha_`](https://www.threads.com/@thesocialalpha_/post/DhnLApngIOr)（20 秒影片，抽看畫面並聽寫旁白；標示 133 則回覆；第二次查證載入 103 則，其餘平台沒有顯示）
-- **作者說法**：用 Opus 5.6、Three.js 與 Python 製作，「純程式碼，從旁白到音效全部開源」。
-- **畫面**：珊瑚礁、小丑魚、沙丁魚群與鯊魚、鬼蝠魟、水母、座頭鯨，配英文旁白，接近自然紀錄片的質感。
-
-**找不到公開的原始碼，影片怎麼做的也無法確認。** 原本寫「作者沒有回答」是錯的：第一次只載入約 40 則，漏掉了作者的回覆。
-
-| 作者在留言中的說法 | 實際查到的 |
-| --- | --- |
-| 技能檔在個人簡介的連結 | 簡介連到 [Linktree](https://linktr.ee/thesocialalpha)，裡面沒有 GitHub 或這支影片的專案；製作影片的項目是付費商品 |
-| 貼文已經給了完整流程 | 貼文只有工具名稱，沒有步驟、提示詞或程式碼 |
-| 配音用的是 GitHub 上的免費替代方案，不是 ElevenLabs | 沒有說是哪一個專案 |
-
-最接近的商品是 [AI Video Editing System](https://socialalpha.gumroad.com/l/ai-video-editing-system)，售價 67 美元，說明寫著**需要 Higgsfield 帳號**（AI 影像生成服務）。商品頁沒有提到這支海洋影片或 Three.js，所以不能證明影片是用它做的；但付費商品不等於開源。
-
-「全部開源」也可能只是指「用到的工具是開源的」，這是推測，作者沒有說明。作者在 [X 的同一則貼文](https://x.com/thesocialalpha_/status/2138919154501697703)也有人要 GitHub，查看時沒有回覆。
-
-多位網友認為是影片生成模型做的，但同樣沒有證據。
-
-| 網友提供的線索 | 能不能當證據 |
-| --- | --- |
-| 有人列出完整工具：Three.js 與 GLSL 畫面、numpy／scipy 算魚群路徑與聲音、PyAV 組成影片 | 不能。發文者不是作者，也沒有附程式或成品，但可當作這類做法的工具參考 |
-| 有人說鯊魚穿過魚群後消失，所以是 AI 生成 | 不能。抽格看到鯊魚游進強光後看不清楚，兩種做法都可能出現 |
-| `meta.ai` 說明流程並估計用了 10～25 萬 token | 不能。那是自動回覆，不是作者說明 |
-
-**可以學的判斷方式**：看到「純程式碼」或「開源」，先找原始碼、能執行的網頁或製作過程。三樣都沒有，就只當成畫面參考，不拿來證明模型能力。
-
-**處置**：不新增任務，也不購買。等作者公開原始碼再重新評估。
