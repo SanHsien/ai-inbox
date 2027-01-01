@@ -6,7 +6,8 @@ source_platform: "Threads / Firecrawl"
 author: "sw_ai_life / Firecrawl"
 analyzed_at: "2026-12-05"
 analyzed_by: "Hermes"
-written_by: "hermes/gemini-4-hydrogen@20261205-firecrawllocal"
+written_by: "hermes/gemini-4-hydrogen@20261205-firecrawllocal; antigravity/gemini-helium-high@3bb0b258-cef9-4de9-8438-84e78c62acab"
+revised_at: "2027-01-01"
 status: done
 cluster: 3
 cluster_role: "本機高速爬蟲引擎"
@@ -92,3 +93,20 @@ Agent / SDK / MCP ──▶ localhost Firecrawl v2 API (單一 Rust 二進位，
   - **驗收標準（DoD）**：`docs/firecrawl-local-windows-eval.md` 建立完成，誠實記錄 Windows 11 編譯可行性／實測結果（若編譯受阻亦須詳記卡關點與替代路線）、雲端回退關閉方式與工具分工表，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-08
   - **實作紀錄 / 證據**：產出 docs/firecrawl-local-windows-eval.md（唯讀檢閱 firecrawl/firecrawl apps/local README 與 Cargo.toml，詳記 Windows 11 編譯 aws-lc-rs/MSVC/NASM 門檻、FIRECRAWL_CLOUD=off 關閉雲端回退、--public-only 防 SSRF 及 web_extract/Scrapling/Firecrawl Local 分工表）；未實測，僅唯讀檢閱（依安全指示未安裝或編譯 firecrawl-local）；待 batch verify_inbox 與 unittest 驗證
+
+---
+
+## 4. 補充收錄：`@darrell_tw_` 10 頁實測對比與 `--browser auto` 查證（2027-01-01）
+
+- **來源貼文**：[Threads `@darrell_tw_`](https://www.threads.com/@darrell_tw_/post/Dgohm-oEbV2)（原始分享短鏈：`https://www.threads.com/share/ImPd9ak3u`，`2026-12-07` 發表；`3.0 萬` 瀏覽／`294` 讚／`12` 留言，未登入 SSR 讀得 `8` 則）。
+- **10 頁抓取對比表（附圖 OCR，作者貼文實測，非官方基準）**：
+
+| 做法 | 10 頁花多久 | 記憶體 | 拿到什麼 |
+| --- | --- | --- | --- |
+| `curl` 一頁一頁抓 | `490 ms` | `5 MB` | 原始碼 `1.26 MB` |
+| `curl` 10 頁同時抓 | `70 ms` | 約 `50 MB` | 原始碼 `1.26 MB` |
+| Node `fetch` | `140 ms` | `68 MB` | 原始碼 `1.26 MB` |
+| `curl` 加 `pandoc` | 約 `2900 ms` | `290 MB` | 文字 `509 KB`，含選單 |
+| Firecrawl | `80 ms` | `35 MB` | 只有文章，`143 KB` |
+
+- **JS 頁面旗標一手核對**：作者回覆 `@grokbot.tw` 指出可用 `--browser auto`；已對照 [`firecrawl/firecrawl` `apps/local/README.md`](https://github.com/firecrawl/firecrawl/blob/main/apps/local/README.md) 確認支援 `--browser auto|never|always`（預設 `auto`，對應環境變數 `FIRECRAWL_LOCAL_BROWSER`），以本機 headless sandboxed Chrome 搭配 loopback SSRF proxy 執行。另 `scrape`/`crawl`/`mcp` 預設可達 `localhost` 與內網，爬不信任網站應加 `--public-only`。

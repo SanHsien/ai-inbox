@@ -6,8 +6,8 @@ source_platform: "Threads (@daily_insight_10min) / Substack (Dan Koe)"
 author: "Daily Insight (育斌, @daily_insight_10min，原 @insight.log_by_yubin) / Dan Koe"
 analyzed_at: 2026-10-31
 analyzed_by: "Antigravity"
-written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c"
-revised_at: 2026-12-17
+written_by: "codex/gpt-6.2-sol@01a2819b-b529-7e82-83ba-9f53498acf9c; antigravity/gemini-helium-high@3bb0b258-cef9-4de9-8438-84e78c62acab"
+revised_at: "2027-01-01"
 status: archived
 cluster: "3"
 cluster_role: "高槓桿思維與工作流"
@@ -195,3 +195,18 @@ Dan Koe 揭示了一個關鍵真相：「沒有人能壟斷一個主題或知識
   - [Karpathy CLAUDE.md 四大工程硬化規範](./2026-10-28-karpathy-claude-md-four-rules-engineering-hardening.md) ｜ 關聯任務：`T-20261028-01`、`T-20261028-02`
 - **端到端實戰哲學與證據閉環**：
   - [Thorsten Ball 15 條 Agent 實戰哲學](./2026-10-28-thorsten-ball-how-i-work-with-agents-2026.md) ｜ 關聯任務：`T-20261028-04`、`T-20261028-05`
+
+---
+
+## 6. 補充收錄：Dan Koe 2026-12-31 新長文《How to build a personal brand as an introvert》（2027-01-01）
+
+- **導讀來源**：[Threads `@cooljerrett`](https://www.threads.com/@cooljerrett/post/Dho5CP1D9nU)（張維峰Jerry，原始分享短鏈：`https://www.threads.com/share/EUrORuH9Z`，`2027-01-01`；`9.7 萬` 瀏覽／`1,564` 讚／`33` 留言，未登入讀得 `21` 則；附 `2m18s` 影片，作者確認以 `GPT 6.3 Astra` 製作）。
+- **一手原文**：[Dan Koe — How to build a personal brand as an introvert](https://x.com/thedankoe/status/2138661934849540135)（`2026-12-31`，`2.45M` 瀏覽／`14,243` 讚／`31,465` 書籤；以 `SanHsien/x-post-reader` 讀取全文）。
+- **核心補充零件（補齊本篇舊版未列全之切角）**：
+  1. **思想簽名 4 題（Intellectual Signature）**：誰塑造了你的思考方式、你想幫人避開哪種生活、你常反覆解釋什麼觀念、你想幫人達成／理解哪一件事（作為內容濾鏡）。
+  2. **主題樹（Topic Tree）**：`2–3` 個夠廣的領域 → 各分支 `2–3+` 條具立場／逆共識的核心主張。
+  3. **完整 7 種情緒切角**：`Problem`（問題／急迫感）、`Importance`（重要性／渴望）、`Experience`（親身經驗／信任）、`Observation`（觀察／好奇）、`How-to`（步驟／即時價值）、`List`（清單／易產出）、`Harsh truth`（刺耳真相／張力）。
+  4. **日常三步寫作循環**：記下 1 句點子 → 拆解 `3–5` 篇高表現貼文建立 `3–4` 個可重複結構 → 寫 3 份草稿只發最好的 1 份，發文前檢查 `Relatable` / `Novel` / `Simple`。
+- **事實核對與商業導流提醒**：
+  - Threads 影片主打「不露臉也能被記住」，留言 `@nonameisgood123` 指出 Dan Koe 本人現在有露臉；核對原文，Dan Koe 係「先在文字平台起步，站穩後才延伸至 Instagram 與 YouTube」。
+  - 原文夾帶兩度自家產品 **Eden Design**（`$5` 試用）與免費課導流，方法論本身可獨立於工具使用。

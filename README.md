@@ -60,7 +60,7 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 362 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 364 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -70,10 +70,10 @@
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](./notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | ⚪ | [用 Muse 遙控 Google TV：Tailscale＋ADB 的做法、限制與安全風險](./notes/2027-01-01-muse-google-tv-remote-tailscale-adb-eval.md) | `muse`, `google-tv`, `android-tv` | 0 / 0 |
 | 2027-01-01 | 🔴 | ⏳ 待獨立審查｜[SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
+| 2027-01-01 | ⚪ | [jakezward/seo-audit-skill：共用工單號串聯四件套報告、457 唯一檢查 ID 與 SSRF 缺口評估](./notes/2027-01-01-krumjahn-seo-audit-skill-eval.md) | `seo`, `ai-search`, `agent-skills` | 0 / 0 |
+| 2027-01-01 | ⚪ | [banana3-25d-parallax：單圖拆層 RGBA、原像素移植與多平面 2.5D 視差影片管線評估](./notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md) | `25d-parallax`, `nano-banana-3`, `opencv` | 0 / 0 |
 | 2026-12-31 | ⚪ | [15 個常見 UI/UX 名詞：給 AI 下設計指令的詞彙表、使用時機與無障礙補充](./notes/2026-12-31-yrrah9-15-uiux-terms-eval.md) | `ui-ux`, `design-vocabulary`, `accessibility` | 0 / 0 |
 | 2026-12-31 | ⚪ | [marketing-council 模擬行銷顧問會：固定安排反對者的決策技能、原文查證與可借鏡規則](./notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md) | `marketing-council`, `marketingskills`, `agent-skills` | 0 / 0（+1 不做） |
-| 2026-12-31 | ⚪ | [NVIDIA NOCA 電腦操控 Agent 研究框架：五項安全控制、Windows 限制與可借鏡處](./notes/2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md) | `nvidia`, `noca`, `openshell` | 0 / 0 |
-| 2026-12-31 | 🔴 | ⏳ 待獨立審查｜[凱文大叔介紹 Opensky：開源版 Skydive 桌面操控工具的查證、隱私邊界與可借鏡處](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | `opensky`, `skydive`, `computer-use` | 0 / 1 |
 <!-- END GENERATED: index -->
 
 ---
@@ -81,14 +81,14 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 362 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 364 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 128 |
-| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 81 |
+| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 82 |
 | 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 122 |
-| 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 31 |
+| 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 32 |
 <!-- END GENERATED: clusters -->
 
 - **多 Agent 派工與驗收閉環（Phase 1–4 已完成）**：實作集中於 **[SanHsien/agent-relay](https://github.com/SanHsien/agent-relay)**（[SPEC.md](https://github.com/SanHsien/agent-relay/blob/main/SPEC.md)），完整四階段路線圖與歷史回顧見 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md) 及 [Phase 4 計畫](./notes/2026-10-21-agent-relay-pipeline-phase4.md)。
