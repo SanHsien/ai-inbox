@@ -11,7 +11,8 @@ source_platform: "Facebook (Claude Taiwan / Chichieh Huang)"
 author: "Chichieh Huang"
 analyzed_at: "2026-12-14"
 analyzed_by: "antigravity"
-written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4"
+written_by: "antigravity/gemini-4-hydrogen@a283695b-a98b-40a8-9e32-99ca67a2fde4; antigravity/gemini-helium-high@3bb0b258-cef9-4de9-8438-84e78c62acab"
+revised_at: "2027-01-01"
 source_review: full
 source_reviewed_at: "2026-12-14"
 source_images: 1
@@ -81,3 +82,22 @@ tags:
   - **驗收標準（DoD）**：完成 `docs/openab-switchboard-vs-local-bridge-eval.md`，完整對比 Outbound Switchboard、Tailscale Funnel 與現有 `agent-relay`／`agent-assets` 邊界，未跨倉改動或安裝外部套件，且 `python tools/verify_inbox.py` 驗證通過。
   - **完成日期**：2026-12-19
   - **實作紀錄 / 證據**：Codex 產出 `docs/openab-switchboard-vs-local-bridge-eval.md`（relay 897e815）；依安全規則只讀第三方原始碼、未執行；verify_inbox 與單元測試通過
+
+---
+
+## 3. 2027-01-01 追蹤更新：`cairn.ink` 託管版社團貼文與 `cairn-memory@9690beb` 實查
+
+- **來源貼文**：[台灣 Muse AI 實戰社群 — Chichieh Huang](https://www.facebook.com/groups/1031031590084493/posts/1604531949401118/)（`2026-12-31`–`2027-01-01`，`197–199` 心情／`26` 留言讀得 `22` 則／`59` 分享／`2` 張附圖）。
+- **核心進展**：
+  - 主打免自架主機的 `cairn.ink` 託管服務，串接 `Muse`、`Claude Duet`、`Grok Bot`、`ChatGPT Dot` 與本機 `Claude Code`、`Codex`；Web UI 截圖（圖 2）另列出 `Grok Build (Cursor)`、`VS Code`、`Antigravity`、`Perplexity`、`Hermes`（尚未全數勾選）。
+  - **官方定價核實（`cairn.ink`）**：Free（`$0`）含每月 `200` 次 AI 整理請求與每日 `200` 則 AI 互傳訊息；Pro（早鳥 `$7.50/月` 或 `$90/年`，原價 `$18`）為每月 `1,500` 次／每日 `1,000` 則；Team 客製報價。
+  - **倉庫成長**：[`Cairn-ink/cairn-memory`](https://github.com/Cairn-ink/cairn-memory)（Apache-2.0，`2027-01-01` 最新 commit `9690beb`）stars 由 `94` 增至 **`188`**（`40` forks / `186` open issues）。
+- **實讀 `README.md`（`9690beb`）新增／未解限制**：
+  1. **原生 Windows 仍不支援自動記憶擷取**：Local 與 Cloud 模式之 Codex 自動儲存仍限 **Linux 與 WSL**（macOS 僅支援 Claude Code）。
+  2. **npm `0.7.8` 隱私提醒**：在 Local 模式與 Cloud 模式的 Codex 下，執行「忘記／修正」的那一輪對話仍可能被存檔並保留原本想刪除的內容；須另以 `raw delete`（Local）或 `cairn.ink` 的 `Sources`（Cloud）刪除原始對話。
+  3. **Node 效能回歸與模式隔離**：`Node.js 24.22.3`（SQLite `3.54`）檢索效能下降；同一台電腦僅能執行 Local 或 Cloud 其一，資料不互通。
+- **留言區實戰補充**：
+  - 作者承認雲端 bot 有休眠延遲（如 `Muse` 睡著須等醒來），且存取記憶與互傳會增加 Token。
+  - 作者本人**少讓 AI 多輪自由討論**（「要他們討論出來就是一坨」），實際用於單向派工（例：`Codex` 開發 → `Grok Bot` 貼 X → `Muse` 貼 FB/Threads）。
+  - 網友 `Gordon Chan` 點出交接資訊散失與跨模型理解偏差；`Huang Henry` 提另用 `crosswalk` 但像白板需手動提醒回覆。
+- **結論不變**：維護者既有 `SanHsien/agent-relay` 與 `SanHsien/agent-assets`（私有）Git SSOT 已覆蓋原生 Windows 跨 Agent 協作與記憶，不建議將高敏程式或憑證脈絡放入第三方託管 `cairn.ink`。
