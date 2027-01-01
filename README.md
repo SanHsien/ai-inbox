@@ -39,7 +39,7 @@
 > ⚙️ 以下兩張表與文章索引由 `python tools/build_index.py` 從 `notes/` 自動產生，**請勿手改**；要改狀態就改對應筆記，再重跑腳本。
 
 <!-- BEGIN GENERATED: tasks -->
-> 共 361 項任務：🔴 未做 3／🟡 進行中 0／🟢 已做 258／⚪ 不做 100
+> 共 362 項任務：🔴 未做 4／🟡 進行中 0／🟢 已做 258／⚪ 不做 100
 > 💡 **快速派工／認領**：執行 `python tools/task_cli.py next` 查看推薦待辦、`claim <ID>` 認領、`complete <ID> --evidence "..."` 結案。
 
 ### 🔴 待辦與進行中（Active Queue — 依進行中與優先級排序）
@@ -49,6 +49,7 @@
 | `T-20261231-01` | 🔴 未做 | 中 | 為 agent-desktop 加上危險按鈕的點擊前確認 | `SanHsien/agent-desktop`（既有 fork） | [2026-12-31-kevintsai-opensky-open-source-skydive-eval](./notes/2026-12-31-kevintsai-opensky-open-source-skydive-eval.md) | 2026-12-31 |
 | `T-20270101-01` | 🔴 未做 | 中 | 在程式化影片規範加入音效對點與音量規則 | `C:\GitHub\code-as-video-studio` 的 `docs/cinetic-motion-dictionary.md` 與 `templates/video-studio-harness.md`；不新增 repo | [2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | 2027-01-01 |
 | `T-20261231-02` | 🔴 未做 | 低 | 用自有網站的搜尋資料試做一次關鍵字缺口檢查 | 維護者的網站（私有 repo）；匯出資料與結果都不放進本公開 repo | [2026-12-31-andreisaioc-search-console-keyword-gap-eval](./notes/2026-12-31-andreisaioc-search-console-keyword-gap-eval.md) | 2026-12-31 |
+| `T-20270102-01` | 🔴 未做 | 低 | 在分鏡範本加入「動筆前」與「發布前」檢查 | `C:\GitHub\code-as-video-studio\templates\cinematic-storyboard-template.md`；不新增檔案 | [2027-01-02-minhetaste-taoagou-short-video-craft-eval](./notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | 2027-01-02 |
 
 ### 🟢 已做（258 項）與 ⚪ 不做（100 項）歷史紀錄
 
@@ -60,10 +61,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 366 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 367 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2027-01-02 | 🔴 | ⏳ 待獨立審查｜[陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」](./notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | `short-video`, `storyboard`, `creative-process` | 0 / 1 |
 | 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](./notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](./notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
 | 2027-01-01 | 🟢 | [過時的 CLAUDE.md／AGENTS.md 會壓過現有程式碼：320 次實驗、一句話修正與本機適用範圍](./notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | `agents-md`, `claude-md`, `coding-agents` | 1 / 1 |
@@ -73,7 +75,6 @@
 | 2027-01-01 | ⚪ | [Treg Free（superdesigndev/treg）：OpenRouter 式 Agent 工具代理閘道、:free 額度機制與授權限制評估](./notes/2027-01-01-krumjahn-treg-free-tool-registry-eval.md) | `treg`, `tool-registry`, `mcp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [jakezward/seo-audit-skill：共用工單號串聯四件套報告、457 唯一檢查 ID 與 SSRF 缺口評估](./notes/2027-01-01-krumjahn-seo-audit-skill-eval.md) | `seo`, `ai-search`, `agent-skills` | 0 / 0 |
 | 2027-01-01 | ⚪ | [banana3-25d-parallax：單圖拆層 RGBA、原像素移植與多平面 2.5D 視差影片管線評估](./notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md) | `25d-parallax`, `nano-banana-3`, `opencv` | 0 / 0 |
-| 2027-01-01 | ⚪ | [Greg Isenberg《2027 AI Agent 一人公司教科書》10 頁圖卡評估：檔案化交付、盲測閉環與留言區 4 個反例](./notes/2027-01-01-gregisenberg-one-person-business-textbook-eval.md) | `one-person-business`, `ai-agency`, `workflow` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -81,12 +82,12 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 366 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 367 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 129 |
-| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 82 |
+| 集群 2 | Code-as-Video、視覺動效與 Generative UI | 83 |
 | 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 123 |
 | 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 32 |
 <!-- END GENERATED: clusters -->
