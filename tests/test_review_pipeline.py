@@ -8,7 +8,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -922,7 +921,7 @@ class NoWindowTest(unittest.TestCase):
 
 
 class CodexLimitNotifyTest(unittest.TestCase):
-    """Codex 撞額度要通知維護者換帳號（2026-12-12），20 分鐘內只發一次，且整批停下。"""
+    """Codex 撞額度：同一個重置時間只通知一次、不叫維護者換帳號（2027-01-01），且整批停下。"""
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -943,28 +942,60 @@ class CodexLimitNotifyTest(unittest.TestCase):
         self.assertTrue(rp.codex_limit_line("Reconnecting... 5/5\n"))
         self.assertEqual("", rp.codex_limit_line("Reconnecting... 1/5\nfinished\n"))
 
-    def test_notify_debounced_by_shared_stamp(self):
-        calls = []
-        real_run = subprocess.run
+    NOW = dt.datetime(2027, 1, 1, 0, 9)
+    STATUS = "STATE QUOTA_EXHAUSTED: live: primary window at 100%; resets 2027-01-01 02:03"
 
-        def fake_run(argv, **kw):
-            calls.append(argv)
-            return subprocess.CompletedProcess(argv, 0)
-        with unittest.mock.patch.object(rp.subprocess, "run", side_effect=fake_run):
-            self.assertTrue(rp.notify_codex_limit("slug-a", "usage limit"))
-            self.assertFalse(rp.notify_codex_limit("slug-b", "usage limit"))  # 20 分鐘內不再發
-            old = time.time() - rp.CODEX_LIMIT_DEBOUNCE_S - 5
-            os.utime(self.stamp, (old, old))
-            self.assertTrue(rp.notify_codex_limit("slug-c", "usage limit"))
-        self.assertEqual(2, len(calls))
-        self.assertIn("slug-a", calls[0][-1])
-        self.assertIs(real_run, subprocess.run)
+    def notify(self, line, now=None, rc=0):
+        """回傳有沒有發，以及送出的文字。戳記的修改時間設成 now，模擬當時寫入。"""
+        now = now or self.NOW
+        with unittest.mock.patch.object(rp.subprocess, "run", return_value=subprocess.CompletedProcess([], rc)) as run:
+            sent = rp.notify_codex_limit(line, now)
+        if sent:
+            os.utime(self.stamp, (now.timestamp(),) * 2)
+        return sent, (run.call_args.args[0][-1] if run.call_args else "")
+
+    def test_one_notice_per_reset_time(self):
+        sent, text = self.notify(self.STATUS)
+        self.assertTrue(sent)
+        self.assertIn("01-01 02:03", text)
+        self.assertIn("不用處理", text)
+        for unwanted in ("帳號", "AppData", "STATE", "自動接續"):
+            self.assertNotIn(unwanted, text)
+        self.assertEqual("2:03 AM", self.stamp.read_text(encoding="utf-8"))  # 與 Codex 當天的寫法相同，agent-relay 才認得
+        later = self.NOW + dt.timedelta(minutes=90)
+        self.assertFalse(self.notify(self.STATUS, later)[0])  # 超過 20 分鐘，仍是同一次
+        self.assertFalse(self.notify("You've hit your usage limit. Try again at 2:03 AM.", later)[0])
+        self.assertTrue(self.notify("You've hit your usage limit. Try again at 2:03 AM.", self.NOW + dt.timedelta(days=1))[0])
+
+    def test_dated_reset_shared_with_agent_relay(self):
+        self.stamp.write_text("Jan 6th, 2027 9:44 AM", encoding="utf-8")  # agent-relay 寫的
+        self.assertFalse(self.notify("window at 100%; resets 2027-01-06 09:44")[0])
+        self.assertTrue(self.notify("window at 100%; resets 2027-01-22 12:05")[0])
+        self.assertEqual("Jan 22nd, 2027 12:05 PM", self.stamp.read_text(encoding="utf-8"))
+
+    def test_time_only_reset_after_midnight_is_next_day(self):
+        now = dt.datetime(2026, 12, 31, 23, 30)
+        self.assertEqual(dt.datetime(2027, 1, 1, 0, 43), rp.codex_reset_time("Try again at 12:43 AM.", now))
+
+    def test_old_empty_stamp_and_unknown_reset(self):
+        self.stamp.touch()  # 舊版只留空檔
+        self.assertFalse(self.notify("Reconnecting... 5/5")[0])  # 沒有重置時間：不通知
+        self.assertTrue(self.notify(self.STATUS)[0])
 
     def test_failed_send_leaves_no_stamp(self):
-        with unittest.mock.patch.object(rp.subprocess, "run",
-                                        return_value=subprocess.CompletedProcess([], 1)):
-            self.assertFalse(rp.notify_codex_limit("slug", "quota"))
+        self.assertFalse(self.notify(self.STATUS, rc=1)[0])
         self.assertFalse(self.stamp.exists())
+
+    def test_status_output_reduced_to_state_line(self):
+        out = "codex.exe : C:\\Users\\x\\AppData\\codex.exe\nbridge    : bridge ok\n" + self.STATUS + "\n"
+        status = self.tmp / "codex_status.py"
+        status.touch()
+        with unittest.mock.patch.dict(os.environ, {"AI_INBOX_CODEX_STATUS": str(status)}), \
+                unittest.mock.patch.object(rp.shutil, "which", return_value="codex"), \
+                unittest.mock.patch.object(rp.subprocess, "run", return_value=subprocess.CompletedProcess([], 3, out, "")):
+            with self.assertRaises(rp.CodexLimitHit) as ctx:
+                rp.codex_ready()
+        self.assertEqual(self.STATUS, str(ctx.exception))
 
     def test_batch_stops_after_limit_hit(self):
         orders = [rp.WorkOrder(slug=f"s{i}", lane="codex", role="review", scopes=["facts"], sha="x", reason="") for i in range(3)]
@@ -979,6 +1010,7 @@ class CodexLimitNotifyTest(unittest.TestCase):
             self.assertEqual(1, rp.cmd_run(args))
         self.assertEqual(1, run.call_count)
         self.assertIn("其餘 2 篇不跑", out.getvalue())
+        self.assertIn("重置後請重新執行", out.getvalue())
 
     def test_jobs_run_in_parallel_and_ingest_one_at_a_time(self):
         """--jobs 3：codex 審查同時跑，入帳在主執行緒逐篇做；撞額度後不再開新篇。"""

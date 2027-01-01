@@ -488,17 +488,20 @@ def codex_ready() -> tuple[bool, str]:
             time.sleep(30)
         # 0 READY、2 UNKNOWN（沒 ping 時的正常結果）可以派；3 額度用完、4 bridge 不通，其他當工具壞了
         if r.returncode not in (0, 2):
-            msg = f"codex_status.py exit {r.returncode}：{(r.stdout + r.stderr).strip()[-300:]}"
+            output = (r.stdout + r.stderr).strip()
             if r.returncode == 3:
-                raise CodexLimitHit(msg)
-            return False, msg
+                state = next((ln.strip() for ln in output.splitlines() if ln.startswith("STATE ")), "STATE QUOTA_EXHAUSTED")
+                raise CodexLimitHit(state)
+            return False, f"codex_status.py exit {r.returncode}：{output[-300:]}"
     return True, exe
 
 
-# Codex 撞額度／連線上限時通知維護者換帳號。做法與 repo-fleet-ops 艦隊長的 codex-run.sh 相同：
-# codex 結束後看 log 最後 60 行；全機共用一個戳記檔，20 分鐘內只發一次，兩邊一起撞上限只收到一則。
+# Codex 撞額度時通知維護者一次。以重置時間認定是不是同一次中斷；戳記檔與 agent-relay 的 notify_limit 共用，
+# 內容沿用 Codex 的時間寫法，兩邊一起撞上限也只收到一則。不叫維護者換帳號（2026-12-22 起只有一個帳號）。
 CODEX_LIMIT_RE = re.compile(r"usage limit|hit your|rate limit|quota|try again at|Reconnecting\.\.\. 5/5", re.I)
-CODEX_LIMIT_DEBOUNCE_S = 1200
+CODEX_RESET_RE = re.compile(r"(?:try again at|resets)\s+(\d{4}-\d\d-\d\d \d\d:\d\d|(?:[A-Z][a-z]{2} \d{1,2}[a-z]{2}, \d{4} )?\d{1,2}:\d\d [AP]M)", re.I)
+CODEX_SAME_RESET = dt.timedelta(minutes=5)
+_LIMIT_NOTICE_LOCK = threading.Lock()
 
 
 class CodexLimitHit(PipelineError):
@@ -513,28 +516,68 @@ def codex_limit_line(log_text: str) -> str:
     return ""
 
 
-def notify_codex_limit(what: str, line: str) -> bool:
-    """用 telegram-send.sh 通知；戳記檔 20 分鐘內有更新就不發。回傳有沒有發。"""
-    stamp = Path(os.environ.get("CODEX_LIMIT_STAMP") or Path(tempfile.gettempdir()) / "codex-limit-notified")
+def _parse_reset(text: str, seen: dt.datetime) -> dt.datetime | None:
+    """解析重置時間；Codex 對當天的重置只寫時分，以看到訊息的時間 seen 推算日期。"""
+    text = re.sub(r"(\d)(?:st|nd|rd|th),", r"\1,", text.strip(), flags=re.I)
+    for fmt in ("%Y-%m-%d %H:%M", "%b %d, %Y %I:%M %p"):
+        try:
+            return dt.datetime.strptime(text, fmt)
+        except ValueError:
+            pass
     try:
-        if time.time() - stamp.stat().st_mtime < CODEX_LIMIT_DEBOUNCE_S:
-            return False
-    except OSError:
-        pass
+        clock = dt.datetime.strptime(text, "%I:%M %p").time()
+    except ValueError:
+        return None
+    reset = dt.datetime.combine(seen.date(), clock)
+    return reset if reset >= seen - CODEX_SAME_RESET else reset + dt.timedelta(days=1)
+
+
+def codex_reset_time(line: str, now: dt.datetime) -> dt.datetime | None:
+    m = CODEX_RESET_RE.search(line)
+    return _parse_reset(m.group(1), now) if m else None
+
+
+def _codex_style(reset: dt.datetime, now: dt.datetime) -> str:
+    """寫成 Codex 的格式（當天只有時分），agent-relay 是用原文字串比對戳記。"""
+    clock = f"{reset.hour % 12 or 12}:{reset:%M} {'AM' if reset.hour < 12 else 'PM'}"
+    if reset.date() == now.date():
+        return clock
+    suffix = "th" if 11 <= reset.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(reset.day % 10, "th")
+    return f"{reset:%b} {reset.day}{suffix}, {reset.year} {clock}"
+
+
+def notify_codex_limit(line: str, now: dt.datetime | None = None) -> bool:
+    """同一個重置時間只用 telegram-send.sh 通知一次。回傳有沒有發。
+
+    訊息沒有重置時間（例如重連失敗、搜尋被限流）就不通知：維護者沒有事要做，錯誤會回給發起審查的 agent。
+    """
+    now = now or dt.datetime.now()
+    reset = codex_reset_time(line, now)
+    if reset is None:
+        return False
+    stamp = Path(os.environ.get("CODEX_LIMIT_STAMP") or Path(tempfile.gettempdir()) / "codex-limit-notified")
     sender = Path(os.environ.get("AI_INBOX_TELEGRAM_SEND") or Path.home() / ".claude" / "scripts" / "telegram-send.sh")
     bash = shutil.which("bash")
-    if not sender.is_file() or not bash:
-        return False
-    text = f"Codex 額度用完（ai-inbox 審查排程）：{what}\n{line}\n換好帳號後，排程下一輪會自動接續。"
-    try:
-        r = subprocess.run([bash, str(sender), text], capture_output=True, timeout=60, creationflags=rl.NO_WINDOW)
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    if r.returncode != 0:
-        return False
-    stamp.parent.mkdir(parents=True, exist_ok=True)
-    stamp.touch()
-    return True
+    with _LIMIT_NOTICE_LOCK:  # --jobs 會有幾篇同時撞上限
+        try:
+            seen = dt.datetime.fromtimestamp(stamp.stat().st_mtime)
+            notified = _parse_reset(stamp.read_text(encoding="utf-8", errors="replace"), seen)
+        except OSError:
+            notified = None
+        if notified and abs(notified - reset) <= CODEX_SAME_RESET:
+            return False
+        if not sender.is_file() or not bash:
+            return False
+        text = f"Codex 額度用完，預計 {reset:%m-%d %H:%M} 重置。ai-inbox 筆記審查先暫停，你不用處理；發起審查的 agent 會在重置後再跑。"
+        try:
+            r = subprocess.run([bash, str(sender), text], capture_output=True, timeout=60, creationflags=rl.NO_WINDOW)
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        if r.returncode != 0:
+            return False
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.write_text(_codex_style(reset, now), encoding="utf-8")
+        return True
 
 
 def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_min: int) -> tuple[str, str, bytes | None]:
@@ -542,7 +585,7 @@ def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_m
     try:
         ok, exe = codex_ready()
     except CodexLimitHit as e:
-        notify_codex_limit(order.slug, str(e))
+        notify_codex_limit(str(e))
         raise
     if not ok:
         raise PipelineError(exe)
@@ -577,7 +620,7 @@ def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_m
         if proc.returncode != 0:
             hit = codex_limit_line(events)
             if hit:
-                notify_codex_limit(order.slug, hit)
+                notify_codex_limit(hit)
                 raise CodexLimitHit(f"codex 額度／連線上限（{hit}），紀錄在 {run_dir}")
             raise PipelineError(f"codex exit {proc.returncode}，紀錄在 {run_dir}")
         if not thread:
@@ -593,7 +636,7 @@ def run_codex(order: WorkOrder, note: bi.Note, root: Path, model: str, timeout_m
             # 只在報告不合格時才看，整份紀錄都看（額度訊息常在中途，不在最後 60 行）
             hit = next((ln.strip()[:200] for ln in events.splitlines() if CODEX_LIMIT_RE.search(ln)), "")
             if hit:
-                notify_codex_limit(order.slug, hit)
+                notify_codex_limit(hit)
                 raise CodexLimitHit(f"報告不合格（{e}），且紀錄裡有額度訊息（{hit}），紀錄在 {run_dir}") from None
             if not report:
                 raise
@@ -1164,7 +1207,7 @@ def cmd_run(args) -> int:
                                      revised=revised, revision=entry.get("revision")))
                 except CodexLimitHit as e:
                     if not limit_hit:
-                        failed.append(f"{o.slug}: {e}（額度用完，這批其餘 {len(pending)} 篇不跑）")
+                        failed.append(f"{o.slug}: {e}（額度用完，這批其餘 {len(pending)} 篇不跑；不會自動重跑，重置後請重新執行）")
                     else:
                         failed.append(f"{o.slug}: {e}")
                     limit_hit = True
