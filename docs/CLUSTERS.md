@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 365 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 366 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -283,6 +283,7 @@
 - YubiKey與金鑰備份：[YubiKey/Bitwarden與Bot機密](../notes/2026-12-26-dennysora-yubikey-pqc-bitwarden-ai-bot-security-eval.md)
 - Gemini雲端沙盒規格：[保哥Gemini網頁沙盒規格實測](../notes/2026-12-30-will-fans-gemini-web-sandbox-spec-eval.md)
 - 決策反方檢查：[模擬行銷顧問會](../notes/2026-12-31-vincentyeh-marketing-council-skill-eval.md)
+- Agent工具聚合代理：[Treg工具代理與Free額度](../notes/2027-01-01-krumjahn-treg-free-tool-registry-eval.md)
 - AI遙控家電：[Muse遙控Google TV](../notes/2027-01-01-muse-google-tv-remote-tailscale-adb-eval.md)
 - 過時規則處理：[過時規則壓過程式碼](../notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md)
 - Playbook與寫入閘：[lihi軍師與spider-web](../notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md)

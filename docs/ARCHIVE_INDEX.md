@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 365 篇，最新在前）
+## 1. 全庫分析筆記索引（共 366 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
@@ -12,6 +12,7 @@
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](../notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | ⚪ | [用 Muse 遙控 Google TV：Tailscale＋ADB 的做法、限制與安全風險](../notes/2027-01-01-muse-google-tv-remote-tailscale-adb-eval.md) | `muse`, `google-tv`, `android-tv` | 0 / 0 |
 | 2027-01-01 | 🔴 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
+| 2027-01-01 | ⚪ | [Treg Free（superdesigndev/treg）：OpenRouter 式 Agent 工具代理閘道、:free 額度機制與授權限制評估](../notes/2027-01-01-krumjahn-treg-free-tool-registry-eval.md) | `treg`, `tool-registry`, `mcp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [jakezward/seo-audit-skill：共用工單號串聯四件套報告、457 唯一檢查 ID 與 SSRF 缺口評估](../notes/2027-01-01-krumjahn-seo-audit-skill-eval.md) | `seo`, `ai-search`, `agent-skills` | 0 / 0 |
 | 2027-01-01 | ⚪ | [banana3-25d-parallax：單圖拆層 RGBA、原像素移植與多平面 2.5D 視差影片管線評估](../notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md) | `25d-parallax`, `nano-banana-3`, `opencv` | 0 / 0 |
 | 2027-01-01 | ⚪ | [Greg Isenberg《2027 AI Agent 一人公司教科書》10 頁圖卡評估：檔案化交付、盲測閉環與留言區 4 個反例](../notes/2027-01-01-gregisenberg-one-person-business-textbook-eval.md) | `one-person-business`, `ai-agency`, `workflow` | 0 / 0 |
