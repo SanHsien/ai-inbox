@@ -6,13 +6,13 @@
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
-| 2027-01-02 | 🔴 | [陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」](../notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | `short-video`, `storyboard`, `creative-process` | 0 / 1 |
+| 2027-01-02 | 🟢 | [陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」](../notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | `short-video`, `storyboard`, `creative-process` | 1 / 1 |
 | 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](../notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](../notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
 | 2027-01-01 | 🟢 | [過時的 CLAUDE.md／AGENTS.md 會壓過現有程式碼：320 次實驗、一句話修正與本機適用範圍](../notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | `agents-md`, `claude-md`, `coding-agents` | 1 / 1 |
 | 2027-01-01 | ⚪ | [KTV 點歌台：兩天用 AI 做出並上架 Chrome 擴充套件的案例、權限與登入資料使用查證](../notes/2027-01-01-neoli999-ktv-chrome-extension-eval.md) | `chrome-extension`, `chrome-web-store`, `youtube` | 0 / 0 |
 | 2027-01-01 | ⚪ | [用 Muse 遙控 Google TV：Tailscale＋ADB 的做法、限制與安全風險](../notes/2027-01-01-muse-google-tv-remote-tailscale-adb-eval.md) | `muse`, `google-tv`, `android-tv` | 0 / 0 |
-| 2027-01-01 | 🔴 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 0 / 1 |
+| 2027-01-01 | 🟢 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 1 / 1 |
 | 2027-01-01 | ⚪ | [Treg Free（superdesigndev/treg）：OpenRouter 式 Agent 工具代理閘道、:free 額度機制與授權限制評估](../notes/2027-01-01-krumjahn-treg-free-tool-registry-eval.md) | `treg`, `tool-registry`, `mcp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [jakezward/seo-audit-skill：共用工單號串聯四件套報告、457 唯一檢查 ID 與 SSRF 缺口評估](../notes/2027-01-01-krumjahn-seo-audit-skill-eval.md) | `seo`, `ai-search`, `agent-skills` | 0 / 0 |
 | 2027-01-01 | ⚪ | [banana3-25d-parallax：單圖拆層 RGBA、原像素移植與多平面 2.5D 視差影片管線評估](../notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md) | `25d-parallax`, `nano-banana-3`, `opencv` | 0 / 0 |
@@ -374,7 +374,7 @@
 | 2026-10-17 | 🟢 | [Agent-Reach：專為 AI Agent 設計的跨平台社媒熱點與多模態情報獲取工具包](../notes/2026-10-17-agent-reach-social-intelligence.md) | `social-media-crawler`, `agent-tools`, `web-scraping` | 3 / 3 |
 | 2026-10-17 | 🟢 | [策略性學術閱讀與知識管理三層框架：5W1H 篩選、CQR 論證拆解與 KSU 筆記回收](../notes/2026-10-17-academic-reading-framework.md) | `academic-reading`, `knowledge-management`, `research-methodology` | 2 / 2 |
 
-## 2. 已做任務明細（Done，共 258 項）
+## 2. 已做任務明細（Done，共 260 項）
 
 | 任務 ID | 完成日期 | 待辦事項摘要 | 驗收證據（PR / Commit / 路徑） | 來源分析文章 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -635,7 +635,9 @@
 | `T-20261227-08` | 2026-12-27 | 提煉離線單檔 HTML 防呆／JSON 單向匯入、互動教材與九宮格切圖邊界原則，分別合併至 `html-anything`、`agent-skill-lecture-builder` 與 `sticker-forge` 規格文件 | 三座目標 repo 通用原則合併並通過各自驗證閘門與遠端 CI/CodeQL：SanHsien/html-anything@0c7be7f2a、SanHsien/agent-skill-lecture-builder@80dea9b、SanHsien/sticker-forge@e26fa8d（零未授權程式碼搬運）。 | [2026-12-25-lifehacker-momo-catlendar-workstation-eval](../notes/2026-12-25-lifehacker-momo-catlendar-workstation-eval.md) |
 | `T-20261227-09` | 2026-12-27 | 彙整 4 篇 LINE 整合封存筆記之四路線選型矩陣與 Webhook 防線檢查清單至 `docs/line-summary-mcp-readonly-eval.md` 並對照 `line-desktop-mcp`／`gpt-ai-assistant` | docs/line-summary-mcp-readonly-eval.md 增補四路線選型矩陣與 6 項 Webhook 防線（87046c4 修正 webhookEventId 去重與 isRedelivery 說明）；核實 gpt-ai-assistant 已具備驗簽與去重；SanHsien/line-desktop-mcp@936e84b 新增 docs/LINE_INTEGRATION_SECURITY_NOTES.md（遠端 CI/CodeQL success）。 | [2026-12-26-chixun-muse-line-webhook-longpoll-eval](../notes/2026-12-26-chixun-muse-line-webhook-longpoll-eval.md) |
 | `T-20261227-10` | 2026-12-27 | 將 Meta 2026-12 Threads 官方推薦規則與防封號半自動草稿紅線合併至 `SanHsien/claude-skill-social-post` 與 `SanHsien/social-ai-scraper-analysis` | [SanHsien/claude-skill-social-post@3db12e4](https://github.com/SanHsien/claude-skill-social-post/blob/3db12e4/docs/THREADS_2026_12_GUARDRAILS.md) 區分 Meta 官方指引與社群假設，僅產生草稿，由維護者審閱及發布。[SanHsien/social-ai-scraper-analysis@1f1c605](https://github.com/SanHsien/social-ai-scraper-analysis/blob/1f1c605/docs/THREADS_INTERACTION_METRICS_NOTES.md) 補充離線報表的回覆品質判讀，不改評分公式，不提供自動回文。兩庫 CI 與 CodeQL 均通過。 | [2026-12-09-poonce-meta-threads-algorithm-replies-eval](../notes/2026-12-09-poonce-meta-threads-algorithm-replies-eval.md) |
+| `T-20270101-01` | 2027-01-02 | 在程式化影片規範加入音效對點與音量規則 | https://github.com/SanHsien/code-as-video-studio/commit/4d65ff6：動效手冊 2.4 寫入對點公式、五種對準時刻與負數剪法；範本 3.5 附 10 秒分鏡 3 個音效算例（含 move-peak 與負數例），以程式重算相符；69 項測試通過（1 項瀏覽器測試略過），未新增音訊檔；未試聽 | [2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) |
 | `T-20270101-02` | 2027-01-01 | 測試並加入「文件與程式碼寫法衝突時怎麼辦」共用規則 | 規則已寫入 agent-assets commit 13c89f6（CI 通過），並同步到 Claude Code、Codex、Antigravity、Hermes 的指令檔，內容一致。條件 1：照現有程式碼寫的項目 Claude 0/12 → 12/12、Codex 0/3 → 6/6，原有測試全部通過。條件 2：加規則後安全案例 4/4 照安全規則寫。條件 3：agent-assets 27 個測試模組通過。未照做法完成的部分：Codex 因每週額度只有 5 次有效結果，沒加規則的只有 1 次，另有 2 次因工具核准失敗不列入；Antigravity、Hermes 沒有實測。 | [2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval](../notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) |
+| `T-20270102-01` | 2027-01-02 | 在分鏡範本加入「動筆前」與「發布前」檢查 | https://github.com/SanHsien/code-as-video-studio/commit/4d65ff6：分鏡範本加入動筆前檢查、鏡頭卡首幀檢查與第 4 節發布前檢查，三鏡範例補一句話故事並附對照句，新欄位可填 N/A 與理由；69 項測試通過（1 項瀏覽器測試略過）；尚未用於真實影片 | [2027-01-02-minhetaste-taoagou-short-video-craft-eval](../notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) |
 
 ## 3. 不做 / 已關閉任務明細（Archived，共 100 項）
 

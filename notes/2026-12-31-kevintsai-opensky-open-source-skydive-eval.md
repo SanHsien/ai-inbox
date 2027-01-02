@@ -135,7 +135,7 @@ Opensky 是給人用語音或文字操控電腦的桌面程式。**本機先不�
     6. 按鈕名稱檢查的觀念出自 Opensky（MIT），單次核准的觀念出自 [NVIDIA NOCA](2026-12-31-otto-scope-nvidia-noca-computer-agent-eval.md)（Apache-2.0）。兩者都自行撰寫，並在 repo 註明出處與致謝。
   - **驗收標準（DoD）**：
     1. 單元測試涵蓋：四個點擊指令遇到繁中與英文危險按鈕都會被擋、一般按鈕不受影響、帶有效放行碼可點擊、名稱讀不到時不點擊並回報「無法判斷」、MCP 用戶端不能放行。
-    2. 在 agent-desktop 的 `tests/fixture-app-windows` 測試視窗加一個「刪除」按鈕（同步更新該 repo 的 `tests/e2e-windows/fixture-inventory.psd1`），在可獨占、沒有私人視窗的 Windows 桌面實際點一次，確認沒有放行時按鈕未被觸發，放行後只觸發一次。
+    2. 在 agent-desktop 的 `tests/fixture-app-windows` 測試視窗加一個「刪除」按鈕（同步更新 `agent-desktop/tests/e2e-windows/fixture-inventory.psd1`），在可獨占、沒有私人視窗的 Windows 桌面實際點一次，確認沒有放行時按鈕未被觸發，放行後只觸發一次。
     3. 測試涵蓋：同一組放行碼不能重複使用，也不能用在另一個按鈕或另一種動作。
     4. 文件寫明限制：按鈕取了無害的名字時仍會漏掉；座標點擊（`mouse-click`）、鍵盤送出（`press`）與 FFI 直接操作控制項不在檢查範圍；工具無法確認放行的是人還是 agent，呼叫端必須先問過使用者。
     5. 改動的產品檔案列入 agent-desktop 的差異清單（DIVERGENCE.md），該 repo 的 `check_divergence.py` 檢查通過。

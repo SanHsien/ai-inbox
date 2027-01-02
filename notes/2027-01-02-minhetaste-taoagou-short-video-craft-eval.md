@@ -12,7 +12,7 @@ source_review_note: "貼文標示 91 則回覆，平台只載入 14 則；21 秒
 source_reviewed_at: "2027-01-02"
 source_images: 0
 source_replies: 14
-status: pending
+status: done
 cluster: 2
 cluster_role: "短影音創作方法"
 short_title: "陶阿狗君幕後"
@@ -33,7 +33,7 @@ revised_by: "claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c"
 - **本人教學**：[水晶球轉場（2025-10-31，71 秒）](https://www.tiktok.com/@taoagou/video/7566975681783926023)
 - **原影片**：[2026 年度回顧](https://www.tiktok.com/@taoagou/video/7724948992471158017)
 - **分析日期**：2027-01-02
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關筆記**：[AI 短片分鏡提示詞 Skill](2026-11-19-ann-cheng-muse-ai-short-video-skill.md)
 
 ## 結論
@@ -113,7 +113,7 @@ revised_by: "claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c"
 
 ## 4. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20270102-01`**｜**[優先級：低]** 在分鏡範本加入「動筆前」與「發布前」檢查
+- [x] **`T-20270102-01`**｜**[優先級：低]** 在分鏡範本加入「動筆前」與「發布前」檢查
   - **目標範圍**：`C:\GitHub\code-as-video-studio\templates\cinematic-storyboard-template.md`；不新增檔案
   - **具體做法**：
     1. 在「全片設定」之前加入動筆前檢查：用一句話寫出「誰、做什麼、意外是什麼」；腳本只寫看得到或聽得到的內容，例如把「他很孤單」改成「他擺了兩個杯子」。
@@ -129,3 +129,5 @@ revised_by: "claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c"
     2. 首幀檢查在鏡頭卡內；第一秒、靜音與閉眼、隔天重看都在「發布前檢查」，不在第 3 節。
     3. 新欄位都能填「不適用」與理由，不影響產品介面類影片。
     4. repo 既有測試通過（`python -m unittest discover -s tests`）。
+  - **完成日期**：2027-01-02
+  - **實作紀錄 / 證據**：https://github.com/SanHsien/code-as-video-studio/commit/4d65ff6：分鏡範本加入動筆前檢查、鏡頭卡首幀檢查與第 4 節發布前檢查，三鏡範例補一句話故事並附對照句，新欄位可填 N/A 與理由；69 項測試通過（1 項瀏覽器測試略過）；尚未用於真實影片

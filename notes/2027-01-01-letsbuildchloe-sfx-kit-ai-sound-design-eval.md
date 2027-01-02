@@ -12,7 +12,7 @@ source_review_note: "貼文標示 7 則回覆，平台只顯示 4 則並標示�
 source_reviewed_at: "2027-01-01"
 source_images: 10
 source_replies: 4
-status: pending
+status: done
 cluster: 2
 cluster_role: "AI影片音效對點"
 short_title: "SFX Kit音效庫"
@@ -32,7 +32,7 @@ revised_by: "claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c"
 - **來源貼文**：[Threads `@letsbuildchloe`](https://www.threads.com/@letsbuildchloe/post/Dhiwyl2mHhP)（10 張圖）
 - **音效庫**：[`wyzowl/sfx-kit`](https://github.com/wyzowl/sfx-kit)
 - **分析日期**：2027-01-01
-- **當前狀態**：`🔴 未做 (Pending)`
+- **當前狀態**：`🟢 已完成 (Done)`
 - **相關筆記**：[影片剪輯技能與工具清單](2026-12-18-leadgenman-10-video-editing-claude-skills-eval.md)
 
 ## 結論
@@ -99,7 +99,7 @@ revised_by: "claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c"
 
 ## 3. 拆解待辦事項（Action Items）
 
-- [ ] **`T-20270101-01`**｜**[優先級：中]** 在程式化影片規範加入音效對點與音量規則
+- [x] **`T-20270101-01`**｜**[優先級：中]** 在程式化影片規範加入音效對點與音量規則
   - **目標範圍**：`C:\GitHub\code-as-video-studio` 的 `docs/cinetic-motion-dictionary.md` 與 `templates/video-studio-harness.md`；不新增 repo
   - **具體做法**：
     1. 寫入「開始時間 = 要對準的畫面時刻 − 對點時間」，附上 `sync.meets` 五種時刻的對照與 60 FPS 換算例子。算出負數時，依官方指南從 0 秒播放，並把超出的長度從音效開頭剪掉，剪點加 10～30 毫秒淡入。改變播放速度時，對點時間要除以速度倍率。
@@ -107,6 +107,8 @@ revised_by: "claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c"
     3. 規定沒有對應動作就不放音效，避免整支影片塞滿特效聲。音量與密度先參考 `video-autopilot-kit` 的 `knowledge/premium-motion-fx.md` 第 5 節，不另訂互相衝突的數字。
     4. 將 SFX Kit 列為選用來源，註明 CC0、出處與致謝；不提交音檔。
   - **驗收標準（DoD）**：
-    1. 用一支 10 秒的虛構分鏡算出至少 3 個音效的開始時間，寫進 `templates/video-studio-harness.md`，數字可由公式重算；其中至少一個是 `move-peak`，對準移動最快的時刻而不是動作開頭。
+    1. 用一支 10 秒的虛構分鏡算出至少 3 個音效的開始時間，寫進 `code-as-video-studio/templates/video-studio-harness.md`，數字可由公式重算；其中至少一個是 `move-peak`，對準移動最快的時刻而不是動作開頭。
     2. 其中一例的開始時間小於 0，寫出從音效開頭剪掉幾秒，且對點仍落在原本的畫面時刻。
     3. repo 既有測試通過，且沒有新增音訊檔。
+  - **完成日期**：2027-01-02
+  - **實作紀錄 / 證據**：https://github.com/SanHsien/code-as-video-studio/commit/4d65ff6：動效手冊 2.4 寫入對點公式、五種對準時刻與負數剪法；範本 3.5 附 10 秒分鏡 3 個音效算例（含 move-peak 與負數例），以程式重算相符；69 項測試通過（1 項瀏覽器測試略過），未新增音訊檔；未試聽
