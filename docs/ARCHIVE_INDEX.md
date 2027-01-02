@@ -2,13 +2,14 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留 Active Queue 與最近 10 篇以節省 Agent 讀取 token。
 
-## 1. 全庫分析筆記索引（共 369 篇，最新在前）
+## 1. 全庫分析筆記索引（共 370 篇，最新在前）
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
 | 2027-01-02 | ⚪ | [Control AI Chat（TED-H-com）：自架企業 AI 閘道、七段處置策略、雜湊鏈稽核與程式金鑰代理評估](../notes/2027-01-02-tedh-control-ai-chat-gateway-eval.md) | `ai-gateway`, `dlp`, `audit-log` | 0 / 0 |
 | 2027-01-02 | 🟢 | [陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」](../notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | `short-video`, `storyboard`, `creative-process` | 1 / 1 |
 | 2027-01-02 | ⚪ | [Muse 夜間自審與十條維運規則（Zac Adams / Kevin Lin 轉介）：只報告不改檔、前置變更閘門與已處理清單](../notes/2027-01-02-kevinlin-zacadams-muse-nightly-self-audit-eval.md) | `muse`, `self-audit`, `memory-hygiene` | 0 / 0 |
+| 2027-01-02 | ⚪ | [AI 人像去塑膠感四破綻提示詞（Aliff Inderaloka）：實圖檢視、物理破綻與提示詞漏執行核對](../notes/2027-01-02-aliff-ai-portrait-four-flaws-prompt-eval.md) | `image-generation`, `portrait`, `prompt-engineering` | 0 / 0 |
 | 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](../notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](../notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
 | 2027-01-01 | 🟢 | [過時的 CLAUDE.md／AGENTS.md 會壓過現有程式碼：320 次實驗、一句話修正與本機適用範圍](../notes/2027-01-01-rajapatnaik-stale-instruction-files-one-sentence-fix-eval.md) | `agents-md`, `claude-md`, `coding-agents` | 1 / 1 |

@@ -2,7 +2,7 @@
 
 > 本檔由 `python tools/build_index.py` 從 `notes/*.md` 自動產生，禁止手改。`README.md` 只保留各集群篇數摘要以節省 Agent 讀取 token。
 
-全庫筆記（共 369 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
+全庫筆記（共 370 篇）圍繞「AI 程式開發工業化與多代理協同」形成四個互相引用的集群：
 
 **集群 1：多 Agent 共同大腦、通訊與協同調度**
 - 記憶繼承與共用大腦：[Idle Compaction 與 cc-session-reader](../notes/2026-10-17-claude-code-idle-compaction-cc-session-reader.md)、[Claude-Mem 跨 Session 記憶](../notes/2026-10-17-claude-mem-autocompact-context.md)、[AI 共同大腦全景規劃](../notes/2026-10-19-ai-shared-brain-multi-agent-architecture.md)、[AI 共用記憶與三 Agent 全景](../notes/2026-10-26-ai-shared-memory-template-team-collaboration.md)
@@ -186,6 +186,7 @@
 - Astra音視3D閉環：[GPT-6.3 Astra三文與3D-PPT](../notes/2026-12-26-woshipm-gpt-6-3-astra-3-articles-carl-3d-ppt-eval.md)
 - 2.5D視差拆層管線：[banana3-25d-parallax評估](../notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md)
 - AI影片音效對點：[SFX Kit音效庫](../notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md)
+- 人像去塑膠感提示：[AI人像四破綻提示詞](../notes/2027-01-02-aliff-ai-portrait-four-flaws-prompt-eval.md)
 - 短影音創作方法：[陶阿狗君幕後](../notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md)
 
 **集群 3：Agent 原生工具鏈、環境感知與擴充生態**
