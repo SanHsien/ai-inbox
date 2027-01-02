@@ -59,10 +59,11 @@
 ## 📚 文章分析索引（Notes Index）
 
 <!-- BEGIN GENERATED: index -->
-> 顯示最近 10 篇（全庫共 367 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
+> 顯示最近 10 篇（全庫共 368 篇，完整歷史索引見 [`docs/ARCHIVE_INDEX.md`](./docs/ARCHIVE_INDEX.md)）。
 
 | 日期 | 狀態 | 文章標題 / 主題 | 核心標籤 | 衍生任務（已做/有效） |
 | :---: | :---: | :--- | :--- | :---: |
+| 2027-01-02 | ⚪ | [Control AI Chat（TED-H-com）：自架企業 AI 閘道、七段處置策略、雜湊鏈稽核與程式金鑰代理評估](./notes/2027-01-02-tedh-control-ai-chat-gateway-eval.md) | `ai-gateway`, `dlp`, `audit-log` | 0 / 0 |
 | 2027-01-02 | 🟢 | [陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」](./notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md) | `short-video`, `storyboard`, `creative-process` | 1 / 1 |
 | 2027-01-01 | ⚪ | [anima-cpu（Muse VM 無 GPU 動漫生圖）：低記憶體補丁架構、授權差異與供應鏈風險評估](./notes/2027-01-01-wasaqwq-muse-anima-cpu-eval.md) | `muse`, `anima-cpu`, `stable-diffusion-cpp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [lihi 行銷軍師與 spider-web：Playbook-as-MCP 發行模式、發散拷問狀態機與兩階段寫入保護](./notes/2027-01-01-tonytsai-lihi-marketing-strategist-spider-web-eval.md) | `mcp`, `agent-skills`, `spider-web` | 0 / 0 |
@@ -72,7 +73,6 @@
 | 2027-01-01 | 🟢 | [SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲](./notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md) | `sfx-kit`, `sound-design`, `video-editing` | 1 / 1 |
 | 2027-01-01 | ⚪ | [Treg Free（superdesigndev/treg）：OpenRouter 式 Agent 工具代理閘道、:free 額度機制與授權限制評估](./notes/2027-01-01-krumjahn-treg-free-tool-registry-eval.md) | `treg`, `tool-registry`, `mcp` | 0 / 0 |
 | 2027-01-01 | ⚪ | [jakezward/seo-audit-skill：共用工單號串聯四件套報告、457 唯一檢查 ID 與 SSRF 缺口評估](./notes/2027-01-01-krumjahn-seo-audit-skill-eval.md) | `seo`, `ai-search`, `agent-skills` | 0 / 0 |
-| 2027-01-01 | ⚪ | [banana3-25d-parallax：單圖拆層 RGBA、原像素移植與多平面 2.5D 視差影片管線評估](./notes/2027-01-01-heyigorjoy-banana3-25d-parallax-eval.md) | `25d-parallax`, `nano-banana-3`, `opencv` | 0 / 0 |
 <!-- END GENERATED: index -->
 
 ---
@@ -80,13 +80,13 @@
 ## 🕸️ 核心知識圖譜與四大主題集群（Knowledge Clusters）
 
 <!-- BEGIN GENERATED: clusters -->
-> 完整四大主題知識圖譜（共 367 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
+> 完整四大主題知識圖譜（共 368 篇）與多 Agent 派工閉環 Phase 1–4 路線已拆分至 [`docs/CLUSTERS.md`](./docs/CLUSTERS.md)。
 
 | 集群 | 主題 | 篇數 |
 | :---: | :--- | :---: |
 | 集群 1 | 多 Agent 共同大腦、通訊與協同調度 | 129 |
 | 集群 2 | Code-as-Video、視覺動效與 Generative UI | 83 |
-| 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 123 |
+| 集群 3 | Agent 原生工具鏈、環境感知與擴充生態 | 124 |
 | 集群 4 | 文獻研究、論文閱讀與全端工程實踐 | 32 |
 <!-- END GENERATED: clusters -->
 
