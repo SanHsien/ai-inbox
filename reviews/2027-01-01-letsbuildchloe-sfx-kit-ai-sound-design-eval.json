@@ -1,0 +1,28 @@
+{
+ "note": "2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2027-01-02",
+   "reviewer": "claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "c3a7ff2bb408efb895613e670bee2a6f9914ef20a5d6d658310b63937ea424bc",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval/2027-01-02-01-review-claude.md",
+   "revision": {
+    "before_sha256": "829afb37a08cb8541f057682577eb49dd0706973fe4debaa876be6a8bcd82fc5",
+    "after_sha256": "c3a7ff2bb408efb895613e670bee2a6f9914ef20a5d6d658310b63937ea424bc",
+    "revised_by": "claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c",
+    "diff": "--- notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md\n+++ notes/2027-01-01-letsbuildchloe-sfx-kit-ai-sound-design-eval.md\n@@ -23,6 +23,8 @@\n   - cc0\n   - code-as-video\n   - threads\n+revised_at: \"2027-01-02\"\n+revised_by: \"claude/opus-5.6@22e2b661-01fb-4e36-9f36-585ca84f110c\"\n ---\n \n # SFX Kit：320 個 CC0 音效與 AI 可讀的對點資料，讓程式做影片時知道聲音何時放、放多大聲\n@@ -40,11 +42,21 @@\n 最有用的是一條簡單規則：\n \n ```text\n-音效開始時間 = 畫面動作時間 - 音效的對點時間\n-例：動作在 5.0 秒，音效重點在第 0.1 秒 --> 從 4.9 秒開始播放\n+音效開始時間 = 要對準的畫面時刻 - 音效的對點時間（sync.at）\n+例：按鈕在 5.0 秒按下，音效重點在第 0.1 秒 --> 從 4.9 秒開始播放\n ```\n \n 如果直接把音效開頭放在 5.0 秒，聽起來就會慢半拍。\n+\n+「要對準的畫面時刻」不一定是動作開頭，要看資料裡的 `sync.meets`（[官方指南第 2 節](https://github.com/wyzowl/sfx-kit/blob/main/GUIDE.md#2-place)）：\n+\n+| `sync.meets` | 對準哪一刻 | 例子 |\n+| --- | --- | --- |\n+| `instant` | 事件發生那一格 | 撞擊、點擊、彈出 |\n+| `action-start` | 動作開始 | 打字、書寫、數字跳動 |\n+| `move-peak` | 移動最快的那一刻；先慢後快再慢的移動是在中間 | whoosh、swish |\n+| `arrival` | 鋪陳的終點，例如揭曉或切換 | riser |\n+| `release` | 放開或送出的那一格 | 下墜聲 |\n \n ---\n \n@@ -63,7 +75,7 @@\n | --- | --- |\n | 320 個音效、28 類 | 正確，`sounds.json` 有 320 筆 |\n | 可商用、不必標示來源 | 正確，授權為 CC0 1.0 |\n-| 有對點與音量資料 | 正確。例如 `whoosh-fast-hard` 的對點是 0.092 秒，配旁白時建議降低 4 dB |\n+| 有對點與音量資料 | 正確。例如 `whoosh-fast-hard` 的對點是 0.092 秒，與旁白重疊時降低 4 dB；但它的 `avoid_for` 也寫明，旁白上應改用較柔和的版本（[`sounds.json`](https://github.com/wyzowl/sfx-kit/blob/main/sounds.json)） |\n | 每個都是原創 | 官方說全部以程式合成，沒有使用錄音或其他音效庫，並由人試聽；本篇無法獨立證明 |\n \n 檔案為 48 kHz、24-bit WAV，合計約 67 MB。repo 有 1,142 星，最後更新為 2026-10-20。本篇只讀文件與資料，沒有下載音檔或試聽。\n@@ -74,8 +86,8 @@\n \n | 專案 | 現況 | 可以補上的部分 |\n | --- | --- | --- |\n-| [`code-as-video-studio`](https://github.com/SanHsien/code-as-video-studio) | 規範要求音效對齊拍點 | 補上「扣掉對點時間」的算法 |\n-| [`video-autopilot-kit`](https://github.com/SanHsien/video-autopilot-kit) | 已能自行合成五種基本音效 | 種類不夠時再選用，不必取代現有功能 |\n+| [`code-as-video-studio`](https://github.com/SanHsien/code-as-video-studio) | 規範要求音效對齊拍點，但沒說是音效的哪個位置要對齊 | 補上「扣掉對點時間」的算法：對齊拍點的是音效的對點，不是檔案開頭 |\n+| [`video-autopilot-kit`](https://github.com/SanHsien/video-autopilot-kit) | 已能自行合成五種基本音效；[`premium-motion-fx.md` 第 5 節](https://github.com/SanHsien/video-autopilot-kit/blob/main/knowledge/premium-motion-fx.md)也已有「切點時間扣掉音效瞬態位移」、音量與密度規則 | 規則不必重做；種類不夠時再選用音檔 |\n \n **注意**：\n \n@@ -90,11 +102,11 @@\n - [ ] **`T-20270101-01`**｜**[優先級：中]** 在程式化影片規範加入音效對點與音量規則\n   - **目標範圍**：`C:\\GitHub\\code-as-video-studio` 的 `docs/cinetic-motion-dictionary.md` 與 `templates/video-studio-harness.md`；不新增 repo\n   - **具體做法**：\n-    1. 寫入「開始時間 = 動作時間 − 對點時間」，並附 60 FPS 換算例子。算出負數時，要延後動作或換用較短的音效。\n-    2. 要求音效清單列出：畫面動作、檔名、對點時間、開始時間、有旁白時的音量。\n-    3. 規定沒有對應動作就不放音效，避免整支影片塞滿特效聲。\n+    1. 寫入「開始時間 = 要對準的畫面時刻 − 對點時間」，附上 `sync.meets` 五種時刻的對照與 60 FPS 換算例子。算出負數時，依官方指南從 0 秒播放，並把超出的長度從音效開頭剪掉，剪點加 10～30 毫秒淡入。改變播放速度時，對點時間要除以速度倍率。\n+    2. 要求音效清單列出：畫面動作、要對準的時刻與類型、檔名、對點時間、開始時間、與旁白重疊時的音量。\n+    3. 規定沒有對應動作就不放音效，避免整支影片塞滿特效聲。音量與密度先參考 `video-autopilot-kit` 的 `knowledge/premium-motion-fx.md` 第 5 節，不另訂互相衝突的數字。\n     4. 將 SFX Kit 列為選用來源，註明 CC0、出處與致謝；不提交音檔。\n   - **驗收標準（DoD）**：\n-    1. 用一支 10 秒的虛構分鏡算出至少 3 個音效的開始時間，數字可由公式重算。\n-    2. 其中一例涵蓋開始時間小於 0 的處理方式。\n+    1. 用一支 10 秒的虛構分鏡算出至少 3 個音效的開始時間，寫進 `templates/video-studio-harness.md`，數字可由公式重算；其中至少一個是 `move-peak`，對準移動最快的時刻而不是動作開頭。\n+    2. 其中一例的開始時間小於 0，寫出從音效開頭剪掉幾秒，且對點仍落在原本的畫面時刻。\n     3. repo 既有測試通過，且沒有新增音訊檔。"
+   }
+  }
+ ]
+}

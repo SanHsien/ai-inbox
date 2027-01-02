@@ -1,0 +1,28 @@
+{
+ "note": "2027-01-02-minhetaste-taoagou-short-video-craft-eval",
+ "reviews": [
+  {
+   "reviewed_at": "2027-01-02",
+   "reviewer": "claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c",
+   "role": "review",
+   "scope": [
+    "facts",
+    "evidence",
+    "task_impact"
+   ],
+   "content_sha256": "d6a385870c3f1495e8c11852f813850c2d4159f1e92af2b6d7ea6e1dabe63614",
+   "hash_version": 1,
+   "verdict": "pass",
+   "source_review": "partial",
+   "author_claim": "partial",
+   "corrections": 3,
+   "report": "reviews/reports/2027-01-02-minhetaste-taoagou-short-video-craft-eval/2027-01-02-01-review-claude.md",
+   "revision": {
+    "before_sha256": "360e575a0aa5702f4546780482d8ea819b6af099ddbf80ce8ebb75710f00ae1b",
+    "after_sha256": "d6a385870c3f1495e8c11852f813850c2d4159f1e92af2b6d7ea6e1dabe63614",
+    "revised_by": "claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c",
+    "diff": "--- notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md\n+++ notes/2027-01-02-minhetaste-taoagou-short-video-craft-eval.md\n@@ -22,6 +22,8 @@\n   - creative-process\n   - gaussian-splatting\n   - threads\n+revised_at: \"2027-01-02\"\n+revised_by: \"claude/opus-5.6@eecb7bd7-2b4d-49be-a9ab-711602465f7c\"\n ---\n \n # 陶阿狗君幕後：七秒半的影片可以做一年，值得學的是「一秒看懂」與「隔天再看」\n@@ -79,7 +81,7 @@\n   --> 剪輯 App：疊在主畫面上，用圓形遮罩只留下球，對齊位置\n ```\n \n-用手機就能完成，不需要 3D 軟體。關鍵是**所有段落的相機位置都不動**，球才能直接替換。教學以 Insta360 產品示範，是否為合作內容沒有標明。\n+除了 360 度相機，後製用手機就能完成，不需要 3D 軟體。球能替換，靠的是**最後在剪輯 App 用圓形遮罩把球對齊**，不是相機完全不動：教學畫面中，腳架高度在不同段落明顯不同，有一段降到約胸口高。教學以 Insta360 產品示範，是否為合作內容沒有標明。\n \n 年度回顧影片本身沒有找到逐段教學，各效果只能對照上表。網路上其他「陶阿狗君教學」多數是別人用 AI 仿作，不代表她的做法。\n \n@@ -115,11 +117,15 @@\n   - **目標範圍**：`C:\\GitHub\\code-as-video-studio\\templates\\cinematic-storyboard-template.md`；不新增檔案\n   - **具體做法**：\n     1. 在「全片設定」之前加入動筆前檢查：用一句話寫出「誰、做什麼、意外是什麼」；腳本只寫看得到或聽得到的內容，例如把「他很孤單」改成「他擺了兩個杯子」。\n-    2. 在「交稿前自檢」加入第一秒檢查：遮住文案與說明文字，請沒看過的人說出這支影片在做什麼。說錯就改畫面，不是加字幕。\n-    3. 加入首幀檢查（臉、手、光源、移動空間），以及完成前的兩個測試：靜音看得懂、閉眼聽得懂。\n-    4. 加入隔天重看：記錄完成日與重看日；趕件時可以略過，但要寫理由。\n+    2. 在鏡頭卡的「自檢」加入首幀檢查（臉、手、光源、移動空間）：用圖片當起始畫面時，先修對圖片再生成影片。\n+    3. 在第 3 節「交稿前自檢」之後新增「發布前檢查」一節。第 3 節是送進生成模型**之前**做的，當時還沒有影片；以下三項都要看成片，不能放在那裡：\n+       - 第一秒檢查：遮住文案與說明文字，只播第一秒，請沒看過的人說出這支影片在做什麼。說錯就改畫面，不是加字幕。\n+       - 靜音看得懂、閉眼聽得懂。\n+       - 隔天重看：記錄完成日與重看日；趕件時可以略過，但要寫理由。\n+    4. 更新範本開頭的用法說明，寫出兩次檢查的時機（生成前、發布前）。\n     5. 註明兩個來源並致謝。\n   - **驗收標準（DoD）**：\n-    1. 範本既有的三鏡範例補上一句話故事，並改寫至少一句不能拍的描述。\n-    2. 新欄位都能填「不適用」與理由，不影響產品介面類影片。\n-    3. repo 既有測試通過。\n+    1. 範本既有的三鏡範例補上一句話故事；另附一組「不能拍 → 能拍」的對照句。現有三鏡的動作描述都拍得到，不必為了驗收硬改。\n+    2. 首幀檢查在鏡頭卡內；第一秒、靜音與閉眼、隔天重看都在「發布前檢查」，不在第 3 節。\n+    3. 新欄位都能填「不適用」與理由，不影響產品介面類影片。\n+    4. repo 既有測試通過（`python -m unittest discover -s tests`）。"
+   }
+  }
+ ]
+}
